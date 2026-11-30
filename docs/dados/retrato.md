@@ -1,49 +1,49 @@
 # Retrato diario da operacao Mentorque
 
-Gerado pelo Analista de Dados (n8n) em 2026-11-29T09:00:10.976Z.
+Gerado pelo Analista de Dados (n8n) em 2026-11-30T09:00:11.201Z.
 NAO editar a mao. Metodo de leitura: docs/agentes/skills/analise-da-operacao.md.
 COMO LER: linha marcada PARCIAL ou AINDA NAO DA PARA LER nao e resultado,
 e so cresce ate a janela fechar. Auditoria das medidas em
 docs/dados/auditoria-das-medidas.md.
 
 ## MARKETING (gente chegando)
-- Semana corrente (PARCIAL, ainda enche) (2026-11-23): aberturas 580, visitantes 430, cadastros 120
-- Semana anterior (FECHADA) (2026-11-16): aberturas 609, visitantes 439, cadastros 127
-- Cadastros 28d via Facebook Ads / Lançamento Mentorque: 272 (61% dos 448)
-- Cadastros 28d via organico / (sem campanha): 96 (21% dos 448)
-- Cadastros 28d via googleadwords_int / APP | Android | Instalações | BR: 35 (8% dos 448)
-- Cadastros 28d via (direto) / (sem campanha): 26 (6% dos 448)
-- Cadastros 28d via restricted / (sem campanha): 19 (4% dos 448)
-- Gasto de midia 7d: Meta 306.00 + Google 75.89 = 381.89
-- CAC bruto (gasto dos ultimos 7 dias / cadastros da ultima semana FECHADA, 2026-11-16): 3.01
-- A semana corrente tem 120 cadastros e ainda esta aberta: nao serve de denominador
+- Semana corrente (PARCIAL, ainda enche) (2026-11-30): aberturas 22, visitantes 10, cadastros 2
+- Semana anterior (FECHADA) (2026-11-23): aberturas 666, visitantes 487, cadastros 134
+- Cadastros 28d via Facebook Ads / Lançamento Mentorque: 267 (61% dos 441)
+- Cadastros 28d via organico / (sem campanha): 96 (22% dos 441)
+- Cadastros 28d via googleadwords_int / APP | Android | Instalações | BR: 34 (8% dos 441)
+- Cadastros 28d via (direto) / (sem campanha): 27 (6% dos 441)
+- Cadastros 28d via restricted / (sem campanha): 17 (4% dos 441)
+- Gasto de midia 7d: Meta 331.75 + Google 41.30 = 373.05
+- CAC bruto (gasto dos ultimos 7 dias / cadastros da ultima semana FECHADA, 2026-11-23): 2.78
+- A semana corrente tem 2 cadastros e ainda esta aberta: nao serve de denominador
 - Busca Google 28d: 2 cliques, 43 impressoes
-- YouTube (acumulado desde o canal existir, NAO e janela): 26 inscritos, 182292 views totais, 10 videos recentes
+- YouTube (acumulado desde o canal existir, NAO e janela): 26 inscritos, 182757 views totais, 10 videos recentes
   - RESSALVA: estas views NAO separam pago de organico, e ha campanha de app rodando no YouTube desde 20/09. Nao leia gancho nem titulo a partir daqui.
 
 ## ENGAJAMENTO (gente usando e voltando)
-- Semana corrente (PARCIAL, ainda enche) (2026-11-23): 420 usuarios ativos, 567 aberturas (1.4 por usuario)
-- Semana anterior (FECHADA) (2026-11-16): 444 usuarios ativos, 612 aberturas (1.4 por usuario)
-- Retencao, coorte 2026-11-23: 116 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-12-07; hoje sao 13, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-30; hoje sao 0, PISO)
-- Retencao, coorte 2026-11-16: 126 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-11-30; hoje sao 31, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-23; hoje sao 1, PISO)
-- Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-16; hoje sao 9, PISO)
-- Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-09; hoje sao 21, PISO)
-- Ativacao, coorte 2026-11-23: AINDA NAO DA PARA LER (a janela fecha em 2026-12-07; hoje sao 56 de 116, PISO)
+- Semana corrente (PARCIAL, ainda enche) (2026-11-30): 4 usuarios ativos, 5 aberturas (1.3 por usuario)
+- Semana anterior (FECHADA) (2026-11-23): 482 usuarios ativos, 670 aberturas (1.4 por usuario)
+- Retencao, coorte 2026-11-23: 132 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-12-07; hoje sao 14, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-30; hoje sao 0, PISO)
+- Retencao, coorte 2026-11-16: 126 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-11-30; hoje sao 31, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-23; hoje sao 3, PISO)
+- Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-16; hoje sao 11, PISO)
+- Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-09; hoje sao 22, PISO)
+- Ativacao, coorte 2026-11-23: AINDA NAO DA PARA LER (a janela fecha em 2026-12-07; hoje sao 63 de 132, PISO)
 - Ativacao, coorte 2026-11-16: AINDA NAO DA PARA LER (a janela fecha em 2026-11-30; hoje sao 61 de 126, PISO)
 - Ativacao, coorte 2026-11-09: 35 de 86 fizeram algo de valor alem do carro em 7 dias (regua de 17/10, comparavel desde a coorte de 28/09)
 - Ativacao, coorte 2026-11-02: 38 de 103 fizeram algo de valor alem do carro em 7 dias (regua de 17/10, comparavel desde a coorte de 28/09)
-- Erros no app: 40 relatos no app em 7 dias; 27 de defeito em 21 aparelho(s); 13 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 21 de 563 aparelhos ativos com defeito (3.7%) [ativos: android 543, web 14, ios 6]
-  - Sem alarme, e o motivo: 21 de 563 aparelhos com defeito (3.7%), abaixo do teto de 10%
-  - 9x em 6 aparelho(s): app fechou sozinho em: tela: home
-  - 8x em 8 aparelho(s): login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:
-  - 4x em 4 aparelho(s): login nativo google: Google Sign-In cancelled by user (activity is cancelled by the user.) package=mentorque.app signing
-- Perguntas ao Biela: 178 em 30 dias, 125 com palavras da pessoa e 45 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 38, motor 31, eletrica 18, freios 12, combustivel 7
-  - Temas, PALAVRAS DA PESSOA: outro 38, motor 31, eletrica 18, freios 12, combustivel 7, direcao 5
-  - Temas de ATALHO da tela (isto mede a nossa tela, nao a demanda): motor 15, freios 11, manutencao 9, outro 9
-  - Etiquetadas: 2 de quem e Premium, 176 do gratuito (a etiqueta comecou em 2026-09-29)
+- Erros no app: 41 relatos no app em 7 dias; 28 de defeito em 22 aparelho(s); 13 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 22 de 552 aparelhos ativos com defeito (4.0%) [ativos: android 532, web 15, ios 5]
+  - Sem alarme, e o motivo: 22 de 552 aparelhos com defeito (4.0%), abaixo do teto de 10%
+  - 9x em 9 aparelho(s): login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:
+  - 8x em 5 aparelho(s): app fechou sozinho em: tela: home
+  - 5x em 5 aparelho(s): app fechou sozinho em: tela: addCar
+- Perguntas ao Biela: 174 em 30 dias, 123 com palavras da pessoa e 46 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 36, motor 29, eletrica 18, freios 12, combustivel 7
+  - Temas, PALAVRAS DA PESSOA: outro 36, motor 29, eletrica 18, freios 12, combustivel 7, suspensao 6
+  - Temas de ATALHO da tela (isto mede a nossa tela, nao a demanda): motor 17, freios 10, manutencao 9, outro 9
+  - Etiquetadas: 2 de quem e Premium, 172 do gratuito (a etiqueta comecou em 2026-09-29)
   - Votos no polegar: 41 (38 positivos, 3 negativos)
   - Historico pelos votos (so quem votou, amostra torta de proposito): outro 10, combustivel 4, eletrica 3, arrefecimento 2, motor 2, suspensao 2
-- Vitals do Play: o dado mais novo e de 2026-11-27, 2 dias atras; a Play informou dado ate 2026-11-28 e entregou ate o fim, entao atraso aqui e da Play e nao risco de perder a serie; a serie tem 8 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.
+- Vitals do Play: o dado mais novo e de 2026-11-27, 3 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-11-29, o coletor pediu ate la e 2 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 7 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.
 - Avaliacoes nas lojas: 13 (media 5)
   - [google_play 5/5]  (Celio lira souza)
   - [app_store 5/5] Ajuda com a economia! (Biiaes)
@@ -51,9 +51,9 @@ docs/dados/auditoria-das-medidas.md.
 
 ## VENDAS (gente pagando e continuando)
 - Assinaturas ativas (banco): 2 (anuais 1, mensais 1), cancelamento agendado: 1
-- Venda avulsa, 7 dias: 38 podiam ver os pacotes, 34 viram, 3 abriram o checkout (pacote_2 3, passe_7d 2), 0 compraram (R$ 0,00), 9 voltaram e levaram recusa de limite. 30 dias: 73 podiam ver os pacotes, 65 viram, 5 abriram o checkout (pacote_2 5, passe_7d 3), 0 compraram (R$ 0,00), 20 voltaram e levaram recusa de limite. "Viram" e "abriram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium.
-- Fundo do funil, Semana corrente (PARCIAL, ainda enche): viram paywall 65, iniciaram checkout 2, assinaram 1, cancelaram 1
-- Fundo do funil, Semana anterior (FECHADA): viram paywall 67, iniciaram checkout 4, assinaram 1, cancelaram 0
+- Venda avulsa, 7 dias: 35 podiam ver os pacotes, 30 viram, 1 abriram o checkout (passe_7d 2, pacote_2 1), 0 compraram (R$ 0,00), 7 voltaram e levaram recusa de limite. 30 dias: 79 podiam ver os pacotes, 70 viram, 5 abriram o checkout (pacote_2 5, passe_7d 3), 0 compraram (R$ 0,00), 21 voltaram e levaram recusa de limite. "Viram" e "abriram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium.
+- Fundo do funil, Semana corrente (PARCIAL, ainda enche): viram paywall 0, iniciaram checkout 0, assinaram 0, cancelaram 0
+- Fundo do funil, Semana anterior (FECHADA): viram paywall 74, iniciaram checkout 2, assinaram 1, cancelaram 1
   - Loja conferida: RevenueCat 2 e banco 2: batem
   - Vendas de loja sem conta (30d): nenhuma. Toda compra da Apple ou da Play chegou com conta e virou Premium
   - Ciclos: nenhuma assinatura ativa com ciclo vencido
@@ -67,73 +67,90 @@ docs/dados/auditoria-das-medidas.md.
 - Lojas: iOS 3.4 READY_FOR_SALE; iOS 3.3 READY_FOR_SALE; iOS 3.2 READY_FOR_SALE; iOS 3.1 READY_FOR_SALE; iOS 3.0 READY_FOR_SALE
 
 ## Fontes externas (pacote bruto mais recente por fonte)
-- admob (2026-11-29): {"apps":["ca-app-pub-9316035916536420~8094986125"],"nota":"sem linhas do app do Mentorque no periodo","moeda":"USD","porDia":[],"ganhos7d":0,"impressoes7d":0}
-- app_store_connect (2026-11-29): {"versoes":[{"estado":"READY_FOR_SALE","versao":"3.4","criadaEm":"2026-11-15T08:04:37-08:00"},{"estado":"READY_FOR_SALE","versao":"3.3","criadaEm":"2026-10-26T10:37:45-07:00"},{"estado":"READY_FOR_SALE","versao":"3.2","criadaEm":"2026-10-17T05:56:08-07:00"},{"estado":"READY_FOR_SALE","versao":"3.1","criadaEm":"2026-10-07T03:11:42-07:00"},{"estado":"READY_FOR_SALE","versao":"3.0","criadaEm":"2026-1...
-- app_store_downloads (2026-11-29): {"dia":"2026-11-27","atualizacoes":0,"downloadsApp":8,"unidadesPorTipo":{"1":7,"3":1,"1F":1}}
-- appsflyer (2026-11-29): {"ios":{"pagas":0,"linhas":[{"custo":null,"fonte":"Organic","leais":2,"sessoes":0,"campanha":null,"instalacoes":2}],"semCusto":true,"organicas":2,"fontesPagas":[],"instalacoes":2},"pagas":298,"avisos":["A AppsFlyer conta por baixo: em 22/09/2026 foram medidos 25% dos aparelhos Android da 2.7.0 que nunca subiram o SDK. Use proporcao entre fontes, nao total absoluto.","Custo vazio em todas as linhas...
-- google_ads (2026-11-29): {"conta":"Mentorque","porDia":[{"dia":"2026-11-22","custo":39.999162,"cliques":87,"conversoes":50,"impressoes":4101,"interacoes":1380},{"dia":"2026-11-23","custo":5.958705,"cliques":11,"conversoes":6,"impressoes":529,"interacoes":173},{"dia":"2026-11-24","custo":5.878163000000001,"cliques":16,"conversoes":11,"impressoes":620,"interacoes":173},{"dia":"2026-11-25","custo":6.071498,"cliques":22,"conv...
-- meta_ads (2026-11-29): {"conta":"Mentorque Ads","moeda":"BRL","contas":[{"id":"act_1071232758617319","nome":"Mentorque Ads","moeda":"BRL"}],"porDia":[{"dia":"2026-11-22","gasto":38.27,"cliques":148,"impressoes":7034,"instalacoes":50},{"dia":"2026-11-23","gasto":37.85,"cliques":114,"impressoes":7322,"instalacoes":74},{"dia":"2026-11-24","gasto":61,"cliques":202,"impressoes":11046,"instalacoes":140},{"dia":"2026-11-25","g...
-- play_console (2026-11-29): Vitals do Play: o dado mais novo e de 2026-11-27, 2 dias atras; a Play informou dado ate 2026-11-28 e entregou ate o fim, entao atraso aqui e da Play e nao risco de perder a serie; a serie tem 8 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento. (o pacote bruto esta no JSON do fim)
-- play_downloads (2026-11-29): {"de":"2026-11-01","ok":true,"ate":"2026-11-24","dias":[{"dia":"2026-11-01","ativos":1929,"instalacoes":52,"desinstalacoes":47},{"dia":"2026-11-02","ativos":1935,"instalacoes":58,"desinstalacoes":45},{"dia":"2026-11-03","ativos":1874,"instalacoes":29,"desinstalacoes":41},{"dia":"2026-11-04","ativos":1927,"instalacoes":42,"desinstalacoes":37},{"dia":"2026-11-05","ativos":1906,"instalacoes":35,"desi...
-- revenuecat (2026-11-29): {"mrr":0,"nota":"active_users e new_customers contam APARELHOS que abriram o app (inclui TestFlight e aparelhos de teste do dono); pessoas reais = contas do banco e regua de uso do funil","revenue":0,"active_users":1482,"active_trials":2,"new_customers":1406,"active_subscriptions":0}
-- search_console (2026-11-29): {"porDia":[{"dia":"2026-11-01","cliques":0,"impressoes":0},{"dia":"2026-11-02","cliques":0,"impressoes":1},{"dia":"2026-11-03","cliques":1,"impressoes":3},{"dia":"2026-11-04","cliques":0,"impressoes":0},{"dia":"2026-11-05","cliques":0,"impressoes":2},{"dia":"2026-11-06","cliques":0,"impressoes":1},{"dia":"2026-11-07","cliques":0,"impressoes":3},{"dia":"2026-11-08","cliques":0,"impressoes":1},{"dia...
-- stripe (2026-11-29): {"moeda":null,"mrrCentavos":0,"assinaturasAtivas":0,"receita30dCentavos":0}
-- vercel (2026-11-29): {"ultimo":{"alvo":"production","estado":"CANCELED","quando":"2026-11-28T09:00:15.856Z"},"comErro7d":0,"deploys7d":7,"prontos7d":0}
-- vercel_analytics (2026-11-29): {"janela":"7 dias ate a hora da coleta","porCaminho":[{"paginas":77,"visitantes":56,"requestPath":"/embed"},{"paginas":46,"visitantes":45,"requestPath":"/"},{"paginas":14,"visitantes":14,"requestPath":"/auth-bridge"},{"paginas":20,"visitantes":10,"requestPath":"/privacidade"},{"paginas":15,"visitantes":8,"requestPath":"/excluir-conta"},{"paginas":6,"visitantes":6,"requestPath":"/app"},{"paginas":3...
-- youtube (2026-11-29): {"recentes":[{"views":8,"titulo":"A ECU do carro mede ou calcula?","publicadoEm":"2026-10-13T21:36:22Z"},{"views":1,"titulo":"Siglas de Carros Hibridos","publicadoEm":"2026-10-13T21:35:08Z"},{"views":0,"titulo":"Contrapressao em motores Turbo","publicadoEm":"2026-10-13T21:33:41Z"},{"views":1,"titulo":"VW Virtus TSI vs GM Astra 2.0 - Curva de potencia","publicadoEm":"2026-10-13T21:32:48Z"},{"views"...
+- admob (2026-11-30): {"apps":["ca-app-pub-9316035916536420~8094986125"],"nota":"sem linhas do app do Mentorque no periodo","moeda":"USD","porDia":[],"ganhos7d":0,"impressoes7d":0}
+- app_store_connect (2026-11-30): {"versoes":[{"estado":"READY_FOR_SALE","versao":"3.4","criadaEm":"2026-11-15T08:04:37-08:00"},{"estado":"READY_FOR_SALE","versao":"3.3","criadaEm":"2026-10-26T10:37:45-07:00"},{"estado":"READY_FOR_SALE","versao":"3.2","criadaEm":"2026-10-17T05:56:08-07:00"},{"estado":"READY_FOR_SALE","versao":"3.1","criadaEm":"2026-10-07T03:11:42-07:00"},{"estado":"READY_FOR_SALE","versao":"3.0","criadaEm":"2026-1...
+- app_store_downloads (2026-11-30): {"dia":"2026-11-28","atualizacoes":0,"downloadsApp":4,"unidadesPorTipo":{"1":4,"3":2}}
+- appsflyer (2026-11-30): {"ios":{"pagas":0,"linhas":[{"custo":null,"fonte":"Organic","leais":1,"sessoes":0,"campanha":null,"instalacoes":1}],"semCusto":true,"organicas":1,"fontesPagas":[],"instalacoes":1},"pagas":311,"avisos":["A AppsFlyer conta por baixo: em 22/09/2026 foram medidos 25% dos aparelhos Android da 2.7.0 que nunca subiram o SDK. Use proporcao entre fontes, nao total absoluto.","Custo vazio em todas as linhas...
+- google_ads (2026-11-30): {"conta":"Mentorque","porDia":[{"dia":"2026-11-23","custo":5.958705,"cliques":11,"conversoes":6,"impressoes":529,"interacoes":173},{"dia":"2026-11-24","custo":5.878163000000001,"cliques":16,"conversoes":11,"impressoes":620,"interacoes":173},{"dia":"2026-11-25","custo":6.071498,"cliques":22,"conversoes":12,"impressoes":606,"interacoes":186},{"dia":"2026-11-26","custo":5.550034,"cliques":14,"convers...
+- meta_ads (2026-11-30): {"conta":"Mentorque Ads","moeda":"BRL","contas":[{"id":"act_1071232758617319","nome":"Mentorque Ads","moeda":"BRL"}],"porDia":[{"dia":"2026-11-23","gasto":37.85,"cliques":114,"impressoes":7322,"instalacoes":74},{"dia":"2026-11-24","gasto":61,"cliques":202,"impressoes":11046,"instalacoes":140},{"dia":"2026-11-25","gasto":47.14,"cliques":128,"impressoes":7352,"instalacoes":44},{"dia":"2026-11-26","g...
+- play_console (2026-11-30): Vitals do Play: o dado mais novo e de 2026-11-27, 3 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-11-29, o coletor pediu ate la e 2 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 7 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento. (o pacote bruto esta no JSON do fim)
+- play_downloads (2026-11-30): {"de":"2026-11-01","ok":true,"ate":"2026-11-25","dias":[{"dia":"2026-11-01","ativos":1929,"instalacoes":52,"desinstalacoes":47},{"dia":"2026-11-02","ativos":1935,"instalacoes":58,"desinstalacoes":45},{"dia":"2026-11-03","ativos":1874,"instalacoes":29,"desinstalacoes":41},{"dia":"2026-11-04","ativos":1927,"instalacoes":42,"desinstalacoes":37},{"dia":"2026-11-05","ativos":1906,"instalacoes":35,"desi...
+- revenuecat (2026-11-30): {"mrr":0,"nota":"active_users e new_customers contam APARELHOS que abriram o app (inclui TestFlight e aparelhos de teste do dono); pessoas reais = contas do banco e regua de uso do funil","revenue":0,"active_users":1482,"active_trials":2,"new_customers":1414,"active_subscriptions":0}
+- search_console (2026-11-30): {"porDia":[{"dia":"2026-11-02","cliques":0,"impressoes":1},{"dia":"2026-11-03","cliques":1,"impressoes":3},{"dia":"2026-11-04","cliques":0,"impressoes":0},{"dia":"2026-11-05","cliques":0,"impressoes":2},{"dia":"2026-11-06","cliques":0,"impressoes":1},{"dia":"2026-11-07","cliques":0,"impressoes":3},{"dia":"2026-11-08","cliques":0,"impressoes":1},{"dia":"2026-11-09","cliques":0,"impressoes":1},{"dia...
+- stripe (2026-11-30): {"moeda":null,"mrrCentavos":0,"assinaturasAtivas":0,"receita30dCentavos":0}
+- vercel (2026-11-30): {"ultimo":{"alvo":"production","estado":"CANCELED","quando":"2026-11-29T09:00:15.460Z"},"comErro7d":0,"deploys7d":7,"prontos7d":0}
+- vercel_analytics (2026-11-30): {"janela":"7 dias ate a hora da coleta","porCaminho":[{"paginas":77,"visitantes":54,"requestPath":"/embed"},{"paginas":36,"visitantes":34,"requestPath":"/"},{"paginas":13,"visitantes":12,"requestPath":"/auth-bridge"},{"paginas":17,"visitantes":9,"requestPath":"/privacidade"},{"paginas":6,"visitantes":6,"requestPath":"/app"},{"paginas":12,"visitantes":6,"requestPath":"/excluir-conta"},{"paginas":3,...
+- youtube (2026-11-30): {"recentes":[{"views":8,"titulo":"A ECU do carro mede ou calcula?","publicadoEm":"2026-10-13T21:36:22Z"},{"views":1,"titulo":"Siglas de Carros Hibridos","publicadoEm":"2026-10-13T21:35:08Z"},{"views":0,"titulo":"Contrapressao em motores Turbo","publicadoEm":"2026-10-13T21:33:41Z"},{"views":1,"titulo":"VW Virtus TSI vs GM Astra 2.0 - Curva de potencia","publicadoEm":"2026-10-13T21:32:48Z"},{"views"...
 
 ## Dados brutos (JSON)
 
 ```json
 {
   "dados": {
-    "geradoEm": "2026-11-29T09:00:08.784Z",
+    "geradoEm": "2026-11-30T09:00:09.172Z",
     "tempos": {
-      "subscriptions": 445,
-      "app_erros": 92,
-      "cadastros": 651,
-      "metricas_diarias": 328,
-      "uso_diario": 670,
-      "uso_semanal": 465,
-      "funil_semana": 1342,
-      "assinaturas_coortes": 100,
-      "cadastros_por_campanha": 101,
-      "assinaturas_conferencia": 53,
-      "ativacao_coortes": 331,
-      "email_resumo_30d": 242,
-      "retencao_coortes": 1200,
-      "paralelo": 2521,
-      "experimentos": 431,
-      "anomalias": 598,
-      "venda_avulsa_resumo": 74,
-      "aparelhos_ativos": 38,
-      "biela_perguntas": 35,
-      "biela_votos": 38,
-      "vendas_sem_conta": 39,
-      "saida_motivos": 39,
-      "estado_da_base": 886,
-      "funil_etapas": 116,
-      "contas_criadas_desde": 62,
-      "funil_etapas_primeira": 120,
-      "total": 5023
+      "subscriptions": 584,
+      "app_erros": 119,
+      "cadastros": 847,
+      "metricas_diarias": 456,
+      "uso_diario": 345,
+      "funil_semana": 1220,
+      "uso_semanal": 109,
+      "assinaturas_coortes": 61,
+      "cadastros_por_campanha": 55,
+      "assinaturas_conferencia": 65,
+      "ativacao_coortes": 432,
+      "email_resumo_30d": 248,
+      "retencao_coortes": 1278,
+      "paralelo": 2471,
+      "experimentos": 157,
+      "anomalias": 905,
+      "venda_avulsa_resumo": 103,
+      "aparelhos_ativos": 74,
+      "biela_perguntas": 38,
+      "biela_votos": 53,
+      "vendas_sem_conta": 56,
+      "saida_motivos": 48,
+      "estado_da_base": 1032,
+      "funil_etapas": 123,
+      "contas_criadas_desde": 65,
+      "funil_etapas_primeira": 108,
+      "total": 5252
     },
     "falhas": {},
     "funilSemanas": [
       {
+        "semana": "2026-11-30",
+        "aberturas": 22,
+        "visitantes": 10,
+        "cadastros": 2,
+        "viram_paywall": 0,
+        "iniciaram_checkout": 0,
+        "assinaturas": 0,
+        "renovacoes": 0,
+        "cancelamentos": 0,
+        "expirados": 0,
+        "viram_paywall_pessoas": 0,
+        "iniciaram_checkout_pessoas": 0,
+        "assinaturas_pessoas": 0,
+        "ativaram_pessoas": 4,
+        "aberturas_sem_identidade": 0
+      },
+      {
         "semana": "2026-11-23",
-        "aberturas": 580,
-        "visitantes": 430,
-        "cadastros": 120,
-        "viram_paywall": 65,
+        "aberturas": 666,
+        "visitantes": 487,
+        "cadastros": 134,
+        "viram_paywall": 74,
         "iniciaram_checkout": 2,
         "assinaturas": 1,
         "renovacoes": 0,
         "cancelamentos": 1,
         "expirados": 0,
-        "viram_paywall_pessoas": 64,
+        "viram_paywall_pessoas": 73,
         "iniciaram_checkout_pessoas": 1,
         "assinaturas_pessoas": 1,
-        "ativaram_pessoas": 251,
+        "ativaram_pessoas": 282,
         "aberturas_sem_identidade": 0
       },
       {
@@ -305,23 +322,6 @@ docs/dados/auditoria-das-medidas.md.
         "assinaturas_pessoas": 0,
         "ativaram_pessoas": 19,
         "aberturas_sem_identidade": 0
-      },
-      {
-        "semana": "2026-09-07",
-        "aberturas": 113,
-        "visitantes": 75,
-        "cadastros": 11,
-        "viram_paywall": 25,
-        "iniciaram_checkout": 2,
-        "assinaturas": 0,
-        "renovacoes": 0,
-        "cancelamentos": 0,
-        "expirados": 0,
-        "viram_paywall_pessoas": 24,
-        "iniciaram_checkout_pessoas": 2,
-        "assinaturas_pessoas": 0,
-        "ativaram_pessoas": 15,
-        "aberturas_sem_identidade": 0
       }
     ],
     "assinaturas": {
@@ -342,8 +342,7 @@ docs/dados/auditoria-das-medidas.md.
       "2026-11-22": 15,
       "2026-11-21": 15,
       "2026-11-20": 20,
-      "2026-11-15": 6,
-      "2026-11-16": 23,
+      "2026-11-16": 14,
       "2026-11-17": 16,
       "2026-11-18": 14,
       "2026-11-24": 26,
@@ -351,35 +350,35 @@ docs/dados/auditoria-das-medidas.md.
       "2026-11-26": 15,
       "2026-11-27": 20,
       "2026-11-28": 15,
-      "2026-11-29": 5
+      "2026-11-29": 19,
+      "2026-11-30": 2
     },
     "erros7d": {
-      "total": 40,
+      "total": 41,
       "top": [
         {
-          "mensagem": "app fechou sozinho em: tela: home",
-          "total": 9,
-          "ultimo": "2026-11-25",
-          "aparelhos": 6,
-          "versoes": [
-            "3.4.0"
-          ]
-        },
-        {
           "mensagem": "login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:",
-          "total": 8,
+          "total": 9,
           "ultimo": "2026-11-29",
-          "aparelhos": 8,
+          "aparelhos": 9,
           "versoes": [
-            "3.3.0",
             "3.4.0"
           ]
         },
         {
-          "mensagem": "login nativo google: Google Sign-In cancelled by user (activity is cancelled by the user.) package=mentorque.app signing",
-          "total": 4,
-          "ultimo": "2026-11-26",
-          "aparelhos": 4,
+          "mensagem": "app fechou sozinho em: tela: home",
+          "total": 8,
+          "ultimo": "2026-11-30",
+          "aparelhos": 5,
+          "versoes": [
+            "3.4.0"
+          ]
+        },
+        {
+          "mensagem": "app fechou sozinho em: tela: addCar",
+          "total": 5,
+          "ultimo": "2026-11-29",
+          "aparelhos": 5,
           "versoes": [
             "3.4.0"
           ]
@@ -394,25 +393,25 @@ docs/dados/auditoria-das-medidas.md.
           ]
         },
         {
-          "mensagem": "app fechou sozinho em: tela: profile",
-          "total": 2,
+          "mensagem": "login nativo google: Google Sign-In cancelled by user (activity is cancelled by the user.) package=mentorque.app signing",
+          "total": 3,
           "ultimo": "2026-11-29",
-          "aparelhos": 2,
+          "aparelhos": 3,
           "versoes": [
             "3.4.0"
           ]
         }
       ],
-      "aparelhosComErro": 34,
+      "aparelhosComErro": 35,
       "aparelhosAtivos": {
-        "android": 543,
-        "web": 14,
-        "ios": 6
+        "android": 532,
+        "web": 15,
+        "ios": 5
       },
       "porClasse": {
         "defeito": {
-          "relatos": 27,
-          "aparelhos": 21
+          "relatos": 28,
+          "aparelhos": 22
         },
         "desistencia": {
           "relatos": 13,
@@ -423,16 +422,16 @@ docs/dados/auditoria-das-medidas.md.
           "aparelhos": 0
         }
       },
-      "aparelhosComDefeito": 21,
+      "aparelhosComDefeito": 22,
       "linha": {
-        "texto": "Erros no app: 40 relatos no app em 7 dias; 27 de defeito em 21 aparelho(s); 13 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 21 de 563 aparelhos ativos com defeito (3.7%) [ativos: android 543, web 14, ios 6]",
+        "texto": "Erros no app: 41 relatos no app em 7 dias; 28 de defeito em 22 aparelho(s); 13 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 22 de 552 aparelhos ativos com defeito (4.0%) [ativos: android 532, web 15, ios 5]",
         "legivel": true,
         "motivo": ""
       },
       "alarme": {
         "deveAvisar": false,
         "texto": "",
-        "silencio": "21 de 563 aparelhos com defeito (3.7%), abaixo do teto de 10%"
+        "silencio": "22 de 552 aparelhos com defeito (4.0%), abaixo do teto de 10%"
       }
     },
     "email30d": {
@@ -442,24 +441,24 @@ docs/dados/auditoria-das-medidas.md.
       "porChave": [
         {
           "chave": "d0",
-          "enviados": 497,
-          "comId": 497,
-          "entregues": 484,
+          "enviados": 491,
+          "comId": 491,
+          "entregues": 479,
           "abertos": 12,
-          "clicados": 2,
-          "problemas": 12,
+          "clicados": 3,
+          "problemas": 11,
           "taxaAbertura": 2.4,
-          "taxaClique": 0.4
+          "taxaClique": 0.6
         },
         {
           "chave": "d2",
-          "enviados": 451,
-          "comId": 450,
-          "entregues": 448,
-          "abertos": 7,
+          "enviados": 456,
+          "comId": 455,
+          "entregues": 453,
+          "abertos": 8,
           "clicados": 2,
           "problemas": 1,
-          "taxaAbertura": 1.6,
+          "taxaAbertura": 1.8,
           "taxaClique": 0.4
         },
         {
@@ -486,9 +485,9 @@ docs/dados/auditoria-das-medidas.md.
         },
         {
           "chave": "parado-2",
-          "enviados": 21,
-          "comId": 20,
-          "entregues": 19,
+          "enviados": 23,
+          "comId": 22,
+          "entregues": 21,
           "abertos": 0,
           "clicados": 0,
           "problemas": 1,
@@ -529,17 +528,6 @@ docs/dados/auditoria-das-medidas.md.
           "taxaClique": 0
         },
         {
-          "chave": "vence:licenciamento",
-          "enviados": 2,
-          "comId": 2,
-          "entregues": 2,
-          "abertos": 0,
-          "clicados": 0,
-          "problemas": 0,
-          "taxaAbertura": 0,
-          "taxaClique": 0
-        },
-        {
           "chave": "vence:ipva",
           "enviados": 1,
           "comId": 1,
@@ -563,6 +551,17 @@ docs/dados/auditoria-das-medidas.md.
         },
         {
           "chave": "preco:198cde54-d53a-4ef8-95a4-f4f00b5782e1",
+          "enviados": 1,
+          "comId": 1,
+          "entregues": 1,
+          "abertos": 0,
+          "clicados": 0,
+          "problemas": 0,
+          "taxaAbertura": 0,
+          "taxaClique": 0
+        },
+        {
+          "chave": "vence:licenciamento",
           "enviados": 1,
           "comId": 1,
           "entregues": 1,
@@ -720,9 +719,15 @@ docs/dados/auditoria-das-medidas.md.
     "uso": {
       "porDia": [
         {
+          "dia": "2026-11-30",
+          "usuarios": 4,
+          "aberturas": 5,
+          "aberturas_sem_identidade": 0
+        },
+        {
           "dia": "2026-11-29",
-          "usuarios": 6,
-          "aberturas": 7,
+          "usuarios": 81,
+          "aberturas": 110,
           "aberturas_sem_identidade": 0
         },
         {
@@ -796,19 +801,20 @@ docs/dados/auditoria-das-medidas.md.
           "usuarios": 92,
           "aberturas": 102,
           "aberturas_sem_identidade": 0
-        },
-        {
-          "dia": "2026-11-16",
-          "usuarios": 59,
-          "aberturas": 73,
-          "aberturas_sem_identidade": 0
         }
       ],
       "porSemana": [
         {
+          "semana": "2026-11-30",
+          "usuarios_ativos": 4,
+          "aberturas": 5,
+          "aberturas_por_usuario": 1.3,
+          "aberturas_sem_identidade": 0
+        },
+        {
           "semana": "2026-11-23",
-          "usuarios_ativos": 420,
-          "aberturas": 567,
+          "usuarios_ativos": 482,
+          "aberturas": 670,
           "aberturas_por_usuario": 1.4,
           "aberturas_sem_identidade": 0
         },
@@ -853,22 +859,15 @@ docs/dados/auditoria-das-medidas.md.
           "aberturas": 655,
           "aberturas_por_usuario": 1.3,
           "aberturas_sem_identidade": 0
-        },
-        {
-          "semana": "2026-10-05",
-          "usuarios_ativos": 306,
-          "aberturas": 409,
-          "aberturas_por_usuario": 1.3,
-          "aberturas_sem_identidade": 0
         }
       ],
       "coortes": [
         {
           "coorte": "2026-11-23",
-          "cadastrados": 116,
-          "voltaram_d1_7": 13,
+          "cadastrados": 132,
+          "voltaram_d1_7": 14,
           "voltaram_d8_30": 0,
-          "semana_fechada": false,
+          "semana_fechada": true,
           "d1_7_fechada": false,
           "d8_30_fechada": false
         },
@@ -876,7 +875,7 @@ docs/dados/auditoria-das-medidas.md.
           "coorte": "2026-11-16",
           "cadastrados": 126,
           "voltaram_d1_7": 31,
-          "voltaram_d8_30": 1,
+          "voltaram_d8_30": 3,
           "semana_fechada": true,
           "d1_7_fechada": false,
           "d8_30_fechada": false
@@ -885,7 +884,7 @@ docs/dados/auditoria-das-medidas.md.
           "coorte": "2026-11-09",
           "cadastrados": 86,
           "voltaram_d1_7": 17,
-          "voltaram_d8_30": 9,
+          "voltaram_d8_30": 11,
           "semana_fechada": true,
           "d1_7_fechada": true,
           "d8_30_fechada": false
@@ -894,7 +893,7 @@ docs/dados/auditoria-das-medidas.md.
           "coorte": "2026-11-02",
           "cadastrados": 103,
           "voltaram_d1_7": 22,
-          "voltaram_d8_30": 21,
+          "voltaram_d8_30": 22,
           "semana_fechada": true,
           "d1_7_fechada": true,
           "d8_30_fechada": false
@@ -903,7 +902,7 @@ docs/dados/auditoria-das-medidas.md.
           "coorte": "2026-10-26",
           "cadastrados": 126,
           "voltaram_d1_7": 23,
-          "voltaram_d8_30": 23,
+          "voltaram_d8_30": 24,
           "semana_fechada": true,
           "d1_7_fechada": true,
           "d8_30_fechada": false
@@ -938,27 +937,27 @@ docs/dados/auditoria-das-medidas.md.
       ],
       "linhasRetencao": [
         {
-          "texto": "Retencao, coorte 2026-11-23: 116 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-12-07; hoje sao 13, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-30; hoje sao 0, PISO)",
+          "texto": "Retencao, coorte 2026-11-23: 132 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-12-07; hoje sao 14, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-30; hoje sao 0, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 1 a 7 dias e 8 a 30 dias"
         },
         {
-          "texto": "Retencao, coorte 2026-11-16: 126 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-11-30; hoje sao 31, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-23; hoje sao 1, PISO)",
+          "texto": "Retencao, coorte 2026-11-16: 126 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-11-30; hoje sao 31, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-23; hoje sao 3, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 1 a 7 dias e 8 a 30 dias"
         },
         {
-          "texto": "Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-16; hoje sao 9, PISO)",
+          "texto": "Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-16; hoje sao 11, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 8 a 30 dias"
         },
         {
-          "texto": "Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-09; hoje sao 21, PISO)",
+          "texto": "Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-09; hoje sao 22, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 8 a 30 dias"
         },
         {
-          "texto": "Retencao, coorte 2026-10-26: 126 cadastrados, 23 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-02; hoje sao 23, PISO)",
+          "texto": "Retencao, coorte 2026-10-26: 126 cadastrados, 23 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2026-12-02; hoje sao 24, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 8 a 30 dias"
         },
@@ -980,7 +979,7 @@ docs/dados/auditoria-das-medidas.md.
       ],
       "linhasAtivacao": [
         {
-          "texto": "Ativacao, coorte 2026-11-23: AINDA NAO DA PARA LER (a janela fecha em 2026-12-07; hoje sao 56 de 116, PISO)",
+          "texto": "Ativacao, coorte 2026-11-23: AINDA NAO DA PARA LER (a janela fecha em 2026-12-07; hoje sao 63 de 132, PISO)",
           "legivel": false,
           "motivo": "a janela de 7 dias fecha em 2026-12-07"
         },
@@ -1023,9 +1022,9 @@ docs/dados/auditoria-das-medidas.md.
       "ativacao": [
         {
           "coorte": "2026-11-23",
-          "cadastrados": 116,
-          "ativados_7d": 56,
-          "semana_fechada": false,
+          "cadastrados": 132,
+          "ativados_7d": 63,
+          "semana_fechada": true,
           "janela_fechada": false
         },
         {
@@ -1085,11 +1084,11 @@ docs/dados/auditoria-das-medidas.md.
         "daPessoa": [
           {
             "tema": "outro",
-            "total": 38
+            "total": 36
           },
           {
             "tema": "motor",
-            "total": 31
+            "total": 29
           },
           {
             "tema": "eletrica",
@@ -1104,12 +1103,12 @@ docs/dados/auditoria-das-medidas.md.
             "total": 7
           },
           {
-            "tema": "direcao",
-            "total": 5
+            "tema": "suspensao",
+            "total": 6
           },
           {
-            "tema": "suspensao",
-            "total": 4
+            "tema": "direcao",
+            "total": 5
           },
           {
             "tema": "ar_condicionado",
@@ -1135,11 +1134,11 @@ docs/dados/auditoria-das-medidas.md.
         "deAtalho": [
           {
             "tema": "motor",
-            "total": 15
+            "total": 17
           },
           {
             "tema": "freios",
-            "total": 11
+            "total": 10
           },
           {
             "tema": "manutencao",
@@ -1155,21 +1154,21 @@ docs/dados/auditoria-das-medidas.md.
           }
         ],
         "porOrigem": {
+          "livre": 102,
           "sintoma": 21,
-          "livre": 104,
-          "sugerida": 45,
-          "continuacao": 8
+          "sugerida": 46,
+          "continuacao": 5
         },
-        "total": 178
+        "total": 174
       },
       "linha": {
-        "texto": "Perguntas ao Biela: 178 em 30 dias, 125 com palavras da pessoa e 45 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 38, motor 31, eletrica 18, freios 12, combustivel 7",
+        "texto": "Perguntas ao Biela: 174 em 30 dias, 123 com palavras da pessoa e 46 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 36, motor 29, eletrica 18, freios 12, combustivel 7",
         "legivel": true,
         "motivo": ""
       },
       "premium": {
         "com": 2,
-        "sem": 176
+        "sem": 172
       },
       "votos": {
         "total": 41,
@@ -1305,22 +1304,22 @@ docs/dados/auditoria-das-medidas.md.
         "janelas": [
           {
             "janela": "7d",
-            "podiam_ver": 38,
-            "viram": 34,
-            "tocaram": 3,
+            "podiam_ver": 35,
+            "viram": 30,
+            "tocaram": 1,
             "toques_por_produto": {
-              "pacote_2": 3,
+              "pacote_2": 1,
               "passe_7d": 2
             },
             "compras": 0,
             "compras_por_produto": {},
             "receita_centavos": 0,
-            "recusas": 9
+            "recusas": 7
           },
           {
             "janela": "30d",
-            "podiam_ver": 73,
-            "viram": 65,
+            "podiam_ver": 79,
+            "viram": 70,
             "tocaram": 5,
             "toques_por_produto": {
               "pacote_2": 5,
@@ -1329,10 +1328,10 @@ docs/dados/auditoria-das-medidas.md.
             "compras": 0,
             "compras_por_produto": {},
             "receita_centavos": 0,
-            "recusas": 20
+            "recusas": 21
           }
         ],
-        "texto": "Venda avulsa, 7 dias: 38 podiam ver os pacotes, 34 viram, 3 abriram o checkout (pacote_2 3, passe_7d 2), 0 compraram (R$ 0,00), 9 voltaram e levaram recusa de limite. 30 dias: 73 podiam ver os pacotes, 65 viram, 5 abriram o checkout (pacote_2 5, passe_7d 3), 0 compraram (R$ 0,00), 20 voltaram e levaram recusa de limite. \"Viram\" e \"abriram\" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium.",
+        "texto": "Venda avulsa, 7 dias: 35 podiam ver os pacotes, 30 viram, 1 abriram o checkout (passe_7d 2, pacote_2 1), 0 compraram (R$ 0,00), 7 voltaram e levaram recusa de limite. 30 dias: 79 podiam ver os pacotes, 70 viram, 5 abriram o checkout (pacote_2 5, passe_7d 3), 0 compraram (R$ 0,00), 21 voltaram e levaram recusa de limite. \"Viram\" e \"abriram\" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium.",
         "semLeitura": false
       }
     },
@@ -1341,7 +1340,7 @@ docs/dados/auditoria-das-medidas.md.
         {
           "origem": "Facebook Ads",
           "campanha": "Lançamento Mentorque",
-          "cadastros_28d": 272
+          "cadastros_28d": 267
         },
         {
           "origem": "organico",
@@ -1351,17 +1350,17 @@ docs/dados/auditoria-das-medidas.md.
         {
           "origem": "googleadwords_int",
           "campanha": "APP | Android | Instalações | BR",
-          "cadastros_28d": 35
+          "cadastros_28d": 34
         },
         {
           "origem": "(direto)",
           "campanha": "(sem campanha)",
-          "cadastros_28d": 26
+          "cadastros_28d": 27
         },
         {
           "origem": "restricted",
           "campanha": "(sem campanha)",
-          "cadastros_28d": 19
+          "cadastros_28d": 17
         }
       ]
     },
@@ -1860,15 +1859,15 @@ docs/dados/auditoria-das-medidas.md.
         "experimento": "onboarding-curto",
         "variante": "b",
         "evento": "abriu_app",
-        "eventos": 1399,
-        "pessoas": 885
+        "eventos": 1400,
+        "pessoas": 886
       },
       {
         "experimento": "onboarding-curto",
         "variante": "b",
         "evento": "abriu_cadastro_de_carro",
-        "eventos": 803,
-        "pessoas": 803
+        "eventos": 804,
+        "pessoas": 804
       },
       {
         "experimento": "onboarding-curto",
@@ -1944,8 +1943,8 @@ docs/dados/auditoria-das-medidas.md.
         "experimento": "onboarding-curto",
         "variante": "b",
         "evento": "comecou_onboarding",
-        "eventos": 1082,
-        "pessoas": 1082
+        "eventos": 1083,
+        "pessoas": 1083
       },
       {
         "experimento": "onboarding-curto",
@@ -2035,8 +2034,8 @@ docs/dados/auditoria-das-medidas.md.
         "experimento": "onboarding-curto",
         "variante": "b",
         "evento": "terminou_onboarding",
-        "eventos": 876,
-        "pessoas": 876
+        "eventos": 877,
+        "pessoas": 877
       },
       {
         "experimento": "onboarding-curto",
@@ -2057,34 +2056,34 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "abriu_app",
         "para": "viu_paywall",
-        "antes": 1458,
-        "depois": 230,
+        "antes": 1468,
+        "depois": 228,
         "validoDesde": "2026-08-22",
         "ressalvas": [
           "a maior parte das exibições vem do Android. O Android VENDE desde a 2.7 (há `iniciou_checkout` de loja desde 23/09 e uma compra concluída em 25/09), então o denominador não é mais estrutural; o que ainda não bate é a venda de loja chegar ao banco, conferido em vendas.lojaConferida"
         ],
-        "taxa": 15.8,
+        "taxa": 15.5,
         "motivo": null,
-        "perdidos": 1228
+        "perdidos": 1240
       },
       {
         "de": "cadastro",
         "para": "iniciou_checkout",
-        "antes": 488,
-        "depois": 6,
+        "antes": 483,
+        "depois": 5,
         "validoDesde": "2026-08-22",
         "ressalvas": [
           "contado em auth.users (função contas_criadas_desde), não no evento: o evento só dispara para conta com menos de 7 dias e perde tudo que veio antes do instrumento"
         ],
-        "taxa": 1.2,
+        "taxa": 1,
         "motivo": null,
-        "perdidos": 482
+        "perdidos": 478
       },
       {
         "de": "iniciou_checkout",
         "para": "assinou",
-        "antes": 6,
-        "depois": 3,
+        "antes": 5,
+        "depois": 2,
         "validoDesde": "2026-08-22",
         "ressalvas": [],
         "taxa": null,
@@ -2094,50 +2093,50 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "comecou_onboarding",
         "para": "terminou_onboarding",
-        "antes": 1412,
-        "depois": 1197,
+        "antes": 1426,
+        "depois": 1201,
         "validoDesde": "2026-09-01",
         "ressalvas": [],
-        "taxa": 84.8,
+        "taxa": 84.2,
         "motivo": null,
-        "perdidos": 215
+        "perdidos": 225
       },
       {
         "de": "terminou_onboarding",
         "para": "abriu_cadastro_de_carro",
-        "antes": 1197,
-        "depois": 1166,
+        "antes": 1201,
+        "depois": 1171,
         "validoDesde": "2026-09-01",
         "ressalvas": [],
-        "taxa": 97.4,
+        "taxa": 97.5,
         "motivo": null,
-        "perdidos": 31
+        "perdidos": 30
       },
       {
         "de": "abriu_cadastro_de_carro",
         "para": "cadastrou_carro",
-        "antes": 1166,
-        "depois": 947,
+        "antes": 1171,
+        "depois": 942,
         "validoDesde": "2026-09-01",
         "ressalvas": [
           "isto é ATO, e conta só quem cadastrou DENTRO da janela. Para quantos TÊM carro hoje, some as contas em estado_da_base: o ato não enxerga quem cadastrou antes do instrumento (23/08/2026) nem quem usa como convidado, sem conta"
         ],
-        "taxa": 81.2,
+        "taxa": 80.4,
         "motivo": null,
-        "perdidos": 219
+        "perdidos": 229
       }
     ],
     "janelaDoFunil": {
-      "desde": "2026-11-01",
+      "desde": "2026-11-02",
       "encurtada": false,
       "aviso": null
     },
     "estadoDaBase": {
-      "contas": 1103,
-      "contas_com_estado": 1032,
-      "contas_com_carro": 1004,
-      "contas_com_servico": 103,
-      "contas_ativas_7d": 134,
+      "contas": 1119,
+      "contas_com_estado": 1047,
+      "contas_com_carro": 1019,
+      "contas_com_servico": 104,
+      "contas_ativas_7d": 128,
       "contas_ativas_30d": 483
     },
     "anomalias": [
@@ -2148,38 +2147,104 @@ docs/dados/auditoria-das-medidas.md.
         "detalhe": "sem nenhum evento depois de abrir o cadastro; indicio, nao prova"
       },
       {
-        "anomalia": "acao que costuma ser a ultima",
-        "plataforma": "android",
-        "quantas": 57,
-        "detalhe": "de 134 vezes de viu_paywall (42.5%), base da plataforma 11.4%; indicio, nao prova"
+        "anomalia": "abriu o cadastro de carro e sumiu",
+        "plataforma": "web",
+        "quantas": 1,
+        "detalhe": "sem nenhum evento depois de abrir o cadastro; indicio, nao prova"
       },
       {
         "anomalia": "acao que costuma ser a ultima",
         "plataforma": "android",
-        "quantas": 43,
-        "detalhe": "de 127 vezes de consultou_sintoma (33.9%), base da plataforma 11.4%; indicio, nao prova"
+        "quantas": 56,
+        "detalhe": "de 135 vezes de viu_paywall (41.5%), base da plataforma 11.4%; indicio, nao prova"
       },
       {
         "anomalia": "acao que costuma ser a ultima",
         "plataforma": "android",
-        "quantas": 29,
-        "detalhe": "de 65 vezes de viu_avulsa (44.6%), base da plataforma 11.4%; indicio, nao prova"
+        "quantas": 46,
+        "detalhe": "de 128 vezes de consultou_sintoma (35.9%), base da plataforma 11.4%; indicio, nao prova"
+      },
+      {
+        "anomalia": "acao que costuma ser a ultima",
+        "plataforma": "android",
+        "quantas": 28,
+        "detalhe": "de 66 vezes de viu_avulsa (42.4%), base da plataforma 11.4%; indicio, nao prova"
       },
       {
         "anomalia": "app fechou sozinho",
         "plataforma": "android",
-        "quantas": 35,
+        "quantas": 42,
         "detalhe": "versoes: 3.1.0, 3.4.0; PISO, nao taxa: so conta quem reabriu o app"
       },
       {
         "anomalia": "campanha parou de aparecer",
         "plataforma": "google_ads",
-        "quantas": 7375,
-        "detalhe": "campanha APP | Android | Instalações | BR: 7375 impressoes na janela de hoje contra 33381 sete coletas atras (-78%), status ENABLED; janela de 8 datas, entao a queda tem pelo menos uns 4 dias. Confira anuncio reprovado antes de orcamento: foi a causa em 24/09"
+        "quantas": 4005,
+        "detalhe": "campanha APP | Android | Instalações | BR: 4005 impressoes na janela de hoje contra 33877 sete coletas atras (-88%), status ENABLED; janela de 8 datas, entao a queda tem pelo menos uns 4 dias. Confira anuncio reprovado antes de orcamento: foi a causa em 24/09"
       }
     ],
     "fontesExternas": {
       "youtube": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "recentes": [
+              {
+                "views": 8,
+                "titulo": "A ECU do carro mede ou calcula?",
+                "publicadoEm": "2026-10-13T21:36:22Z"
+              },
+              {
+                "views": 1,
+                "titulo": "Siglas de Carros Hibridos",
+                "publicadoEm": "2026-10-13T21:35:08Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Contrapressao em motores Turbo",
+                "publicadoEm": "2026-10-13T21:33:41Z"
+              },
+              {
+                "views": 1,
+                "titulo": "VW Virtus TSI vs GM Astra 2.0 - Curva de potencia",
+                "publicadoEm": "2026-10-13T21:32:48Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Partida a frio com etanol - Por que e Dificil?",
+                "publicadoEm": "2026-10-13T21:27:43Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Dobrei a potencia, dobra a velocidade final?",
+                "publicadoEm": "2026-10-13T21:25:53Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Mola mais dura, transfere mais carga?",
+                "publicadoEm": "2026-10-13T21:24:16Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Motor 2T vs 4T",
+                "publicadoEm": "2026-10-13T21:23:37Z"
+              },
+              {
+                "views": 0,
+                "titulo": "GM Onix vs Nissan GT-R - Onde o Onix ganha?",
+                "publicadoEm": "2026-10-13T21:22:27Z"
+              },
+              {
+                "views": 0,
+                "titulo": "Carro Eletrico vs Combustao - Parte 2",
+                "publicadoEm": "2026-10-13T21:19:30Z"
+              }
+            ],
+            "inscritos": 26,
+            "totalVideos": 9,
+            "viewsTotais": 182757
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -2779,69 +2844,88 @@ docs/dados/auditoria-das-medidas.md.
             "totalVideos": 9,
             "viewsTotais": 167822
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "recentes": [
-              {
-                "views": 8,
-                "titulo": "A ECU do carro mede ou calcula?",
-                "publicadoEm": "2026-10-13T21:36:22Z"
-              },
-              {
-                "views": 1,
-                "titulo": "Siglas de Carros Hibridos",
-                "publicadoEm": "2026-10-13T21:35:08Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Contrapressao em motores Turbo",
-                "publicadoEm": "2026-10-13T21:33:41Z"
-              },
-              {
-                "views": 1,
-                "titulo": "VW Virtus TSI vs GM Astra 2.0 - Curva de potencia",
-                "publicadoEm": "2026-10-13T21:32:48Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Partida a frio com etanol - Por que e Dificil?",
-                "publicadoEm": "2026-10-13T21:27:43Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Dobrei a potencia, dobra a velocidade final?",
-                "publicadoEm": "2026-10-13T21:25:53Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Mola mais dura, transfere mais carga?",
-                "publicadoEm": "2026-10-13T21:24:16Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Motor 2T vs 4T",
-                "publicadoEm": "2026-10-13T21:23:37Z"
-              },
-              {
-                "views": 0,
-                "titulo": "GM Onix vs Nissan GT-R - Onde o Onix ganha?",
-                "publicadoEm": "2026-10-13T21:22:27Z"
-              },
-              {
-                "views": 0,
-                "titulo": "Carro Eletrico vs Combustao - Parte 2",
-                "publicadoEm": "2026-10-13T21:19:30Z"
-              }
-            ],
-            "inscritos": 24,
-            "totalVideos": 9,
-            "viewsTotais": 163309
-          }
         }
       ],
       "vercel_analytics": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "janela": "7 dias ate a hora da coleta",
+            "porCaminho": [
+              {
+                "paginas": 77,
+                "visitantes": 54,
+                "requestPath": "/embed"
+              },
+              {
+                "paginas": 36,
+                "visitantes": 34,
+                "requestPath": "/"
+              },
+              {
+                "paginas": 13,
+                "visitantes": 12,
+                "requestPath": "/auth-bridge"
+              },
+              {
+                "paginas": 17,
+                "visitantes": 9,
+                "requestPath": "/privacidade"
+              },
+              {
+                "paginas": 6,
+                "visitantes": 6,
+                "requestPath": "/app"
+              },
+              {
+                "paginas": 12,
+                "visitantes": 6,
+                "requestPath": "/excluir-conta"
+              },
+              {
+                "paginas": 3,
+                "visitantes": 3,
+                "requestPath": "/baixar"
+              },
+              {
+                "paginas": 2,
+                "visitantes": 2,
+                "requestPath": "/sobre"
+              },
+              {
+                "paginas": 1,
+                "visitantes": 1,
+                "requestPath": "/terms"
+              }
+            ],
+            "homePorOrigem": [
+              {
+                "paginas": 26,
+                "visitantes": 25,
+                "referrerHostname": "vilanovaalessandro.framer.website"
+              },
+              {
+                "paginas": 8,
+                "visitantes": 7,
+                "referrerHostname": "(direto ou sem origem)"
+              },
+              {
+                "paginas": 1,
+                "visitantes": 1,
+                "referrerHostname": "google.com"
+              },
+              {
+                "paginas": 1,
+                "visitantes": 1,
+                "referrerHostname": "pitstoplabs.atlassian.net"
+              }
+            ],
+            "paginasHome7d": 36,
+            "erroPorCaminho": null,
+            "visitantesHome7d": 34,
+            "erroHomePorOrigem": null
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -3596,78 +3680,22 @@ docs/dados/auditoria-das-medidas.md.
             "visitantesHome7d": 57,
             "erroHomePorOrigem": null
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "janela": "7 dias ate a hora da coleta",
-            "porCaminho": [
-              {
-                "paginas": 67,
-                "visitantes": 63,
-                "requestPath": "/"
-              },
-              {
-                "paginas": 53,
-                "visitantes": 36,
-                "requestPath": "/embed"
-              },
-              {
-                "paginas": 17,
-                "visitantes": 10,
-                "requestPath": "/privacidade"
-              },
-              {
-                "paginas": 8,
-                "visitantes": 8,
-                "requestPath": "/auth-bridge"
-              },
-              {
-                "paginas": 7,
-                "visitantes": 6,
-                "requestPath": "/app"
-              },
-              {
-                "paginas": 6,
-                "visitantes": 6,
-                "requestPath": "/baixar"
-              },
-              {
-                "paginas": 9,
-                "visitantes": 4,
-                "requestPath": "/excluir-conta"
-              },
-              {
-                "paginas": 3,
-                "visitantes": 3,
-                "requestPath": "/terms"
-              },
-              {
-                "paginas": 1,
-                "visitantes": 1,
-                "requestPath": "/bateria-do-carro-descarregando"
-              }
-            ],
-            "homePorOrigem": [
-              {
-                "paginas": 51,
-                "visitantes": 50,
-                "referrerHostname": "vilanovaalessandro.framer.website"
-              },
-              {
-                "paginas": 16,
-                "visitantes": 13,
-                "referrerHostname": "(direto ou sem origem)"
-              }
-            ],
-            "paginasHome7d": 67,
-            "erroPorCaminho": null,
-            "visitantesHome7d": 63,
-            "erroHomePorOrigem": null
-          }
         }
       ],
       "vercel": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "ultimo": {
+              "alvo": "production",
+              "estado": "CANCELED",
+              "quando": "2026-11-29T09:00:15.460Z"
+            },
+            "comErro7d": 0,
+            "deploys7d": 7,
+            "prontos7d": 0
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -3797,22 +3825,18 @@ docs/dados/auditoria-das-medidas.md.
             "deploys7d": 20,
             "prontos7d": 13
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "ultimo": {
-              "alvo": "production",
-              "estado": "CANCELED",
-              "quando": "2026-11-18T09:00:13.861Z"
-            },
-            "comErro7d": 0,
-            "deploys7d": 20,
-            "prontos7d": 13
-          }
         }
       ],
       "stripe": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "moeda": null,
+            "mrrCentavos": 0,
+            "assinaturasAtivas": 0,
+            "receita30dCentavos": 0
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -3902,18 +3926,181 @@ docs/dados/auditoria-das-medidas.md.
             "assinaturasAtivas": 0,
             "receita30dCentavos": 0
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "moeda": null,
-            "mrrCentavos": 0,
-            "assinaturasAtivas": 0,
-            "receita30dCentavos": 0
-          }
         }
       ],
       "search_console": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "porDia": [
+              {
+                "dia": "2026-11-02",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-03",
+                "cliques": 1,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-04",
+                "cliques": 0,
+                "impressoes": 0
+              },
+              {
+                "dia": "2026-11-05",
+                "cliques": 0,
+                "impressoes": 2
+              },
+              {
+                "dia": "2026-11-06",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-07",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-08",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-09",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-10",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-11",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-12",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-13",
+                "cliques": 0,
+                "impressoes": 4
+              },
+              {
+                "dia": "2026-11-14",
+                "cliques": 0,
+                "impressoes": 2
+              },
+              {
+                "dia": "2026-11-15",
+                "cliques": 0,
+                "impressoes": 2
+              },
+              {
+                "dia": "2026-11-16",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-17",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-18",
+                "cliques": 0,
+                "impressoes": 2
+              },
+              {
+                "dia": "2026-11-19",
+                "cliques": 0,
+                "impressoes": 3
+              },
+              {
+                "dia": "2026-11-20",
+                "cliques": 0,
+                "impressoes": 0
+              },
+              {
+                "dia": "2026-11-21",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-22",
+                "cliques": 0,
+                "impressoes": 0
+              },
+              {
+                "dia": "2026-11-23",
+                "cliques": 1,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-24",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-25",
+                "cliques": 0,
+                "impressoes": 0
+              },
+              {
+                "dia": "2026-11-26",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-27",
+                "cliques": 0,
+                "impressoes": 1
+              },
+              {
+                "dia": "2026-11-28",
+                "cliques": 0,
+                "impressoes": 0
+              }
+            ],
+            "cliques28d": 2,
+            "topPaginas": [],
+            "erroPaginas": "Forbidden - perhaps check your credentials?",
+            "topConsultas": [
+              {
+                "cliques": 2,
+                "posicao": 1.3,
+                "consulta": "mentorque",
+                "impressoes": 4
+              },
+              {
+                "cliques": 0,
+                "posicao": 1,
+                "consulta": "\"mentorque\"",
+                "impressoes": 2
+              },
+              {
+                "cliques": 0,
+                "posicao": 1,
+                "consulta": "moteque",
+                "impressoes": 1
+              },
+              {
+                "cliques": 0,
+                "posicao": 65,
+                "consulta": "motorista deztaque",
+                "impressoes": 1
+              }
+            ],
+            "impressoes28d": 43
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -5688,181 +5875,21 @@ docs/dados/auditoria-das-medidas.md.
             ],
             "impressoes28d": 49
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "porDia": [
-              {
-                "dia": "2026-10-22",
-                "cliques": 0,
-                "impressoes": 0
-              },
-              {
-                "dia": "2026-10-23",
-                "cliques": 1,
-                "impressoes": 4
-              },
-              {
-                "dia": "2026-10-24",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-10-25",
-                "cliques": 0,
-                "impressoes": 4
-              },
-              {
-                "dia": "2026-10-26",
-                "cliques": 0,
-                "impressoes": 0
-              },
-              {
-                "dia": "2026-10-27",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-10-28",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-10-29",
-                "cliques": 0,
-                "impressoes": 0
-              },
-              {
-                "dia": "2026-10-30",
-                "cliques": 0,
-                "impressoes": 2
-              },
-              {
-                "dia": "2026-10-31",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-01",
-                "cliques": 0,
-                "impressoes": 0
-              },
-              {
-                "dia": "2026-11-02",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-03",
-                "cliques": 1,
-                "impressoes": 3
-              },
-              {
-                "dia": "2026-11-04",
-                "cliques": 0,
-                "impressoes": 0
-              },
-              {
-                "dia": "2026-11-05",
-                "cliques": 0,
-                "impressoes": 2
-              },
-              {
-                "dia": "2026-11-06",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-07",
-                "cliques": 0,
-                "impressoes": 3
-              },
-              {
-                "dia": "2026-11-08",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-09",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-10",
-                "cliques": 0,
-                "impressoes": 3
-              },
-              {
-                "dia": "2026-11-11",
-                "cliques": 0,
-                "impressoes": 3
-              },
-              {
-                "dia": "2026-11-12",
-                "cliques": 0,
-                "impressoes": 3
-              },
-              {
-                "dia": "2026-11-13",
-                "cliques": 0,
-                "impressoes": 4
-              },
-              {
-                "dia": "2026-11-14",
-                "cliques": 0,
-                "impressoes": 2
-              },
-              {
-                "dia": "2026-11-15",
-                "cliques": 0,
-                "impressoes": 2
-              },
-              {
-                "dia": "2026-11-16",
-                "cliques": 0,
-                "impressoes": 1
-              },
-              {
-                "dia": "2026-11-17",
-                "cliques": 0,
-                "impressoes": 3
-              }
-            ],
-            "cliques28d": 2,
-            "topPaginas": [],
-            "erroPaginas": "Forbidden - perhaps check your credentials?",
-            "topConsultas": [
-              {
-                "cliques": 1,
-                "posicao": 1,
-                "consulta": "mentorque",
-                "impressoes": 2
-              },
-              {
-                "cliques": 0,
-                "posicao": 5,
-                "consulta": "mitrenque",
-                "impressoes": 1
-              },
-              {
-                "cliques": 0,
-                "posicao": 1,
-                "consulta": "moteque",
-                "impressoes": 1
-              },
-              {
-                "cliques": 0,
-                "posicao": 1,
-                "consulta": "é gratuito?",
-                "impressoes": 1
-              }
-            ],
-            "impressoes28d": 47
-          }
         }
       ],
       "revenuecat": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "mrr": 0,
+            "nota": "active_users e new_customers contam APARELHOS que abriram o app (inclui TestFlight e aparelhos de teste do dono); pessoas reais = contas do banco e regua de uso do funil",
+            "revenue": 0,
+            "active_users": 1482,
+            "active_trials": 2,
+            "new_customers": 1414,
+            "active_subscriptions": 0
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -5982,21 +6009,172 @@ docs/dados/auditoria-das-medidas.md.
             "new_customers": 1454,
             "active_subscriptions": 0
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "mrr": 0,
-            "nota": "active_users e new_customers contam APARELHOS que abriram o app (inclui TestFlight e aparelhos de teste do dono); pessoas reais = contas do banco e regua de uso do funil",
-            "revenue": 0,
-            "active_users": 1502,
-            "active_trials": 1,
-            "new_customers": 1441,
-            "active_subscriptions": 0
-          }
         }
       ],
       "play_downloads": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "de": "2026-11-01",
+            "ok": true,
+            "ate": "2026-11-25",
+            "dias": [
+              {
+                "dia": "2026-11-01",
+                "ativos": 1929,
+                "instalacoes": 52,
+                "desinstalacoes": 47
+              },
+              {
+                "dia": "2026-11-02",
+                "ativos": 1935,
+                "instalacoes": 58,
+                "desinstalacoes": 45
+              },
+              {
+                "dia": "2026-11-03",
+                "ativos": 1874,
+                "instalacoes": 29,
+                "desinstalacoes": 41
+              },
+              {
+                "dia": "2026-11-04",
+                "ativos": 1927,
+                "instalacoes": 42,
+                "desinstalacoes": 37
+              },
+              {
+                "dia": "2026-11-05",
+                "ativos": 1906,
+                "instalacoes": 35,
+                "desinstalacoes": 23
+              },
+              {
+                "dia": "2026-11-06",
+                "ativos": 1935,
+                "instalacoes": 34,
+                "desinstalacoes": 35
+              },
+              {
+                "dia": "2026-11-07",
+                "ativos": 1937,
+                "instalacoes": 39,
+                "desinstalacoes": 33
+              },
+              {
+                "dia": "2026-11-08",
+                "ativos": 1892,
+                "instalacoes": 18,
+                "desinstalacoes": 41
+              },
+              {
+                "dia": "2026-11-09",
+                "ativos": 1892,
+                "instalacoes": 54,
+                "desinstalacoes": 51
+              },
+              {
+                "dia": "2026-11-10",
+                "ativos": 1916,
+                "instalacoes": 40,
+                "desinstalacoes": 35
+              },
+              {
+                "dia": "2026-11-11",
+                "ativos": 1921,
+                "instalacoes": 24,
+                "desinstalacoes": 28
+              },
+              {
+                "dia": "2026-11-12",
+                "ativos": 1911,
+                "instalacoes": 29,
+                "desinstalacoes": 26
+              },
+              {
+                "dia": "2026-11-13",
+                "ativos": 1914,
+                "instalacoes": 33,
+                "desinstalacoes": 40
+              },
+              {
+                "dia": "2026-11-14",
+                "ativos": 1949,
+                "instalacoes": 71,
+                "desinstalacoes": 31
+              },
+              {
+                "dia": "2026-11-15",
+                "ativos": 2076,
+                "instalacoes": 103,
+                "desinstalacoes": 32
+              },
+              {
+                "dia": "2026-11-16",
+                "ativos": 2083,
+                "instalacoes": 47,
+                "desinstalacoes": 23
+              },
+              {
+                "dia": "2026-11-17",
+                "ativos": 2133,
+                "instalacoes": 88,
+                "desinstalacoes": 35
+              },
+              {
+                "dia": "2026-11-18",
+                "ativos": 2138,
+                "instalacoes": 70,
+                "desinstalacoes": 33
+              },
+              {
+                "dia": "2026-11-19",
+                "ativos": 2252,
+                "instalacoes": 95,
+                "desinstalacoes": 35
+              },
+              {
+                "dia": "2026-11-20",
+                "ativos": 2239,
+                "instalacoes": 86,
+                "desinstalacoes": 42
+              },
+              {
+                "dia": "2026-11-21",
+                "ativos": 2294,
+                "instalacoes": 72,
+                "desinstalacoes": 32
+              },
+              {
+                "dia": "2026-11-22",
+                "ativos": 2403,
+                "instalacoes": 73,
+                "desinstalacoes": 33
+              },
+              {
+                "dia": "2026-11-23",
+                "ativos": 2399,
+                "instalacoes": 74,
+                "desinstalacoes": 57
+              },
+              {
+                "dia": "2026-11-24",
+                "ativos": 2406,
+                "instalacoes": 76,
+                "desinstalacoes": 49
+              },
+              {
+                "dia": "2026-11-25",
+                "ativos": 2431,
+                "instalacoes": 39,
+                "desinstalacoes": 33
+              }
+            ],
+            "arquivo": "stats/installs/installs_mentorque.app_202611_overview.csv",
+            "ativosNoFim": 2431,
+            "instalacoes": 1381
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -7230,88 +7408,130 @@ docs/dados/auditoria-das-medidas.md.
             "ativosNoFim": 0,
             "instalacoes": 658
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "de": "2026-11-01",
-            "ok": true,
-            "ate": "2026-11-11",
-            "dias": [
-              {
-                "dia": "2026-11-01",
-                "ativos": 1927,
-                "instalacoes": 52,
-                "desinstalacoes": 47
-              },
-              {
-                "dia": "2026-11-02",
-                "ativos": 1935,
-                "instalacoes": 58,
-                "desinstalacoes": 45
-              },
-              {
-                "dia": "2026-11-03",
-                "ativos": 1874,
-                "instalacoes": 29,
-                "desinstalacoes": 41
-              },
-              {
-                "dia": "2026-11-04",
-                "ativos": 1924,
-                "instalacoes": 42,
-                "desinstalacoes": 37
-              },
-              {
-                "dia": "2026-11-05",
-                "ativos": 1907,
-                "instalacoes": 35,
-                "desinstalacoes": 23
-              },
-              {
-                "dia": "2026-11-06",
-                "ativos": 1935,
-                "instalacoes": 34,
-                "desinstalacoes": 35
-              },
-              {
-                "dia": "2026-11-07",
-                "ativos": 1935,
-                "instalacoes": 39,
-                "desinstalacoes": 33
-              },
-              {
-                "dia": "2026-11-08",
-                "ativos": 1891,
-                "instalacoes": 18,
-                "desinstalacoes": 41
-              },
-              {
-                "dia": "2026-11-09",
-                "ativos": 1891,
-                "instalacoes": 54,
-                "desinstalacoes": 51
-              },
-              {
-                "dia": "2026-11-10",
-                "ativos": 1908,
-                "instalacoes": 40,
-                "desinstalacoes": 35
-              },
-              {
-                "dia": "2026-11-11",
-                "ativos": 1910,
-                "instalacoes": 24,
-                "desinstalacoes": 28
-              }
-            ],
-            "arquivo": "stats/installs/installs_mentorque.app_202611_overview.csv",
-            "ativosNoFim": 1910,
-            "instalacoes": 425
-          }
         }
       ],
       "play_console": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "anr": {
+              "estado": "ok",
+              "linhas": 7,
+              "motivo": ""
+            },
+            "crash": {
+              "estado": "ok",
+              "linhas": 7,
+              "motivo": ""
+            },
+            "frescor": {
+              "anr": "2026-11-29",
+              "crash": "2026-11-29"
+            },
+            "anrPorDia": [
+              {
+                "dia": "2026-11-21",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-22",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 70
+                }
+              },
+              {
+                "dia": "2026-11-23",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-24",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 70
+                }
+              },
+              {
+                "dia": "2026-11-25",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-26",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 50
+                }
+              },
+              {
+                "dia": "2026-11-27",
+                "metricas": {
+                  "anrRate": 0,
+                  "distinctUsers": 50
+                }
+              }
+            ],
+            "crashPorDia": [
+              {
+                "dia": "2026-11-21",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-22",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 70
+                }
+              },
+              {
+                "dia": "2026-11-23",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-24",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 70
+                }
+              },
+              {
+                "dia": "2026-11-25",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 60
+                }
+              },
+              {
+                "dia": "2026-11-26",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 50
+                }
+              },
+              {
+                "dia": "2026-11-27",
+                "metricas": {
+                  "crashRate": 0,
+                  "distinctUsers": 50
+                }
+              }
+            ]
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -8395,46 +8615,146 @@ docs/dados/auditoria-das-medidas.md.
               }
             ]
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "anr": {
-              "estado": "ok",
-              "linhas": 1,
-              "motivo": ""
-            },
-            "crash": {
-              "estado": "ok",
-              "linhas": 1,
-              "motivo": ""
-            },
-            "frescor": {
-              "anr": "2026-11-17",
-              "crash": "2026-11-17"
-            },
-            "anrPorDia": [
-              {
-                "dia": "2026-11-15",
-                "metricas": {
-                  "anrRate": 0,
-                  "distinctUsers": 70
-                }
-              }
-            ],
-            "crashPorDia": [
-              {
-                "dia": "2026-11-15",
-                "metricas": {
-                  "crashRate": 0,
-                  "distinctUsers": 70
-                }
-              }
-            ]
-          }
         }
       ],
       "meta_ads": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "conta": "Mentorque Ads",
+            "moeda": "BRL",
+            "contas": [
+              {
+                "id": "act_1071232758617319",
+                "nome": "Mentorque Ads",
+                "moeda": "BRL"
+              }
+            ],
+            "porDia": [
+              {
+                "dia": "2026-11-23",
+                "gasto": 37.85,
+                "cliques": 114,
+                "impressoes": 7322,
+                "instalacoes": 74
+              },
+              {
+                "dia": "2026-11-24",
+                "gasto": 61,
+                "cliques": 202,
+                "impressoes": 11046,
+                "instalacoes": 140
+              },
+              {
+                "dia": "2026-11-25",
+                "gasto": 47.14,
+                "cliques": 128,
+                "impressoes": 7352,
+                "instalacoes": 44
+              },
+              {
+                "dia": "2026-11-26",
+                "gasto": 26.97,
+                "cliques": 72,
+                "impressoes": 3695,
+                "instalacoes": 48
+              },
+              {
+                "dia": "2026-11-27",
+                "gasto": 54.27,
+                "cliques": 145,
+                "impressoes": 5934,
+                "instalacoes": 94
+              },
+              {
+                "dia": "2026-11-28",
+                "gasto": 40.62,
+                "cliques": 122,
+                "impressoes": 4262,
+                "instalacoes": 42
+              },
+              {
+                "dia": "2026-11-29",
+                "gasto": 63.9,
+                "cliques": 172,
+                "impressoes": 7529,
+                "instalacoes": 84
+              }
+            ],
+            "gasto7d": 331.75,
+            "truncado": false,
+            "campanhas": [
+              {
+                "nome": "Lançamento Mentorque",
+                "criada": "2026-09-19",
+                "status": "ACTIVE",
+                "objetivo": "OUTCOME_APP_PROMOTION",
+                "conjuntos": [
+                  {
+                    "nome": "Lançamento Mentorque",
+                    "estadoReal": "ACTIVE",
+                    "otimizaPor": "APP_INSTALLS",
+                    "orcamentoDiario": null
+                  }
+                ],
+                "estadoReal": "ACTIVE",
+                "orcamentoDiario": 45
+              }
+            ],
+            "contaLida": "act_1071232758617319",
+            "porAnuncio": [
+              {
+                "nome": "Publicação - Mentorque cuidados",
+                "gasto": 278.1,
+                "cliques": 768,
+                "campanha": "Lançamento Mentorque",
+                "impressoes": 42118,
+                "instalacoes": 468
+              },
+              {
+                "nome": "Você liga o carro e espera parado",
+                "gasto": 36.03,
+                "cliques": 112,
+                "campanha": "Lançamento Mentorque",
+                "impressoes": 2665,
+                "instalacoes": 38
+              },
+              {
+                "nome": "Carrosel peça quebrada",
+                "gasto": 16.7,
+                "cliques": 74,
+                "campanha": "Lançamento Mentorque",
+                "impressoes": 2252,
+                "instalacoes": 18
+              },
+              {
+                "nome": "Carro perde força na serra",
+                "gasto": 0.65,
+                "cliques": 0,
+                "campanha": "Lançamento Mentorque",
+                "impressoes": 79,
+                "instalacoes": 0
+              },
+              {
+                "nome": "Regra dos 70%",
+                "gasto": 0.27,
+                "cliques": 1,
+                "campanha": "Lançamento Mentorque",
+                "impressoes": 26,
+                "instalacoes": 2
+              }
+            ],
+            "porCampanha": [
+              {
+                "nome": "Lançamento Mentorque",
+                "gasto": 331.75,
+                "cliques": 955,
+                "impressoes": 47140,
+                "instalacoes": 526
+              }
+            ]
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -9884,154 +10204,300 @@ docs/dados/auditoria-das-medidas.md.
               }
             ]
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "conta": "Mentorque Ads",
-            "moeda": "BRL",
-            "contas": [
-              {
-                "id": "act_1071232758617319",
-                "nome": "Mentorque Ads",
-                "moeda": "BRL"
-              }
-            ],
-            "porDia": [
-              {
-                "dia": "2026-11-12",
-                "gasto": 29.96,
-                "cliques": 76,
-                "impressoes": 5420,
-                "instalacoes": 30
-              },
-              {
-                "dia": "2026-11-13",
-                "gasto": 27.73,
-                "cliques": 83,
-                "impressoes": 4709,
-                "instalacoes": 56
-              },
-              {
-                "dia": "2026-11-14",
-                "gasto": 31.5,
-                "cliques": 118,
-                "impressoes": 5040,
-                "instalacoes": 44
-              },
-              {
-                "dia": "2026-11-15",
-                "gasto": 26.69,
-                "cliques": 98,
-                "impressoes": 4528,
-                "instalacoes": 44
-              },
-              {
-                "dia": "2026-11-16",
-                "gasto": 27.95,
-                "cliques": 93,
-                "impressoes": 4430,
-                "instalacoes": 48
-              },
-              {
-                "dia": "2026-11-17",
-                "gasto": 44.27,
-                "cliques": 177,
-                "impressoes": 6824,
-                "instalacoes": 78
-              },
-              {
-                "dia": "2026-11-18",
-                "gasto": 18.15,
-                "cliques": 52,
-                "impressoes": 3191,
-                "instalacoes": 32
-              }
-            ],
-            "gasto7d": 206.25,
-            "truncado": false,
-            "campanhas": [
-              {
-                "nome": "Lançamento Mentorque",
-                "criada": "2026-09-19",
-                "status": "ACTIVE",
-                "objetivo": "OUTCOME_APP_PROMOTION",
-                "conjuntos": [
-                  {
-                    "nome": "Lançamento Mentorque",
-                    "estadoReal": "ACTIVE",
-                    "otimizaPor": "APP_INSTALLS",
-                    "orcamentoDiario": null
-                  }
-                ],
-                "estadoReal": "ACTIVE",
-                "orcamentoDiario": 30
-              }
-            ],
-            "contaLida": "act_1071232758617319",
-            "porAnuncio": [
-              {
-                "nome": "Publicação - Mentorque cuidados",
-                "gasto": 121.68,
-                "cliques": 376,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 21463,
-                "instalacoes": 196
-              },
-              {
-                "nome": "Carro aqueceu na estrada",
-                "gasto": 48.48,
-                "cliques": 187,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 6816,
-                "instalacoes": 98
-              },
-              {
-                "nome": "Carrosel peça quebrada",
-                "gasto": 24.01,
-                "cliques": 101,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 4501,
-                "instalacoes": 30
-              },
-              {
-                "nome": "Você liga o carro e espera parado",
-                "gasto": 11.16,
-                "cliques": 32,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 1210,
-                "instalacoes": 6
-              },
-              {
-                "nome": "Carro perde força na serra",
-                "gasto": 0.61,
-                "cliques": 1,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 105,
-                "instalacoes": 2
-              },
-              {
-                "nome": "Regra dos 70%",
-                "gasto": 0.31,
-                "cliques": 0,
-                "campanha": "Lançamento Mentorque",
-                "impressoes": 47,
-                "instalacoes": 0
-              }
-            ],
-            "porCampanha": [
-              {
-                "nome": "Lançamento Mentorque",
-                "gasto": 206.25,
-                "cliques": 697,
-                "impressoes": 34142,
-                "instalacoes": 332
-              }
-            ]
-          }
         }
       ],
       "google_ads": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "conta": "Mentorque",
+            "porDia": [
+              {
+                "dia": "2026-11-23",
+                "custo": 5.958705,
+                "cliques": 11,
+                "conversoes": 6,
+                "impressoes": 529,
+                "interacoes": 173
+              },
+              {
+                "dia": "2026-11-24",
+                "custo": 5.878163000000001,
+                "cliques": 16,
+                "conversoes": 11,
+                "impressoes": 620,
+                "interacoes": 173
+              },
+              {
+                "dia": "2026-11-25",
+                "custo": 6.071498,
+                "cliques": 22,
+                "conversoes": 12,
+                "impressoes": 606,
+                "interacoes": 186
+              },
+              {
+                "dia": "2026-11-26",
+                "custo": 5.550034,
+                "cliques": 14,
+                "conversoes": 12,
+                "impressoes": 373,
+                "interacoes": 88
+              },
+              {
+                "dia": "2026-11-27",
+                "custo": 5.633432,
+                "cliques": 12,
+                "conversoes": 6,
+                "impressoes": 611,
+                "interacoes": 179
+              },
+              {
+                "dia": "2026-11-28",
+                "custo": 5.508958,
+                "cliques": 13,
+                "conversoes": 9,
+                "impressoes": 403,
+                "interacoes": 120
+              },
+              {
+                "dia": "2026-11-29",
+                "custo": 5.586555000000001,
+                "cliques": 16,
+                "conversoes": 6,
+                "impressoes": 714,
+                "interacoes": 183
+              },
+              {
+                "dia": "2026-11-30",
+                "custo": 1.114761,
+                "cliques": 1,
+                "conversoes": 0,
+                "impressoes": 149,
+                "interacoes": 37
+              }
+            ],
+            "contaId": "6724308347",
+            "custo7d": 41.30210600000001,
+            "porRede": [
+              {
+                "rede": "YOUTUBE",
+                "custo": 26.572071,
+                "cliques": 61,
+                "conversoes": 36,
+                "impressoes": 3217,
+                "interacoes": 1095
+              },
+              {
+                "rede": "CONTENT",
+                "custo": 14.280359999999998,
+                "cliques": 41,
+                "conversoes": 25,
+                "impressoes": 534,
+                "interacoes": 41
+              },
+              {
+                "rede": "SEARCH",
+                "custo": 0.449675,
+                "cliques": 3,
+                "conversoes": 1,
+                "impressoes": 236,
+                "interacoes": 3
+              },
+              {
+                "rede": "SEARCH_PARTNERS",
+                "custo": 0,
+                "cliques": 0,
+                "conversoes": 0,
+                "impressoes": 18,
+                "interacoes": 0
+              }
+            ],
+            "anuncios": [
+              {
+                "grupo": "Sintomas",
+                "status": "ENABLED",
+                "anuncio": "821800243431",
+                "revisao": "REVIEWED",
+                "campanha": "Mentorque Lançamento",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "PAUSED"
+              },
+              {
+                "grupo": "Controle/garagem",
+                "status": "ENABLED",
+                "anuncio": "822987558439",
+                "revisao": "REVIEWED",
+                "campanha": "Mentorque Lançamento",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "PAUSED"
+              },
+              {
+                "grupo": "Revisão por carro",
+                "status": "ENABLED",
+                "anuncio": "822945314520",
+                "revisao": "REVIEWED",
+                "campanha": "Mentorque Lançamento",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "PAUSED"
+              },
+              {
+                "grupo": "Preço justo (mão no bolso)",
+                "status": "ENABLED",
+                "anuncio": "822987408604",
+                "revisao": "REVIEWED",
+                "campanha": "Mentorque Lançamento",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "PAUSED"
+              },
+              {
+                "grupo": "Android - APP",
+                "status": "ENABLED",
+                "anuncio": "825294437755",
+                "revisao": "REVIEWED",
+                "campanha": "APP | Android | Instalações | BR",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "ENABLED"
+              },
+              {
+                "grupo": "Perguntar/aprender (IA + trilhas)",
+                "status": "ENABLED",
+                "anuncio": "823061515097",
+                "revisao": "REVIEWED",
+                "campanha": "Mentorque Lançamento",
+                "aprovacao": "APPROVED",
+                "statusCampanha": "PAUSED"
+              }
+            ],
+            "janelaDias": {
+              "de": "2026-11-23",
+              "ate": "2026-11-30",
+              "hojeIncompleto": true
+            },
+            "termosNota": "zero termos de busca nos ultimos 30 dias: o no respondeu 200 com a credencial funcionando, e nenhuma campanha de busca teve impressao no periodo (nao e credencial)",
+            "acoesJanela": "30 dias",
+            "porCampanha": [
+              {
+                "id": "24273898063",
+                "nome": "APP | Android | Instalações | BR",
+                "canal": "MULTI_CHANNEL",
+                "custo": 41.302106,
+                "status": "ENABLED",
+                "cliques": 105,
+                "conversoes": 62,
+                "impressoes": 4005,
+                "interacoes": 1139
+              }
+            ],
+            "fatiaDeBusca": 1.1,
+            "anunciosAtivos": 1,
+            "acoesDeConversao": [
+              {
+                "acao": "Instalações de Mentorque: manutenção do carro (Android) 2026-09-19T10:01:56.697",
+                "todas": 481,
+                "origem": "GOOGLE_PLAY",
+                "categoria": "DOWNLOAD",
+                "conversoes": 481
+              },
+              {
+                "acao": "mentorque.app (Android) session_start 2026-10-04T14:48:04.195",
+                "todas": 353,
+                "origem": "THIRD_PARTY_APP_ANALYTICS",
+                "categoria": "DEFAULT",
+                "conversoes": 0
+              },
+              {
+                "acao": "mentorque.app (Android) first_open 2026-10-04T13:10:00.497",
+                "todas": 136,
+                "origem": "THIRD_PARTY_APP_ANALYTICS",
+                "categoria": "DOWNLOAD",
+                "conversoes": 0
+              },
+              {
+                "acao": "mentorque.app (Android) reinstall_open 2026-10-09T13:58:56.623",
+                "todas": 4,
+                "origem": "THIRD_PARTY_APP_ANALYTICS",
+                "categoria": "DEFAULT",
+                "conversoes": 0
+              }
+            ],
+            "anunciosLimitados": 0,
+            "porCampanhaPorDia": [
+              {
+                "id": "24273898063",
+                "dias": [
+                  {
+                    "dia": "2026-11-23",
+                    "custo": 5.958705,
+                    "cliques": 11,
+                    "conversoes": 6,
+                    "impressoes": 529,
+                    "interacoes": 173
+                  },
+                  {
+                    "dia": "2026-11-24",
+                    "custo": 5.878163000000001,
+                    "cliques": 16,
+                    "conversoes": 11,
+                    "impressoes": 620,
+                    "interacoes": 173
+                  },
+                  {
+                    "dia": "2026-11-25",
+                    "custo": 6.071498,
+                    "cliques": 22,
+                    "conversoes": 12,
+                    "impressoes": 606,
+                    "interacoes": 186
+                  },
+                  {
+                    "dia": "2026-11-26",
+                    "custo": 5.550034,
+                    "cliques": 14,
+                    "conversoes": 12,
+                    "impressoes": 373,
+                    "interacoes": 88
+                  },
+                  {
+                    "dia": "2026-11-27",
+                    "custo": 5.633432,
+                    "cliques": 12,
+                    "conversoes": 6,
+                    "impressoes": 611,
+                    "interacoes": 179
+                  },
+                  {
+                    "dia": "2026-11-28",
+                    "custo": 5.508958,
+                    "cliques": 13,
+                    "conversoes": 9,
+                    "impressoes": 403,
+                    "interacoes": 120
+                  },
+                  {
+                    "dia": "2026-11-29",
+                    "custo": 5.586555000000001,
+                    "cliques": 16,
+                    "conversoes": 6,
+                    "impressoes": 714,
+                    "interacoes": 183
+                  },
+                  {
+                    "dia": "2026-11-30",
+                    "custo": 1.114761,
+                    "cliques": 1,
+                    "conversoes": 0,
+                    "impressoes": 149,
+                    "interacoes": 37
+                  }
+                ],
+                "nome": "APP | Android | Instalações | BR",
+                "status": "ENABLED"
+              }
+            ],
+            "anunciosReprovados": 0
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -12947,291 +13413,82 @@ docs/dados/auditoria-das-medidas.md.
             ],
             "anunciosReprovados": 0
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "conta": "Mentorque",
-            "porDia": [
-              {
-                "dia": "2026-11-14",
-                "custo": 40.532092,
-                "cliques": 133,
-                "conversoes": 20,
-                "impressoes": 608,
-                "interacoes": 119
-              },
-              {
-                "dia": "2026-11-15",
-                "custo": 39.341959,
-                "cliques": 112,
-                "conversoes": 57,
-                "impressoes": 2975,
-                "interacoes": 851
-              },
-              {
-                "dia": "2026-11-16",
-                "custo": 40.112783,
-                "cliques": 89,
-                "conversoes": 30,
-                "impressoes": 4641,
-                "interacoes": 1350
-              },
-              {
-                "dia": "2026-11-17",
-                "custo": 40.00047,
-                "cliques": 131,
-                "conversoes": 44,
-                "impressoes": 6209,
-                "interacoes": 2079
-              },
-              {
-                "dia": "2026-11-18",
-                "custo": 39.999994,
-                "cliques": 116,
-                "conversoes": 49,
-                "impressoes": 5728,
-                "interacoes": 1832
-              },
-              {
-                "dia": "2026-11-19",
-                "custo": 8.925681,
-                "cliques": 19,
-                "conversoes": 4,
-                "impressoes": 1350,
-                "interacoes": 428
-              }
-            ],
-            "contaId": "6724308347",
-            "custo7d": 208.912979,
-            "porRede": [
-              {
-                "rede": "YOUTUBE",
-                "custo": 138.94518799999997,
-                "cliques": 383,
-                "conversoes": 147,
-                "impressoes": 19702,
-                "interacoes": 6455
-              },
-              {
-                "rede": "CONTENT",
-                "custo": 69.779596,
-                "cliques": 214,
-                "conversoes": 57,
-                "impressoes": 1707,
-                "interacoes": 201
-              },
-              {
-                "rede": "SEARCH",
-                "custo": 0.188195,
-                "cliques": 3,
-                "conversoes": 0,
-                "impressoes": 97,
-                "interacoes": 3
-              },
-              {
-                "rede": "SEARCH_PARTNERS",
-                "custo": 0,
-                "cliques": 0,
-                "conversoes": 0,
-                "impressoes": 5,
-                "interacoes": 0
-              }
-            ],
-            "anuncios": [
-              {
-                "grupo": "Sintomas",
-                "status": "ENABLED",
-                "anuncio": "821800243431",
-                "revisao": "REVIEWED",
-                "campanha": "Mentorque Lançamento",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "PAUSED"
-              },
-              {
-                "grupo": "Revisão por carro",
-                "status": "ENABLED",
-                "anuncio": "822945314520",
-                "revisao": "REVIEWED",
-                "campanha": "Mentorque Lançamento",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "PAUSED"
-              },
-              {
-                "grupo": "Preço justo (mão no bolso)",
-                "status": "ENABLED",
-                "anuncio": "822987408604",
-                "revisao": "REVIEWED",
-                "campanha": "Mentorque Lançamento",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "PAUSED"
-              },
-              {
-                "grupo": "Controle/garagem",
-                "status": "ENABLED",
-                "anuncio": "822987558439",
-                "revisao": "REVIEWED",
-                "campanha": "Mentorque Lançamento",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "PAUSED"
-              },
-              {
-                "grupo": "Perguntar/aprender (IA + trilhas)",
-                "status": "ENABLED",
-                "anuncio": "823061515097",
-                "revisao": "REVIEWED",
-                "campanha": "Mentorque Lançamento",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "PAUSED"
-              },
-              {
-                "grupo": "Android - APP",
-                "status": "ENABLED",
-                "anuncio": "825294437755",
-                "revisao": "REVIEWED",
-                "campanha": "APP | Android | Instalações | BR",
-                "aprovacao": "APPROVED",
-                "statusCampanha": "ENABLED"
-              }
-            ],
-            "janelaDias": {
-              "de": "2026-11-12",
-              "ate": "2026-11-19",
-              "hojeIncompleto": true
-            },
-            "termosNota": "zero termos de busca nos ultimos 30 dias: o no respondeu 200 com a credencial funcionando, e nenhuma campanha de busca teve impressao no periodo (nao e credencial)",
-            "acoesJanela": "30 dias",
-            "porCampanha": [
-              {
-                "id": "24273898063",
-                "nome": "APP | Android | Instalações | BR",
-                "canal": "MULTI_CHANNEL",
-                "custo": 208.912979,
-                "status": "ENABLED",
-                "cliques": 600,
-                "conversoes": 204,
-                "impressoes": 21511,
-                "interacoes": 6659
-              }
-            ],
-            "fatiaDeBusca": 0.1,
-            "anunciosAtivos": 1,
-            "acoesDeConversao": [
-              {
-                "acao": "Instalações de Mentorque: manutenção do carro (Android) 2026-09-19T10:01:56.697",
-                "todas": 607,
-                "origem": "GOOGLE_PLAY",
-                "categoria": "DOWNLOAD",
-                "conversoes": 607
-              },
-              {
-                "acao": "mentorque.app (Android) session_start 2026-10-04T14:48:04.195",
-                "todas": 502,
-                "origem": "THIRD_PARTY_APP_ANALYTICS",
-                "categoria": "DEFAULT",
-                "conversoes": 0
-              },
-              {
-                "acao": "mentorque.app (Android) first_open 2026-10-04T13:10:00.497",
-                "todas": 180,
-                "origem": "THIRD_PARTY_APP_ANALYTICS",
-                "categoria": "DOWNLOAD",
-                "conversoes": 0
-              },
-              {
-                "acao": "mentorque.app (Android) reinstall_open 2026-10-09T13:58:56.623",
-                "todas": 7,
-                "origem": "THIRD_PARTY_APP_ANALYTICS",
-                "categoria": "DEFAULT",
-                "conversoes": 0
-              },
-              {
-                "acao": "Visualização de página",
-                "todas": 1,
-                "origem": "WEBPAGE",
-                "categoria": "PAGE_VIEW",
-                "conversoes": 0
-              }
-            ],
-            "anunciosLimitados": 0,
-            "porCampanhaPorDia": [
-              {
-                "id": "24273898063",
-                "dias": [
-                  {
-                    "dia": "2026-11-12",
-                    "custo": 0,
-                    "cliques": 0,
-                    "conversoes": 0,
-                    "impressoes": 0,
-                    "interacoes": 0
-                  },
-                  {
-                    "dia": "2026-11-13",
-                    "custo": 0,
-                    "cliques": 0,
-                    "conversoes": 0,
-                    "impressoes": 0,
-                    "interacoes": 0
-                  },
-                  {
-                    "dia": "2026-11-14",
-                    "custo": 40.532092,
-                    "cliques": 133,
-                    "conversoes": 20,
-                    "impressoes": 608,
-                    "interacoes": 119
-                  },
-                  {
-                    "dia": "2026-11-15",
-                    "custo": 39.341959,
-                    "cliques": 112,
-                    "conversoes": 57,
-                    "impressoes": 2975,
-                    "interacoes": 851
-                  },
-                  {
-                    "dia": "2026-11-16",
-                    "custo": 40.112783,
-                    "cliques": 89,
-                    "conversoes": 30,
-                    "impressoes": 4641,
-                    "interacoes": 1350
-                  },
-                  {
-                    "dia": "2026-11-17",
-                    "custo": 40.00047,
-                    "cliques": 131,
-                    "conversoes": 44,
-                    "impressoes": 6209,
-                    "interacoes": 2079
-                  },
-                  {
-                    "dia": "2026-11-18",
-                    "custo": 39.999994,
-                    "cliques": 116,
-                    "conversoes": 49,
-                    "impressoes": 5728,
-                    "interacoes": 1832
-                  },
-                  {
-                    "dia": "2026-11-19",
-                    "custo": 8.925681,
-                    "cliques": 19,
-                    "conversoes": 4,
-                    "impressoes": 1350,
-                    "interacoes": 428
-                  }
-                ],
-                "nome": "APP | Android | Instalações | BR",
-                "status": "ENABLED"
-              }
-            ],
-            "anunciosReprovados": 0
-          }
         }
       ],
       "appsflyer": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "ios": {
+              "pagas": 0,
+              "linhas": [
+                {
+                  "custo": null,
+                  "fonte": "Organic",
+                  "leais": 1,
+                  "sessoes": 0,
+                  "campanha": null,
+                  "instalacoes": 1
+                }
+              ],
+              "semCusto": true,
+              "organicas": 1,
+              "fontesPagas": [],
+              "instalacoes": 1
+            },
+            "pagas": 311,
+            "avisos": [
+              "A AppsFlyer conta por baixo: em 22/09/2026 foram medidos 25% dos aparelhos Android da 2.7.0 que nunca subiram o SDK. Use proporcao entre fontes, nao total absoluto.",
+              "Custo vazio em todas as linhas: integracao de custo desligada no console. O custo por instalacao tem que ser calculado com o gasto dos paineis de anuncio."
+            ],
+            "janela": {
+              "de": "2026-11-23",
+              "ate": "2026-11-30"
+            },
+            "android": {
+              "pagas": 311,
+              "linhas": [
+                {
+                  "custo": null,
+                  "fonte": "Facebook Ads",
+                  "leais": 125,
+                  "sessoes": 1007,
+                  "campanha": "Lançamento Mentorque",
+                  "instalacoes": 285
+                },
+                {
+                  "custo": null,
+                  "fonte": "Organic",
+                  "leais": 10,
+                  "sessoes": 0,
+                  "campanha": null,
+                  "instalacoes": 28
+                },
+                {
+                  "custo": null,
+                  "fonte": "googleadwords_int",
+                  "leais": 13,
+                  "sessoes": 85,
+                  "campanha": "APP | Android | Instalações | BR",
+                  "instalacoes": 26
+                }
+              ],
+              "semCusto": true,
+              "organicas": 28,
+              "fontesPagas": [
+                "Facebook Ads",
+                "googleadwords_int"
+              ],
+              "instalacoes": 339
+            },
+            "organicas": 29,
+            "fontesPagas": [
+              "Facebook Ads",
+              "googleadwords_int"
+            ],
+            "instalacoes": 340
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -13961,82 +14218,21 @@ docs/dados/auditoria-das-medidas.md.
             ],
             "instalacoes": 291
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "ios": {
-              "pagas": 0,
-              "linhas": [
-                {
-                  "custo": null,
-                  "fonte": "Organic",
-                  "leais": 2,
-                  "sessoes": 0,
-                  "campanha": null,
-                  "instalacoes": 3
-                }
-              ],
-              "semCusto": true,
-              "organicas": 3,
-              "fontesPagas": [],
-              "instalacoes": 3
-            },
-            "pagas": 223,
-            "avisos": [
-              "A AppsFlyer conta por baixo: em 22/09/2026 foram medidos 25% dos aparelhos Android da 2.7.0 que nunca subiram o SDK. Use proporcao entre fontes, nao total absoluto.",
-              "Custo vazio em todas as linhas: integracao de custo desligada no console. O custo por instalacao tem que ser calculado com o gasto dos paineis de anuncio."
-            ],
-            "janela": {
-              "de": "2026-11-12",
-              "ate": "2026-11-19"
-            },
-            "android": {
-              "pagas": 223,
-              "linhas": [
-                {
-                  "custo": null,
-                  "fonte": "Facebook Ads",
-                  "leais": 79,
-                  "sessoes": 636,
-                  "campanha": "Lançamento Mentorque",
-                  "instalacoes": 182
-                },
-                {
-                  "custo": null,
-                  "fonte": "Organic",
-                  "leais": 4,
-                  "sessoes": 0,
-                  "campanha": null,
-                  "instalacoes": 18
-                },
-                {
-                  "custo": null,
-                  "fonte": "googleadwords_int",
-                  "leais": 10,
-                  "sessoes": 129,
-                  "campanha": "APP | Android | Instalações | BR",
-                  "instalacoes": 41
-                }
-              ],
-              "semCusto": true,
-              "organicas": 18,
-              "fontesPagas": [
-                "Facebook Ads",
-                "googleadwords_int"
-              ],
-              "instalacoes": 241
-            },
-            "organicas": 21,
-            "fontesPagas": [
-              "Facebook Ads",
-              "googleadwords_int"
-            ],
-            "instalacoes": 244
-          }
         }
       ],
       "app_store_downloads": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "dia": "2026-11-28",
+            "atualizacoes": 0,
+            "downloadsApp": 4,
+            "unidadesPorTipo": {
+              "1": 4,
+              "3": 2
+            }
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -14156,21 +14352,41 @@ docs/dados/auditoria-das-medidas.md.
               "1": 3
             }
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "dia": "2026-11-17",
-            "atualizacoes": 3,
-            "downloadsApp": 2,
-            "unidadesPorTipo": {
-              "1": 2,
-              "7F": 3
-            }
-          }
         }
       ],
       "app_store_connect": [
+        {
+          "dia": "2026-11-30",
+          "dados": {
+            "versoes": [
+              {
+                "estado": "READY_FOR_SALE",
+                "versao": "3.4",
+                "criadaEm": "2026-11-15T08:04:37-08:00"
+              },
+              {
+                "estado": "READY_FOR_SALE",
+                "versao": "3.3",
+                "criadaEm": "2026-10-26T10:37:45-07:00"
+              },
+              {
+                "estado": "READY_FOR_SALE",
+                "versao": "3.2",
+                "criadaEm": "2026-10-17T05:56:08-07:00"
+              },
+              {
+                "estado": "READY_FOR_SALE",
+                "versao": "3.1",
+                "criadaEm": "2026-10-07T03:11:42-07:00"
+              },
+              {
+                "estado": "READY_FOR_SALE",
+                "versao": "3.0",
+                "criadaEm": "2026-10-04T05:02:07-07:00"
+              }
+            ]
+          }
+        },
         {
           "dia": "2026-11-29",
           "dados": {
@@ -14461,38 +14677,6 @@ docs/dados/auditoria-das-medidas.md.
         },
         {
           "dia": "2026-11-20",
-          "dados": {
-            "versoes": [
-              {
-                "estado": "READY_FOR_SALE",
-                "versao": "3.4",
-                "criadaEm": "2026-11-15T08:04:37-08:00"
-              },
-              {
-                "estado": "READY_FOR_SALE",
-                "versao": "3.3",
-                "criadaEm": "2026-10-26T10:37:45-07:00"
-              },
-              {
-                "estado": "READY_FOR_SALE",
-                "versao": "3.2",
-                "criadaEm": "2026-10-17T05:56:08-07:00"
-              },
-              {
-                "estado": "READY_FOR_SALE",
-                "versao": "3.1",
-                "criadaEm": "2026-10-07T03:11:42-07:00"
-              },
-              {
-                "estado": "READY_FOR_SALE",
-                "versao": "3.0",
-                "criadaEm": "2026-10-04T05:02:07-07:00"
-              }
-            ]
-          }
-        },
-        {
-          "dia": "2026-11-19",
           "dados": {
             "versoes": [
               {
@@ -14526,6 +14710,19 @@ docs/dados/auditoria-das-medidas.md.
       ],
       "admob": [
         {
+          "dia": "2026-11-30",
+          "dados": {
+            "apps": [
+              "ca-app-pub-9316035916536420~8094986125"
+            ],
+            "nota": "sem linhas do app do Mentorque no periodo",
+            "moeda": "USD",
+            "porDia": [],
+            "ganhos7d": 0,
+            "impressoes7d": 0
+          }
+        },
+        {
           "dia": "2026-11-29",
           "dados": {
             "apps": [
@@ -14654,104 +14851,91 @@ docs/dados/auditoria-das-medidas.md.
             "ganhos7d": 0,
             "impressoes7d": 0
           }
-        },
-        {
-          "dia": "2026-11-19",
-          "dados": {
-            "apps": [
-              "ca-app-pub-9316035916536420~8094986125"
-            ],
-            "nota": "sem linhas do app do Mentorque no periodo",
-            "moeda": "USD",
-            "porDia": [],
-            "ganhos7d": 0,
-            "impressoes7d": 0
-          }
         }
       ]
     },
     "frescorDasFontes": [
       {
         "fonte": "admob",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "app_store_connect",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "app_store_downloads",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "appsflyer",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "google_ads",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "meta_ads",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "play_console",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "play_downloads",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "revenuecat",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "search_console",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "stripe",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "vercel",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "vercel_analytics",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       },
       {
         "fonte": "youtube",
-        "ultimoDia": "2026-11-29",
+        "ultimoDia": "2026-11-30",
         "diasParado": 0,
         "parada": false
       }
@@ -14760,13 +14944,13 @@ docs/dados/auditoria-das-medidas.md.
     "gastoLegivel": [
       {
         "fonte": "google_ads",
-        "texto": "google_ads: R$ 75,89 em 8 dia(s), janela 2026-11-22 a 2026-11-29, lido em 2026-11-29. Ritmo: R$ 17,28 por dia nos 3 primeiros dias contra R$ 4,14 nos 3 últimos. CAIU 76%, e a impressao caiu 78% no mesmo periodo. ISTO PARECE CAMPANHA QUE PAROU DE ENTREGAR, e nao economia. O total da janela esconde isso porque o dinheiro esta nas primeiras datas. A causa mora no painel (orcamento, lance, negativa ampla, outra campanha atendendo a mesma busca) e daqui NAO da para dizer qual: o numero que resolve e a parcela de impressoes perdida por orcamento e por classificacao.",
-        "parada": true,
-        "motivo": "ritmo caiu 76%"
+        "texto": "google_ads: R$ 41,30 em 8 dia(s), janela 2026-11-23 a 2026-11-30, lido em 2026-11-30. Ritmo: R$ 5,97 por dia nos 3 primeiros dias contra R$ 4,07 nos 3 últimos.",
+        "parada": false,
+        "motivo": ""
       },
       {
         "fonte": "meta_ads",
-        "texto": "meta_ads: R$ 306,00 em 7 dia(s), janela 2026-11-22 a 2026-11-28, lido em 2026-11-29. Ritmo: R$ 45,71 por dia nos 3 primeiros dias contra R$ 40,58 nos 3 últimos.",
+        "texto": "meta_ads: R$ 331,75 em 7 dia(s), janela 2026-11-23 a 2026-11-29, lido em 2026-11-30. Ritmo: R$ 48,66 por dia nos 3 primeiros dias contra R$ 52,93 nos 3 últimos.",
         "parada": false,
         "motivo": ""
       }
@@ -14777,7 +14961,7 @@ docs/dados/auditoria-das-medidas.md.
       "motivo": "sem linhas do app do Mentorque no periodo"
     },
     "vitalsLegivel": {
-      "texto": "Vitals do Play: o dado mais novo e de 2026-11-27, 2 dias atras; a Play informou dado ate 2026-11-28 e entregou ate o fim, entao atraso aqui e da Play e nao risco de perder a serie; a serie tem 8 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.",
+      "texto": "Vitals do Play: o dado mais novo e de 2026-11-27, 3 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-11-29, o coletor pediu ate la e 2 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 7 dia(s). Crash em 0% dos 50 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.",
       "legivel": true,
       "motivo": ""
     },
@@ -14786,16 +14970,16 @@ docs/dados/auditoria-das-medidas.md.
         {
           "degrau": "dinheiro (7 dias)",
           "dono": "painéis de anúncio (Google Ads e Meta), porque só eles sabem quanto saiu da conta",
-          "valor": 381.89,
+          "valor": 373.05,
           "unidade": "R$",
           "porFonte": [
             {
               "fonte": "google_ads",
-              "valor": 75.89
+              "valor": 41.3
             },
             {
               "fonte": "meta_ads",
-              "valor": 306
+              "valor": 331.75
             }
           ],
           "ressalvas": [],
@@ -14813,20 +14997,20 @@ docs/dados/auditoria-das-medidas.md.
         {
           "degrau": "instalação por fonte (7 dias)",
           "dono": "AppsFlyer, porque arbitrar entre redes que reivindicam a mesma pessoa é o ofício de um MMP",
-          "valor": 329,
+          "valor": 340,
           "unidade": "instalações",
           "porFonte": [
             {
               "fonte": "Facebook Ads",
-              "valor": 261
-            },
-            {
-              "fonte": "googleadwords_int",
-              "valor": 37
+              "valor": 285
             },
             {
               "fonte": "Organic",
-              "valor": 29
+              "valor": 28
+            },
+            {
+              "fonte": "googleadwords_int",
+              "valor": 26
             }
           ],
           "ressalvas": [
@@ -14838,15 +15022,15 @@ docs/dados/auditoria-das-medidas.md.
       "custoPorInstalacao": [
         {
           "fonte": "google_ads",
-          "custo": 75.89,
-          "instalacoes": 37,
-          "porInstalacao": 2.05
+          "custo": 41.3,
+          "instalacoes": 26,
+          "porInstalacao": 1.59
         },
         {
           "fonte": "meta_ads",
-          "custo": 306,
-          "instalacoes": 261,
-          "porInstalacao": 1.17
+          "custo": 331.75,
+          "instalacoes": 285,
+          "porInstalacao": 1.16
         }
       ],
       "recusas": [
@@ -14855,9 +15039,9 @@ docs/dados/auditoria-das-medidas.md.
         "A AppsFlyer so ve o aparelho onde o SDK subiu, e em 03/10 isso eram 77% dos Android. Ela responde PROPORCAO entre fontes, nunca o total de instalacoes."
       ],
       "linhas": [
-        "dinheiro (7 dias) [dono: painéis de anúncio (Google Ads e Meta)]: R$ 381.89 (google_ads 75.89, meta_ads 306)",
+        "dinheiro (7 dias) [dono: painéis de anúncio (Google Ads e Meta)]: R$ 373.05 (google_ads 41.3, meta_ads 331.75)",
         "instalação total (7 dias) [dono: as lojas (Play Console e App Store)]: NAO SEI, a aquisição do Play Console não está em coletor nenhum (o `play_console` traz só ANR e crash), e o Android é 98% da base",
-        "instalação por fonte (7 dias) [dono: AppsFlyer]: 329 instalações (Facebook Ads 261, googleadwords_int 37, Organic 29)"
+        "instalação por fonte (7 dias) [dono: AppsFlyer]: 340 instalações (Facebook Ads 285, Organic 28, googleadwords_int 26)"
       ]
     }
   },
