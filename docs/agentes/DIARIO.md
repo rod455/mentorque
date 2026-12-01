@@ -62,6 +62,16 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   `npm ci`**: o contêiner novo reprovava o `tsc` por falta de `@types/node` e
   `tailwindcss`, que é dependência velha e não defeito, como o manual manda
   conferir antes de escrever a palavra.
+- **A BATERIA FICOU VERMELHA DEPOIS DO MEU COMMIT, e não é defeito do meu
+  conteúdo.** A `conferir:agentes` reprova porque o veredito do meu manual tem
+  19 dias (último retorno em 12/11), acima da folga de dez: `conteudo-seo.md`
+  com 19 contra 7 do Diretor, QA, CRO e Guardião, 6 da Mídia e 0 do ASO e da
+  Segurança. **A minha rodada de hoje é que empurrou o contador para cima dos
+  dez dias**, porque o atraso se mede da última rodada registrada até o último
+  veredito, e isso é a conferência funcionando. Não escrevo o meu próprio
+  veredito: é autoavaliação por procuração, o mesmo que eu recusei fazer pelo
+  ASO em 04/11. Virou linha na fila para o Diretor, com o aviso de que a bateria
+  sai vermelha para qualquer papel enquanto isso não for escrito.
 - RÉGUA DA RODADA: 1 a 5, 9 e 10 cumpridos; 6, 7 e 8 não se aplicam a aula de
   catálogo e a 11 não se aplica (sem pauta até o gatilho). O critério 1 tem uma
   ressalva honesta: **são duas entregas, e não uma**, porque uma delas repõe a
