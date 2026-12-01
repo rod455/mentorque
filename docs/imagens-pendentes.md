@@ -263,3 +263,5 @@ texto viaja pela rede, o arquivo não).
 | `diag-motor-falhando` | Motor falhando: quando ele falha diz o que é |
 | `diag-fumaca-escapamento` | Fumaça no escapamento: a cor diz o que está queimando |
 | `diag-ar-nao-gela` | Ar-condicionado não gela: é pouco ar ou é ar quente? |
+| `diag-puxa-ao-frear` | Carro puxando: só ao frear, ou o tempo todo? |
+| `diag-pneu-perde-pressao` | Pneu perdendo pressão: rápido, devagar, ou só o termômetro |

@@ -218,6 +218,10 @@ const symptoms: Sym[] = [
     price: "R$ 150–700",
     observe: [T("Puxa só ao frear ou o tempo todo?", "Pulls only when braking or all the time?"), T("Para qual lado puxa?", "Which side does it pull to?")],
     checklist: [T("Verificar pinças e pistões", "Check calipers and pistons"), T("Medir espessura das pastilhas dos dois lados", "Measure pad thickness on both sides"), T("Conferir a pressão dos pneus", "Check tire pressure"), T("Pedir orçamento detalhado", "Ask for an itemized quote")],
+    testes: [
+      { faca: T("Num trecho reto, plano e vazio, em velocidade baixa, alivie a pressão nas mãos por um instante, sem soltar o volante, e veja para onde o carro vai. Repita no sentido contrário da mesma via.", "On a straight, flat, empty stretch, at low speed, ease the pressure in your hands for a moment, without letting go of the wheel, and see where the car goes. Repeat in the opposite direction on the same road."), entao: T("Se a puxada troca de lado quando você troca de sentido, é a inclinação da pista, que existe de propósito para a água escorrer. Se continua para o mesmo lado nos dois sentidos, é o carro.", "If the pull swaps sides when you swap direction, it is the camber of the road, which exists on purpose so water drains off. If it stays on the same side in both directions, it is the car.") },
+      { faca: T("Confira a pressão dos quatro pneus com o pneu frio, comparando lado com lado. Depois de rodar, passe a mão a um palmo de cada roda, sem encostar.", "Check the pressure in all four tyres when cold, comparing side with side. After driving, hold your hand a palm away from each wheel, without touching."), entao: T("Diferença de pressão entre os dois lados do mesmo eixo já puxa o carro, e é a conferência mais barata. Uma roda bem mais quente que as outras aponta freio arrastando daquele lado, e aí a puxada costuma vir ao frear.", "A pressure difference between the two sides of the same axle already pulls the car, and it is the cheapest check. One wheel much hotter than the others points to a dragging brake on that side, and then the pull usually comes when braking.") },
+    ],
   },
 
   // ── Suspensão / Direção ──────────────────────────────────
@@ -268,6 +272,10 @@ const symptoms: Sym[] = [
     price: "R$ 30–300",
     observe: [T("Esvazia rápido ou aos poucos?", "Deflates fast or slowly?"), T("Só um pneu ou vários?", "One tire or several?")],
     checklist: [T("Localizar o furo (água e sabão)", "Find the leak (soapy water)"), T("Verificar a válvula", "Check the valve"), T("Conferir se a roda está empenada", "Check if the wheel is bent"), T("Avaliar se o pneu tem reparo ou precisa trocar", "Assess whether the tire can be repaired or must be replaced")],
+    testes: [
+      { faca: T("Calibre os quatro pneus com o pneu FRIO, na pressão do manual ou da etiqueta da porta, anote o dia, e confira de novo, também frio, uma semana depois.", "Inflate all four tyres COLD, to the pressure in the manual or the door sticker, note the date, and check again, also cold, a week later."), entao: T("O que caiu de verdade aparece nessa segunda leitura, e só nela. Pneu medido quente marca mais que o mesmo pneu frio, então comparar quente com frio faz pneu bom parecer furado.", "What really dropped shows up in that second reading, and only there. A tyre measured hot reads higher than the same tyre cold, so comparing hot with cold makes a good tyre look punctured.") },
+      { faca: T("Com a lanterna do celular, olhe a banda e as duas laterais do pneu suspeito, procurando objeto cravado, corte ou bolha. Não aperte nada que esteja cravado.", "With your phone light, look at the tread and both sidewalls of the suspect tyre, looking for an embedded object, a cut or a bulge. Do not press anything embedded."), entao: T("Objeto cravado ou corte explicam perda rápida e pedem borracharia no mesmo dia. Bolha na lateral não espera conferência nenhuma: é troca, porque ali a estrutura já cedeu.", "An embedded object or a cut explain fast loss and call for a tyre shop the same day. A bulge in the sidewall waits for no check: it is a replacement, because the structure there has already given way.") },
+    ],
   },
 
   // ── Elétrica ─────────────────────────────────────────────
@@ -393,6 +401,8 @@ export const AULAS_DO_SINTOMA: Record<string, string[]> = {
   "engine-misfire": ["diag-motor-falhando"],
   "engine-smoke": ["diag-fumaca-escapamento"],
   "ac-not-cooling": ["diag-ar-nao-gela"],
+  "brake-pull": ["diag-puxa-ao-frear"],
+  "tire-pressure-loss": ["diag-pneu-perde-pressao"],
   "cel": ["vid-luz-injecao-acendeu"],
   "overheating": ["diag-superaquecimento"],
   "consumption": ["money-fuel"],
