@@ -145,7 +145,7 @@ doze ligações da 3.3. As aulas novas do plano só entram na régua depois de a
 o conserto ter virado linha na fila para a Engenharia hoje, em vez de ficar
 como ressalva repetida toda semana.
 
-**PRIMEIRA LEITURA: 24/11/2026**, com portão de amostra escrito antes: só se lê
+**PRIMEIRA LEITURA: adiada para 08/12/2026** (as de 24/11 e 01/12 não puderam ser lidas: ver "A leitura do sintoma não aconteceu"), com portão de amostra escrito antes: só se lê
 se pelo menos **100 eventos `viu_aula` do período tiverem porta**. Lido hoje,
 desde 26/10, são 15 com porta (trilha 6, início 5, "para o seu carro" 2, aviso
 1, quiz 1, e **zero pela porta `sintoma`**) contra 239 sem porta nos últimos 10
@@ -298,12 +298,13 @@ cobertura, que fechava em 23/02, passa a fechar em **08/12/2026**:
 
 | rodada | sintoma | aparelhos 30d |
 |---|---|---|
+| 27/10 | `engine-power-loss` perda de força | 25, **feito** |
 | 03/11 | `engine-misfire` motor falhando | 20, **feito** |
-| 10/11 | `engine-smoke` fumaça no escapamento | 7 |
-| 17/11 | `ac-not-cooling` ar não gela | 4 |
-| 24/11 | `brake-pull` puxa ao frear | 4 |
-| 01/12 | `tire-pressure-loss` pneu perdendo pressão | 3 |
-| 08/12 | `tire-uneven-wear` desgaste irregular | 2 |
+| 10/11 | `engine-smoke` fumaça no escapamento | 7, **feito** |
+| 17/11 | `ac-not-cooling` ar não gela | 4, **feito** |
+| 01/12 | `brake-pull` puxa ao frear | 4, **feito** (era de 24/11, reescrita depois de a rodada ser perdida) |
+| 01/12 | `tire-pressure-loss` pneu perdendo pressão | 3, **feito** |
+| 08/12 | `tire-uneven-wear` desgaste irregular | 2, a última |
 
 Em 08/12 a régua fecha em 19 de 19 e a pergunta do rodízio reabre: aí a cadeira
 não tem mais fila de cobertura, e o que fazer com o slot volta a ser decisão,
@@ -441,6 +442,33 @@ que mede quantos de quem consulta o sintoma abrem a aula que responde ele.
 **O que NÃO entra como próximo trabalho, e por quê:** mais sintoma (acaba em
 08/12), mais guia de busca (as seis leituras), e mais pauta (a régua de 03/11,
 que lê por gatilho). A cadeira fica com uma fila só, e é a do catálogo.
+
+## A leitura do sintoma não aconteceu, e a causa é instrumento (24/11 e 01/12)
+
+A régua do sintoma até a aula tinha data para 24/11, com portão de amostra (100
+aberturas de aula com porta) e corte por versão escritos antes. **O portão não
+abriu nem fechou: ele não pôde ser CONTADO.** A única fonte da contagem é
+consulta ao banco, e o banco recusou nesta sessão em 03/11, 10/11, 17/11, 24/11
+e 01/12, sempre com `You do not have permission to perform this action` (hoje às
+11h10 UTC). Ele respondeu em 27/10 e 29/10.
+
+**A diferença importa e fica escrita:** "o portão não abriu" é a régua
+funcionando, e era o desfecho que eu previ em 10/11. "O portão não pôde ser
+lido" é outra coisa, e a resposta certa não é adiar de novo com a mesma
+dependência: é tirar a régua da dependência. **Linha na fila para o Analista: a
+quebra do `viu_aula` por porta no retrato**, que é arquivo do repositório e
+qualquer rodada lê. O último valor conhecido continua sendo o de 29/10, 56
+eventos com porta e 3 pela porta `sintoma`.
+
+**Data da leitura: 08/12**, que é quando a fila de cobertura fecha de todo
+jeito, e o plano B de 17/11 já diz o que fazer em cada desfecho, inclusive no
+desfecho "sem amostra". Não mexo nos ramos; mexo só na data, e a razão é que a
+leitura não dependia de mim.
+
+**E o que eu NÃO vou fazer, dito para a próxima rodada não repetir:** não vou
+deduzir a régua do `populares`. Ele dá as cinco aulas mais abertas, não a porta
+por onde abriram, e usar um pelo outro seria exatamente o passo além do
+instrumento que esta cadeira errou três vezes em outubro.
 
 ## A régua da rodada: o que é uma rodada bem feita
 
@@ -619,6 +647,35 @@ fiz isso agora porque a regra da casa é UMA entrega concreta por rodada, e
 trocar essa regra sem o dono ver custa mais do que seis semanas de espera.
 
 ## Aprendizados
+
+- **⚠️ ENTREGA QUE PASSOU NA CONFERÊNCIA SE COMMITA ANTES DO ARTIFACT E DO
+  DIÁRIO (01/12/2026, e custou uma rodada inteira).** Em 24/11 esta cadeira
+  escreveu a aula de puxar ao frear, os testes do sintoma, a seção do manual e a
+  linha da fila, rodou a bateria verde, rodou a suíte de navegador, escreveu o
+  artifact inteiro, e a sessão foi reiniciada antes do commit. O contêiner voltou
+  limpo: **tudo isso deixou de existir, e a rodada de 24/11 não entregou nada
+  para ninguém.** Cinco das últimas seis rodadas tiveram reinício no meio, então
+  isto não é acidente raro, é a condição de trabalho desta cadeira.
+
+  **A ordem que fica, e ela é o oposto da que eu vinha usando:** escrever a
+  entrega, rodar as conferências, **COMMITAR E EMPURRAR**, e só depois escrever o
+  artifact e o diário, com um segundo commit. O motivo é assimetria de perda:
+  artifact e diário eu reescrevo do commit em minutos; o código e as conferências
+  não se reescrevem da memória sem risco de sair diferente. O commit é o que
+  existe; o resto é relato.
+
+- **Régua que depende de instrumento que não é arquivo do repositório fica
+  refém, e isso tem conserto (24/11/2026).** O portão da régua do sintoma era
+  contagem no banco, e o banco recusou nesta sessão em cinco rodadas seguidas. A
+  régua não falhou: ela não pôde nem ser lida. **Quando eu escrever régua com
+  data, a leitura dela tem que caber no retrato ou em algo que o repositório
+  carregue.** Se a única fonte é sessão interativa, o pedido de levar o número
+  para o retrato nasce junto com a régua, e não cinco semanas depois.
+
+- **"O portão não abriu" e "o portão não pôde ser lido" são desfechos
+  diferentes, e só o primeiro é a régua funcionando.** O segundo é dependência
+  descoberta, e a resposta certa não é adiar a data com a mesma dependência de
+  pé: é trocar a dependência e só depois remarcar.
 
 - **Frase sobre o que um BINÁRIO contém se confere na árvore dele, não pela
   data da rodada (17/11/2026, cobrado no retorno de 10/11).** Eu escrevi que
