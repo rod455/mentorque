@@ -185,7 +185,48 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
     compras: 1, compras_por_produto: { pacote_2: 1 }, receita_centavos: 190, recusas: 4, ...o,
   }) as Parameters<typeof fraseDaVendaAvulsa>[0] extends (infer T)[] | null | undefined ? T : never;
   const f = fraseDaVendaAvulsa([linha("7d"), linha("30d", { compras: 3, receita_centavos: 1170 })]);
-  conferir("a frase diz os degraus da semana", /7 dias: 10 podiam ver os pacotes, 8 viram, 3 abriram o checkout \(pacote_2 2, passe_7d 1\), 1 compraram \(pacote_2 1\) \(R\$ 1,90\), 4 voltaram/.test(f.texto), f.texto);
+  conferir("a frase diz os degraus da semana", /7 dias: 10 podiam ver os pacotes, 8 viram, 3 tocaram em comprar \(pacote_2 2, passe_7d 1\), 1 compraram \(pacote_2 1\) \(R\$ 1,90\), 4 voltaram/.test(f.texto), f.texto);
+
+  // ── O DEGRAU NÃO SE PROMOVE (conserto do QA, 02/12/2026) ──────────────────
+  //
+  // A frase dizia "abriram o checkout", que é afirmação sobre o Stripe, e o
+  // evento não sustenta: `tentou_avulsa` sai no TOQUE, antes de `abrirCheckout`,
+  // e a falha da rota não deixava rastro legível em lugar nenhum. Com 5 toques e
+  // 0 compras em 30 dias, a frase antiga convidava "as pessoas não querem
+  // pagar", indistinguível de "a página nunca abriu", e as duas pedem decisões
+  // opostas.
+  //
+  // Esta cobra a PALAVRA porque aqui a palavra É o invariante: ela é o nome do
+  // degrau, e promovê-la foi o defeito. Diferente da asserção de 28/10 que
+  // travava "3 a 5 dias", que era número do mundo de fora e tinha de ser contado.
+  conferir(
+    "a frase NÃO promove o toque a checkout aberto",
+    !/abriram o checkout/.test(f.texto) && /tocaram em comprar/.test(f.texto),
+    f.texto,
+  );
+  conferir(
+    "e diz onde está o rastro que separa desinteresse de defeito",
+    /app_erros/.test(f.texto) && /checkout-avulsa/.test(f.texto),
+    f.texto,
+  );
+  // E quem escreve o rastro. Sem isto a frase manda o leitor a uma mesa vazia.
+  const rotaCheckout = leia("app/api/avulsa/checkout/route.ts");
+  conferir(
+    "o checkout que falha grava em app_erros, não só no console",
+    /from\("app_erros"\)\.insert\(/.test(rotaCheckout) && /origem: "checkout-avulsa"/.test(rotaCheckout),
+    "falha só no console é falha que nenhuma rodada lê",
+  );
+  // ESTA NASCEU FROUXA E EU APERTEI NO PLANTIO. A primeira versão pedia
+  // `erroDoRastro` seguido, em até 160 caracteres, do `return` com 502. Plantei
+  // `if (erroDoRastro) return ... 500` e ela passou VERDE, porque o 502
+  // continuava logo abaixo e a regex casava por cima do return novo. O que
+  // separa as duas formas é o que o ramo do `erroDoRastro` FAZ: logar ou
+  // retornar.
+  conferir(
+    "e falhar ao gravar o rastro não muda a resposta à pessoa",
+    /if \(erroDoRastro\) console\.error\(/.test(rotaCheckout) && !/if \(erroDoRastro\) return/.test(rotaCheckout),
+    "quem não pôde pagar não pode receber um erro diferente porque o nosso log falhou",
+  );
   conferir("e a receita de 30 dias em reais", /30 dias: .*3 compraram .*\(R\$ 11,70\)/.test(f.texto), f.texto);
   conferir("e a ressalva de quando os eventos passaram a ser medidos", /so medem desde 14\/11 21h50 UTC/.test(f.texto));
   const sem = fraseDaVendaAvulsa(null);

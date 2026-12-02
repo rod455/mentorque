@@ -13,7 +13,14 @@
 --               parede aparece logo depois dessa resposta.
 --   viram       aparelhos com `viu_avulsa`. MEDIDO SÓ DESDE 14/11 21h50 UTC:
 --               antes disso o check de `funil_eventos` recusava o evento.
---   tocaram     aparelhos com `tentou_avulsa` (abriu o checkout).
+--   tocaram     aparelhos com `tentou_avulsa`, que e o TOQUE no botao e NAO
+--               a pagina do Stripe aberta (conserto do comentario pelo QA em
+--               02/12/2026). O evento sai antes de `abrirCheckout` em
+--               components/app/CompraAvulsa.tsx, e checkout que falha ao abrir
+--               deixa rastro em `app_erros` com origem `checkout-avulsa`.
+--               Entao: zero compra SEM rastro la e desinteresse; zero compra
+--               COM rastro la e defeito nosso. Ler um pelo outro ja esteve a
+--               ponto de virar a conclusao errada de uma rodada.
 --   compras     linhas de `compras_avulsas` (pagas, uma por sessão do Stripe).
 --   recusas     pessoas que levaram 429 da Biela numa sessão nova (voltaram e
 --               tentaram de novo depois de a parede aparecer).

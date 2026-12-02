@@ -67,7 +67,31 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ ok: true, url: session.url, sessao: session.id });
   } catch (e) {
-    console.error("[avulsa] checkout não criado", { motivo: e instanceof Error ? e.message : String(e) });
+    const motivo = e instanceof Error ? e.message : String(e);
+    console.error("[avulsa] checkout não criado", { motivo });
+    // E DEIXA RASTRO ONDE DÁ PARA LER (achado do QA, 02/12/2026).
+    //
+    // Até aqui a falha ia só para o `console.error`, que nenhuma rodada lê. O
+    // efeito: `tentou_avulsa` já saiu no toque, a pessoa vê "não consegui abrir
+    // o pagamento" e o retrato mostra "tocou e não comprou" exatamente igual a
+    // quem olhou o preço e desistiu. Em 02/12 são 5 toques e 0 compras em 30
+    // dias, e sem este rastro não há como separar desinteresse de defeito
+    // nosso, que pedem decisões opostas.
+    //
+    // Vai para `app_erros` e não para o funil: o funil mede degrau de pessoa, e
+    // isto é falha de servidor. Mesma mesa onde a venda de loja sem conta deixa
+    // rastro desde 02/10. Falhar ao gravar o rastro NÃO muda a resposta à
+    // pessoa: ela já não pôde pagar, e trocar o 502 por um 500 só pioraria.
+    const { error: erroDoRastro } = await admin.from("app_erros").insert({
+      tipo: "defeito",
+      mensagem: `checkout avulso não abriu: ${String(motivo).slice(0, 300)}`,
+      origem: "checkout-avulsa",
+      plataforma: metadata.plataforma || null,
+      versao: metadata.versao || null,
+      anon_id: anonId,
+      stack: `produto ${produto}`,
+    });
+    if (erroDoRastro) console.error("[avulsa] rastro do checkout não gravado", { motivo: erroDoRastro.message });
     return NextResponse.json({ error: "checkout_falhou" }, { status: 502 });
   }
 }

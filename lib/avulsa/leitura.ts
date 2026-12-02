@@ -40,13 +40,29 @@ export function fraseDaVendaAvulsa(linhas: LinhaVendaAvulsa[] | null | undefined
   if (!l7 || !l30) {
     return { texto: "Venda avulsa: SEM LEITURA hoje (a view venda_avulsa_resumo nao respondeu); sem leitura nao e zero", semLeitura: true };
   }
+  // "TOCARAM" NAO E "ABRIRAM O CHECKOUT" (conserto do QA, 02/12/2026).
+  //
+  // A frase dizia "abriram o checkout", que e uma afirmacao sobre o Stripe. O
+  // evento nao sustenta isso: `tentou_avulsa` sai no TOQUE, em
+  // components/app/CompraAvulsa.tsx, ANTES de `abrirCheckout` ser chamado, e
+  // quando a rota falha a pessoa ve o texto de erro e nada ficava gravado onde
+  // se possa ler (a rota so fazia `console.error`). Agora fica, em `app_erros`
+  // com origem `checkout-avulsa`, e e isso que separa as duas leituras.
+  //
+  // Por que importa: em 02/12 a frase diz "5 abriram o checkout, 0 compraram"
+  // em 30 dias, e "0 abriram o checkout" em 7. Lido como esta, convida a
+  // conclusao "as pessoas nao querem pagar", que e indistinguivel de "a pagina
+  // do Stripe nunca abriu" e pede decisao oposta. Degrau lido mais abaixo do
+  // que ele mede e a doenca que esta casa persegue desde 03/10.
   const um = (l: LinhaVendaAvulsa) =>
-    `${l.podiam_ver} podiam ver os pacotes, ${l.viram} viram, ${l.tocaram} abriram o checkout${porProduto(l.toques_por_produto)}, ` +
+    `${l.podiam_ver} podiam ver os pacotes, ${l.viram} viram, ${l.tocaram} tocaram em comprar${porProduto(l.toques_por_produto)}, ` +
     `${l.compras} compraram${porProduto(l.compras_por_produto)} (${reais(l.receita_centavos)}), ${l.recusas} voltaram e levaram recusa de limite`;
   return {
     texto:
       `Venda avulsa, 7 dias: ${um(l7)}. 30 dias: ${um(l30)}. ` +
-      `"Viram" e "abriram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium.`,
+      `"Viram" e "tocaram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium. ` +
+      `E "tocaram" e o TOQUE no botao, nao a pagina do Stripe aberta: checkout que falha ao abrir deixa rastro em app_erros ` +
+      `(origem checkout-avulsa), entao zero compra SEM rastro la e desinteresse, e zero compra COM rastro la e defeito nosso.`,
     semLeitura: false,
   };
 }
