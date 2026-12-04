@@ -161,7 +161,59 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
 - Veredito: (não começou)
 
 ## [compra-avulsa-por-momento] Pagar pelo problema ou pelas perguntas, sem mensalidade
-- Estado: PROPOSTO (tudo decidido pelo dono em 05/11/2026; falta construir)
+- Estado: **ABERTO desde 14/11/2026** (era PROPOSTO; a mudança de estado é de
+  04/12, com atraso meu: a rodada de 27/11 que ia fazer isso se perdeu antes do
+  commit, e eu não a tinha registrado em lugar nenhum)
+- **O RELÓGIO, lido no instrumento e não suposto pela data.** A régua do dono
+  (17/10) manda contar quatro semanas depois de a versão passar de metade dos
+  aparelhos ativos, conferido em `versao`. Esta sessão não alcança o banco
+  (quinta rodada), então quem leu foi a Engenharia, no `funil_eventos`, em
+  21/11, e está no diário dela: **Android 3.4 com 392 aparelhos e 3.3 com 60**.
+  Ou seja a 3.4 estava em 86 de cada 100, e passou de metade entre 14/11 (quando
+  o instrumento da oferta começou a medir) e 21/11. **Ler o veredito a partir de
+  16/12/2026.** Antes disso, leitura parcial, e dita assim.
+- **PRÉ-REQUISITO CUMPRIDO.** Esta aposta exigia contar quem bate no limite do
+  Biela antes de qualquer número. Já conta: 3 recusas em 7 dias e 22 em 30.
+- **LEITURA PARCIAL DE 04/12/2026** (retrato das 09h00 UTC, `vendas.vendaAvulsa`),
+  e ela NÃO é o veredito:
+  - 7 dias: 38 podiam ver, 34 viram, 1 tocou, **0 compraram**, 3 recusas.
+  - desde 14/11 21h50 UTC: 99 podiam ver, **89 viram, 6 aparelhos tocaram 9
+    vezes** (`pacote_2` 5, `passe_7d` 4), **0 compraram**, 22 recusas.
+  - A regra de decisão escrita em 05/11 pede mais de 100 exposições para o zero
+    valer. São 89, e no ritmo de hoje as 100 chegam antes de 16/12, então o
+    relógio é o que manda.
+- **E AQUI ESTÁ O PROBLEMA QUE ESTA RODADA ACHOU, porque ele decide o veredito
+  de 16/12.** A regra do dono manda concluir, se o zero continuar, que "o
+  problema não é a forma do preço, e a conversa volta ao que o app oferece".
+  Essa conclusão só vale se a porta ABRIA. O QA consertou em 02/12 a palavra
+  errada da frase ("abriram o checkout" para um número de TOQUE: o
+  `tentou_avulsa` sai antes de `abrirCheckout`) e mandou a falha da rota para
+  `app_erros` com origem `checkout-avulsa`. **Só que esse rastro não chega ao
+  retrato**: o coletor lê `app_erros` sem a coluna `origem`, e o `erros7d`
+  agrupa por mensagem num top de cinco. Então ninguém que leia só o retrato
+  pode dizer se há rastro. Em 04/12 eu procurei: as duas ocorrências de
+  "checkout-avulsa" no retrato são a própria frase explicativa, e nenhuma é
+  linha de erro. **Isso não é "não há falha": é "não dá para ver".** Conserto da
+  frase e a linha para o Analista estão em 04/12; até a coluna entrar, **o
+  veredito de 16/12 não pode concluir desinteresse.**
+- **A CONTAMINAÇÃO QUE ESTA APOSTA MANDOU OLHAR, e o número veio ruim, e piora.**
+  Estava escrito aqui que o corte do Biela grátis de 3 para 1 em 05/11 tinha de
+  ser olhado, "e se as perguntas caírem muito mais do que as compras compensam,
+  o corte foi caro". Três janelas de 30 dias do mesmo pacote: **304 até 05/11
+  (praticamente toda antes do corte), 185 até 27/11, 144 até 04/12.**
+  - **As duas janelas de depois concordam sobre a taxa, e é isso que sustenta a
+    causa.** A janela até 27/11 tem 8 dias de antes dentro dela e implica 4,72
+    perguntas por dia depois do corte; a janela até 04/12 tem 1 dia e implica
+    4,62. Duas contas independentes, 2% de diferença. A taxa de antes era 10,13
+    por dia. **O corte derrubou o uso do Biela em 55%, de ~10 para ~4,6
+    perguntas por dia, e comprou zero reais.**
+  - O que descarta queda de público: cadastros por semana em 82, 134, 127 e 82,
+    e aberturas entre 435 e 666. A chegada não caiu.
+  - Ressalva: janelas deslizantes não são dois braços, então isto é nível 2.
+    Mas a concordância das duas janelas é mais forte que uma comparação só.
+- **NÃO RECONFERIDO:** se o manual do carro já entra nas respostas. A aposta
+  registra que nenhuma das 304 perguntas usava manual, e eu não reli
+  `biela_perguntas.usou_manual` hoje.
 - Tipo: mudanca-direta (os dois formatos aparecem lado a lado na mesma folha,
   e a escolha da pessoa é a medida; não há sorteio, ver "Por que lado a lado")
 - Alvo no funil: o fundo do funil, que hoje é zero. Em 30 dias (lido no banco
@@ -270,6 +322,65 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   checkouts em 30 dias, nenhuma compra; 162 pessoas perguntaram ao Biela, 40
   chegaram ao teto grátis; 228 aparelhos consultaram sintoma; 8 aparelhos
   analisaram orçamento.
+- Veredito: (aberto)
+
+## [o-rastro-do-checkout-se-le-no-retrato] A regra que separa desinteresse de defeito passa a ser legível por quem lê o retrato
+- Estado: ABERTO (aposta de 04/12/2026)
+- Tipo: mudanca-direta (instrumento; sem variante e sem sorteio)
+- **ORDEM ERRADA, E EU DIGO ANTES DE QUALQUER COISA.** O manual manda registrar
+  a aposta ANTES de implementar. Nesta rodada eu implementei primeiro (conserto
+  da frase e três graus de conferência, commit 546836b) e registrei depois. O
+  motivo não desculpa, mas explica: três rodadas desta casa morreram em uma
+  semana por ficarem sem commit enquanto o contêiner reciclava (a minha de
+  27/11, a do QA de 25/11, a do Conteúdo de 24/11), e eu escolhi commitar a peça
+  concreta na hora. **A regra certa para a próxima vez é registrar a aposta E
+  commitar o registro primeiro**, que leva o mesmo tempo e não inverte nada.
+- Alvo: não é degrau de funil, é a decisão de 16/12. A aposta do dono
+  (`compra-avulsa-por-momento`) fecha veredito nesse dia, e a regra de decisão
+  dele manda concluir "o problema não é a forma do preço" se as compras
+  continuarem em zero. Em 04/12 são **89 pessoas que viram a folha, 6 que
+  tocaram 9 vezes e 0 compras.**
+- **O buraco, lido no fonte e não inferido.** O QA, em 02/12, mandou a falha da
+  rota do checkout para `app_erros` com origem `checkout-avulsa`, e escreveu na
+  frase do retrato a regra certa: zero compra SEM rastro é desinteresse, zero
+  compra COM rastro é defeito nosso. Mas `lib/operacao.ts` lê `app_erros`
+  pedindo `criado_em, tipo, mensagem, plataforma, versao, anon_id`: **`origem`
+  não está na lista**, e o `erros7d` agrupa por MENSAGEM e publica um top de
+  cinco (hoje 42 erros no total, 29 nos cinco de cima, 13 fora da vista). Então
+  quem lê o retrato não vê "sem rastro": vê o lugar onde o rastro apareceria se
+  alguém o tivesse trazido.
+- Tese: nenhuma de comportamento, de propósito. É a régua do manual (item 13,
+  instrumento primeiro) e o irmão da regra de 03/10: **ausência não é causa.**
+  "Não vejo rastro" e "não há rastro" se parecem e pedem decisões opostas, e
+  desta vez com a decisão do dono pendurada nelas.
+- A mudança, e só ela:
+  - a frase do retrato avisa que o rastro NÃO é legível ali e manda consultar
+    `app_erros` com origem `checkout-avulsa` antes de concluir qualquer coisa
+    sobre a oferta (feito, commit 546836b);
+  - três graus em `conferir:avulsa`, plantados e mordendo, e **o terceiro lê o
+    select do coletor e reprova NO DIA em que `origem` entrar**, dizendo que a
+    ressalva ficou velha e tem de sair junto. Conferência que se desarma sozinha
+    quando o buraco fecha, em vez de virar ressalva eterna (cobrança que o dono
+    me fez em 03/11: trocar a ressalva semanal pelo conserto que acaba com ela);
+  - a coluna no coletor é alçada do Analista: linha na fila em 04/12, com o
+    diff de uma linha escrito.
+  - UM PRINCÍPIO SÓ: não toquei na folha, nos preços, nos produtos, na ordem
+    dos cartões nem no caminho do Stripe, porque **a aposta do dono está em
+    leitura e mexer na folha antes de 16/12 contamina o veredito dele.**
+- Métrica: em 16/12, a pergunta "havia rastro de `checkout-avulsa`?" tem
+  resposta. Hoje ela não tem · Duração: até 16/12
+- **CRITÉRIO 11, e a metade que falta é dita.** O número de hoje eu li (89
+  viram, 6 tocaram, 0 compraram, e nenhuma linha de `checkout-avulsa` visível no
+  retrato, que é precisamente o problema). O número do veredito depende de uma
+  coluna fora da minha alçada. Isto é dívida declarada, não veredito prometido.
+- Nível da régua: **1.** Instrumento. Não melhora conversão nenhuma por si; faz
+  o veredito do dono em 16/12 ser legível em vez de ser um palpite com cara de
+  conclusão.
+- Aprovação: não se aplica (texto de relatório interno e conferência; sem
+  variante, sem tocar em preço, plano, produto, oferta de loja ou passo legal)
+- Início: 2026-12-04 · Ler a partir de: 16/12/2026
+- Antes (04/12/2026): a frase do retrato mandava concluir desinteresse a partir
+  de uma ausência que o leitor não tem como ter visto.
 - Veredito: (aberto)
 
 ## [a-conta-e-pedida-de-novo-a-quem-ja-tem-algo-a-perder] O convidado que disse "agora não" é perguntado uma segunda vez
@@ -569,6 +680,13 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     aparecer como surpresa.
   - O que esta aposta pedia era `cadastro` entre quem viu o paywall, e esse
     degrau continua pequeno demais para ler.
+- **AINDA NÃO LIDA EM 04/12 (quinta rodada): 19 dias.** A data cheia era
+  15/11. O `list_projects` desta sessão segue trazendo só a organização
+  `ianjvpotzelxokbdupmx`, sem o Mentorque, e este contêiner não tem segunda
+  porta (só `.env.example`, sem credencial, e o `psql` sem onde se conectar).
+  A Engenharia leu o `funil_eventos` em 21/11 sem recusa, então a ferramenta
+  funciona e a sessão é que não alcança. A linha está na fila para ela desde
+  04/12, e NÃO foi para o dono.
 - **NÃO LIDA EM 20/11, E O MOTIVO NÃO É PRAZO: É FONTE QUE ESTA SESSÃO NÃO
   ALCANÇOU.** A data cheia era 15/11, então este veredito está cinco dias
   atrasado. O corte que ele exige (por aparelho, por `detalhe` e por semana)
@@ -804,6 +922,13 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   duas respostas da mesma pessoa no mesmo dia (onboarding e pergunta do dia)
   e recusou o segundo toque na mesma pergunta. As duas trancas estão
   abertas desde 08/10; a métrica da `quiz_respostas` vale a partir daí.
+- **AINDA NÃO LIDA EM 04/12 (quinta rodada): 19 dias.** A data cheia era
+  15/11. O `list_projects` desta sessão segue trazendo só a organização
+  `ianjvpotzelxokbdupmx`, sem o Mentorque, e este contêiner não tem segunda
+  porta (só `.env.example`, sem credencial, e o `psql` sem onde se conectar).
+  A Engenharia leu o `funil_eventos` em 21/11 sem recusa, então a ferramenta
+  funciona e a sessão é que não alcança. A linha está na fila para ela desde
+  04/12, e NÃO foi para o dono.
 - **NÃO LIDA EM 20/11, E O MOTIVO NÃO É PRAZO: É FONTE QUE ESTA SESSÃO NÃO
   ALCANÇOU.** A data cheia era 15/11, então este veredito está cinco dias
   atrasado. O corte que ele exige (por aparelho, por `detalhe` e por semana)
