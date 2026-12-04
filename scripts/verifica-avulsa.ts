@@ -209,6 +209,32 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
     /app_erros/.test(f.texto) && /checkout-avulsa/.test(f.texto),
     f.texto,
   );
+  // E DIZ QUE O RASTRO NÃO SE LÊ DAQUI (achado do CRO, 04/12/2026). A regra
+  // "sem rastro é desinteresse" só vale para quem PODE ver o rastro, e quem lê
+  // o retrato não pode: `lib/operacao.ts` seleciona `app_erros` sem a coluna
+  // `origem`, e o `erros7d` agrupa por mensagem num top. Mandar concluir
+  // desinteresse de uma ausência que o leitor não tem como ter visto é a
+  // família de erro de 03/10 ("ausência não é causa"), e desta vez com a
+  // decisão do dono em 16/12 pendurada nela. Estes dois graus caem no dia em
+  // que alguém apagar a ressalva OU no dia em que a coluna entrar no coletor,
+  // e o segundo caso é de propósito: aí a ressalva tem de sair junto.
+  conferir(
+    "e avisa que esse rastro NÃO é legível no retrato",
+    /NAO E LEGIVEL NESTE RETRATO/.test(f.texto) && /consulte app_erros/.test(f.texto),
+    f.texto,
+  );
+  conferir(
+    "e não deixa o zero autorizar a conclusão de desinteresse",
+    /NAO autoriza concluir desinteresse/.test(f.texto) && !/zero compra SEM rastro la e desinteresse/.test(f.texto),
+    f.texto,
+  );
+  {
+    const coletor = leia("lib/operacao.ts");
+    const selecao = /from\("app_erros"\)\.select\("([^"]+)"\)/.exec(coletor);
+    conferir("a ressalva corresponde ao coletor de hoje: app_erros sem origem",
+      !!selecao && !/\borigem\b/.test(selecao[1]),
+      selecao ? `o coletor agora traz: ${selecao[1]}. Se 'origem' entrou, a ressalva acima está velha e tem de sair, junto com estes graus.` : "não achei o select de app_erros em lib/operacao.ts");
+  }
   // E quem escreve o rastro. Sem isto a frase manda o leitor a uma mesa vazia.
   const rotaCheckout = leia("app/api/avulsa/checkout/route.ts");
   conferir(
