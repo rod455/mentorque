@@ -337,4 +337,38 @@ experimentos alimentam a seção final.
   aceitou. Promoções não é legível no nosso instrumento. Então "não abre" está
   medido e "não abre porque caiu em Promoções" é suposição; dizer a segunda como
   se fosse a primeira é a família de erro de 03/10.
+- **2026-12-04: trabalho sem commit morre com o contêiner, e numa semana isto
+  comeu três rodadas desta casa.** A minha de 27/11, a do QA de 25/11 e a do
+  Conteúdo de 24/11 foram todas refeitas ou perdidas pelo mesmo motivo: ficaram
+  prontas na árvore de trabalho enquanto a sessão reiniciava. A minha nunca
+  entrou no diário, então para o Diretor ela não existiu. **A regra: commitar e
+  empurrar cada peça pronta na hora, em vez de guardar a rodada inteira para um
+  commit no fim.** A bateria roda em dois minutos e pode rodar duas vezes; uma
+  rodada refeita custa uma hora. E o primeiro commit da rodada deve ser o
+  REGISTRO da aposta, porque é ele que a ordem do manual exige e é o mais
+  barato de perder.
+- **2026-12-04: regra de decisão certa escrita sobre um dado ilegível é pior que
+  nenhuma regra.** O QA escreveu na frase do retrato a separação correta ("zero
+  compra sem rastro é desinteresse, com rastro é defeito nosso") e mandou a
+  falha para `app_erros`. O que ninguém conferiu é se o rastro CHEGA ao retrato:
+  o coletor não traz a coluna `origem` e o `erros7d` agrupa por mensagem num
+  top de cinco. Quem lê não vê "sem rastro", vê o lugar onde o rastro apareceria.
+  **Antes de escrever uma regra de decisão que usa a ausência de um dado, abrir
+  o coletor e conferir que o dado seria VISÍVEL se existisse.** É a regra de
+  03/10 (ausência não é causa) com um degrau novo: ausência que o leitor não
+  pode ter visto não é nem ausência.
+- **2026-12-04: conferência que se desarma sozinha quando o buraco fecha.** O
+  terceiro grau que escrevi hoje lê o select do coletor e REPROVA no dia em que
+  `origem` entrar, com a mensagem de que a ressalva ficou velha e tem de sair.
+  Isso atende a cobrança do dono de 03/11 (trocar a ressalva semanal pelo
+  conserto que acaba com ela) nos casos em que o conserto é de outro papel: a
+  ressalva fica, mas com data de validade executável, em vez de virar parágrafo
+  eterno que ninguém apaga.
+- **2026-12-04: calcular o mínimo detectável de CADA degrau antes de escolher o
+  degrau, e guardar a tabela.** Com o tráfego de hoje, o paywall precisa que a
+  taxa MAIS QUE DOBRE (2,3 pontos sobre 1,7%) para um teste de quatro semanas
+  enxergar, e foi por isso que o `portao-unico-do-premium` morreu inconclusivo.
+  O único degrau que este tráfego enxerga é `visitantes para cadastros`, que
+  precisa de 11% relativos. **A pergunta "esta aposta pode fechar?" tem resposta
+  aritmética e ela é mais barata que quatro semanas de espera.**
 

@@ -16,14 +16,114 @@ Formato de cada tela/fluxo:
 
 ## Estado
 
-v14 em 2026-11-20: rodada de RETENÇÃO, terceira semana seguida com o corte fino
-fora (o conector do Supabase desta sessão aponta para outra organização). O que
-o retrato alcança sozinho, e é bastante: **a volta da primeira semana está
-parada em ~18 a cada 100 há nove semanas**, atravessando seis coortes e todas
-as mudanças deste trimestre; e **a jornada de e-mail, a única máquina que
-alcança quem não abre o app, produz 14 aberturas e 4 cliques em 1.219 envios.**
-Nenhuma aposta nova, pela segunda rodada seguida, com o motivo escrito abaixo.
-Próxima rodada alterna para CONVERSÃO.
+v15 em 2026-12-04: rodada de CONVERSÃO, e ela fecha três perguntas que estavam
+abertas. **Ninguém nunca pagou**: o RevenueCat de hoje diz 2 testes ativos, 0
+assinaturas e receita zero, e a história inteira do app são testes que saíram ou
+ainda estão em teste. **O corte da pergunta grátis tem preço medido**: 55% menos
+uso do Biela, zero reais. E **a regra que separa desinteresse de defeito na
+compra avulsa não é legível por quem lê o retrato**, o que decide o veredito do
+dono em 16/12. A rodada de 27/11 se perdeu antes do commit e nunca entrou no
+diário; o que dela ainda era verdade está refeito aqui. Próxima rodada alterna
+para RETENÇÃO.
+
+# NINGUÉM NUNCA PAGOU, E AGORA OS DOIS INSTRUMENTOS CONCORDAM (04/12)
+
+Retrato de 04/12 às 09h00 UTC. **Semana a semana, por pessoa** (`funilSemanas`):
+
+| Semana | Cadastros | Viram paywall | Abriram checkout | Assinaturas |
+| --- | --- | --- | --- | --- |
+| 19/10 | 132 | 80 | 0 | 0 |
+| 26/10 | 116 | 79 | 2 | 1 |
+| 02/11 | 113 | 60 | 0 | 0 |
+| 09/11 | 82 | 53 | 0 | 0 |
+| 16/11 | 127 | 67 | 4 | 1 |
+| 23/11 | 134 | 74 | 2 | 1 |
+| 30/11 (parcial) | 82 | 38 | 0 | 0 |
+
+**O que a palavra "assinatura" esconde nessa coluna, e é o ponto.** O RevenueCat
+de 04/12: `active_trials: 2`, `active_subscriptions: 0`, `revenue: 0`, `mrr: 0`.
+O Stripe: 0 ativas, R$ 0 em 30 dias. E o `lojaConferida` do retrato, que em
+27/11 acusava sobra nossa, hoje diz "RevenueCat 2 e banco 2: batem". **Os dois
+instrumentos concordam, e o que eles dizem é que as duas assinaturas vivas são
+TESTES.** Nenhuma assinatura paga existe hoje, e o dinheiro é zero nos dois.
+
+Por coorte desde agosto: 7 começaram (2 em agosto, 1 em setembro, 2 em outubro,
+2 em novembro) e 6 saíram. **A conta não fecha com os 2 testes ativos de hoje
+(7 menos 6 é 1, não 2), e eu não reconciliei:** a tabela de coortes agrupa por
+mês da conta e o RevenueCat conta assinatura viva agora, que são chaves
+diferentes. O que os dois sustentam sem reconciliação nenhuma é o que importa:
+**zero assinatura paga e receita zero.**
+
+**A pergunta de 27/11 que ficou em aberto tem resposta parcial.** Eu perguntei
+se os R$ 239,99 do primeiro ciclo possível (26/11) entraram. Pelo que dá ler:
+não, porque `active_subscriptions` é 0 e a receita é 0 nos dois instrumentos. O
+que continua sem instrumento é o repasse da loja, que nenhum coletor nosso lê,
+então "pagou e cancelou com reembolso" não está formalmente descartado. A faixa
+de 27/11 encolheu, mas não virou certeza.
+
+# O RASTRO QUE DECIDE 16/12 NÃO SE LÊ NO RETRATO (04/12)
+
+A compra avulsa está no ar desde 14/11 na 3.4. Desde então: **99 podiam ver, 89
+viram, 6 aparelhos tocaram 9 vezes, 0 compraram**, e 22 levaram recusa de
+limite.
+
+O QA consertou em 02/12 duas coisas certas: a frase dizia "abriram o checkout"
+para um número de TOQUE (o `tentou_avulsa` sai antes de `abrirCheckout`), e a
+falha da rota ia só para o `console.error`. Agora a falha vai para `app_erros`
+com origem `checkout-avulsa`, e a frase carrega a regra: zero compra sem rastro
+é desinteresse, zero compra com rastro é defeito nosso.
+
+**A regra está certa e o rastro existe. A leitura não.** O coletor lê `app_erros`
+pedindo `criado_em, tipo, mensagem, plataforma, versao, anon_id`, e `origem` não
+está na lista; o `erros7d` agrupa por mensagem e publica um top de cinco (hoje
+42 erros, 29 nos cinco de cima, 13 fora da vista). Procurei em 04/12: as duas
+ocorrências de "checkout-avulsa" no retrato são a própria frase explicativa, e
+nenhuma é linha de erro. **Isso não é "não há falha", é "não dá para ver".**
+
+Por que tem data: a aposta do dono fecha veredito em 16/12, e a regra de decisão
+dele manda concluir "o problema não é a forma do preço" se o zero continuar.
+Essa conclusão, sem o rastro lido, é ausência virando causa. A frase do retrato
+agora avisa isso e manda consultar o banco; a coluna é do Analista e virou
+linha na fila.
+
+# O QUE CADA DEGRAU PRECISA MOVER PARA SER VISÍVEL, COM O TRÁFEGO DE HOJE (04/12)
+
+Isto é para parar de abrir aposta que não pode fechar. Com o volume semanal de
+hoje e quatro semanas de leitura, o mínimo detectável (95%, duas proporções do
+mesmo tamanho):
+
+| Degrau | Por semana | Em 4 semanas | Taxa hoje | Mínimo detectável |
+| --- | --- | --- | --- | --- |
+| visitantes para cadastros | ~400 | 1.600 | 27% | 3,1 pontos |
+| paywall para checkout | ~60 | 240 | 1,7% | 2,3 pontos |
+| viu a folha avulsa para tocou | ~30 | 120 | 6,7% | 6,3 pontos |
+
+**A leitura que importa não é "2,3 pontos é pouco".** No paywall, 2,3 pontos
+sobre 1,7% quer dizer que a taxa tem de MAIS QUE DOBRAR para aparecer, e foi
+exatamente por isso que o `portao-unico-do-premium` fechou inconclusivo. Já
+`visitantes para cadastros` precisa de 3,1 pontos sobre 27%, uns 11% relativos,
+que é a única melhora plausível do funil que este tráfego consegue enxergar.
+
+E uma ressalva sobre o `quebraFunil`: ele vale desde 22/08, então as taxas dele
+somam períodos de antes e de depois das mudanças. O `abriu_cadastro_de_carro
+para cadastrou_carro` (961 de 1.204) mistura o formulário antigo com o que o
+`cadastro-em-duas-etapas` venceu, e por isso NÃO é a taxa de hoje.
+
+# O CORTE DA PERGUNTA GRÁTIS DERRUBOU O USO EM 55% E COMPROU ZERO (04/12)
+
+Em 05/11 o dono cortou o Biela grátis de 3 para 1 por mês, "para ver se forçamos
+as pessoas a utilizarem". A própria aposta da compra avulsa mandou olhar isto.
+Três janelas de 30 dias do mesmo pacote: **304 até 05/11, 185 até 27/11, 144 até
+04/12.**
+
+**As duas janelas de depois concordam sobre a taxa, e é isso que sustenta a
+causa em vez de uma comparação solta.** A janela até 27/11 carrega 8 dias de
+antes do corte e implica 4,72 perguntas por dia depois dele; a até 04/12 carrega
+1 dia e implica 4,62. Duas contas independentes, 2% de diferença. A taxa de
+antes era 10,13 por dia. **De ~10 para ~4,6 perguntas por dia, 55% menos, e zero
+reais de compra avulsa no mesmo período.** A chegada não caiu (cadastros em 82,
+134, 127 e 82; aberturas entre 435 e 666), então não é queda de público.
+Ressalva: janelas deslizantes não são dois braços, então nível 2.
 
 # A VOLTA DA PRIMEIRA SEMANA NÃO SE MEXEU EM NOVE SEMANAS (2026-11-20)
 
