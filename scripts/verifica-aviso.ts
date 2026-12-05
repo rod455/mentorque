@@ -514,7 +514,17 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
   const perfil = leia("components/app/screens/Profile.tsx");
   const learn = leia("components/app/screens/Learn.tsx");
   const desfecho = /funil\(\s*\w+\s*\?\s*"permissao_aviso_concedida"\s*:\s*"permissao_aviso_negada"/;
-  conferir("o convite relata que apareceu e que foi aceito", /funil\("convite_aviso"/.test(convite) && /funil\("aceitou_convite_aviso"/.test(convite));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
+  conferir("o convite relata que apareceu e que foi aceito", /if \(r\) funil\("convite_aviso"/.test(convite) && /^[ \t]*funil\("aceitou_convite_aviso"/m.test(convite));
   conferir("o convite relata o desfecho da permissão", desfecho.test(convite));
   conferir("o interruptor do Perfil relata o desfecho da permissão", desfecho.test(perfil) && /origem: "perfil"/.test(perfil));
   conferir("o 'Quero' da trilha relata o desfecho da permissão", desfecho.test(learn) && /origem: "trilha"/.test(learn));
@@ -529,14 +539,14 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
   const convite = leia("components/app/ConviteDeAviso.tsx");
   const garagem = leia("components/app/SalveSuaGaragem.tsx");
   const paywall = leia("components/app/screens/Subscribe.tsx");
-  conferir("o convite de aviso grava a recusa no botão", /funil\("recusou_convite_aviso",[^)]*detalhe: "botao"/.test(convite) && /onClick=\{recusar\}/.test(convite));
-  conferir("e grava quando a tela vai embora sem resposta", /funil\("recusou_convite_aviso",[^)]*detalhe: "saiu"/.test(convite));
+  conferir("o convite de aviso grava a recusa no botão", /^[ \t]*funil\("recusou_convite_aviso",[^)]*detalhe: "botao"/m.test(convite) && /onClick=\{recusar\}/.test(convite));
+  conferir("e grava quando a tela vai embora sem resposta", /^[ \t]*funil\("recusou_convite_aviso",[^)]*detalhe: "saiu"/m.test(convite));
   conferir("a folha da conta grava que apareceu, o sim e o não",
-    /funil\("convite_conta"/.test(garagem) && /funil\("aceitou_convite_conta"/.test(garagem) && /funil\("recusou_convite_conta"/.test(garagem));
+    /^[ \t]*funil\("convite_conta"/m.test(garagem) && /^[ \t]*funil\("aceitou_convite_conta"/m.test(garagem) && /^[ \t]*funil\("recusou_convite_conta"/m.test(garagem));
   const desfechos = (paywall.match(/relataDesfechoDaLoja\(err,/g) ?? []).length;
   conferir("as três compras do paywall gravam desistência e erro da loja", desfechos === 3, `${desfechos} de 3 caminhos de compra`);
   conferir("e a desistência e o erro são eventos diferentes",
-    /compraCancelada\(err\)\) funil\("desistiu_da_compra"/.test(paywall) && /funil\("erro_na_compra"/.test(paywall));
+    /compraCancelada\(err\)\) funil\("desistiu_da_compra"/.test(paywall) && /else funil\("erro_na_compra"/.test(paywall));
 }
 
 // ── o convite ao terminar o onboarding (12/09/2026) ─────────────────────────

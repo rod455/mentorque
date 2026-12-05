@@ -262,9 +262,19 @@ function semComentarios(fonte: string): string {
     /const pago = valorDoCheckout\(session\)/.test(rota),
     "sem isto o mes 1 continua sem caixa, com a regra escrita e ninguem usando",
   );
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
   conferir(
     "e o `assinou` carrega o valor quando ele existe",
-    /funil\("assinou"[\s\S]{0,400}pagoCentavos: pago\.centavos/.test(rota),
+    /await funil\("assinou"[\s\S]{0,400}pagoCentavos: pago\.centavos/.test(rota),
     "a regra pode estar certa e o evento sair vazio do mesmo jeito",
   );
   conferir(

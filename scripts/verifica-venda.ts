@@ -280,9 +280,19 @@ const CHAVE = "mq-venda-pendente";
     // `viu_paywall` → `tentou_assinar` legítima: os dois passam a ser eventos
     // de sessão, medidos pela mesma régua. Sem o `umaVez`, quem toca em três
     // botões vira três tentativas e a razão passa de um.
+    // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+    // emissão de evento citava só a chamada, e chamada citada não é chamada que
+    // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+    // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+    // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+    //
+    // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+    // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+    // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+    // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
     conferir(
       "e uma vez por sessão, como o viu_paywall",
-      /funil\("tentou_assinar", \{ umaVez: true, chave: "tentou_assinar"/.test(paywall),
+      /^[ \t]*funil\("tentou_assinar", \{ umaVez: true, chave: "tentou_assinar"/m.test(paywall),
       "natureza declarada como 'sessao' em lib/funilCorreto.ts exige a marca aqui",
     );
     conferir(

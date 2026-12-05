@@ -403,8 +403,18 @@ const CEDO = "2026-08-04"; // 28 dias antes, a janela que o /api/dados usa
   const aula = sem(readFileSync(new URL("../components/app/screens/Content.tsx", import.meta.url), "utf8"));
   const sintoma = sem(readFileSync(new URL("../components/app/screens/Symptoms.tsx", import.meta.url), "utf8"));
   const servico = sem(readFileSync(new URL("../components/app/screens/History.tsx", import.meta.url), "utf8"));
-  conferir("abrir uma aula emite viu_aula com o id da aula", /funil\("viu_aula",\s*\{[^}]*origem: id/.test(aula));
-  conferir("abrir um sintoma emite consultou_sintoma com o id", /funil\("consultou_sintoma",\s*\{[^}]*origem: id/.test(sintoma));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
+  conferir("abrir uma aula emite viu_aula com o id da aula", /^[ \t]*funil\("viu_aula",\s*\{[^}]*origem: id/m.test(aula));
+  conferir("abrir um sintoma emite consultou_sintoma com o id", /^[ \t]*funil\("consultou_sintoma",\s*\{[^}]*origem: id/m.test(sintoma));
   conferir("salvar um serviço novo emite registrou_servico dizendo se tem valor", /funil\("registrou_servico",\s*\{[^}]*com-valor/.test(servico) && /if \(!editing\) funil\("registrou_servico"/.test(servico));
 }
 

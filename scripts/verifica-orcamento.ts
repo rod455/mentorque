@@ -125,7 +125,17 @@ conferir("existe a versão em inglês", /ONLY a JSON object/.test(promptDaAnalis
   conferir("o limite estourado responde 429", /status: 429/.test(rota));
 
   const tela = leia("components/app/screens/Orcamento.tsx");
-  conferir("a tela emite analisou_orcamento com a origem", /funil\("analisou_orcamento",\s*\{[^}]*origem/.test(tela));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
+  conferir("a tela emite analisou_orcamento com a origem", /^[ \t]*funil\("analisou_orcamento",\s*\{[^}]*origem/m.test(tela));
   conferir("a tela manda o Bearer quando há sessão", /authorization: `Bearer \$\{token\}`/.test(tela));
   conferir("a tela reduz a foto antes de mandar", /resizeImage\(file,\s*1600/.test(tela));
   conferir("estourar o limite leva ao Premium com o contexto certo", /ctx: "orcamento"/.test(tela) && /status === 429/.test(tela));

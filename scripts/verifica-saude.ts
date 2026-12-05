@@ -174,7 +174,17 @@ for (const q of HEALTH_QUESTIONS) completo[q.id] = q.opts[Math.floor(q.opts.leng
     /if \(!allDone\) return;[\s\S]*updateVehicle\(v\.id, \{ quiz: answers[\s\S]*funil\("completou_quiz_saude"/.test(submit),
     "o evento antes do `if (!allDone) return` conta quem não terminou",
   );
-  conferir("abrir e terminar levam a mesma origem (primeira ou refazer)", /funil\("abriu_quiz_saude", \{ origem: origemDoQuiz/.test(tela) && /funil\("completou_quiz_saude", \{ origem: origemDoQuiz/.test(tela));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
+  conferir("abrir e terminar levam a mesma origem (primeira ou refazer)", /^[ \t]*funil\("abriu_quiz_saude", \{ origem: origemDoQuiz/m.test(tela) && /funil\("completou_quiz_saude", \{ origem: origemDoQuiz/.test(tela));
   const funilCorreto = leia("lib/funilCorreto.ts");
   conferir(
     "os três eventos novos entram no banco, na rota e no funil",

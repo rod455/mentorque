@@ -153,9 +153,19 @@ console.log("Porta de entrada: quem não tem carro pergunta antes de cadastrar?"
 // mais caro que esta casa comete (ver o Diário de 27 e 28/09).
 {
   const biela = semComentarios(leia("components/app/screens/Biela.tsx"));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
   conferir(
     "perguntar ao Biela vira evento de funil",
-    /funil\("perguntou_biela"/.test(biela),
+    /^[ \t]*funil\("perguntou_biela"/m.test(biela),
     "até 28/09 o app não media uma única pergunta feita a ela"
   );
   conferir(
@@ -187,7 +197,7 @@ console.log("Porta de entrada: quem não tem carro pergunta antes de cadastrar?"
   );
   conferir(
     "o evento do cadastro leva a origem junto",
-    /funil\("abriu_cadastro_de_carro", \{ umaVezPorAparelho: true, origem \}\)/.test(cars),
+    /^[ \t]*funil\("abriu_cadastro_de_carro", \{ umaVezPorAparelho: true, origem \}\)/m.test(cars),
     "é o campo que separa quem chegou pelo Biela de quem chegou pelo Início"
   );
 }

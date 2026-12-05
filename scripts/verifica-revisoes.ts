@@ -126,6 +126,16 @@ conferir("somarMeses recusa data inválida", somarMeses("nem-data", 3) === null)
 
   const grupo = visitaUnica(planos, 90);
   conferir("visita única: existe com 2+ itens próximos", grupo !== null);
+  // O PADRÃO DO PARÂMETRO TAMBÉM, nos dois sentidos (28/11/2026). `History.tsx`
+  // chama `visitaUnica(planos)` sem janela, e até hoje nenhuma asserção
+  // exercitava o padrão: plantei `janelaDias = 900` e a conferência passou
+  // verde. Aqui a janela padrão tem de JUNTAR os dois próximos; na seção dos
+  // dois anos ela tem de NÃO juntar. Um sem o outro deixa metade solta.
+  conferir(
+    "visita única: a janela padrão junta os dois próximos, como a tela chama",
+    visitaUnica(planos) !== null,
+    "padrao estreitado faria a sugestao desaparecer da tela em silencio",
+  );
   if (grupo) {
     const datas = planos
       .filter((p) => grupo.keys.includes(p.key))
@@ -161,6 +171,19 @@ conferir("somarMeses recusa data inválida", somarMeses("nem-data", 3) === null)
     { key: "battery", dataPrevista: "2028-11-01", ...base },
   ];
   conferir("visita única: itens a dois anos de distância não se juntam", visitaUnica(p, 90) === null);
+
+  // E SEM PASSAR A JANELA, QUE É COMO A TELA CHAMA (28/11/2026, rodada 10 do
+  // Guardião). Todas as asserções acima passam `90` na mão, então o VALOR
+  // PADRÃO do parâmetro nunca era exercitado. Plantei `janelaDias = 900` na
+  // definição e esta conferência ficou VERDE, com o único chamador de verdade
+  // (`History.tsx`, `visitaUnica(planos)`) passando a sugerir uma visita só
+  // para itens a dois anos de distância. Argumento fixado na asserção e padrão
+  // livre é a mesma doença de "teto afirmado, piso livre" de 03/10.
+  conferir(
+    "visita única: e o padrão do parâmetro vale o mesmo que 90 dias",
+    visitaUnica(p) === null,
+    "a tela chama sem janela: padrao nunca exercitado e padrao que pode virar qualquer coisa",
+  );
 }
 
 // ── a primeira tela depois do carro entrega (12/09/2026) ────────────────────

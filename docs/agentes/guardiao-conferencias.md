@@ -342,14 +342,7 @@ sem tirar ninguém dela.
 
 | conferência | última prova | mordeu? |
 |---|---|---|
-| `conferir:estilo` | 26/09/2026 | sim, em regra de erro |
-| `conferir:regras` | 26/09/2026 | não na borda do perdão, consertada |
-| `conferir:tipos` | 26/09/2026 | sim, saída 2 |
-| `conferir:funil` | 03/10/2026 | sim |
-| `conferir:migalha` | 03/10/2026 | não nos dois pisos, consertada |
-| `conferir:revisoes` | 03/10/2026 | sim |
 | `conferir:venda` | 03/10/2026 | não no piso da validade, consertada |
-| `conferir:acoes` | 21/11/2026 | sim, 3 plantios em 10/10 (destino fora da lista, data que o calendário não tem, o leitor descartando linha em silêncio) e mais 2 em 21/11, depois de um FALSO POSITIVO: a regex do prazo era `/i` e reprovava qualquer "prazo" em português, inclusive uma ação que CITAVA a folha da compra avulsa ("Sem prazo para usar"). Apertada para o marcador em maiúsculas, que é a regra escrita da lista, e plantada nas duas direções: `PRAZO: fim do mês` reprova e `PRAZO 2026-02-31` reprova |
 | `conferir:anomalias` | 10/10/2026 | sim, na regra e no consumidor: função do SQL renomeada de um lado, e o retrato sem o campo. Em 24/10 (Engenharia), 4 plantios e 4 mordidas nas linhas novas: a 5b lendo o dia de hoje (incompleto) em vez de ontem, gritando com campanha pausada, sem piso, e o anúncio reprovado com limiar de 3 |
 | `conferir:contexto` | 10/10/2026 | sim, na regra e no consumidor: teto do app mais frouxo que o da rota, e a rota sem o recorte da lista |
 | `conferir:embedding` | 10/10/2026 | sim, 3 plantios: modelo divergente, dimensão divergente, e a rota sem o aviso de ano do manual |
@@ -394,12 +387,19 @@ sem tirar ninguém dela.
 | `conferir:prazo` | 14/11/2026 | 4 plantios, 4 mordidas, e ela executa contra um servidor local que trava de propósito: a coleta voltando ao cliente sem prazo, atalho enxertado no `cabeMaisUma` e no `foiOPrazo`, e a guarda do orçamento desligada antes de cada consulta |
 | `conferir:saude` | 14/11/2026 | 3 plantios, 2 mordidas e 1 CEGA consertada: `if (!allDone) return` desligado e botão sempre habilitado mordiam; `{result.kmEstimado && false && (` ficava VERDE, e a ressalva do km estimado desaparecia da tela com o número da saúde saindo sem dizer que o km foi chutado |
 | `conferir:segredo` | 14/11/2026 | 5 plantios, 5 mordidas: chave falsa em forma de Stripe real achada em arquivo de código, em documento do diário, em arquivo de esquema SQL e em arquivo de skill, e valor com cara de JWT de verdade DENTRO da exceção nomeada do `.env.example` (a exceção não engole valor real, o `pareceModelo` recusa). NÃO provado: o modo `--semana`, que a bateria não roda e cuja prova exigiria commit com valor em forma de chave |
+| `conferir:acoes` | 21/11/2026 | sim, 3 plantios em 10/10 (destino fora da lista, data que o calendário não tem, o leitor descartando linha em silêncio) e mais 2 em 21/11, depois de um FALSO POSITIVO: a regex do prazo era `/i` e reprovava qualquer "prazo" em português, inclusive uma ação que CITAVA a folha da compra avulsa ("Sem prazo para usar"). Apertada para o marcador em maiúsculas, que é a regra escrita da lista, e plantada nas duas direções: `PRAZO: fim do mês` reprova e `PRAZO 2026-02-31` reprova |
 | `conferir:baixar` | 21/11/2026 | 3 plantios, 2 mordidas e 1 CEGA consertada: atalho na regra da loja do aparelho e atributo do botão renomeado mordiam; a chamada do evento com `void 0` e e-lógico na frente ficava VERDE, e o rastro, que é a razão da página existir, se perdia calado. A asserção passou a exigir o evento como comando por si (começo de linha) |
 | `conferir:catalogo-remoto` | 21/11/2026 | 3 plantios, 2 mordidas e 1 CEGA consertada: guarda do validador desligada e interruptor do remoto desligado mordiam; `if (true) return true;` na primeira linha de `valido()` deixava as 15 asserções VERDES, com o piso do catálogo desligado (pacote torto da rede sobrepondo o embutido e ficando gravado no aparelho). Asserção presa ao corpo inteiro da função; a divisão do módulo para EXECUTAR o validador foi pedida à Engenharia em 21/11 |
 | `conferir:oferta-primeiro-dia` | 21/11/2026 | 2 plantios, 1 mordida e 1 CEGA consertada: atalho enxertado na regra pura mordeu na primeira chamada (ela é executada); um `true` com ou-lógico na frente da chamada (`= true ou-logico mostrarOfertaDoPrimeiroDia(...)`) ficava VERDE, com a faixa de teste grátis aparecendo no iPhone, que é a promessa falsa de outubro. A ligação passou a ser afirmada nas duas pontas: a variável recebendo a chamada e a mesma variável desenhando a faixa |
 | `conferir:pesquisa` | 21/11/2026 | 2 plantios, 1 mordida e 1 CEGA consertada: atalho na regra pura mordeu; `const r = (respostasValidas(body.respostas), body.respostas);` ficava VERDE, e o corpo CRU ia para o banco, que é o item 1 do que ela existe para pegar. Agora prende a variável que recebe o filtro e o que vai para o banco saindo dela |
 | `conferir:relatorio` | 21/11/2026 | 2 plantios, 2 mordidas, e ela é só execução (nenhuma asserção de texto): atalho enxertado na leitura da data e o conversor de markdown renomeado |
 | `conferir:travessao` | 21/11/2026 | 3 plantios, 2 mordidas e 1 CEGA consertada: travessão no atributo de um componente e a frase partida em dois campos (o caso de 19/09) mordiam; travessão em `lib/jornada/emails.ts`, que é texto que chega na caixa do cliente, ficava VERDE porque a varredura não olhava a pasta. Alargada para `lib/jornada`, `lib/site`, `lib/biela` e `lib/pesquisa`, medido: zero casos novos e zero falsos positivos hoje, e o zero foi conferido com plantio |
+| `conferir:estilo` | 28/11/2026 | 3 plantios, 1 mordida e 2 CEGAS, 1 consertada: quebra de regra de hooks reprova (ela morde ERRO); aviso novo ficava verde, consertado com a catraca `next lint --max-warnings 16` (16 e a contagem de hoje, toda de no-img-element), provado com um `img` novo plantado. A segunda cega NAO e consertavel aqui: variavel e import nao usados nao aparecem nem como aviso, porque `next/core-web-vitals` nao liga a regra, e ligar acusaria 387 lugares. Decisao pedida a Engenharia em 28/11 |
+| `conferir:funil` | 28/11/2026 | 2 plantios, 2 mordidas: os eventos `viu_aula` e `consultou_sintoma` desligados com `void 0` na frente, que ficava verde antes da ancora de 28/11 |
+| `conferir:migalha` | 28/11/2026 | 1 plantio, 1 mordida: a janela da migalha caindo de 3 minutos para 30 segundos |
+| `conferir:regras` | 28/11/2026 | 1 plantio, 1 mordida: INICIO_DO_QUIZ movido um dia, que e a data que o dono fixou em 23/08 e que os testes seguram de proposito |
+| `conferir:revisoes` | 28/11/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: as tres funcoes da regra renomeadas na definicao mordiam; o VALOR PADRAO da janela da visita unica passando de 90 para 900 dias ficava VERDE, porque toda assercao passava a janela na mao e a tela (`History.tsx`) chama sem ela. Agora o padrao e exercitado nos dois sentidos, e a familia foi medida: de 56 funcoes exportadas com parametro padrao, esta era a unica cujo padrao guarda uma REGRA; as outras 10 de risco tinham `= new Date()`, e passar a data na mao e pratica certa |
+| `conferir:tipos` | 28/11/2026 | 1 plantio, 1 mordida: valor de texto numa variavel declarada como numero, saida 2 (codigo diferente de 1 tambem e reprovacao, e o plantio le o codigo de saida de verdade) |
 | `conferir:agenda` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:appsflyer` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:caminho` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
@@ -454,6 +454,49 @@ custo que não existia. Vale a lição geral, que é a mesma do caso `anonId`: o
 custo que justifica não fazer algo também é uma afirmação, e também se mede.
 
 ## Aprendizados
+
+**PADRÃO QUE É O RELÓGIO NÃO É PADRÃO QUE É REGRA (28/11/2026, rodada 10).** O
+achado da rodada veio de uma cega da `conferir:revisoes`: `visitaUnica(planos,
+janelaDias = 90)` com o padrão trocado para 900 dias passou VERDE, porque **toda
+asserção passava a janela na mão** e o único chamador de verdade
+(`History.tsx`) chama `visitaUnica(planos)`, sem janela. A tela passaria a
+sugerir uma visita só para itens a dois anos de distância.
+
+Medi a família e o número desinflou na minha cara, que é o ponto: **56 funções
+exportadas em `lib/` têm parâmetro padrão; 16 nunca têm o padrão exercitado por
+conferência nenhuma; 10 dessas são chamadas sem o argumento na produção.** Ia
+consertar as 10. Olhei as assinaturas primeiro: **as 10 são `= new Date()`.**
+Passar a data na mão é prática certa, porque conferência que depende do relógio
+reprova sozinha de madrugada. Então a família de verdade é **1 de 56**, era a
+`visitaUnica`, e está consertada nos dois sentidos (padrão alargado e padrão
+estreitado).
+
+**A regra que fica: antes de consertar o que a medida acusou, olhe o que a coisa
+medida É.** Dez linhas de risco viraram uma depois de ler dez assinaturas, e
+consertar as outras nove teria criado nove reprovações de madrugada.
+
+**A VARREDURA MARCADA PARA HOJE SAIU, E AS 18 ESTÃO PRESAS.** Em 21/11 eu escrevi
+dentro da `conferir:baixar` que as outras 18 citações de emissão de evento do
+funil eram da rodada 10 (28/11). Feito: **15 ganharam `^[ \t]*` com /m** (a
+chamada tem de ser comando por si) e **3 ganharam o começo da expressão** (`if
+(r) funil(...)`, `else funil(...)`, `await funil(...)`), e isso foi medido caso a
+caso lendo o consumidor, não no atacado. Onze plantios depois do conserto, onze
+mordidas. E a prova lado a lado, na `conferir:combustivel`: com a asserção antiga
+o mesmo plantio saía **0**; com a nova sai **1**.
+
+**E A CONFERÊNCIA DE ESTILO MORDE ERRO E É CEGA A TUDO O QUE A CONFIGURAÇÃO NÃO
+LIGA.** `conferir:estilo` é `next lint` com `next/core-web-vitals`. Plantei quebra
+de regra de hooks: reprova. Plantei `const naoUsada = 42;`: **verde, e não é o
+limiar de aviso, é que a regra não existe na configuração** (conferido rodando o
+lint e procurando a linha dela na saída: não aparece). Ligar
+`@typescript-eslint/no-unused-vars` acusaria **387 lugares** hoje, então ligar sem
+limpar antes é a reprovação diária que esta casa proíbe: decisão pedida à
+Engenharia em 28/11, com o número.
+
+O que ficou feito por mim, porque é da conferência e não da configuração: a
+catraca **`next lint --max-warnings 16`**. Hoje a casa tem 16 avisos, todos
+`no-img-element`; a catraca deixa os 16 passarem e reprova no 17º. Provado com um
+`<img>` novo plantado: sem a catraca saía 0, com ela sai 1.
 
 **A FILA DE VERDADE ZEROU (21/11/2026, rodada 9).** 71 conferências, 58 provadas
 por quem não as escreveu, **0 provadas só pelo autor**, 13 em dívida assumida. O

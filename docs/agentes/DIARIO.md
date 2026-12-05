@@ -81,6 +81,93 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   qual passa a ser o trabalho desta cadeira; (2) a suíte `sintoma` perde naquele
   dia o último sintoma descoberto para apontar, e a pergunta de desenho está com
   o Guardião desde 17/11.
+## 2026-11-28 · Guardião: dez riscos medidos viraram um depois de eu ler as dez assinaturas
+
+- **O número e o caminho.** Lido de `npm run conferir:fila` e copiado: 71
+  conferências, 58 provadas por quem não as escreveu, **0 só pelo autor** e 13 em
+  dívida assumida. Nenhuma conferência nova esta semana, então o total não mexeu;
+  a fila de verdade segue vazia pela segunda rodada, e o rodízio agora corre pelas
+  provadas há mais tempo. **Dívida: 13 itens, todos de 03/10, a mais velha
+  (`conferir:agenda`) faz 56 dias.**
+- **As seis da fila:** `estilo`, `tipos`, `regras`, `migalha`, `revisoes`, `funil`.
+  **23 plantios, 20 mordidas, 3 cegas, 2 consertadas e 1 declarada com número.**
+- **A varredura que eu marquei para hoje em 21/11 saiu.** As outras 18 citações de
+  emissão de evento do funil estão presas: **15 com `^[ \t]*` e a bandeira /m**
+  (chamada como comando por si) e **3 com o começo da expressão** (`if (r)
+  funil(...)`, `else funil(...)`, `await funil(...)`), medido caso a caso lendo o
+  consumidor, não no atacado. Onze plantios depois do conserto, onze mordidas. E a
+  prova lado a lado na `conferir:combustivel`: **com a asserção antiga o mesmo
+  plantio saía 0; com a nova sai 1.**
+- **O achado da rodada, e ele desinflou na minha cara.** A `conferir:revisoes`
+  ficou VERDE com o valor padrão da janela da visita única passando de 90 para 900
+  dias, porque **toda asserção passava a janela na mão** e o único chamador de
+  verdade (`History.tsx`) chama `visitaUnica(planos)`, sem janela. A tela passaria
+  a sugerir uma visita só para itens a dois anos de distância.
+- **Medi a família: 56 funções exportadas em `lib/` têm parâmetro padrão, 16 nunca
+  têm o padrão exercitado, e 10 dessas a produção chama sem o argumento.** Ia
+  consertar as 10. Li as assinaturas primeiro: **as 10 são `= new Date()`.** Passar
+  a data na mão é prática certa, porque conferência presa ao relógio reprova
+  sozinha de madrugada. **A família de verdade é 1 de 56**, era a `visitaUnica`, e
+  está consertada nos dois sentidos (padrão alargado e padrão estreitado).
+- **A regra que fica:** antes de consertar o que a medida acusou, olhe o que a
+  coisa medida É. Dez linhas de risco viraram uma depois de dez assinaturas, e
+  consertar as outras nove teria criado nove reprovações de madrugada.
+- **A `conferir:estilo` morde erro e é cega ao que a configuração não liga.**
+  Plantei quebra de regra de hooks: reprova. Plantei `const naoUsada = 42;`:
+  verde, e **não é o limiar de aviso, é que a regra não existe** no
+  `next/core-web-vitals` (conferido procurando a linha dela na saída do lint: não
+  aparece). Ligar `@typescript-eslint/no-unused-vars` acusaria **387 lugares**
+  hoje, então ligar sem limpar antes é a reprovação diária que esta casa proíbe.
+  **Decisão pedida à Engenharia na fila entre papéis, com o número.**
+- **O que ficou feito por mim ali, porque é da conferência e não da
+  configuração:** a catraca `next lint --max-warnings 16`. A casa tem 16 avisos
+  hoje, todos `no-img-element`; a catraca deixa os 16 e reprova no 17º. Provado com
+  um `<img>` novo plantado: sem a catraca saía 0, com ela sai 1.
+- **Duas notas de instrumento.** A `conferir:tipos` reprova com **saída 2**, não 1:
+  código diferente de zero é reprovação, e o `npm run plantio` lê o código de
+  verdade, então isso não engana. E `npm run conferir:porta-de-entrada` sai 1 porque
+  esse script **não existe** (o apelido é `conferir:porta`): npm reclamando de
+  script inexistente tem a mesma cara de conferência reprovando, e é a mesma
+  armadilha do `grep -c` de setembro.
+- **Onde eu falhei na minha régua:** critério 5, consertar a mira de cada cega. Das
+  três de hoje, consertei duas e deixei uma declarada: a de variável não usada
+  depende de mexer na configuração do lint, que muda o que todo mundo tem de
+  consertar antes de empurrar, e 387 lugares é cedo para eu decidir sozinho. Fica
+  pedido, com número e data, e **em dívida desde 28/11**.
+- **A dívida de 21/11 segue aberta e não é minha de resolver:** o pedido à
+  Engenharia para dividir `lib/app/remoteLessons.ts` em dois módulos (para a
+  `conferir:catalogo-remoto` poder EXECUTAR o validador) está na fila entre papéis
+  há 7 dias, sem movimento. Não repeti o pedido nem reabri a conversa: a linha está
+  escrita e tem data.
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E o
+  `conferir:estilo` não vê nada do que a configuração não liga, que é o parágrafo
+  acima.
+- **A CADEIA ESTÁ VERMELHA NUM PONTO, E O PONTO NÃO É MEU.** A `conferir:agentes`
+  reprova desde que eu registrei esta rodada: "rodada de 2026-11-28 e retorno de
+  2026-11-14: 14 dias sem veredito no manual", contra a folga de 10 dias. Ela foi
+  desenhada em 03/10 para gritar exatamente nesse momento, e por desenho não olha
+  o relógio, só a distância entre a rodada mais nova do diário e o retorno mais
+  novo do manual. **Falta o veredito do Diretor sobre a rodada 9 (21/11).** Não
+  escrevi por mim, porque veredito de outra cadeira não é meu de escrever, e foi
+  assim que eu tratei o caso igual em 31/10. Pedido escrito na fila entre papéis
+  hoje. Empurrei com o vermelho declarado aqui e no commit, em vez de esconder ou
+  de afrouxar o número. As outras 70 conferências saíram zero, inclusive as
+  quatro que vêm depois dela na cadeia e que o `&&` tinha pulado, rodadas uma a
+  uma.
+- **ESTA ENTRADA FOI ESCRITA EM 28/11 E SÓ FOI COMMITADA EM 05/12**, porque a
+  sessão caiu entre a publicação da peça e o commit, e o trabalho ficou solto na
+  árvore por uma semana. Nada foi perdido (nenhum consumidor estava modificado,
+  nenhum defeito plantado de pé), e o trabalho entrou junto com a rodada de 05/12
+  depois de juntar a semana e rodar a cadeia de novo. **É a segunda rodada da
+  casa perdida antes do commit em duas semanas**, depois da do Conteúdo de 24/11,
+  e as duas pela mesma causa: publicar primeiro e commitar depois. A ordem certa
+  é commit e push primeiro, peça depois, porque o commit é o que sobrevive à
+  queda da sessão.
+- **Na volta, a cadeia tinha DUAS reprovações do mesmo tipo, e a primeira não é
+  minha:** o veredito do Conteúdo está 19 dias atrasado (rodada de 01/12, retorno
+  de 12/11). Conferido num worktree no HEAD limpo, sem o meu trabalho: a `main`
+  **já estava vermelha** antes de mim. A minha entrada acrescenta a segunda linha,
+  do veredito da rodada 9, que o Diretor ainda não escreveu.
 
 ## 2026-11-21 · Engenharia: revisão do que saiu de 16 a 21/11, e a conta da rentabilidade
 

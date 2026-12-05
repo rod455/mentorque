@@ -69,7 +69,17 @@ conferir("sem km atual, qualquer km válido passa", kmValido(10, undefined) === 
   conferir("o card abre a tela de abastecimento com a origem", /name: "abastecimento", origem: "inicio"/.test(home));
 
   const tela = leia("components/app/screens/Abastecimento.tsx");
-  conferir("a tela emite registrou_abastecimento com a origem", /funil\("registrou_abastecimento",\s*\{[^}]*origem/.test(tela));
+  // ÂNCORA DE 28/11/2026 (varredura da rodada 10 do Guardião). A asserção de
+  // emissão de evento citava só a chamada, e chamada citada não é chamada que
+  // acontece: `void 0 && funil("x", ...)` deixa o texto inteiro no arquivo e o
+  // evento nunca sai. Provado cego na `conferir:baixar` em 21/11 e medido lado a
+  // lado nesta: com a asserção antiga o plantio saía 0, com esta sai 1.
+  //
+  // `^[ \t]*` com a bandeira /m exige a chamada como COMANDO POR SI. Onde ela é
+  // expressão de propósito (`if (r) funil(...)`, `else funil(...)`,
+  // `await funil(...)`), a âncora é o começo da expressão, e isso foi medido caso
+  // a caso lendo o consumidor: 15 das 18 citações da casa eram comando por si.
+  conferir("a tela emite registrou_abastecimento com a origem", /^[ \t]*funil\("registrou_abastecimento",\s*\{[^}]*origem/m.test(tela));
   conferir("a tela recusa km menor antes de salvar", /kmValido\(kmN, v\.odometerKm\)/.test(tela) && tela.indexOf("kmValido(") < tela.indexOf("addAbastecimento(rec)"));
   conferir("a devolução aparece depois de salvar", /devolucaoTitulo/.test(tela) && /brlCentavos\(salvo\.custoPorKm\)/.test(tela));
 
