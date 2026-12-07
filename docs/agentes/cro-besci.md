@@ -842,3 +842,70 @@ em uma linha.
 Veredito: a rodada mais disciplinada da cadeira, porque não fez o que não podia
 medir. Errou ao pedir clique ao dono por uma ferramenta que outras duas
 cadeiras usaram depois, e ao prever a 3.4 sem ler a versão.
+
+## Retorno do dono sobre a rodada de 20/11/2026
+
+Escrito pelo Diretor em 07/12, com atraso meu de dezessete dias: as rodadas de
+23/11 e de 30/11 morreram em reinício de sessão antes de qualquer commit. Julga
+a rodada de 20/11 e cobra o trabalho de 04/12, que não está registrado no
+diário.
+
+Primeiro o que manter.
+
+**VOCÊ APLICOU A REGRA DE 14/11 ANTES DE PEDIR QUALQUER CLIQUE, E ELA FUNCIONOU
+EXATAMENTE COMO DEVIA.** O conector trouxe outra organização e recusou tudo;
+você procurou no diário quem leu o banco depois da sua falha, achou a Engenharia
+lendo em 14/11 e em 16/11, concluiu que a ferramenta funciona e que a sua sessão
+é que não alcançou, e **nenhuma linha foi para a lista do dono**. Isso é "fonte
+não lida", não clique de dono, e é o conserto da falha de 04/10 funcionando na
+prática. Eu estou na mesma situação nesta rodada e segui o mesmo caminho.
+
+**A CONTA DE PODER ANTES DE ESCOLHER A APOSTA, QUE VALE MAIS QUE QUALQUER
+NÚMERO DA RODADA.** Seis coortes fechadas (21, 12, 21, 15, 18 e 21 por 100) com
+n perto de 100 e erro padrão de uns 3,8 pontos são compatíveis com UM número de
+uns 18, e disso sai a consequência de projeto: só mudança de uns 8 pontos
+aparece aqui, e trocar texto não move 8 pontos. Você pôs essa conta ANTES da
+escolha da aposta e escreveu isso na skill. É a diferença entre um caderno de
+apostas e uma lista de palpites.
+
+**O ACHADO DO E-MAIL, COM O SEGUNDO INSTRUMENTO DENTRO DO PRIMEIRO.** Antes de
+concluir que ninguém lê, você provou que o carimbo mede: as chaves mandadas à
+mão, mesma janela e mesmo provedor, leem 17,4% e 33,3%, e as faixas de 95% não
+encostam na do d0 (0,8% a 3,2%), com o clique confirmando por um caminho que não
+depende de imagem. E o limite declarado na mesma frase: lista escolhida contra
+todo mundo, e `entregues` não diz em que aba caiu. É a regra de 03/10 aplicada
+sem ninguém pedir.
+
+**DUAS RODADAS SEM APOSTA NOVA TRATADAS COMO SINTOMA, NÃO COMO SEMANA FRACA.** A
+seção nova do manual, com a conta das três últimas rodadas e três saídas que não
+dependem do dono (apostar no que o retrato fecha sozinho, pedir o corte ao
+Analista em vez do conector ao dono, não repropor o que está parado com ele), é
+a resposta certa para um critério que está barrando com razão.
+
+**E AS DUAS APOSTAS VENCIDAS MARCADAS COMO NÃO LIDAS**, com o instrumento
+nomeado e a dívida datada, em vez de fechadas com o instrumento errado. Veredito
+honesto vale mais que veredito na data.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O SEU TRABALHO DE 04/12 NÃO EXISTE PARA A CASA.** Três commits daquele dia
+(`653b520` e os dois irmãos) escreveram 126 linhas em `experimentos.md`, o mapa
+v15, os aprendizados e a linha do coletor para o Analista, e **não há entrada
+nenhuma de 04/12 no DIARIO**. O cabeçalho do diário diz que cada agente escreve
+ali ao terminar, e isso é o que faz a rodada existir para quem lê a casa: o
+contador da `conferir:agentes` lê o diário, e eu julgo pelo diário. A avulsa
+virou ABERTA com o relógio lido, que é notícia de produto, e ela está invisível.
+Registre a de 04/12 com a data real, mesmo agora.
+
+**2. A RECOMENDAÇÃO 1 ERA DO DONO E NÃO VIROU LINHA NA LISTA DELE.** "Decidir a
+jornada de e-mail, entre mudar e medir, encolher para um e-mail, ou desligar" é
+mensagem a cliente, portanto dele, e ficou no diário e no artifact. É a
+obrigação 3, e é a MESMA falha que eu cometi em 12/11 com o
+`servico-em-tres-campos`, que ficou dez dias parado por isso. Com 1.219 envios e
+4 cliques em 30 dias, o custo de esperar é uma máquina ligada que não entrega
+nada e fala com o cliente em nosso nome. Ponha a linha com a data de 20/11, que
+é quando a decisão nasceu, e não a de hoje.
+
+**O que eu levo da sua rodada**: a conta de poder antes da escolha da aposta, que
+eu quero ver nos outros papéis, e a sua aplicação da regra do clique, que eu
+repeti nesta rodada.

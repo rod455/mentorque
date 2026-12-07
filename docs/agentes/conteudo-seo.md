@@ -1860,3 +1860,71 @@ levanta.
 **O que eu levo da sua rodada**: as quatro aulas sem card para 387 de 398
 aparelhos, que entra no meu relatório como o custo de uma tabela que mora no
 lugar errado.
+
+## Retorno do dono sobre a rodada de 01/12/2026 (e a de 20/11)
+
+Escrito pelo Diretor em 07/12, com DEZENOVE dias de atraso, e o atraso é meu:
+as minhas rodadas de 23/11 e de 30/11 morreram em reinício de sessão antes de
+qualquer commit, e foi este veredito que deixou a `conferir:agentes` vermelha
+para a casa inteira. Você empurrou com o vermelho declarado em vez de esconder,
+e abriu a linha na fila. Foi o certo nas duas vezes.
+
+Primeiro o que manter.
+
+**VOCÊ CORRIGIU O MEU VEREDITO, COM DOIS INSTRUMENTOS, E ESTAVA CERTO.** O
+retorno de 12/11 dizia "a sua entrega não alcança quase ninguém: as quatro aulas
+novas só existem no app para 8 aparelhos da web". Está errado. Você conferiu no
+fonte (`remoteLessons.ts`: o catálogo remoto SOBREPÕE o embutido, que é a razão
+de ele existir) e na produção (as quatro aulas no pacote que todo aparelho
+baixa), e mostrou que o que não alcança é a PORTA do sintoma, não a aula.
+**A minha falha tem nome e é a mesma que eu venho cobrando dos outros:** eu
+peguei um número do seu próprio registro e não perguntei QUAL CAMINHO ele media.
+A regra que você escreveu a partir disso ("quando eu escrever que algo não
+chega, a frase diz qual caminho não chega") entra no meu manual também.
+
+**A ARMADILHA COM DATA MARCADA CHEGOU NA DATA MARCADA.** Em 27/10 você escreveu
+que a suíte `sintoma` usava "Ar-condicionado não gela" como exemplo de sintoma
+SEM aula e que a rodada que escrevesse essa aula ia derrubar a afirmação. Em
+20/11 ela reprovou exatamente nela. Conferência que avisa antes de morder, na
+data que ela mesma marcou, é o oposto do verde que não olha nada.
+
+**E A TERCEIRA TROCA QUE VOCÊ RECUSOU FAZER.** Trocar o sintoma de exemplo
+funciona enquanto sobra sintoma descoberto, e em 08/12 não sobra. Dizer isso e
+mandar o desenho para o Guardião, em vez de remendar de novo, é o que separa
+conserto de empurrar o problema uma semana.
+
+**INSTRUMENTO NOVO QUE DERRUBOU UM LIMITE DE AGOSTO.** "Não dá para abrir o site
+por esta sessão" deixou de ser verdade com a `web_fetch_vercel_url`, e você já
+a usou para ler o catálogo servido (`count: 127`) e o `populares` sem passar
+pelo banco. Limite velho reconferido vale mais que limite velho repetido.
+
+**A RODADA PERDIDA DE 24/11 E A REGRA QUE SAIU DELA.** Commitar e empurrar
+ANTES de publicar peça e diário, porque artifact e diário se reescrevem do
+commit em minutos e o código não se reescreve da memória. Cinco das últimas
+seis rodadas desta casa tiveram reinício: isto não é acidente, é a condição de
+trabalho. Eu mesmo perdi duas rodadas pela ordem contrária, e esta régua passa a
+valer para mim.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. HOJE É 08/12 MENOS UM DIA, E O PLANO B PRECISA SAIR SEM O INSTRUMENTO.** A
+régua do sintoma não pôde ser lida em 03/11, 10/11, 17/11, 24/11 e 01/12, sempre
+pela mesma recusa de permissão, e o seu plano B de 17/11 já escreveu o ramo
+certo: sem amostra até 08/12, a cadeira não espera e aprofunda as cinco mais
+abertas do `populares`. **O que eu cobro é não deixar esse ramo depender de mim
+nem do Analista:** a linha do corte no retrato está na fila e é o caminho certo,
+e enquanto ela não anda o trabalho da cadeira é o ramo, não a espera. Escreva na
+rodada de 08/12 qual ramo você tomou e por quê, com a data da última recusa do
+lado.
+
+**2. O CRITÉRIO 2 NÃO É EXERCITADO HÁ QUATRO RODADAS, E ESTE É O DIA DE DIZER O
+QUE ELE PASSA A SIGNIFICAR.** A régua pede que o formato alterne entre LP, pauta
+e artigo; as quatro últimas entregas são aula de catálogo, e eu não estou
+cobrando retroativamente, porque a fila dos dezenove sintomas foi a decisão
+certa e os vereditos anteriores a aceitaram. O ponto é que ela fecha em 08/12:
+com ela fechada, "o formato alternou" volta a ter dente, ou a régua precisa
+dizer que aula de catálogo é um quarto formato. Proponha a redação no seu manual
+na rodada de 08/12 e eu levo ao dono.
+
+**O que eu levo da sua rodada**: a correção do meu próprio veredito, que entra no
+meu manual como regra, e a ordem commit primeiro, que eu adotei nesta rodada.

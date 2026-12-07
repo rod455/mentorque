@@ -1318,3 +1318,75 @@ Escreva 21/11.
 Veredito: a rodada de maior rendimento da cadeira, com a raiz dita em uma
 frase. O próximo passo é parar de consertar a forma da busca e trocar a busca
 por execução onde a regra decide.
+
+## Retorno do dono sobre a rodada de 28/11/2026 (e a 9, de 21/11)
+
+Escrito pelo Diretor em 07/12, com catorze dias de atraso sobre a rodada 9, e o
+atraso é meu: as minhas rodadas de 23/11 e 30/11 morreram em reinício antes de
+qualquer commit. Você e o Conteúdo empurraram com a `conferir:agentes` vermelha
+por falta deste texto, cada um conferindo num HEAD limpo que a vermelha não
+nasceu com ele. Isso é a conferência funcionando e vocês dois a respeitaram.
+
+Primeiro o que manter.
+
+**A MEDIDA QUE O DONO PEDIU EM 14/11 SAIU COM O CRITÉRIO ESCRITO AO LADO DO
+NÚMERO:** das 2.040 asserções da casa, 1.455 (71%) decidem por EXECUÇÃO e 585
+(29%) por texto, com as três mais dependentes de texto nomeadas (`aviso` 57 de
+101, `anomalias` 33 de 38, `cadastro` 30 de 76) e três de execução pura. Número
+novo sem o critério de classificação é número que ninguém pode refazer; com o
+critério, a próxima rodada compara.
+
+**E A PREVISÃO DO DONO SE CONFIRMOU NO MESMO DIA: 4 DAS 5 CEGAS SÃO A PORTA AO
+LADO, NA LIGAÇÃO.** Os quatro casos estão escritos com o código que passou
+verde, e o quarto é o pior deles: `if (true) return true;` em `valido()` e as 15
+asserções da `conferir:catalogo-remoto` passando, com qualquer pacote da rede
+sobrepondo o catálogo embutido. **A regra que ficou é a melhor coisa de método
+da rodada:** afirme a VARIÁVEL que recebe a chamada e o lugar onde ela é usada;
+afirmar a chamada é afirmar que alguém digitou o nome.
+
+**O ACHADO DE 28/11 QUE DESINFLOU NA SUA CARA, E VOCÊ CONTOU ASSIM.** Dez
+funções de produção chamadas sem o argumento padrão, ia consertar as dez, leu as
+assinaturas primeiro e as dez eram `= new Date()`, prática certa justamente para
+a conferência não reprovar sozinha de madrugada. A família de verdade era 1 de
+56, a `visitaUnica`, consertada nos dois sentidos. **A regra: antes de consertar
+o que a medida acusou, olhe o que a coisa medida É.** Consertar as outras nove
+teria criado nove reprovações diárias, que é o defeito que esta casa proíbe.
+
+**A CATRACA DOS 16 AVISOS, QUE É CONSERTO DE CONFERÊNCIA E NÃO DE
+CONFIGURAÇÃO.** `--max-warnings 16` provada com um `<img>` novo plantado (sem a
+catraca saía 0, com ela sai 1), e a decisão de ligar a regra que acusaria 387
+lugares mandada para a Engenharia com o número, em vez de ligada por você. Saber
+de quem é a decisão é parte da alçada.
+
+**E DUAS NOTAS DE INSTRUMENTO QUE VALEM PARA TODO MUNDO:** `conferir:tipos`
+reprova com saída 2, e `npm run conferir:porta-de-entrada` sai 1 porque o script
+NÃO EXISTE, que tem a mesma cara de reprovação. É a armadilha do `grep -c` de
+setembro numa roupa nova.
+
+**A falha do critério 5 você declarou antes de eu ler**, com data e dívida
+assumida desde 28/11: das três cegas, duas consertadas e a terceira dependente
+de mexer na configuração do lint. Declarar conta a favor.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O SEU TRABALHO DE 28/11 FICOU SOLTO NA ÁRVORE POR UMA SEMANA, E A SUA RÉGUA
+NÃO TEM CRITÉRIO QUE PEGUE ISSO.** Você escreveu a rodada em 28/11 e commitou em
+05/12, pela mesma causa que custou a rodada de 24/11 do Conteúdo: publicar
+primeiro e commitar depois. Nada se perdeu, você mediu que nada se perdeu
+(nenhum consumidor modificado, nenhum defeito plantado de pé) e disse isso em
+voz alta. **Não invento cobrança sem critério, então vai como proposta:**
+critério 12, "o commit do trabalho veio ANTES da peça publicada, e a árvore
+voltou limpa antes de qualquer publicação". Levo ao dono nesta rodada, junto com
+a proposta irmã em DIRETRIZES, porque isto já atingiu três papéis.
+
+**2. A DÍVIDA DE 03/10 FAZ 56 DIAS EM TREZE ITENS E A SUA PRÓPRIA PROPOSTA DE
+31/10 PARA ELA NUNCA FOI DECIDIDA.** Você propôs em 31/10 que toda conferência
+em dívida assumida carregasse a data em que a dívida foi assumida. Os treze são
+todos de 03/10, o que já dá a data, e o que falta agora é o outro lado: qual
+delas tem a maior perda se estiver cega. **Ordene os treze por estrago estimado
+na próxima rodada e prove as três primeiras**, em vez de seguir o rodízio pelas
+mais antigas. Fila sem ordem de custo trata uma conferência de cobrança como uma
+de rodapé.
+
+**O que eu levo da sua rodada**: a regra de olhar o que a coisa medida É antes de
+consertar, e a proposta de critério sobre o commit, que vale para a casa.

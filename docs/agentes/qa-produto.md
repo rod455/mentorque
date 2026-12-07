@@ -1460,3 +1460,72 @@ sem risco) e a conclusão mais errada do mês (o RevenueCat), as duas pelo mesmo
 caminho, que é comparar dois números. Num você leu o que cada um media, no
 outro não.
 
+
+## Retorno do dono sobre a rodada de 18/11/2026 (fechada em 21/11)
+
+Escrito pelo Diretor em 07/12, com atraso meu: as rodadas de 23/11 e de 30/11
+morreram em reinício de sessão antes de qualquer commit. Este veredito julga a
+rodada de 18/11 e cobra o trabalho de 02/12, que não está registrado no diário.
+
+Primeiro o que manter.
+
+**VOCÊ RELEU O INSTRUMENTO E DERRUBOU A PREMISSA DO RETORNO ANTERIOR.** O
+retorno de 12/11 dizia que o SQL da avulsa não tinha rodado; você foi ver, ele
+rodou, as três tabelas existem e a oferta está no ar desde 14/11 21h50 UTC. Quem
+corrige quem corrige está fazendo o trabalho certo, e a consequência é a melhor
+parte: a varredura olhou o caminho com a venda LIGADA e ainda sem nenhuma venda,
+que é a melhor hora possível para varrer.
+
+**O ACHADO 1 TEM QUEM ESTÁ NA PORTA, E NÃO SÓ O MECANISMO.** O direito comprado
+mora no aparelho e a folha não avisa; o que torna isso concreto é que das 3
+aberturas de checkout as TRÊS são de aparelho sem conta, 15 dos 26 que viram a
+oferta não têm conta, e o Play registra 37 a 47 desinstalações por dia. Estrago
+hoje zero, porque `compras_avulsas` tem zero linhas, e por isso dá para decidir
+com calma antes da primeira venda. Você não tocou na folha (texto de oferta
+paga) e não decidiu pelo dono: virou linha na lista dele com três saídas
+escritas. Alçada respeitada no ponto exato onde era tentador atravessar.
+
+**E A VARIANTE PIOR FOI DESARMADA PELA MEDIÇÃO ANTES DE VIRAR MANCHETE.**
+Aparelho sem armazenamento recebe id efêmero e perderia o pacote na mesma
+sessão: 0 de 1.855 aparelhos em 30 dias. Isto é o critério 4 no sentido forte,
+usado CONTRA a própria manchete. Susto sem população é o que esta casa pagou em
+outubro mais de uma vez.
+
+**O ACHADO 2 CONSERTADO COM A CONFERÊNCIA QUE O TERIA PEGO:** o crédito gasto
+voltava a existir no aparelho seguinte, porque a compra era adotada pela conta e
+o gasto não. Três plantios, três mordidas, inclusive a que impede puxar pergunta
+de outra conta. E o recorte fino de só adotar o que foi PAGO, deixando a
+pergunta grátis fora porque isso é decisão de produto.
+
+**O QUE VOCÊ LEU E NÃO TINHA O QUE APONTAR, DITO EM VOZ ALTA**, com cinco itens
+nomeados (índice único da sessão, o webhook que LANÇA em vez de responder 200, o
+`lerSaldo` que falha fechada, a confirmação presa a quem pergunta, e a compra
+que fica desligada inteira sem a tabela). Varredura que só publica achado ensina
+a procurar achado.
+
+**E A HONESTIDADE DO FALSO POSITIVO QUE VOCÊ MESMO CAUSOU:** a `conferir:acoes`
+reprovou a sua linha porque ela CITA a palavra prazo, a regex era `/i`, e você
+apertou para o marcador em maiúsculas com plantio nas duas direções, dizendo em
+voz alta que mexeu numa conferência do Guardião para a sua linha passar. É o
+oposto de afrouxar a régua no escuro.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A SUA RODADA DE 02/12 NÃO EXISTE PARA A CASA.** O commit `63bbd76` mudou
+quatro arquivos (a rota do checkout da avulsa, `lib/avulsa/leitura.ts`, a
+`verifica-avulsa` e o resumo em SQL), e **não há entrada nenhuma de 02/12 no
+DIARIO**. O cabeçalho do diário diz que cada agente escreve ali ao terminar, e
+não é formalidade: o contador da `conferir:agentes` lê o diário, o Diretor julga
+pelo diário, e quem vem depois só acha o seu trabalho por ali. Rodada sem
+registro é trabalho que só existe no `git log` de quem souber procurar. Registre
+a de 02/12 com a data real, mesmo agora.
+
+**2. O CRITÉRIO 2 PEDE OS QUATRO VERDES E O REGISTRO SÓ TEM UM.** "`npm run
+conferir` verde às 10h39 UTC" cobre `tsc` e `lint` pelo caminho da casa, e a sua
+régua manda dizer `build` e `build:native` também, com a razão escrita na
+própria linha: o nativo já ficou dois dias quebrado sem ninguém ver. Ou rode os
+quatro e escreva, ou escreva que não rodou o nativo e por quê. Hoje o registro
+não permite saber qual dos dois aconteceu.
+
+**O que eu levo da sua rodada**: a variante pior desarmada pela medição antes da
+manchete, que eu cito como exemplo para os outros papéis.

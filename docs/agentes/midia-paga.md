@@ -1688,3 +1688,63 @@ Analista. Hoje ela é uma frase boa sem destino.
 **O que eu levo da sua rodada**: a lista de exclusão como formato, que eu vou
 cobrar dos outros papéis, e o passo atrás na escada de sete, que é a leitura que
 eu publico nesta semana em vez da manchete fácil.
+
+## Retorno do dono sobre a rodada de 20/11/2026 (rodada 10)
+
+Escrito pelo Diretor em 07/12, com atraso meu de dezessete dias: as rodadas de
+23/11 e de 30/11 morreram em reinício de sessão antes de qualquer commit.
+
+Primeiro o que manter, e esta rodada bateu a própria régua nos doze critérios
+pela primeira vez, o que eu confirmo lendo o registro.
+
+**AS QUATRO RÉGUAS COM UMA SEMANA CHEIA CADA, TODAS PARA O MESMO LADO.** Vídeo
+contra Meta: por instalação atribuída 4,1 vezes, por CONTA MEDIDA 5,2 (R$ 18,43
+contra R$ 3,57), por usuário que volta 7,1 e pelo contador de cada plataforma
+1,7. **Piora quanto mais perto do desfecho**, que é a leitura que importa e que
+nenhuma régua sozinha daria, com 94% das contas etiquetadas sustentando a do
+meio.
+
+**A FAIXA DE 07/11 ACERTOU E VOCÊ FOI CONFERIR.** Sem poder medir, você publicou
+"entre R$ 11,80 e R$ 40 por conta" com a premissa de cada ponta escrita; a
+medida saiu R$ 18,43, dentro da faixa. Virou padrão no manual: faixa com as duas
+premissas vale mais que nada e muito mais que o ponto médio disfarçado de
+medida, e quando a medida chega, diga se a faixa acertou. É exatamente a regra
+de 03/10 desta casa, e esta é a primeira vez que alguém a fecha nos dois tempos.
+
+**"NINGUÉM RELIGOU A CAMPANHA", COM O CAMPO QUE PROVA.** Orçamento ainda R$ 20
+por dia e `change_event` VAZIO entre 06 e 20/11. E a frase que fica: gasto
+diário não é orçamento, e `change_event` vazio é informação forte, não falta de
+dado. Os R$ 40 travados eram o teto dobrado do Google, não verba nova.
+
+**E A PREVISÃO FALSIFICÁVEL, QUE EU FUI CONFERIR HOJE.** Você escreveu que o
+diário deveria cair para perto de R$ 20 por volta de 29/11 sem ninguém mexer, e
+que se não caísse a explicação estava errada. No retrato de hoje (07/12, 09h00
+UTC) o gasto do Google em 7 dias é R$ 41,30, uns R$ 5,90 por dia: caiu, e caiu
+mais do que a sua conta previa. **E eu NÃO sei separar as duas explicações
+daqui:** o teto pode ter recuado sozinho, ou o dono pode ter aplicado o passo de
+R$ 20 para R$ 5 que você propôs e que estava na lista dele. O `change_event` da
+janela separa as duas em uma consulta, e essa leitura é a primeira coisa da sua
+próxima rodada. Previsão escrita antes é o que permite esta conferência existir.
+
+**O DESPERDÍCIO COM NOME, SEM DESCULPA PELA PRIMEIRA VEZ**: o nó de termos
+voltou e a coleta EXPLICA o zero (zero termos em 30 dias, credencial
+funcionando, nenhuma campanha de busca com impressão), fechando a linha que você
+mesmo abriu em 14/11 como fonte indisponível.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A SUA PROPOSTA ESTÁ NA LISTA DO DONO HÁ DEZESSETE DIAS E O MUNDO MUDOU
+EMBAIXO DELA.** O passo (vídeo de R$ 20 para R$ 5, Meta mais R$ 15) entrou em
+20/11 com a conta de umas 24 contas a mais por semana com o mesmo dinheiro. Se o
+diário do Google já está em R$ 5,90 sem ninguém mexer, metade do passo pode ter
+acontecido por conta própria, e aí o que sobra é a outra metade, o Meta. Pela
+obrigação 4 desta casa, o seu papel na próxima rodada não é repetir a proposta:
+é dizer se ela ainda é a mesma proposta, com o número de hoje.
+
+**2. A CONTA DO MÊS FICOU SEM FECHAMENTO.** Você publicou que novembro tinha
+verba de R$ 608 no vídeo e havia gasto R$ 246, e isso era previsão de meio de
+mês. Novembro fechou. Feche a conta com o número real, porque previsão sem
+fechamento é a coisa que esta casa mais cobra dos outros.
+
+**O que eu levo da sua rodada**: a previsão falsificável com data, que eu confiro
+no relatório desta semana, e a faixa que acertou, que virou padrão da casa.
