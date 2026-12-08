@@ -195,6 +195,40 @@ const { lessons } = aulas((pt: string) => pt);
   conferir("a tabela chega aos sintomas que a tela recebe", chegam === Object.keys(AULAS_DO_SINTOMA).length, `${chegam} de ${Object.keys(AULAS_DO_SINTOMA).length}`);
 }
 
+// ── 6. O CARD DO SINTOMA é desenhado pela tabela, e por mais nada ──────────
+//
+// POR QUE ISTO NASCEU AQUI, EM 08/12/2026, E NÃO NA SUÍTE DE NAVEGADOR. A suíte
+// `sintoma` afirmava "o sintoma sem aula não mostra card" abrindo um sintoma
+// descoberto de verdade. Isso funcionou enquanto sobrava sintoma descoberto, e
+// o plano de cobertura do Conteúdo fechou os 19 hoje: não existe mais sintoma
+// real para provar a negativa, e a afirmação reprovou por um acerto nosso, na
+// data que o próprio manual dela previu (27/10).
+//
+// A garantia que ela protegia continua valendo e é esta: o card só aparece
+// quando a `AULAS_DO_SINTOMA` nomeia aula para aquele sintoma. Um card genérico
+// mandaria a pessoa para um texto que fala de outra coisa, que é o oposto da
+// decisão de 26/10 ("só entra aula que responde o sintoma DE FRENTE").
+//
+// É ASSERÇÃO DE FONTE, no mesmo molde do bloco 5 acima, e a dívida fica dita:
+// ela prova que a regra está escrita, não que ela roda. A pergunta de desenho
+// está com o Guardião na fila entre papéis desde 17/11.
+{
+  const tela = readFileSync(new URL("../components/app/screens/Symptoms.tsx", import.meta.url), "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/^\s*\/\/.*$/gm, " ");
+
+  conferir(
+    "o card da aula do sintoma só é desenhado quando a tabela nomeia aula",
+    /\{aulasDoSintoma\.length > 0 && \(/.test(tela),
+    "condição diferente aqui mostra card para sintoma sem aula, e manda a pessoa para texto de outro assunto",
+  );
+  conferir(
+    "e cada aula do card grava a porta `sintoma`",
+    /<ItemRow key=\{l\.id\} item=\{l\} porta="sintoma" \/>/.test(tela),
+    "sem a porta, a régua do Conteúdo não vê quem veio do sintoma e o zero sai com a culpa na aula",
+  );
+}
+
 if (falhas) {
   console.error(`\n${falhas} conferência(s) de catálogo reprovaram.`);
   process.exit(1);

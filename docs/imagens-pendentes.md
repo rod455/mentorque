@@ -265,3 +265,4 @@ texto viaja pela rede, o arquivo não).
 | `diag-ar-nao-gela` | Ar-condicionado não gela: é pouco ar ou é ar quente? |
 | `diag-puxa-ao-frear` | Carro puxando: só ao frear, ou o tempo todo? |
 | `diag-pneu-perde-pressao` | Pneu perdendo pressão: rápido, devagar, ou só o termômetro |
+| `diag-desgaste-irregular` | Desgaste do pneu: onde ele gastou diz o que está errado |

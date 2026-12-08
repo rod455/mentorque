@@ -403,6 +403,7 @@ export const AULAS_DO_SINTOMA: Record<string, string[]> = {
   "ac-not-cooling": ["diag-ar-nao-gela"],
   "brake-pull": ["diag-puxa-ao-frear"],
   "tire-pressure-loss": ["diag-pneu-perde-pressao"],
+  "tire-uneven-wear": ["diag-desgaste-irregular"],
   "cel": ["vid-luz-injecao-acendeu"],
   "overheating": ["diag-superaquecimento"],
   "consumption": ["money-fuel"],

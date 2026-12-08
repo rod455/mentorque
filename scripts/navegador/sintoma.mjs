@@ -61,22 +61,23 @@ export async function rodar({ nav, ok }) {
     );
   }
 
-  // 3. Sintoma sem aula de frente: nada de card que mande para outra coisa.
+  // 3. A NEGATIVA SAIU DAQUI EM 08/12/2026, e o motivo é um acerto nosso.
   //
-  // O SINTOMA DESTA LINHA TEM PRAZO, e isso é escolha. O plano de cobertura do
-  // Conteúdo (docs/agentes/conteudo-seo.md) escreve uma aula por semana na ordem
-  // da demanda, então todo sintoma sem aula aqui vira sintoma COM aula numa data
-  // conhecida, e esta afirmação reprova por um acerto nosso. Já aconteceu em
-  // 17/11, com "Ar-condicionado não gela", na semana que o plano marcava, e a
-  // troca foi para o último da fila para dar o maior prazo possível.
+  // Esta afirmação era "o sintoma sem aula não mostra card", e ela abria um
+  // sintoma descoberto DE VERDADE. Funcionou enquanto sobrava sintoma
+  // descoberto: o plano de cobertura do Conteúdo fechou os 19 hoje, e não
+  // existe mais sintoma real para provar a negativa. O próprio manual dela
+  // previu esta data em 27/10, e a afirmação reprovou na semana marcada.
   //
-  // Prazo de hoje: "Desgaste irregular dos pneus" está marcado para 08/12/2026,
-  // e nessa data a régua fecha em 19 de 19 e NÃO EXISTE mais sintoma sem aula.
-  // Aí esta afirmação não troca de sintoma: ela troca de forma, ou sai com o
-  // motivo escrito. A pergunta de desenho ficou com o Guardião na fila entre
-  // papéis em 17/11.
-  await abrirSintoma("Desgaste irregular dos pneus");
-  ok("o sintoma sem aula não mostra card", (await pg.locator("[data-aula-do-sintoma]").count()) === 0);
+  // A garantia NÃO foi abandonada: ela virou asserção de fonte no bloco 6 da
+  // `conferir:catalogo` (o card é desenhado por `aulasDoSintoma.length > 0` e
+  // por mais nada, e cada aula do card grava a porta `sintoma`), com os dois
+  // defeitos plantados e mordidos. A dívida fica dita: asserção de fonte prova
+  // que a regra está escrita, não que ela roda. A pergunta de desenho está com
+  // o Guardião na fila entre papéis desde 17/11.
+  //
+  // Se um dia nascer sintoma novo sem aula, a negativa pode voltar para cá, e
+  // aí ela volta com o id do sintoma e não com o rótulo em português.
 
   // 4. Outra porta, para provar que a porta não está chumbada em "sintoma":
   //    a busca de Estudos.
