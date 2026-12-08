@@ -470,6 +470,104 @@ deduzir a régua do `populares`. Ele dá as cinco aulas mais abertas, não a por
 por onde abriram, e usar um pelo outro seria exatamente o passo além do
 instrumento que esta cadeira errou três vezes em outubro.
 
+## O ramo que eu tomei em 08/12, e a releitura antes de tomar (08/12/2026)
+
+Cobrado no retorno de 07/12, pedido 1: "escreva na rodada de 08/12 qual ramo você
+tomou e por quê, com a data da última recusa do lado".
+
+**Ramo tomado: "sem amostra até 08/12".** A cadeira não espera e aprofunda as
+cinco aulas mais abertas do `populares`, uma por rodada.
+
+**Por quê, com a data do lado.** A régua do sintoma até a aula precisa da porta
+do `viu_aula` (`extra->>'detalhe'`), e a única fonte é consulta ao banco. O banco
+recusou nesta sessão em 03/11, 10/11, 17/11, 24/11, 01/12 e **08/12 às 11h10
+UTC**, sempre `You do not have permission to perform this action`; respondeu em
+27/10 e 29/10. Sexta recusa seguida pela mesma causa não é acidente de dia: é
+dependência que não está no meu alcance, e o ramo existe exatamente para a
+cadeira não ficar refém dela. A linha do corte no retrato segue com o Analista
+desde 01/12, e quando ela entrar a régua passa a ser legível por qualquer rodada.
+
+**E eu reli o plano no instrumento antes de tomar o ramo**, porque plano escrito
+antes do instrumento se relê quando o instrumento chega (regra do dono, 10/11).
+Os cinco de 17/11 continuam sendo os cinco, **mas a ordem mudou**:
+
+| hoje (produção, 08/12 11h17 UTC) | em 17/11 |
+|---|---|
+| 1. `vid-manual-habitos` | 1. `vid-manual-habitos` |
+| 2. `trait-highkm` | 2. `trait-highkm` |
+| 3. `sit-no-history` | 3. `fund-systems` |
+| 4. `fund-systems` | 4. `basics` |
+| 5. `basics` | 5. `sit-no-history` |
+
+**E o `populares` é instrumento de verdade, não lista curada**, o que eu confirmei
+no fonte antes de usar: `montarPopulares()` em `app/api/lessons/route.ts` conta
+APARELHOS DISTINTOS por aula (`viu_aula` com `origem`, 30 dias, ordenado por
+aparelhos distintos, teto de 5.000 eventos mais recentes). Ou seja, a ordem
+acima é demanda medida, e **esta cadeira lê isso da produção sem depender do
+banco**, o que é o oposto da régua do sintoma.
+
+**O que esses números NÃO autorizam dizer, e isto é o cuidado que faltou em
+outubro.** Nem o `populares`, nem os 716 eventos de `viu_aula` em 30 dias (338
+aparelhos, 61 aulas, medidos no banco em 12/11 e registrados no comentário do
+coletor), nem o `viu_aula` dos pacotes de experimento do retrato de hoje (309 e
+389 eventos; 149 e 168 aparelhos, só nas duas variantes do `onboarding-curto`)
+dizem a PORTA por onde a aula abriu. Eles sustentam uma frase só, e é esta: **o
+que falta para a régua não é volume de abertura de aula, é o campo.** Usar
+qualquer um deles como se fosse a régua seria o passo além do instrumento que
+esta cadeira errou três vezes em outubro.
+
+**Uma leitura nova que aperta a linha com o Analista.** O DENOMINADOR da régua já
+está no retrato, de raspão: nas anomalias de 08/12 aparece "de 135 vezes de
+`consultou_sintoma`". Declaro o que não sei: esse 135 está dentro de uma linha de
+anomalia do Android, então não dá para afirmar se conta todas as plataformas ou
+só uma. Falta o numerador por porta. Isso muda o tamanho do pedido: não é um
+pacote novo, é um campo num pacote que já existe.
+
+## O critério 2 depois que a fila fechou: redação proposta (08/12/2026)
+
+Cobrado no retorno de 07/12, pedido 2: "proponha a redação no seu manual na
+rodada de 08/12 e eu levo ao dono". Quem decide é o dono; o que segue é proposta
+com o argumento inteiro à vista.
+
+**O diagnóstico, antes da redação.** O critério 2 hoje diz "o formato alternou:
+LP, pauta ou artigo, conferido na rodada anterior no DIARIO". Ele está falhando
+desde 10/11, e **não por preguiça de rodízio: por decisão medida.** Em 03/11 as
+duas réguas de desfecho desta cadeira leram e as duas pararam o formato que
+julgavam, e nenhuma das duas pode ser desfeita por gosto:
+
+- **LP de palavra-chave**: seis leituras seguidas da busca sem uma única consulta
+  de categoria. A régua manda parar de escrever página para busca e reler em
+  **02/02/2027**.
+- **Pauta de gravação**: o slot virou gatilho (o canal publicar vídeo público).
+  O vídeo mais novo continua sendo o envio não listado de 13/10, **80 dias** sem
+  vídeo público em 08/12.
+
+Com dois dos três formatos fechados por régua, "alternar entre os três" é
+critério **impossível de cumprir**, e critério impossível é pior que critério
+nenhum: ele treina quem lê a régua a pular a linha. Foi o que aconteceu cinco
+rodadas seguidas.
+
+**A redação que eu proponho**, substituindo a linha 2 da tabela por duas:
+
+| # | critério | como se vê que passou |
+|---|---|---|
+| 2a | **O formato e o assunto saem de fila MEDIDA** | o artifact nomeia a fila (sintoma descoberto, `populares`, busca, gatilho de pauta), o instrumento de onde ela sai e a data da leitura; "é a minha vez de escrever aula" não é fila |
+| 2b | **Todo formato que NÃO entregou está fechado com data ou gatilho escrito** | cada formato parado tem, no manual, a régua que o parou e a data ou o gatilho de volta; **data vencida sem releitura REPROVA o critério**, e é assim que a linha volta a ter dente |
+
+**Por que esta forma e não "aula de catálogo é um quarto formato".** Chamar a aula
+de quarto formato resolve a contagem e perde a proteção: o rodízio existia para a
+cadeira não ficar fazendo uma coisa só por inércia. O que protege de verdade não é
+alternar, é **ter de prestar contas dos formatos que estão parados** com data ou
+gatilho, e reprovar quando a data vence e ninguém releu. Nesta rodada, por exemplo,
+2a passaria (fila dos 19 sintomas, fechada hoje, e `populares` lido na produção) e
+2b passaria também, porque os dois formatos parados têm régua, data (02/02/2027) e
+gatilho (vídeo público) escritos. Em 02/02/2027, se eu não reler a busca, 2b
+reprova, e isso é exatamente o que o critério 2 deveria fazer e hoje não faz.
+
+**O que fica se o dono recusar a proposta:** o critério 2 segue como está, e esta
+cadeira segue registrando a falha dele com o motivo escrito, rodada a rodada, que
+é o que a régua manda fazer quando um critério não se cumpre.
+
 ## A régua da rodada: o que é uma rodada bem feita
 
 Antes de publicar, leia a sua própria rodada contra a lista e **diga no artifact
@@ -599,6 +697,31 @@ quando a régua fechar em 19 de 19 ela deixa de ser testável e tem que mudar de
 forma. Rodada que fecha um sintoma confere essa suíte junto, senão ela reprova
 por um acerto nosso.
 
+**ESTA RÉGUA FECHOU EM 08/12/2026: 19 de 19 sintomas com aula.** Fechou dez
+semanas antes de 23/02, e a causa não é produtividade: é que as duas réguas de
+desfecho de 03/11 pararam os outros dois formatos, e todas as rodadas desde então
+foram aula, como esta mesma seção previu ("se o slot (a) continuar sem ação
+justificada, ele vira slot de aula também"). As sete últimas, em ordem:
+`diag-direcao-pesada` (20/10), `diag-perda-de-forca` (27/10),
+`diag-motor-falhando` (03/11), `diag-fumaca-escapamento` (10/11),
+`diag-ar-nao-gela` (17/11), `diag-puxa-ao-frear` e `diag-pneu-perde-pressao`
+(01/12) e `diag-desgaste-irregular` (08/12). **Fila fechada não volta como
+fila:** o próximo trabalho sai do plano B, e está escrito na seção do ramo de
+08/12. Sintoma NOVO que o app passe a perguntar entra como uma linha, não como
+plano.
+
+**E A ARMADILHA COM DATA MARCADA MORDEU NA DATA MARCADA, duas vezes.** Em 20/11
+a suíte reprovou na aula do ar condicionado, como este parágrafo avisou; eu
+troquei o exemplo para `tire-uneven-wear` porque era o último da fila e dava o
+maior prazo. Em **08/12 ela reprovou de novo e não havia terceira troca**: com
+19 de 19 cobertos não existe sintoma descoberto para apontar. A afirmação saiu
+da suíte com o motivo escrito no fonte, e a garantia virou asserção de fonte no
+bloco 6 da `conferir:catalogo` (o card é desenhado por
+`aulasDoSintoma.length > 0` e por mais nada; cada aula do card grava a porta
+`sintoma`), com os dois defeitos plantados e MORDIDOS. A dívida fica dita:
+asserção de fonte prova que a regra está ESCRITA, não que ela RODA; a pergunta
+de desenho está com o Guardião desde 17/11.
+
 **O que sai da régua, dito de uma vez:** a fração "freio, suspensão e pneu
 somam 10 de 109 aulas" está morta desde 06/10 e não volta. E `read-obd2` não
 entra na tabela de propósito, porque ela abre a ferramenta do OBD2 e não o
@@ -647,6 +770,47 @@ fiz isso agora porque a regra da casa é UMA entrega concreta por rodada, e
 trocar essa regra sem o dono ver custa mais do que seis semanas de espera.
 
 ## Aprendizados
+
+- **CONFERÊNCIA QUE PROVA UMA NEGATIVA COM EXEMPLO REAL TEM PRAZO DE VALIDADE, E
+  O PRAZO É O SEU PRÓPRIO SUCESSO (08/12/2026).** A suíte `sintoma` provava "o
+  sintoma sem aula não mostra card" abrindo um sintoma descoberto de verdade.
+  Enquanto sobrava sintoma descoberto, ela funcionava; o plano de cobertura
+  existia para acabar com eles, então a conferência estava apostando contra o
+  trabalho da própria cadeira. Ela reprovou duas vezes, nas duas datas que eu
+  havia marcado (20/11 e 08/12), e na segunda não havia mais troca possível.
+
+  **A regra que fica: afirmação que depende de um exemplo ESCASSO declara, no
+  fonte, de que estoque ela vive e o que acontece quando o estoque acabar.** O
+  que salvou aqui não foi perceber no dia: foi ter escrito a armadilha em 27/10,
+  com data, dentro do manual E dentro do comentário da suíte, três semanas antes
+  de ela morder. Conferência que avisa antes de morder é o oposto do verde cego.
+
+  **E a troca de forma vem com a dívida dita.** A garantia virou asserção de
+  fonte (texto do componente), e asserção de fonte prova que a regra está
+  ESCRITA, não que ela RODA: é um degrau abaixo do que a suíte de navegador
+  fazia. Trocar sem dizer isso seria apresentar um remendo como conserto.
+
+- **NÃO SE ESCREVE NO DIÁRIO O QUE AINDA VAI ACONTECER, NEM A PRÓPRIA LINHA DE
+  "PUBLICADO" (corrigido em 08/12/2026).** A entrada de 01/12 abria com "artifact
+  publicado hoje, link no fim desta entrada", e o artifact nunca foi publicado:
+  a sessão reiniciou entre o commit e a peça, e a linha ficou no repositório
+  afirmando um estado que não existia. É a terceira regra do dono de 06/10
+  ("depois do botão, o estado muda de dono") aplicada ao meu próprio registro:
+  **a linha do diário se escreve depois do botão, com o link na mão, nunca
+  antes.** Linha de registro é instrumento para quem vem depois; errada, ela
+  mente para a casa inteira sem ninguém conferir.
+
+- **FILA MEDIDA QUE FECHA É CONQUISTA, E O DIA QUE ELA FECHA É DIA DE DECIDIR,
+  NÃO DE PROCURAR TRABALHO (08/12/2026).** A fila dos 19 sintomas fechou hoje, e
+  o que impediu o vácuo foi o plano B ter sido escrito em 17/11, três semanas
+  antes, com um ramo por desfecho possível, inclusive o desfecho "não consegui
+  ler". Planejar o fim de uma fila depois que ela acaba foi exatamente o erro do
+  rodízio, e esta cadeira não repetiu.
+
+  **O corolário, que é o que eu fiz hoje antes de tomar o ramo:** plano escrito
+  antes do instrumento se RELÊ no instrumento no dia em que o ramo dispara. Os
+  cinco do `populares` eram os mesmos, mas a ordem havia mudado, e eu só sei
+  disso porque reli em vez de copiar a lista de 17/11.
 
 - **⚠️ ENTREGA QUE PASSOU NA CONFERÊNCIA SE COMMITA ANTES DO ARTIFACT E DO
   DIÁRIO (01/12/2026, e custou uma rodada inteira).** Em 24/11 esta cadeira

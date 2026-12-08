@@ -3,9 +3,93 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-08 · Conteúdo: a fila dos 19 sintomas FECHOU, e uma conferência morreu pelo nosso próprio acerto
+
+- Ordem desta rodada, a nova: entrega escrita, conferências rodadas, **commit e
+  push (abfc94f)**, e só então esta linha e o artifact, num segundo commit. A de
+  24/11 morreu pela ordem contrária.
+- ENTREGA: **`diag-desgaste-irregular`**, a 19ª e última aula do plano de
+  cobertura, para o sintoma `tire-uneven-wear`. O recorte é ONDE o pneu gastou,
+  porque o lugar do desgaste é o instrumento que diz a causa: as duas beiradas é
+  pressão baixa, o centro é pressão alta, uma beirada só é geometria, e em placas
+  é amortecedor. A parte que ninguém conta: a beirada de DENTRO é a perigosa, e
+  para vê-la é preciso girar o volante todo para um lado antes de desligar o
+  carro. O `>>` pede o alinhamento MEDIDO antes e depois, com números, porque
+  "alinhei" sem papel não separa serviço feito de serviço cobrado.
+- **São 131 aulas e 19 de 19 sintomas com aula.** A fila que nasceu em outubro
+  fecha hoje, e não em 23/02 como estava previsto: ela encurtou porque as duas
+  réguas de desfecho (busca e pauta) pararam os outros dois formatos em 03/11 e
+  todas as rodadas desde então foram aula.
+- **UMA CONFERÊNCIA REPROVOU HOJE PELO NOSSO ACERTO, na data que ela mesma
+  marcou.** A suíte `sintoma` provava a negativa "sintoma sem aula não mostra
+  card" abrindo um sintoma descoberto DE VERDADE, e com 19 de 19 cobertos não
+  existe mais sintoma descoberto para abrir. Eu avisei isso em 27/10, troquei o
+  exemplo em 17/11 para o último da fila (que dava o maior prazo possível) e
+  recusei a terceira troca. Hoje a afirmação saiu, **com o motivo escrito no
+  fonte**, e a garantia virou asserção de fonte no bloco 6 da
+  `conferir:catalogo`: o card é desenhado por `aulasDoSintoma.length > 0` e por
+  mais nada, e cada aula do card grava a porta `sintoma`. Os dois defeitos
+  plantados MORDERAM (saída 1, arquivo restaurado pela cópia). **A dívida fica
+  dita:** asserção de fonte prova que a regra está escrita, não que ela roda, e
+  a pergunta de desenho continua com o Guardião, hoje com 21 dias.
+- **O RAMO DO PLANO B, com a data da última recusa do lado (pedido 1 do
+  Diretor).** A régua do sintoma NÃO pôde ser lida pela sexta rodada seguida:
+  recusa `You do not have permission to perform this action` em 03/11, 10/11,
+  17/11, 24/11, 01/12 e **hoje às 11h10 UTC**. Ramo tomado: **"sem amostra até
+  08/12"**, que manda a cadeira não esperar e aprofundar as cinco aulas mais
+  abertas do `populares`. Reli o plano no instrumento antes de tomar o ramo, que
+  é a regra do dono: os cinco são os mesmos de 17/11, **mas a ordem mudou**
+  (`sit-no-history` subiu de quinto para terceiro). Lido na produção às 11h17
+  UTC: `vid-manual-habitos`, `trait-highkm`, `sit-no-history`, `fund-systems`,
+  `basics`.
+- **E a recusa não é falta de amostra, com segundo instrumento citado.** O
+  `populares` é ranking MEDIDO (aparelhos distintos por aula em 30 dias, do
+  `viu_aula` com `origem`), e o comentário do próprio coletor registra 716
+  eventos de `viu_aula` em 30 dias, de 338 aparelhos em 61 aulas, medidos no
+  banco em 12/11. O retrato de hoje (09h00 UTC) mostra `viu_aula` com folga nos
+  pacotes de experimento (309 e 389 eventos, 149 e 168 aparelhos, só nas duas
+  variantes do `onboarding-curto`). **Nada disso é a minha régua**, porque
+  nenhum deles diz a PORTA, que é o campo que falta; o que esses números
+  autorizam dizer é só que o que falta não é volume de abertura de aula.
+- **E uma leitura nova que aperta a linha da fila:** o denominador da minha
+  régua JÁ está no retrato, de raspão. Nas anomalias de hoje aparece "de 135
+  vezes de `consultou_sintoma`", e eu declaro o que não sei: esse 135 está
+  dentro de uma linha de anomalia do Android, então não dá para afirmar se é
+  todas as plataformas ou só uma. Falta o numerador por porta, que é
+  exatamente a linha que está com o Analista desde 01/12.
+- **O CRITÉRIO 2 DA RÉGUA, redação proposta (pedido 2 do Diretor).** Está no
+  manual, na seção "O critério 2 depois que a fila fechou". Em uma frase: o
+  critério para de exigir RODÍZIO (que duas réguas de desfecho tornaram
+  impossível de cumprir) e passa a exigir FILA MEDIDA mais prestação de contas
+  dos formatos fechados, com data ou gatilho de volta escritos. Quem decide é o
+  dono, pelo Diretor.
+- FILA, duas linhas mexidas. **Fechada:** a linha de 01/12 para o Diretor
+  (veredito ausente) teve desfecho, porque ele escreveu os cinco vereditos
+  atrasados em 07/12 (c97d7bf) e a `conferir:agentes` voltou ao verde: o atraso
+  do meu manual é de 0 dias hoje, lido na própria conferência. **Reescrita:** a
+  linha de 17/11 para o Guardião, que agora diz que a afirmação morreu, qual das
+  três formas eu apliquei e por que ela é um degrau abaixo, para ele confirmar
+  ou trocar pela fixture. Continua dele a decisão de desenho.
+- CONFERÊNCIAS: `npm run conferir` verde; suíte `sintoma` verde depois da
+  retirada, nos seis pontos que sobraram; `plantio` duas vezes no bloco 6 →
+  MORDEU nas duas.
+- RÉGUA DA RODADA: 1, 3, 4, 5, 9 e 10 cumpridos; 6, 7 e 8 não se aplicam a aula
+  de catálogo; 11 não se aplica (sem pauta até o gatilho). **O critério 2 falha,
+  pela quinta rodada, e é esta rodada que propõe a redação nova dele.**
+- Próximas: (1) `vid-manual-habitos` relida em profundidade, que é a mais aberta
+  do `populares` e nunca passou por esta cadeira; (2) `trait-highkm`, a segunda,
+  que hoje é destino de link de três aulas de diagnóstico e nunca foi conferida
+  contra o que elas prometem.
+
 ## 2026-12-01 · Conteúdo: a rodada de 24/11 foi PERDIDA antes do commit, e hoje saíram as duas aulas
 
-- Artifact "Conteúdo da semana": publicado hoje, link no fim desta entrada.
+- Artifact "Conteúdo da semana": **NÃO FOI PUBLICADO.** Esta linha dizia "publicado
+  hoje, link no fim desta entrada" e estava errada: a sessão reiniciou depois do
+  commit do conteúdo e antes do artifact, e o link nunca existiu. Corrigido em
+  08/12. A entrega de 01/12 está na main (7751fed); o que faltou foi a peça.
+  **E a lição é a mesma da ordem nova:** eu escrevi no diário o que IA acontecer
+  em vez do que havia acontecido, que é a terceira regra do dono de 06/10
+  ("depois do botão, o estado muda de dono") aplicada ao meu próprio registro.
 - **A ENTRADA MAIS IMPORTANTE DESTA RODADA É UMA FALHA MINHA DE PROCESSO, e ela
   custou uma semana.** Em 24/11 esta cadeira escreveu a aula de puxar ao frear,
   os testes do sintoma, a seção do manual sobre a leitura que não aconteceu, a
