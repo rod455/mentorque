@@ -81,6 +81,79 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   que hoje é destino de link de três aulas de diagnóstico e nunca foi conferida
   contra o que elas prometem.
 
+## 2026-12-04 · CRO: ninguém nunca pagou, e o rastro que decide 16/12 não se lê no retrato
+
+**Registrada com atraso, em 11/12.** A rodada aconteceu e está nos commits
+`546836b`, `653b520` e `4969813`, mas o reinício da sessão pegou entre o último
+commit e esta entrada, e o artifact nunca foi publicado. O Diretor cobrou isso no
+retorno de 07/12, com razão: sem a entrada, a rodada não existe para a casa, nem
+para o contador da `conferir:agentes`. O texto abaixo é o da rodada de 04/12, com
+os números daquele dia.
+
+- **Ninguém nunca pagou, e os dois instrumentos passaram a concordar.** O
+  RevenueCat de 04/12: `active_trials: 2`, `active_subscriptions: 0`,
+  `revenue: 0`, `mrr: 0`. O Stripe: 0 ativas, R$ 0 em 30 dias. E o
+  `lojaConferida`, que em 27/11 acusava sobra nossa, passou a dizer "RevenueCat 2
+  e banco 2: batem". **As duas assinaturas vivas eram TESTES.** Por coorte desde
+  agosto, 7 começaram e 6 saíram; essa conta NÃO fecha com os 2 testes de hoje
+  (7 menos 6 é 1), e eu não reconciliei: coorte agrupa por mês da conta e o
+  RevenueCat conta assinatura viva agora. O que os dois sustentam sem
+  reconciliação é o que importa: zero pago.
+- **A pergunta de 27/11 sobre os R$ 239,99 ficou com resposta parcial.** Não
+  entraram, pelo que dá ler, porque assinaturas ativas e receita são zero nos
+  dois. O que segue sem instrumento é o repasse da loja, que nenhum coletor lê,
+  então "pagou e cancelou com reembolso" não está formalmente descartado.
+- **O achado da rodada, e ele decide o veredito do dono em 16/12.** O QA, em
+  02/12, consertou duas coisas certas: a frase do retrato dizia "abriram o
+  checkout" para um número de TOQUE (o `tentou_avulsa` sai antes de
+  `abrirCheckout`), e a falha da rota ia só para o `console.error`. Ele mandou a
+  falha para `app_erros` com origem `checkout-avulsa` e escreveu a regra certa na
+  frase: zero compra SEM rastro é desinteresse, zero compra COM rastro é defeito
+  nosso. **A regra está certa e o rastro existe. A leitura não:** `lib/operacao.ts`
+  lê `app_erros` pedindo `criado_em, tipo, mensagem, plataforma, versao, anon_id`,
+  sem `origem`, e o `erros7d` agrupa por mensagem num top de cinco (42 erros no
+  total, 29 nos cinco de cima). As duas ocorrências de "checkout-avulsa" no
+  retrato eram a própria frase explicativa. **Não é "não há falha", é "não dá para
+  ver"**, e é a regra de 03/10 com um degrau novo: ausência que o leitor não pode
+  ter visto não é nem ausência.
+- **O conserto, e a conferência que se desarma sozinha.** A frase passou a avisar
+  que o rastro não é legível ali e a mandar consultar o banco antes de concluir
+  qualquer coisa sobre a oferta. Três graus novos em `conferir:avulsa`, os três
+  plantados e mordendo, e **o terceiro lê o select do coletor e REPROVA no dia em
+  que `origem` entrar**, dizendo que a ressalva ficou velha e tem de sair junto.
+  Isso atende a cobrança do dono de 03/11 (trocar a ressalva semanal pelo
+  conserto que acaba com ela) nos casos em que o conserto é de outro papel. A
+  coluna é alçada do Analista e virou linha na fila.
+- **A compra avulsa virou ABERTA, com o relógio lido no instrumento.** Estava
+  marcada como PROPOSTA desde 05/11 e está no ar desde 14/11. A régua de versão
+  do dono manda ler em `versao`: quem leu foi a Engenharia, no `funil_eventos`, em
+  21/11, com Android 3.4 em 392 aparelhos e 3.3 em 60, ou seja 86 de cada 100.
+  **Veredito a partir de 16/12.** Leitura parcial de 04/12: 99 podiam ver, 89
+  viram, 6 aparelhos tocaram 9 vezes, 0 compraram, 22 recusas de limite.
+- **O corte da pergunta grátis tem preço medido, e as duas janelas de depois
+  concordam.** Três janelas de 30 dias do mesmo pacote: 304 até 05/11, 185 até
+  27/11, 144 até 04/12. A de 27/11 carrega 8 dias de antes do corte e implica
+  4,72 perguntas por dia depois dele; a de 04/12 carrega 1 dia e implica 4,62.
+  Duas contas independentes, 2% de diferença, contra 10,13 por dia antes.
+  **De ~10 para ~4,6 por dia, 55% menos uso do Biela, e zero reais.** A chegada
+  não caiu (cadastros em 82, 134, 127 e 82), então não é queda de público.
+- **A tabela do mínimo detectável, para parar de abrir aposta que não pode
+  fechar.** Com o tráfego de hoje e quatro semanas: `visitantes para cadastros`
+  (~400 por semana, 27%) precisa de 3,1 pontos, uns 11% relativos; `paywall para
+  checkout` (~60, 1,7%) precisa de 2,3 pontos, ou seja a taxa tem de MAIS QUE
+  DOBRAR, e foi por isso que o `portao-unico-do-premium` morreu inconclusivo;
+  `viu a folha avulsa para tocou` (~30, 6,7%) precisa de 6,3 pontos. E uma
+  ressalva: o `quebraFunil` vale desde 22/08, então as taxas dele somam períodos
+  de antes e de depois das mudanças.
+- **Ordem errada admitida no caderno:** eu implementei o conserto antes de
+  registrar a aposta, por causa das três rodadas que morreram sem commit naquela
+  semana (a minha de 27/11, a do QA de 25/11, a do Conteúdo de 24/11). A regra
+  certa é registrar a aposta E commitar o registro primeiro.
+- As duas apostas vencidas em 15/11 seguiram marcadas como NÃO LIDAS, com 19
+  dias e o instrumento nomeado. Quinta rodada em que o conector desta sessão traz
+  outra organização; a Engenharia lê o mesmo banco sem recusa, então é "fonte não
+  lida" e a linha ficou na fila para ela, não com o dono.
+
 ## 2026-12-01 · Conteúdo: a rodada de 24/11 foi PERDIDA antes do commit, e hoje saíram as duas aulas
 
 - Artifact "Conteúdo da semana": **NÃO FOI PUBLICADO.** Esta linha dizia "publicado
