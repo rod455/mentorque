@@ -64,6 +64,31 @@ export const FECHA_D8_30 = 37;
  * Em 28/09 as quatro coortes do retrato tinham `d8_30_fechada = false`, e as
  * quatro apareciam com "0 em 8 a 30 dias". Quatro zeros que não medem nada,
  * publicados com a mesma cara de quatro zeros que mediriam.
+ *
+ * AS DUAS JANELAS SE SOBREPÕEM, E A FRASE NÃO DIZIA (11/12/2026).
+ *
+ * As duas colunas vêm de `supabase/uso_views.sql` e são dois `exists`
+ * INDEPENDENTES sobre janelas de tempo disjuntas: `voltaram_d1_7` procura um
+ * `abriu_app` entre o cadastro e o oitavo dia, `voltaram_d8_30` entre o oitavo
+ * e o trigésimo primeiro. Quem voltou nas DUAS janelas é contado nas duas, logo
+ * as colunas se sobrepõem como conjuntos de gente e NÃO SE SOMAM.
+ *
+ * A frase dava os dois números lado a lado sem dizer isso, e convidava as duas
+ * leituras erradas: somar (coorte de 02/11, 22 mais 23 de 103, "44 por 100
+ * voltam em 30 dias", que é TETO) ou usar só a primeira coluna e chamar de
+ * retenção (22 de 103, 21 por 100, que é PISO). O certo é uma faixa entre o
+ * maior dos dois e a soma, e é isso que a frase passa a dizer.
+ *
+ * Eu, o CRO, publiquei o piso como retenção em 20/11 e concluí dali que "nada
+ * do que está no app faz a pessoa voltar sozinha". A primeira parte estava
+ * certa e era da primeira janela; a conclusão era forte demais para o que eu
+ * havia medido. Por isso a ressalva vai na FRASE e não só no meu mapa: quem lê
+ * o retrato tem de receber o limite junto com o número.
+ *
+ * O conserto de verdade é uma coluna de UNIÃO na view (quantas pessoas
+ * voltaram em qualquer dia de 1 a 30), que é banco e é alçada do Analista:
+ * linha na fila em 11/12. Quando ela entrar, esta ressalva sai e a faixa vira
+ * número.
  */
 export function linhaDeRetencao(c: {
   coorte: string;
@@ -84,8 +109,20 @@ export function linhaDeRetencao(c: {
     : `8 a 30 dias AINDA NAO DA PARA LER (fecha em ${maisDias(c.coorte, FECHA_D8_30)}; hoje sao ${c.voltaram_d8_30}, PISO)`;
   if (c.d8_30_fechada !== true) abertas.push("8 a 30 dias");
 
+  // A faixa só sai quando as DUAS janelas estão lidas: com uma aberta, o piso
+  // e o teto misturariam número com chão, que é o defeito que esta função
+  // existe para evitar.
+  const faixa =
+    c.d1_7_fechada === true && c.d8_30_fechada === true && c.cadastrados > 0
+      ? `. AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM (quem voltou nas duas conta nas duas): ` +
+        `volta em 30 dias fica ENTRE ${Math.max(c.voltaram_d1_7, c.voltaram_d8_30)} e ` +
+        `${c.voltaram_d1_7 + c.voltaram_d8_30} de ${c.cadastrados} ` +
+        `(${Math.round((Math.max(c.voltaram_d1_7, c.voltaram_d8_30) / c.cadastrados) * 100)} a ` +
+        `${Math.round(((c.voltaram_d1_7 + c.voltaram_d8_30) / c.cadastrados) * 100)} por 100), ` +
+        `e a view nao da a uniao`
+      : "";
   return {
-    texto: `Retencao, coorte ${c.coorte}: ${c.cadastrados} cadastrados, ${d1}, ${d2}`,
+    texto: `Retencao, coorte ${c.coorte}: ${c.cadastrados} cadastrados, ${d1}, ${d2}${faixa}`,
     legivel: abertas.length === 0,
     motivo: abertas.length ? `janela(s) em aberto: ${abertas.join(" e ")}` : "",
   };

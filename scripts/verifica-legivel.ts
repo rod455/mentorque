@@ -94,6 +94,35 @@ console.log("Retrato: janela aberta vira motivo, e não número?");
   conferir("e sai com os dois números", /1 voltaram em 1 a 7 dias, 2 em 8 a 30 dias/.test(l.texto), l.texto);
   conferir("sem ressalva sobrando", l.motivo === "", l.motivo);
   conferir("e sem a palavra PISO", !/PISO/.test(l.texto), l.texto);
+  // AS DUAS JANELAS SE SOBREPÕEM (achado do CRO, 11/12/2026). As colunas vêm de
+  // dois `exists` independentes sobre janelas disjuntas em uso_views.sql, então
+  // quem voltou nas duas conta nas duas. A frase dava os dois números sem dizer
+  // isso, e as duas leituras erradas aparecem: somar (teto) ou usar só a
+  // primeira e chamar de retenção (piso). Eu publiquei o piso como retenção em
+  // 20/11 e tirei dele uma conclusão forte demais. Aqui 1 e 2 de 8 viram "entre
+  // 2 e 3 de 8, 25 a 38 por 100".
+  conferir("a coorte madura avisa que as janelas se sobrepõem",
+    /AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM/.test(l.texto), l.texto);
+  conferir("e publica a FAIXA, com o maior dos dois como piso e a soma como teto",
+    /ENTRE 2 e 3 de 8 \(25 a 38 por 100\)/.test(l.texto), l.texto);
+  conferir("e diz que a view não dá a união",
+    /a view nao da a uniao/.test(l.texto), l.texto);
+}
+
+// A FAIXA SÓ SAI COM AS DUAS JANELAS LIDAS (11/12/2026). Com uma aberta, piso e
+// teto misturariam número com chão, que é o defeito que este arquivo inteiro
+// existe para evitar. Este grau é o que impede o conserto de virar o problema.
+{
+  const meia = linhaDeRetencao({
+    coorte: "2026-09-07",
+    cadastrados: 50,
+    voltaram_d1_7: 10,
+    voltaram_d8_30: 3,
+    d1_7_fechada: true,
+    d8_30_fechada: false,
+  });
+  conferir("com a segunda janela ABERTA, nenhuma faixa é publicada",
+    !/ENTRE/.test(meia.texto) && !/SE SOBREPOEM/.test(meia.texto), meia.texto);
 }
 
 // ── 4. A MEIA MATURIDADE, QUE É O CASO MAIS COMUM ───────────────────────────
