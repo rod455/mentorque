@@ -383,6 +383,66 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   de uma ausência que o leitor não tem como ter visto.
 - Veredito: (aberto)
 
+## [as-duas-janelas-da-coorte-nao-se-somam] A linha de retenção passa a dizer que as duas janelas se sobrepõem
+- Estado: ABERTO (aposta de 11/12/2026, registrada ANTES de implementar)
+- Tipo: mudanca-direta (instrumento; sem variante e sem sorteio)
+- Alvo: o número de retenção que a casa inteira lê todo dia, e que eu mesmo
+  usei errado em 20/11.
+- **O QUE EU ACHEI, lido no fonte.** A linha do retrato diz, por coorte:
+  "103 cadastrados, 22 voltaram em 1 a 7 dias, 23 em 8 a 30 dias". As duas
+  colunas vêm de `supabase/uso_views.sql`, e são **dois `exists` independentes
+  sobre janelas de tempo disjuntas**: `voltaram_d1_7` procura um `abriu_app`
+  entre o cadastro e o oitavo dia; `voltaram_d8_30`, entre o oitavo e o
+  trigésimo primeiro. **Quem voltou nas duas janelas é contado nas duas.** As
+  colunas se sobrepõem por construção, e portanto não se somam.
+- **AS DUAS LEITURAS ERRADAS QUE A FRASE CONVIDA, e as duas aparecem.** Somar:
+  45 de 103, 44 por 100 de volta em 30 dias, que é teto e não taxa. Ou usar só
+  a primeira coluna e chamar de retenção: 22 de 103, 21 por 100, que é o piso.
+  **O verdadeiro está entre os dois e a frase não diz isso.** Para a coorte de
+  02/11: a união está entre 23 (se quem voltou na semana 1 for subconjunto de
+  quem voltou depois) e 45 (se forem disjuntos), ou seja **entre 22 e 44 por
+  100**, e o retrato não resolve qual.
+- **E EU JÁ ERREI COM ISSO, na minha própria rodada de 20/11.** Eu publiquei
+  "a volta da primeira semana está parada em ~18 a cada 100 há nove semanas" e
+  concluí que "nada do que está no app hoje faz a pessoa voltar sozinha". A
+  primeira frase está certa e é da primeira janela. **A segunda é forte demais
+  para o que eu medi:** se existe uma segunda onda de volta entre o oitavo e o
+  trigésimo dia, gente está voltando sozinha e eu não olhei. A correção está no
+  mapa v16.
+- **O INDÍCIO SOBRE QUAL PONTA, e ele é indício e não medida.** Nas quatro
+  coortes com as duas janelas lidas, as colunas andam juntas, com dois pontos de
+  diferença: 14,5 contra 12,9; 18,3 contra 19,0; 21,4 contra 22,3; 19,8 contra
+  18,6. Uma segunda onda de gente DIFERENTE não teria motivo para ter
+  precisamente o tamanho da primeira em quatro coortes seguidas, então o mais
+  provável é que seja em boa parte a MESMA gente fiel voltando de novo, e a
+  união perto do piso. Mas as duas colunas crescem com a qualidade da coorte de
+  qualquer jeito, então essa correlação apareceria nos dois mundos: **isto não
+  decide, e por isso está escrito como indício.**
+- Tese BeSci: nenhuma, de propósito. É instrumento, e é a mesma família dos dois
+  consertos anteriores (a palavra "abriram o checkout" num número de toque, e o
+  rastro ilegível): **degrau lido num nome mais largo do que ele mede.**
+- A mudança, e só ela:
+  - a linha de retenção passa a dizer que as duas janelas se sobrepõem, que não
+    se somam, e qual é a faixa da volta em 30 dias;
+  - um grau em `conferir:legivel` que reprova se a ressalva sair;
+  - UM PRINCÍPIO SÓ: não mexo na view, nem nas colunas, nem na definição de
+    volta. A união é coluna nova no banco, que é alçada do Analista, e virou
+    linha na fila com o SQL escrito.
+- Métrica: em 08/01/2027, a pergunta "quantos de cada 100 voltam em 30 dias?"
+  tem uma faixa publicada em vez de dois números que convidam a soma errada; e,
+  se a coluna da união entrar, um número só · Duração: até 08/01/2027
+- **CRITÉRIO 11, cumprido.** O número de hoje eu li no retrato de 11/12 às
+  09h00 UTC, e a sobreposição eu li em `supabase/uso_views.sql`, linhas 80 a 93.
+  O que falta (a união) é coluna de banco e está declarado como dívida, não
+  prometido.
+- Nível da régua: **1.** Instrumento. Não melhora retenção nenhuma; impede a
+  próxima conclusão errada sobre ela, inclusive minha.
+- Aprovação: não se aplica (texto de relatório interno e conferência)
+- Início: 2026-12-11 · Ler a partir de: 08/01/2027
+- Antes (11/12/2026): a frase dava duas colunas sobreponíveis sem dizer que se
+  sobrepõem, e a casa lia a primeira como "retenção".
+- Veredito: (aberto)
+
 ## [a-conta-e-pedida-de-novo-a-quem-ja-tem-algo-a-perder] O convidado que disse "agora não" é perguntado uma segunda vez
 - Estado: ABERTO
 - Tipo: mudanca-direta
