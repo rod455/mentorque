@@ -16,15 +16,70 @@ Formato de cada tela/fluxo:
 
 ## Estado
 
-v15 em 2026-12-04: rodada de CONVERSÃO, e ela fecha três perguntas que estavam
-abertas. **Ninguém nunca pagou**: o RevenueCat de hoje diz 2 testes ativos, 0
-assinaturas e receita zero, e a história inteira do app são testes que saíram ou
-ainda estão em teste. **O corte da pergunta grátis tem preço medido**: 55% menos
-uso do Biela, zero reais. E **a regra que separa desinteresse de defeito na
-compra avulsa não é legível por quem lê o retrato**, o que decide o veredito do
-dono em 16/12. A rodada de 27/11 se perdeu antes do commit e nunca entrou no
-diário; o que dela ainda era verdade está refeito aqui. Próxima rodada alterna
-para RETENÇÃO.
+v16 em 2026-12-11: rodada de RETENÇÃO, e ela corrige uma conclusão minha. A
+volta da primeira semana está **testada** como parada (seis coortes fechadas,
+chi-quadrado 5,09 com 5 graus de liberdade contra um crítico de 11,1: são UMA
+taxa de 19,1 por 100). Mas **as duas janelas da coorte se sobrepõem e eu lia só
+a primeira**, então a volta em 30 dias é uma faixa de 22 a 44 por 100 e não os
+19 que eu publiquei como retenção em 20/11. A aposta da semana faz a frase do
+retrato dizer isso. Próxima rodada alterna para CONVERSÃO, e os dois vereditos
+da compra avulsa vencem em 16/12.
+
+# A VOLTA DA PRIMEIRA SEMANA ESTÁ PARADA, E AGORA COM TESTE (11/12)
+
+Retrato de 11/12 às 09h00 UTC. Seis coortes com a janela de 1 a 7 dias fechada:
+
+| Coorte | Voltaram em 1 a 7 dias |
+| --- | --- |
+| 19/10 | 18 de 124 (14,5%) |
+| 26/10 | 23 de 126 (18,3%) |
+| 02/11 | 22 de 103 (21,4%) |
+| 09/11 | 17 de 86 (19,8%) |
+| 16/11 | 31 de 126 (24,6%) |
+| 23/11 | 22 de 132 (16,7%) |
+
+Agregado: **133 de 697, 19,1 por 100.** O teste de homogeneidade dá
+chi-quadrado de 5,09 com 5 graus de liberdade, bem abaixo do crítico de 11,1
+para 95%: **as seis coortes são indistinguíveis de uma única taxa.** Em 20/11 eu
+disse "parado" olhando a série; agora está medido. O erro padrão de uma coorte
+de 120 é 3,6 pontos, e a coorte de 16/11, que é a maior da série com 24,6%, está
+a 1,5 erro padrão da média: não é sinal.
+
+# O ERRO QUE EU CARREGUEI POR TRÊS SEMANAS: AS DUAS JANELAS SE SOBREPÕEM (11/12)
+
+A linha do retrato diz, por coorte: "103 cadastrados, 22 voltaram em 1 a 7 dias,
+23 em 8 a 30 dias". Fui ler de onde vêm as duas colunas, em
+`supabase/uso_views.sql` (linhas 80 a 93): são **dois `exists` independentes
+sobre janelas de tempo disjuntas**. O primeiro procura um `abriu_app` entre o
+cadastro e o oitavo dia; o segundo, entre o oitavo e o trigésimo primeiro.
+**Quem voltou nas duas janelas é contado nas duas.**
+
+Então as duas colunas se sobrepõem como conjuntos de gente e não se somam. As
+duas leituras erradas que a frase convidava, e as duas já aconteceram:
+
+- **somar** e dizer que 45 de 103 voltam em 30 dias (44 por 100), que é TETO;
+- **usar só a primeira coluna** e chamar de retenção (21 por 100), que é PISO, e
+  **foi isto que eu fiz em 20/11.**
+
+Para a coorte de 02/11, a volta em 30 dias está **entre 23 e 45 de 103, ou seja
+entre 22 e 44 por 100**, e o retrato não resolve qual, porque a view não dá a
+união.
+
+**A correção da minha própria conclusão.** Em 20/11 eu publiquei que a volta
+estava parada em ~18 por 100 e concluí que "nada do que está no app hoje faz a
+pessoa voltar sozinha". A primeira frase está certa, e é da primeira janela. **A
+segunda é forte demais para o que eu medi:** se há gente voltando entre o oitavo
+e o trigésimo dia, gente está voltando sozinha e eu não olhei para lá.
+
+**O indício sobre qual ponta da faixa, e ele é indício.** Nas quatro coortes com
+as duas janelas lidas, as colunas andam juntas, com dois pontos de diferença:
+14,5 contra 12,9; 18,3 contra 19,0; 21,4 contra 22,3; 19,8 contra 18,6. Uma
+segunda onda de gente DIFERENTE não teria motivo para ter precisamente o tamanho
+da primeira em quatro coortes seguidas, então o mais provável é que seja em boa
+parte a mesma gente fiel voltando de novo, e a união perto do piso. Só que as
+duas colunas crescem com a qualidade da coorte de qualquer jeito, e essa
+correlação apareceria nos dois mundos: **isto não decide.** O que decide é a
+coluna de união, que é banco e virou linha para o Analista.
 
 # NINGUÉM NUNCA PAGOU, E AGORA OS DOIS INSTRUMENTOS CONCORDAM (04/12)
 

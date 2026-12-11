@@ -371,4 +371,30 @@ experimentos alimentam a seção final.
   O único degrau que este tráfego enxerga é `visitantes para cadastros`, que
   precisa de 11% relativos. **A pergunta "esta aposta pode fechar?" tem resposta
   aritmética e ela é mais barata que quatro semanas de espera.**
+- **2026-12-11: duas colunas de janela disjunta não são dois grupos de gente, e
+  eu usei uma delas como "retenção" por três semanas.** A coorte traz
+  `voltaram_d1_7` e `voltaram_d8_30`, e em `uso_views.sql` as duas são `exists`
+  INDEPENDENTES: quem voltou nas duas conta nas duas. Logo elas não se somam, e
+  nenhuma delas sozinha é a volta em 30 dias. **A volta em 30 dias é uma faixa
+  entre o maior dos dois e a soma** (na coorte de 02/11, entre 22 e 44 por 100),
+  e a view não dá a união. Em 20/11 eu publiquei o piso como retenção e tirei
+  dele a conclusão de que nada no app traz a pessoa de volta sozinha, que é
+  forte demais para a primeira janela. **A regra: antes de chamar uma coluna de
+  taxa, abrir a view e ver se ela é uma PARTIÇÃO da população ou um recorte que
+  se sobrepõe a outro.** Nome de coluna não diz isso; o `exists` diz.
+- **2026-12-11: "parado" tem teste, e o teste é mais barato que a terceira
+  semana de olhômetro.** Seis coortes fechadas (14,5 a 24,6 por 100) dão
+  chi-quadrado de 5,09 com 5 graus de liberdade contra um crítico de 11,1: são
+  uma taxa só, de 19,1. Em 20/11 eu disse "parado, e a distância cabe no ruído"
+  olhando a série e o erro padrão de cada linha, o que estava certo mas era
+  argumento. O teste de homogeneidade responde a mesma pergunta de uma vez e
+  custa cinco linhas de conta. **Série que parece plana merece o teste antes de
+  virar frase.**
+- **2026-12-11: conserto de ressalva pode virar o defeito que ele corrige, e o
+  grau que impede isso vale tanto quanto o grau que cobra o conserto.** A faixa
+  nova só sai quando AS DUAS janelas estão fechadas: com uma aberta, piso e teto
+  misturariam número com chão, que é exatamente o que a `retratoLegivel` existe
+  para evitar desde 28/09. Escrevi o grau que reprova se a faixa escapar com
+  janela aberta, e ele foi plantado junto com os outros. **Toda ressalva nova
+  precisa de um grau que a limite, não só de um grau que a exija.**
 
