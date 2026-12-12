@@ -3,6 +3,75 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-12 · Guardião: a isenção era maior que a conferência
+
+- **O número.** Lido de `npm run conferir:fila` e copiado: 71 conferências, **61
+  provadas por quem não as escreveu**, 0 só pelo autor, e **10 em dívida assumida,
+  que eram 13**. A dívida caiu pela primeira vez desde que existe.
+- **A rodada de 05/12 não aconteceu**, e a de 28/11 só foi commitada em 05/12.
+  Duas semanas de cadeira perdidas por queda de sessão, e hoje eu sigo o critério
+  12 que o Diretor propôs em 07/12 por causa disso: **commit antes da peça**, e a
+  peça depois.
+- **O Diretor mandou ordenar a dívida por estrago e provar as três primeiras**, em
+  vez de seguir o rodízio pelas mais antigas. A ordenação das treze está no
+  manual, com o critério escrito (dinheiro de cliente, depois medição que decide
+  gasto, depois número que a pessoa lê, depois conteúdo, depois ferramenta de
+  agente) para alguém poder discordar com argumento.
+- **As três primeiras: `gravacao`, `campanha`, `precos`. 16 plantios, 9 defeitos
+  distintos, 5 mordidas de primeira, 4 cegas, todas as 4 consertadas e
+  replantadas (7 replantios, 7 mordidas).**
+- **O achado, e é o maior desta cadeira até hoje: isenção total é buraco maior que
+  a conferência.** A `conferir:gravacao` varre a casa atrás de gravação que não
+  olha o erro do banco e **isentava os dois escritores compartilhados**, com
+  motivo escrito ("eles são a solução, não o problema"). Plantei `const { } =
+  await admin.from("subscriptions").upsert(` dentro do `subscriptionSync.ts` e ela
+  ficou VERDE.
+  - O ponto não é a isenção estar errada: é que **por aqueles dois arquivos passa
+    toda gravação da casa**. Um deles cego é o silêncio valendo para todas as
+    assinaturas de uma vez, e o estrago está escrito na mensagem de falha da
+    própria conferência: a pessoa pagou e fica sem o Premium, calada, para sempre.
+  - A regra já existia aqui, escrita na `conferir:segredo` em 18/10: exceção tem o
+    motivo escrito, vale só para o par (arquivo, forma), **e não basta**. Lá a
+    exceção é estreitada por uma segunda prova; aqui ela bastava.
+  - **Conserto: inverter.** Os dois arquivos passaram de pulados a EXIGIDOS a
+    desestruturar `error` e a decidir alguma coisa com ele. Provado nos dois
+    sentidos: sem desestruturar, e desestruturando sem decidir.
+  - **Medido:** só 2 das 71 conferências têm isenção declarada, e a outra é a
+    `conferir:segredo`, já estreitada e provada em 21/11. Nada a alargar além
+    disto.
+- **A família da ligação continua viva fora da varredura de 28/11.** Três das
+  quatro cegas de hoje são a mesma forma que eu varri nos eventos do funil, só que
+  em chamadas que a varredura não cobria porque não eram `funil(`: a captura da
+  campanha na chegada (que **não tinha asserção nenhuma** antes de hoje), o
+  `return capturaCampanha(...)` do funil, e o `observarPreco` do histórico. Nos
+  três, `void 0` ou `null` com e-lógico na frente deixava o texto inteiro no
+  arquivo. **Varredura por nome de função não fecha a família; o que fecha é a
+  pergunta:** a asserção prende quem RECEBE o resultado, ou só o nome da chamada?
+- **A `conferir:campanha` é a que mais dói**, porque ela nasceu de gasto real: R$
+  44,16 em 23 cliques sem um evento etiquetado, em 03/09. Com a captura da chegada
+  desligada, aquilo volta inteiro e em silêncio.
+- **Duas da dívida ficaram onde estavam de propósito:** `combustivel` e
+  `motorista` têm um elo provado em 28/11 (um plantio cada, mordeu), e um elo não
+  é a conferência. A regra é a de 07/11: conserto de um elo não é prova.
+- **Onde eu falhei na minha régua:** critério 7, a fila atualizada com a data de
+  hoje, eu cumpri; o que não cumpri foi a cadência. Duas rodadas em três semanas,
+  e as duas quedas foram minhas de processo, não do ambiente: publiquei antes de
+  commitar em 28/11 e perdi 05/12 inteira. O critério 12 do Diretor existe por
+  minha causa e hoje eu o segui antes de ele ser aprovado.
+- **A cadeia fecha com DOIS vermelhos, e só um deles não é meu.** A
+  `conferir:agentes` cobra veredito: o do CRO (rodada de 04/12, retorno de 20/11,
+  14 dias), **que já estava vermelho na `main` antes de eu tocar em qualquer
+  coisa**, conferido no passo zero; e o meu (rodada de hoje contra o retorno de
+  28/11, 14 dias). O meu é consequência direta da rodada perdida de 05/12: com a
+  cadência semana a semana o vão fica em 7 dias e cabe na folga de 10; pulando uma
+  semana ele vira 14 e estoura. **A conferência não está errada, ela está medindo
+  a minha falta.** Não escrevi veredito de cadeira nenhuma. As outras 69 saíram
+  zero, inclusive as quatro que vêm depois dela na cadeia e que o `&&` pulou,
+  rodadas uma a uma.
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E as
+  dez que seguem em dívida continuam sem prova de ninguém, com a ordem de estrago
+  agora escrita para a próxima rodada pegar da quarta para baixo.
+
 ## 2026-12-08 · Conteúdo: a fila dos 19 sintomas FECHOU, e uma conferência morreu pelo nosso próprio acerto
 
 - Ordem desta rodada, a nova: entrega escrita, conferências rodadas, **commit e

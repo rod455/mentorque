@@ -294,6 +294,34 @@ da mais antiga para a mais nova. A próxima rodada pega as seis primeiras linhas
 e pronto. Antes as provadas ficavam em cima e a fila dizia o contrário do que a
 regra dela mandava.
 
+### A dívida assumida, ordenada por ESTRAGO (12/12/2026)
+
+Ordem pedida pelo Diretor no veredito de 07/12: "fila sem ordem de custo trata
+uma conferência de cobrança como uma de rodapé". O critério é o que se perde se
+ela estiver cega, nesta prioridade: **dinheiro de cliente > medição que decide
+gasto > número que a pessoa lê > conteúdo > ferramenta de agente.** A estimativa
+é minha e está escrita para alguém poder discordar com argumento.
+
+| # | conferência | o que se perde se ela estiver cega | estado |
+|---|---|---|---|
+| 1 | `gravacao` | assinatura paga gravada em silêncio e perdida: a pessoa pagou e fica sem o Premium, para sempre. Já aconteceu três vezes | **provada em 12/12** |
+| 2 | `campanha` | a etiqueta de origem não gruda e o dinheiro de mídia é decidido com número errado. Nasceu de R$ 44,16 em 23 cliques sem um evento etiquetado | **provada em 12/12** |
+| 3 | `precos` | a faixa de preço que a pessoa lê na tela sai errada, ou a tabela que alimenta a faixa para de receber | **provada em 12/12** |
+| 4 | `caminho` | o site deixa de levar ao app e a chegada inteira se perde, calada | em dívida |
+| 5 | `datas` | data de revisão e de IPVA erradas, que é a promessa central do produto | em dívida |
+| 6 | `frota` | carro de verdade que não cabe no cadastro, e a pessoa não termina o primeiro passo | em dívida |
+| 7 | `agenda` | aula agendada vazando antes do dia | em dívida |
+| 8 | `appsflyer` | trecho de terceiro rearmado sem ninguém pedir | em dívida |
+| 9 | `guias` | guia de sintoma fora das regras que a casa escreveu | em dívida |
+| 10 | `pecas` | medida de peça divergindo da chapa | em dívida |
+| 11 | `combustivel` | gasto de combustível somado errado na tela | 1 elo provado em 28/11 |
+| 12 | `motorista` | ganho do motorista somado errado na tela | 1 elo provado em 28/11 |
+| 13 | `skills` | skill apontando para arquivo que não existe mais | em dívida |
+
+As duas últimas com elo provado continuam em dívida de propósito: em 28/11 a
+varredura dos eventos do funil plantou UM defeito em cada e ele mordeu, e um elo
+não é a conferência. A regra é a mesma de 07/11: conserto de um elo não é prova.
+
 **Os quatro estados.** O do meio nasceu em 03/10/2026, e o último é uma
 decisão do dono do mesmo dia.
 
@@ -400,18 +428,18 @@ sem tirar ninguém dela.
 | `conferir:regras` | 28/11/2026 | 1 plantio, 1 mordida: INICIO_DO_QUIZ movido um dia, que e a data que o dono fixou em 23/08 e que os testes seguram de proposito |
 | `conferir:revisoes` | 28/11/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: as tres funcoes da regra renomeadas na definicao mordiam; o VALOR PADRAO da janela da visita unica passando de 90 para 900 dias ficava VERDE, porque toda assercao passava a janela na mao e a tela (`History.tsx`) chama sem ela. Agora o padrao e exercitado nos dois sentidos, e a familia foi medida: de 56 funcoes exportadas com parametro padrao, esta era a unica cujo padrao guarda uma REGRA; as outras 10 de risco tinham `= new Date()`, e passar a data na mao e pratica certa |
 | `conferir:tipos` | 28/11/2026 | 1 plantio, 1 mordida: valor de texto numa variavel declarada como numero, saida 2 (codigo diferente de 1 tambem e reprovacao, e o plantio le o codigo de saida de verdade) |
+| `conferir:campanha` | 12/12/2026 | 6 plantios, 4 mordidas e 2 CEGAS consertadas: atalho na regra e na leitura da url mordiam; `void 0` na frente da captura da chegada e `null` com e-logico na frente do `return capturaCampanha(...)` ficavam VERDES, e os dois sao o gasto de 03/09 inteiro (R$ 44,16 em 23 cliques sem um evento etiquetado). A captura da CHEGADA nao tinha assercao nenhuma antes de hoje |
+| `conferir:gravacao` | 12/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada, e a cega era a pior do catalogo: os dois ESCRITORES COMPARTILHADOS eram ISENTOS da varredura, e eu plantei `const { } = await admin.from("subscriptions").upsert(` dentro do `subscriptionSync.ts`, que passou VERDE. Com um arquivo cego o silencio vale para TODAS as gravacoes da casa, e o estrago e a pessoa que pagou ficar sem o Premium, calada. A isencao virou exigencia positiva: os dois tem de desestruturar `error` E decidir alguma coisa com ele, provado nos dois sentidos |
+| `conferir:precos` | 12/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: atalho na faixa da regiao e na posicao dentro da faixa mordiam; `void 0` na frente do `observarPreco` ficava verde, e sem ele a tabela que alimenta a faixa para de receber e a faixa apodrece sem ninguem ver. As duas chamadas viraram comando por si e a leitura do cartao ficou presa ao `useState` que a consome |
 | `conferir:agenda` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:appsflyer` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:caminho` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:campanha` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:combustivel` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:datas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:frota` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:gravacao` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:guias` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:motorista` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:pecas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:precos` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:skills` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 
 As "nunca" estão em ORDEM DE ESPERA: primeiro as que já estavam nesta fila, e
@@ -454,6 +482,42 @@ custo que não existia. Vale a lição geral, que é a mesma do caso `anonId`: o
 custo que justifica não fazer algo também é uma afirmação, e também se mede.
 
 ## Aprendizados
+
+**ISENÇÃO TOTAL É O BURACO MAIOR QUE A CONFERÊNCIA (12/12/2026).** A dívida de
+03/10 foi ordenada por estrago a pedido do Diretor, e a primeira da lista deu o
+achado do ano nesta cadeira. A `conferir:gravacao` varre a casa atrás de gravação
+que não olha o erro do banco, e **isentava os dois escritores compartilhados**,
+com motivo escrito e tudo: "eles são a solução, não o problema". Plantei
+`const { } = await admin.from("subscriptions").upsert(` dentro do
+`subscriptionSync.ts` e ela ficou VERDE.
+
+O ponto não é a isenção estar errada, é o que ela protege: **por aqueles dois
+arquivos passa TODA gravação da casa.** Um deles cego é o silêncio valendo para
+todas as assinaturas de uma vez, e o estrago está escrito na mensagem de falha da
+própria conferência: a pessoa pagou e fica sem o Premium, calada, para sempre.
+
+A regra já existia na casa, escrita na `conferir:segredo` em 18/10: "exceção em
+conferência é buraco, então cada uma tem o motivo escrito e vale só para o par
+(arquivo, forma). **E ela NÃO basta.**" Lá a exceção é estreitada por uma segunda
+prova; aqui ela bastava. O conserto é **inverter**: em vez de pulados, os dois
+arquivos passaram a ser EXIGIDOS a desestruturar `error` e a decidir alguma coisa
+com ele, provado nos dois sentidos (sem desestruturar, e desestruturando sem
+decidir).
+
+**Medido:** só **2 das 71** conferências da casa têm isenção declarada. A outra é
+a `conferir:segredo`, cuja exceção já é estreitada e que eu provei em 21/11 não
+engolir valor de verdade. Nada a alargar além disto.
+
+**A pergunta que fica para toda isenção:** o que passa pelo arquivo isento? Se
+passa tudo, a isenção é maior que a conferência.
+
+**E A FAMÍLIA DA LIGAÇÃO AINDA ESTÁ VIVA, FORA DA VARREDURA DE 28/11.** Três das
+quatro cegas de hoje são a mesma forma que eu varri nos eventos do funil, em
+chamadas que a varredura não cobria porque não eram `funil(`: a captura da
+campanha na chegada, o `return capturaCampanha(...)` do funil e o `observarPreco`
+do histórico. **A varredura por nome de função não fecha a família; o que fecha é
+a pergunta.** Em toda conferência que lê fonte: a asserção prende quem RECEBE o
+resultado da chamada, ou só o nome dela?
 
 **PADRÃO QUE É O RELÓGIO NÃO É PADRÃO QUE É REGRA (28/11/2026, rodada 10).** O
 achado da rodada veio de uma cega da `conferir:revisoes`: `visitaUnica(planos,

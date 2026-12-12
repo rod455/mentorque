@@ -65,9 +65,17 @@ console.log("Preços: a faixa da região e a observação sem ninguém dentro.")
 // ── quem chama ─────────────────────────────────────────────────────────────
 {
   const history = leia("components/app/screens/History.tsx");
-  conferir("salvar um serviço com valor guarda a comparação e observa o preço", /guardarComparacao\(\{/.test(history) && /observarPreco\(\{/.test(history));
+  // AS DUAS CHAMADAS COMO COMANDO POR SI, E A LEITURA PRESA NO `useState`
+  // (12/12/2026, rodada do Guardião que ordenou a dívida por estrago). Eram
+  // chamadas soltas (`/observarPreco\(\{/`). Plantei
+  // `void 0 && observarPreco({...})` e esta conferência ficou VERDE: a tabela
+  // `precos_observados` para de receber e a faixa da região apodrece sem
+  // ninguém ver, que é a ligação que o cabeçalho deste arquivo chama de "a
+  // ligação entre o formulário e o cartão sumir numa refatoração". Mesma
+  // família da varredura de 28/11.
+  conferir("salvar um serviço com valor guarda a comparação e observa o preço", /^[ \t]*guardarComparacao\(\{/m.test(history) && /^[ \t]*observarPreco\(\{/m.test(history));
   conferir("e só na gravação nova, não na edição", /\} else \{[\s\S]*?addService\(rec\(svc, i === 0\)\)\);[\s\S]*?guardarComparacao\(/.test(history), "a comparação na edição repetiria a observação e inflaria a tabela");
-  conferir("a tela do histórico mostra o cartão", /consumirComparacao\(\)/.test(history) && /<ComparacaoDaRegiao/.test(history));
+  conferir("a tela do histórico mostra o cartão", /const \[comparacao\] = useState\(\(\) => consumirComparacao\(\)\)/.test(history) && /<ComparacaoDaRegiao/.test(history));
   conferir("o cartão diz que é faixa de referência", /comparacaoNota/.test(history));
   const rota = leia("app/api/precos/route.ts");
   conferir("a rota recusa tipo desconhecido e valor fora da faixa", /tipo_desconhecido/.test(rota) && /valor_fora_da_faixa/.test(rota));

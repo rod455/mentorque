@@ -43,8 +43,48 @@ import { join } from "node:path";
 const RAIZ = process.cwd();
 const PASTAS = ["app", "lib"];
 const TABELAS = ["funil_eventos", "subscriptions"];
-/** Os escritores compartilhados: eles são a solução, não o problema. */
+/**
+ * Os escritores compartilhados: eles são a solução, não o problema.
+ *
+ * ISENÇÃO TOTAL VIROU EXIGÊNCIA POSITIVA EM 12/12/2026 (rodada do Guardião que
+ * ordenou a dívida por estrago). Estes dois arquivos saíam da varredura, e eles
+ * são justamente por onde TODA gravação passa. Plantei
+ * `const { } = await admin.from("subscriptions").upsert({` dentro do
+ * `subscriptionSync.ts` e esta conferência ficou VERDE: o escritor por onde
+ * passa toda assinatura paga pode parar de olhar o erro, e quem ela protege são
+ * os outros arquivos.
+ *
+ * O estrago é o pior do catálogo e está escrito na mensagem de falha abaixo: a
+ * pessoa pagou e fica sem o Premium, calada, para sempre. Com um só arquivo
+ * cego, são TODAS as assinaturas, não uma rota.
+ *
+ * A regra da casa sobre isenção já estava escrita na `conferir:segredo`, de
+ * 18/10: "exceção em conferência é buraco, então cada uma tem o motivo escrito
+ * e vale só para o par (arquivo, forma). E ela NÃO basta." Aqui a isenção
+ * bastava. Agora os dois arquivos são conferidos ao contrário: em vez de
+ * pulados, eles TÊM de olhar o erro e fazer alguma coisa com ele.
+ */
 const ISENTOS = [join("lib", "funilServidor.ts"), join("lib", "subscriptionSync.ts")];
+
+/**
+ * O que cada escritor compartilhado tem de ter, lido do fonte dele.
+ * A forma é a gravação com `error` desestruturado E uma decisão sobre o erro
+ * logo depois: desestruturar e ignorar é o mesmo silêncio com mais letras.
+ */
+const EXIGIDO = [
+  {
+    arquivo: join("lib", "funilServidor.ts"),
+    grava: /const \{ error \} = await admin\.from\("funil_eventos"\)\.insert\(/,
+    decide: /if \(error && error\.code !== DUPLICADO\) \{[\s\S]{0,160}console\.warn/,
+    porque: "o escritor do funil engolindo erro deixa TODA etapa em zero, e nao uma rota",
+  },
+  {
+    arquivo: join("lib", "subscriptionSync.ts"),
+    grava: /const \{ error \} = await admin\.from\("subscriptions"\)\.upsert\(/,
+    decide: /if \(error\) \{\s*throw new Error\(/,
+    porque: "o escritor da assinatura engolindo erro perde TODA assinatura paga, calada",
+  },
+];
 
 /** Os verbos que GRAVAM. Leitura (`select`) não tem o que perder em silêncio. */
 const VERBOS = [".insert(", ".upsert("];
@@ -92,6 +132,29 @@ for (const alvo of PASTAS.flatMap(arquivos)) {
       i = texto.indexOf(marca, i + 1);
     }
   }
+}
+
+// ── OS ESCRITORES COMPARTILHADOS, CONFERIDOS AO CONTRÁRIO ──────────────────
+const faltas = [];
+for (const e of EXIGIDO) {
+  let texto;
+  try {
+    texto = readFileSync(join(RAIZ, e.arquivo), "utf8");
+  } catch {
+    faltas.push(`${e.arquivo} não existe mais, e a isenção dele continuava escrita aqui`);
+    continue;
+  }
+  if (!e.grava.test(texto)) faltas.push(`${e.arquivo}: a gravação não desestrutura \`error\` (${e.porque})`);
+  else if (!e.decide.test(texto)) faltas.push(`${e.arquivo}: desestrutura \`error\` e não decide nada com ele (${e.porque})`);
+}
+if (faltas.length) {
+  console.error(`\nEscritor compartilhado sem olhar o erro (${faltas.length} ocorrência(s)).`);
+  console.error("Estes arquivos são isentos da varredura porque são a forma RECOMENDADA");
+  console.error("de gravar. Isenção sem contrapartida é buraco: com um deles cego, o");
+  console.error("silêncio vale para todas as gravações da casa de uma vez.\n");
+  for (const f of faltas) console.error(`  ${f}`);
+  console.error("");
+  process.exit(1);
 }
 
 if (achados.length) {

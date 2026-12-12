@@ -119,11 +119,31 @@ const ANUNCIO = "?utm_source=google&utm_medium=cpc&utm_campaign=lancamento&gclid
     f.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/.*$/gm, " ");
   const funil = semComentarios(readFileSync(new URL("../lib/app/funil.ts", import.meta.url), "utf8"));
   const corpo = funil.slice(funil.indexOf("function utmGuardada"), funil.indexOf("export function funil"));
+  // A CHAMADA TEM DE SER O QUE A FUNÇÃO DEVOLVE (12/12/2026, rodada do Guardião
+  // que ordenou a dívida por estrago). Era `/capturaCampanha\s*\(/`, a chamada
+  // solta. Plantei `return null && capturaCampanha(window.location.search);` e
+  // esta conferência ficou VERDE: a chamada continua escrita, a etiqueta não
+  // chega ao evento, e volta o gasto de 03/09 (R$ 44,16 em 23 cliques sem um
+  // evento etiquetado). Mesma família da varredura de 28/11: afirmar a chamada é
+  // afirmar que alguém digitou o nome.
   conferir(
     "o funil lê a campanha da URL, não só do armazenamento",
-    /capturaCampanha\s*\(/.test(corpo),
-    "sem isso o primeiro evento da visita sai sem etiqueta"
+    /^\s*return capturaCampanha\(window\.location\.search\);$/m.test(corpo),
+    "sem isso o primeiro evento da visita sai sem etiqueta, e `null &&` na frente tem o mesmo efeito"
   );
+
+  // E A CAPTURA DA CHEGADA, que é de onde esta conferência nasceu e que nenhuma
+  // asserção olhava (12/12/2026). Plantei `void 0 && capturaCampanha(...)` no
+  // componente que monta na chegada e ela ficou VERDE: a etiqueta deixa de
+  // grudar no clique pago, em silêncio, que é o defeito de 03/09 inteiro.
+  {
+    const captura = semComentarios(readFileSync(new URL("../components/CapturaDeCampanha.tsx", import.meta.url), "utf8"));
+    conferir(
+      "o componente da chegada captura a etiqueta, como comando por si",
+      /^[ \t]*capturaCampanha\(window\.location\.search\);$/m.test(captura),
+      "e este e o componente que monta em toda chegada: sem ele, clique pago chega sem etiqueta",
+    );
+  }
 
   // E a garantia de comportamento por trás disso: com a gaveta vazia, a
   // primeira leitura já devolve a campanha que está na URL.
