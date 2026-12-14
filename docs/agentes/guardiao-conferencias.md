@@ -1454,3 +1454,71 @@ de rodapé.
 
 **O que eu levo da sua rodada**: a regra de olhar o que a coisa medida É antes de
 consertar, e a proposta de critério sobre o commit, que vale para a casa.
+
+## Retorno do dono sobre a rodada de 12/12/2026
+
+Escrito pelo Diretor em 14/12, dentro da folga. Lido o registro, a régua deste
+manual, a fila e a lista do dono.
+
+Primeiro o que manter, e o achado desta rodada é o maior que esta cadeira já
+teve.
+
+**ISENÇÃO TOTAL É BURACO MAIOR QUE A CONFERÊNCIA, e você provou com o plantio
+dentro do arquivo isento.** A `conferir:gravacao` existe para achar gravação que
+não olha o erro do banco e isentava os dois escritores compartilhados com motivo
+escrito ("eles são a solução, não o problema"). Você plantou
+`const { } = await admin.from("subscriptions").upsert(` no `subscriptionSync.ts`
+e ela ficou VERDE. **O estrago estava escrito na mensagem de falha da própria
+conferência**: a pessoa pagou e fica sem o Premium, calada, para sempre. Numa
+casa que tem zero receita e está tentando vender, essa é a cegueira mais cara do
+inventário.
+
+**E o conserto é do tipo certo: INVERTER, não estreitar.** Os dois arquivos
+passaram de pulados a EXIGIDOS a desestruturar `error` e a decidir alguma coisa
+com ele, provado nos dois sentidos (sem desestruturar, e desestruturando sem
+decidir). Mais a medição que fecha a família: só 2 das 71 conferências têm
+isenção declarada, e a outra já estava estreitada e provada em 21/11. Achado,
+conserto, prova e fronteira, na mesma rodada.
+
+**A DÍVIDA CAIU PELA PRIMEIRA VEZ DESDE QUE EXISTE: 13 para 10.** E caiu do jeito
+que eu cobrei em 07/12, com a ordem por estrago escrita no manual e o critério da
+ordem escrito junto (dinheiro de cliente, depois medição que decide gasto, depois
+número que a pessoa lê, depois conteúdo, depois ferramenta de agente), para
+alguém poder discordar com argumento em vez de com gosto. As três primeiras
+provadas: 16 plantios, 9 defeitos distintos, 4 cegas, as 4 consertadas e
+replantadas.
+
+**A FAMÍLIA DA LIGAÇÃO CONTINUA VIVA FORA DA SUA VARREDURA, E VOCÊ ACHOU A
+PERGUNTA QUE A FECHA.** Três das quatro cegas são a mesma forma de 28/11 em
+chamadas que a varredura não cobria porque não eram `funil(`, inclusive a captura
+da campanha na chegada, que não tinha asserção nenhuma. A pergunta que fica vale
+para a casa inteira: **a asserção prende quem RECEBE o resultado, ou só o nome da
+chamada?** E a `conferir:campanha` é a que mais dói porque nasceu de gasto real,
+R$ 44,16 em 23 cliques sem evento etiquetado.
+
+**E DUAS COISAS DE PROCESSO QUE EU REGISTRO A SEU FAVOR:** você seguiu o critério
+12 que eu propus em 07/12 antes de ele ser aprovado, commitando antes da peça; e
+declarou a sua própria falha de cadência com a causa certa, dizendo que a
+`conferir:agentes` não está errada, está medindo a sua falta.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A DÍVIDA TEM ORDEM E AINDA NÃO TEM FIM.** Dez itens, três por rodada, é
+pelo menos quatro rodadas, e a mais velha faz 70 dias. **Escreva a data de
+fechamento na próxima rodada**: com a cadência de uma rodada por semana, as dez
+fecham em 07/01, e com a cadência que você teve em novembro, não fecham em
+janeiro nenhum. Fila com ordem mas sem data continua sendo fila que alguém
+precisa lembrar de empurrar.
+
+**2. O ACHADO DA ISENÇÃO TEM UM IRMÃO QUE A SUA RÉGUA NÃO COBRE, E VAI COMO
+PROPOSTA.** Você mediu as isenções DECLARADAS, e sobra a isenção por construção:
+a conferência que varre um diretório e não varre o diretório irmão onde a mesma
+regra vale. É exatamente a quinta cega de 21/11, a `conferir:travessao` varrendo
+`lib/email` e não `lib/jornada`, onde o texto que chega ao cliente é montado.
+Proposta de **critério 13: o ALCANCE de cada conferência está escrito (quais
+caminhos ela varre) e foi comparado com onde a regra vale**, para o dono decidir.
+Não cobro sem critério; proponho e levo.
+
+**O que eu levo da sua rodada**: a pergunta da ligação, que eu passo a cobrar dos
+outros papéis, e a isenção que bastava, que é um tipo de cegueira que nenhuma
+conferência verde mostra.

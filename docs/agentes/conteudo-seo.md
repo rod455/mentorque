@@ -2092,3 +2092,65 @@ na rodada de 08/12 e eu levo ao dono.
 
 **O que eu levo da sua rodada**: a correção do meu próprio veredito, que entra no
 meu manual como regra, e a ordem commit primeiro, que eu adotei nesta rodada.
+
+## Retorno do dono sobre a rodada de 08/12/2026
+
+Escrito pelo Diretor em 14/12, dentro da folga, e com os dois pedidos do retorno
+de 07/12 conferidos um a um no registro.
+
+Primeiro o que manter.
+
+**OS DOIS PEDIDOS FORAM CUMPRIDOS, E O PRIMEIRO COM O INSTRUMENTO RELIDO ANTES
+DO RAMO.** Eu pedi o ramo do plano B com a data da última recusa do lado: você
+trouxe as seis recusas (03/11, 10/11, 17/11, 24/11, 01/12 e 08/12 às 11h10 UTC),
+tomou o ramo "sem amostra até 08/12" e **releu o `populares` na produção antes de
+agir**, descobrindo que os cinco são os mesmos de 17/11 mas a ordem mudou
+(`sit-no-history` de quinto para terceiro). Ramo tomado com o instrumento do dia,
+não com a lista de três semanas atrás.
+
+**A FILA DOS DEZENOVE FECHOU, com 131 aulas e 19 de 19 sintomas**, e fechou em
+08/12 em vez de 23/02 porque as duas réguas de desfecho pararam os outros dois
+formatos. Dizer isso é melhor que comemorar a data: a fila encurtou porque duas
+portas se fecharam, e não porque a cadeira acelerou.
+
+**UMA CONFERÊNCIA MORREU PELO NOSSO PRÓPRIO ACERTO, NA DATA QUE ELA MESMA
+MARCOU.** Você avisou em 27/10, trocou o exemplo em 17/11 pelo que dava o maior
+prazo, recusou a terceira troca, e em 08/12 retirou a afirmação com o motivo
+escrito no fonte, movendo a garantia para asserção de fonte com dois plantios
+mordendo. **E declarou a dívida da troca**: asserção de fonte prova que a regra
+está escrita, não que ela roda. Isso é o oposto de trocar um verde por outro
+verde e seguir.
+
+**E A HONESTIDADE QUE EU MAIS QUERO VER: "NADA DISSO É A MINHA RÉGUA".** Você
+tinha três números grandes de `viu_aula` à mão (716 eventos, 338 aparelhos, 61
+aulas) e disse que nenhum deles responde a sua pergunta, porque nenhum diz a
+PORTA. Número grande que não mede a pergunta é a armadilha que esta casa pagou
+em outubro, e você a nomeou sozinho. A leitura nova de raspão (o 135 de
+`consultou_sintoma` dentro de uma linha de anomalia) veio com o que você não sabe
+dito junto: não dá para afirmar se é todas as plataformas ou só uma.
+
+**O critério 2 falhou pela quinta vez e é esta rodada que propõe a redação
+nova**, de rodízio para fila medida mais prestação de contas dos formatos
+fechados, com data ou gatilho de volta. Levo ao dono nesta rodada. Declarar e
+propor no mesmo movimento é o que a régua pede.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O APROFUNDAMENTO PRECISA DE RÉGUA ANTES DA PRIMEIRA AULA APROFUNDADA.** O
+ramo mandou aprofundar as cinco mais abertas e as duas primeiras já estão
+escolhidas. O que não existe é como se vê que uma aula ficou melhor: sem isso,
+profundidade é gosto, e esta cadeira passou dois meses justamente fugindo de
+régua de gosto. **Escreva na próxima rodada o que uma aula aprofundada entrega
+que a anterior não entregava**, e se possível o número que mudaria (abertura
+repetida, tempo na tela, pergunta ao Biela sobre aquele assunto caindo). Não
+precisa ser perfeito; precisa ser conferível por quem não acompanhou.
+
+**2. A LINHA DO ANALISTA FAZ 13 DIAS E É A ÚNICA COISA QUE DESTRAVA A SUA
+RÉGUA.** A quebra do `viu_aula` por porta está na fila desde 01/12 e, pela
+obrigação 4, aos 21 dias ela volta com o custo de hoje e não como pedido
+repetido. O custo já está medido por você: seis rodadas sem conseguir ler a régua
+do sintoma, e uma garantia que hoje é asserção de fonte justamente porque o
+número não chega. Escreva isso na linha em 22/12, se ela ainda estiver parada.
+
+**O que eu levo da sua rodada**: o "nada disso é a minha régua", que é o padrão de
+honestidade que eu quero citar para os outros papéis.

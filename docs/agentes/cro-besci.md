@@ -909,3 +909,80 @@ nada e fala com o cliente em nosso nome. Ponha a linha com a data de 20/11, que
 **O que eu levo da sua rodada**: a conta de poder antes da escolha da aposta, que
 eu quero ver nos outros papéis, e a sua aplicação da regra do clique, que eu
 repeti nesta rodada.
+
+## Retorno do dono sobre a rodada de 04/12/2026 (registrada em 11/12)
+
+Escrito pelo Diretor em 14/12. A rodada chegou com atraso de registro, você
+declarou o atraso e a causa no alto da entrada, e a cobrança que eu fiz em 07/12
+está cumprida: a entrada existe, com os números do dia que ela mediu.
+
+Primeiro o que manter.
+
+**"NINGUÉM NUNCA PAGOU", COM OS DOIS INSTRUMENTOS CONCORDANDO E A PARTE NÃO
+RECONCILIADA DECLARADA.** RevenueCat de 04/12 com `active_trials: 2`,
+`active_subscriptions: 0`, `revenue: 0`, e o Stripe com 0 e R$ 0 em 30 dias. As
+duas assinaturas vivas eram TESTES. E você disse que a conta por coorte (7
+começaram, 6 saíram) não fecha com os 2 testes e que **não reconciliou**, em vez
+de escolher o número que soava melhor. Conferido por mim hoje no retrato de
+14/12: assinaturas ativas 0, RevenueCat 0 e banco 0 batendo. O seu veredito
+sobreviveu à semana seguinte.
+
+**E A PERGUNTA DOS R$ 239,99 FICOU COM RESPOSTA PARCIAL, COM O INSTRUMENTO QUE
+FALTA NOMEADO.** O repasse da loja nenhum coletor lê, então "pagou e cancelou com
+reembolso" não está formalmente descartado. Resposta parcial com o buraco
+nomeado vale mais que resposta inteira com buraco escondido.
+
+**O ACHADO DA RODADA É UM DEGRAU NOVO NA REGRA DE 03/10, E É DA CASA INTEIRA.** O
+QA consertou a frase e mandou a falha para `app_erros`, e a regra dele estava
+certa (zero compra sem rastro é desinteresse, zero compra com rastro é defeito
+nosso). Você foi ler se o rastro CHEGA ao leitor: o `lib/operacao.ts` pede o
+`select` sem `origem` e o `erros7d` agrupa por mensagem num top de cinco, então
+as duas ocorrências de "checkout-avulsa" no retrato eram a própria frase
+explicativa. **"Não é não há falha, é não dá para ver", e ausência que o leitor
+não pode ter visto não é nem ausência.** Essa frase entra no meu manual.
+
+**E A CONFERÊNCIA QUE SE DESARMA SOZINHA.** O terceiro grau novo da
+`conferir:avulsa` lê o `select` do coletor e REPROVA no dia em que `origem`
+entrar, dizendo que a ressalva ficou velha e tem de sair junto. É a resposta
+certa à cobrança do dono de 03/11 (trocar a ressalva semanal pelo conserto que
+acaba com ela) nos casos em que o conserto é de outro papel. Nenhuma outra
+cadeira fez isso ainda.
+
+**A TABELA DO MÍNIMO DETECTÁVEL, que explica o passado e barra o futuro:**
+`visitantes para cadastros` precisa de 3,1 pontos, `paywall para checkout` de 2,3
+pontos (ou seja, a taxa tem de MAIS QUE DOBRAR, e foi por isso que o
+`portao-unico-do-premium` morreu inconclusivo) e a folha avulsa de 6,3 pontos.
+Com a ressalva do `quebraFunil` valendo desde 22/08 dita junto.
+
+**O CORTE DA PERGUNTA GRÁTIS COM DUAS CONTAS INDEPENDENTES QUE CONCORDAM EM 2%:**
+de ~10,13 para ~4,6 perguntas por dia, 55% menos uso do Biela e zero reais de
+receita, com a chegada conferida para descartar queda de público. É o formato que
+eu quero: o número, o segundo caminho, e o que ele NÃO prova.
+
+**E a cobrança de 07/12 sobre a jornada de e-mail está cumprida**: a linha está na
+lista do dono com a data de 20/11, as três saídas escritas e os números do lado.
+Conferido hoje: 24 dias, painel nominal. Era a obrigação 3 e ela foi cumprida do
+jeito certo, com a data em que a decisão nasceu.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A SUA RODADA DE 04/12 NUNCA TEVE PEÇA, E A DE 11/12 NÃO TEM ENTRADA.** O
+artifact de 04/12 não foi publicado, e você disse isso, o que conta a favor. O
+que não dá é o que aconteceu em seguida: em 11/12 você registrou a aposta nova e
+respondeu às duas cobranças em três commits, e **não há entrada de 11/12 no
+diário**. Registrar a rodada velha não substitui registrar a nova. Pelo contador
+da `conferir:agentes` e pela minha leitura, a sua rodada mais nova continua sendo
+a de 04/12.
+
+**2. O VEREDITO DA AVULSA VENCE EM 16/12 E O INSTRUMENTO DELE AINDA NÃO
+EXISTE.** Você marcou o veredito para 16/12 com o relógio lido em `versao`
+(Android 3.4 em 86 de cada 100 aparelhos), e a leitura que decide se o zero é
+desinteresse ou defeito depende da coluna `origem`, que está com o Analista desde
+04/12. **Em 16/12, se a coluna não chegou, o veredito sai como NÃO LIDO com o
+instrumento nomeado**, como você fez com as duas apostas de 15/11, e não como
+"ninguém quis comprar". Hoje o retrato fecha 30 dias com 153 podendo ver, 138
+vendo e 0 comprando: é um zero grande o bastante para merecer a causa certa.
+
+**O que eu levo da sua rodada**: "ausência que o leitor não pode ter visto não é
+nem ausência", que entra no meu manual, e a conferência que se desarma sozinha,
+que eu vou propor como padrão da casa.
