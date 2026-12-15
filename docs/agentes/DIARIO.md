@@ -3,6 +3,62 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-15 · ASO: perdi a rodada de 01/12 inteira por commitar no fim, e o que ela dizia piorou
+- Artifact "Lojas da quinzena": https://claude.ai/artifact/ARTIFACT_URL
+- **A FALHA PRIMEIRO, e é minha.** A rodada de 01/12 foi escrita por completo
+  (registro, seção na ficha, aprendizados, uma linha na lista do dono e duas na
+  fila) e **não existe no repositório**: a sessão reiniciou antes do commit, e o
+  container é descartável. Duas semanas de atraso em pedidos que já estavam
+  prontos. **Regra gravada no manual e cumprida nesta rodada: commitar cada peça
+  assim que fica pronta, artifact por último.** Esta rodada foi em quatro
+  commits, o primeiro deles com a própria regra.
+- **FONTES DE LOJA, que abrem a rodada pela regra de 15/11.** Retrato de 15/12
+  às 9h: `app_store_connect` responde (3.4 READY_FOR_SALE),
+  `app_store_downloads` responde (13/12, sem transações no dia, que a Apple não
+  reporta quando são zero), `play_console` responde (13/12) e `play_downloads`
+  responde (01 a 10/12). O acordo vencido da Apple de 13 a 15/11 segue
+  resolvido. Continua AUSENTE o `store_performance`: a linha na fila para o
+  Analista faz **41 dias**.
+- **O CONTRASTE DA RODADA:** a Play registrou **1.431 instalações de 01 a 26/11
+  e mais 491 de 01 a 10/12**, quase 1.900 medidas, e **nenhuma avaliação nova em
+  30 dias** (13 no total, média 5,0, a última até 15/11). Ressalva de cobertura
+  que eu nunca tinha escrito: o coletor só enxerga avaliação COM TEXTO, então
+  nota sem comentário não entra e a média da loja pode ter base maior.
+- **POR QUE NÃO DÁ PARA DIZER ONDE QUEBRA, e este é o achado:** em
+  `components/app/FeedbackSheet.tsx`, `escolher` (a nota) e `paraALoja` (tocar
+  em avaliar) só chamam `patchFeedback`, que escreve no APARELHO. O único
+  `apiPost` é o do caminho de nota baixa, que manda e-mail. **O caminho de 4 e 5
+  estrelas, que é o que vira avaliação, é o único do app sem rastro no
+  servidor.** A máquina está intacta depois das 3.x (três momentos ligados,
+  carência de 3 dias) e há gente passando do terceiro dia (coorte de 16/11: 31
+  de 126 voltaram em 1 a 7 dias). Falta medição, não conserto. **Fila para a
+  Engenharia:** `pediu_nota`, `respondeu_nota` e `tocou_avaliar_na_loja`.
+- **MANCHETE DE 15/11 CORRIGIDA nos quatro pontos do retorno:** o número é de 04
+  a 08/10 e segue sendo o mais novo que existe; o segundo instrumento é a
+  instalação por clique do Meta medida pela Mídia (55,5%, 07 a 13/11); "depois
+  de ver as oito telas" era causa e eu não medi; e a régua que faltava, a
+  mediana dos apps parecidos, **virou linha do dono hoje**, para sair na mesma
+  visita das outras duas.
+- **E o preço de tirar a captura do paywall, que eu não tinha dito:** mostrar
+  preço afasta quem não pagaria e poupa decepção; esconder aumenta instalação e
+  empurra a conversa para dentro do app. Com zero assinante as duas leituras são
+  defensáveis. Recomendação mantida, agora com o motivo escrito.
+- **DESFECHOS AINDA ABERTOS:** tirar a captura com a prova social inventada
+  (16/10, **60 dias**), reordenar as capturas (01/11, **44 dias**) e o
+  `store_performance` na coleta (04/11, **41 dias**). As três se resolvem numa
+  visita ao console e numa linha de coletor, e nenhuma é minha para executar.
+- **AUTOEXAME CONTRA A RÉGUA:** cumpri 4, 5, 6, 7, 9, 10, 11 e 12. O 1 está
+  aposentado, o 2 e o 8 não se aplicam. **O critério 3 continua não cumprido,
+  terceira rodada seguida**, pelo mesmo motivo aprovado em 15/11: não abro
+  proposta nova de ficha com duas paradas há 60 e 44 dias. E **falhei num
+  critério que não está na régua e deveria estar: entregar.** A rodada de 01/12
+  cumpriu tudo e não chegou a lugar nenhum.
+- Recomendações: (1) os três eventos da folha de nota, que é o único jeito de
+  esta cadeira parar de chutar sobre o assunto que a justifica; (2) cinco
+  minutos no console resolvem as duas capturas e a régua da categoria, que é
+  copiar um número da mesma tela; (3) o `store_performance` na coleta, parado há
+  41 dias, sem o qual meu veredito mais novo continua sendo de outubro.
+
 ## 2026-12-12 · Guardião: a isenção era maior que a conferência
 
 - **O número.** Lido de `npm run conferir:fila` e copiado: 71 conferências, **61
