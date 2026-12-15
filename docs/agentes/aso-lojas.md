@@ -224,6 +224,38 @@ sem saber o que ela custou.
   vazia, olhar retenção antes de propor mexer no pedido: baixar a carência
   para forçar volume traz nota de quem ainda não tem opinião, que é como se
   ganha 3 estrelas.
+- **15/12/2026, perdi uma rodada inteira por commitar no fim.** A rodada de
+  01/12 foi escrita por completo (registro no diário, seção na ficha,
+  aprendizados aqui, linha na lista do dono e duas na fila) e **sumiu**: a
+  sessão reiniciou antes do commit, e o container é descartável. Nada daquele
+  trabalho existe no repositório. **Regra: commitar cada peça assim que ela
+  fica pronta, não no fim depois do artifact.** O repositório é a memória
+  durável; o scratchpad e o container não são. Artifact por último, porque ele
+  é o único que não se perde pela metade.
+- **01/12/2026 (refeito em 15/12), a máquina que existe para produzir nota de
+  loja é a única do app sem rastro no servidor.** Em
+  `components/app/FeedbackSheet.tsx`, `escolher` (a pessoa dá a nota) e
+  `paraALoja` (ela toca em avaliar) só chamam `patchFeedback`, que escreve no
+  armazenamento do APARELHO. O único `apiPost` é o do caminho de nota baixa,
+  que manda e-mail. Ou seja, o caminho de 4 e 5 estrelas, que é o que vira
+  avaliação, não grava nada. Sem `pediu_nota`, `respondeu_nota` e
+  `tocou_avaliar_na_loja`, toda frase desta cadeira sobre volume de avaliação é
+  chute.
+- **A rodada abre lendo o estado de TODA fonte de loja no retrato, e fonte com
+  erro é a primeira linha** (regra do retorno de 15/11). São cinco:
+  `app_store_connect`, `app_store_downloads`, `play_console`, `play_downloads`
+  e `store_performance` (esta ainda fora da coleta). Em 13 a 15/11 as duas da
+  Apple vinham com 403 de acordo vencido e a minha rodada não disse.
+- **Número de degrau de funil quase sempre tem um segundo instrumento em outro
+  papel.** A conversão da ficha do Play (50,7%, 04 a 08/10) tem par na
+  instalação por clique do Meta medida pela Mídia (55,5%, 07 a 13/11). Antes de
+  publicar número de conversão, procurar no DIARIO o que a Mídia mediu na mesma
+  janela. E número sem régua não é diagnóstico: "metade não instala" só vira
+  problema comparado com a mediana dos apps parecidos, que o Play mostra na
+  mesma tela.
+- **O nosso coletor só pega avaliação COM TEXTO.** Nota sem comentário não
+  entra em `lojas_avaliacoes`, então a média que a loja exibe pode ter base
+  maior que a nossa. Dizer isso sempre que publicar contagem de avaliação.
 - **15/11/2026, o número que dá tamanho ao achado das imagens.** A conversão da
   ficha em "Ads and referrals" é 50,7% (331 de 653, `stats/store_performance/`,
   04 a 08/10, lido em 16/10). Dito do outro lado: **metade de quem clica no
