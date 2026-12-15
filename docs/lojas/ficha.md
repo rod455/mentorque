@@ -966,3 +966,77 @@ Se "Ads and referrals" cair abaixo dos 34,9% de antes de 04/10 nas duas semanas
 seguintes, volta a ordem antiga, que está escrita na tabela das 8 capturas
 acima. Se ficar igual, fica: custou zero e as duas primeiras telas passam a
 dizer o que o app resolve.
+
+---
+
+## 2026-12-15 · A rodada de 01/12 se perdeu, e o que ela dizia vale mais agora
+
+A rodada de 01/12 foi escrita inteira e **não existe no repositório**: a sessão
+reiniciou antes do commit. O que segue é ela, com os números refeitos em 15/12,
+mais o que mudou nas duas semanas.
+
+### Primeiro: as fontes de loja
+
+Regra do retorno de 15/11. Retrato de 15/12 às 9h:
+
+| Fonte | Estado |
+|---|---|
+| `app_store_connect` | responde, 3.4 READY_FOR_SALE |
+| `app_store_downloads` | responde, 13/12, sem transações no dia (a Apple não gera relatório quando não há nenhuma) |
+| `play_console` (vitals) | responde, dado de 13/12 |
+| `play_downloads` | responde, 01 a 10/12 |
+| `store_performance` | **AUSENTE**, fora da coleta. Linha na fila desde 04/11, **41 dias** |
+
+O acordo vencido da Apple, que quebrou as duas fontes dela de 13 a 15/11, segue
+resolvido.
+
+### O contraste que dá o assunto da rodada
+
+| | |
+|---|---|
+| Instalações na Play, 01 a 26/11 | 1.431 |
+| Instalações na Play, 01 a 10/12 | 491 |
+| Avaliações novas nos últimos 30 dias | **zero** |
+| Total de avaliações | 13, média 5,0 |
+
+São quase **1.900 instalações medidas** desde 1º de novembro e nenhuma
+avaliação nova desde 15/11. Ressalva de cobertura, que eu nunca tinha escrito:
+o nosso coletor só enxerga avaliação **com texto**, então nota sem comentário
+não aparece aqui e a média que a loja exibe pode ter base maior.
+
+### Por que não dá para dizer onde quebra
+
+A folha que pede nota pergunta as estrelas dentro do app e só manda para a loja
+quem dá 4 ou 5. No código, o momento da nota (`escolher`) e o momento de tocar
+em avaliar (`paraALoja`) chamam apenas `patchFeedback`, que escreve no
+armazenamento do aparelho. O único `apiPost` está no caminho de nota BAIXA, que
+manda e-mail.
+
+**O caminho de 4 e 5 estrelas, que é o que vira avaliação de loja, é o único do
+app sem rastro no servidor.** A máquina em si está intacta depois das versões
+3.x, com os três momentos ligados e a carência de 3 dias, e há gente chegando
+lá (coorte de 16/11: 31 de 126 voltaram em 1 a 7 dias). O que falta é medição,
+não conserto. Três eventos pedidos na fila para a Engenharia.
+
+### A manchete de 15/11, corrigida nos quatro pontos cobrados
+
+1. **O número é velho.** Os 50,7% são de 04 a 08/10, cinco dias, lidos à mão em
+   16/10. Em 15/12 continuam sendo o mais novo que existe, porque o relatório
+   não entrou na coleta.
+2. **O segundo instrumento existe.** A Mídia mediu instalação por clique do
+   Meta em 55,5% de 07 a 13/11. Não é o mesmo degrau, mas é o mesmo pedaço da
+   jornada, e a regra de 03/10 manda citar os dois.
+3. **"Depois de ver as oito telas" era causa, e eu não medi.** A Play não diz
+   quem arrastou o carrossel. Dá para afirmar que metade não instala; por que,
+   não.
+4. **Faltava régua**, e ela entrou na lista do dono: a mediana dos apps
+   parecidos, que o Play mostra na mesma tela.
+
+### E o preço de tirar a captura do paywall
+
+Mostrar preço na vitrine afasta quem não pagaria e poupa a decepção de quem
+instala achando que é tudo grátis; esconder aumenta instalação e empurra a
+conversa para dentro do app. Com zero assinante, as duas leituras são
+defensáveis e a escolha é do dono. A recomendação segue a mesma, com o motivo:
+a ficha já diz o preço por escrito no bloco PREÇO, que é onde quem procura
+preço olha.
