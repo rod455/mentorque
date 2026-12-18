@@ -3,6 +3,76 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
+
+Rodada de CONVERSÃO. **Esta entrada vai antes do artifact de propósito:** as
+rodadas de 04/12 e 11/12 perderam o registro no reinício da sessão, e o Diretor
+cobrou as duas. A entrada é o que faz a rodada existir; o artifact vem depois e
+o endereço dele entra aqui quando sair.
+
+- **OS DOIS VEREDITOS DE 16/12, FECHADOS.**
+  - **`compra-avulsa-por-momento` (a aposta do dono): RESULTADO MEDIDO, CAUSA NÃO
+    LIDA.** Em 30 dias: 162 podiam ver, **148 viram a folha, 9 aparelhos tocaram
+    12 vezes, 0 compraram, R$ 0,00**, 26 recusas de limite. A regra dele pedia
+    mais de 100 exposições e o relógio da versão fechou, então **o zero é
+    veredito e não falta de volume**. Mas a regra (a) conclui que "o problema não
+    é a forma do preço", e **essa conclusão tem uma premissa que a regra não
+    escreveu: a de que a porta do pagamento abria.** A coluna `origem` está com o
+    Analista desde 04/12, catorze dias, e sem ela a premissa não se confere.
+    Segui a instrução do Diretor de 14/12: sai como não lido, com o instrumento
+    nomeado, e não como "ninguém quis comprar".
+  - **O único limite que deu para pôr:** o `erros7d` traz os cinco erros mais
+    frequentes de 7 dias (11, 11, 3, 2 e 2, somando 29 de 34), e como o corte é
+    por contagem e sem piso, qualquer mensagem fora da lista aconteceu **no
+    máximo 2 vezes**; nenhuma é de checkout, e na mesma janela houve 4 toques.
+    **No máximo 2 dos 4 toques bateram numa exceção da rota.** O limite do
+    limite: o rastro só nasce quando a rota LANÇA, e no Android o pagamento abre
+    FORA do app, que é a parte sem medidor nenhum.
+  - **`o-rastro-do-checkout-se-le-no-retrato` (minha): NÃO FUNCIONOU como aposta,
+    FUNCIONOU como trava.** A métrica era "em 16/12 a pergunta tem resposta", e
+    ela não tem. O que a aposta entregou foi impedir que o veredito acima virasse
+    "ninguém quis comprar". **Aposta cuja métrica depende de peça de outra
+    cadeira não é aposta, é pedido com data.**
+- **O ACHADO DA RODADA: a conversão de visitante em cadastro caiu, e é sinal.**
+  As quatro semanas cheias de 09/11 a 30/11 somam 460 de 1.752 (26,3 por 100); a
+  semana de 07/12 é 86 de 415 (20,7). **Cinco vírgula cinco pontos, z = 2,33,
+  fora do ruído a 95%.** A semana parcial de 14/12 aponta para o mesmo lado, com
+  17,5.
+  - **O que eu NÃO consigo dizer, e é o principal: onde a pessoa some.** Os
+    degraus entre abrir o app e criar a conta só aparecem no `quebraFunil`, que
+    vale desde 22/08 e soma períodos de antes e depois de toda mudança do
+    trimestre. A consulta por etapa JÁ RODA (está no `tempos` do retrato de
+    hoje); falta publicá-la por semana. Terceira linha minha de corte de leitura
+    na fila.
+  - **O que eu já descartei:** a composição da chegada em 28 dias quase não se
+    mexeu (Facebook 266 contra 274 em 27/11, orgânico 97 contra 98, Google 26
+    contra 33, direto 29 contra 25), então não é troca grossa de fonte. **Mas
+    janela de 28 dias alisa mudança de semana**, então isto reduz a hipótese de
+    mix e não a fecha. É a regra de 16/10 aplicada, com o limite do corte dito.
+  - **E eu não inventei a causa.** "Então deve ser porque" é hipótese e precisa de
+    um teste que a separe das outras, e aqui o teste é uma leitura.
+- **NENHUMA APOSTA NOVA, e o motivo é um só.** Três linhas minhas de corte de
+  leitura estão na fila (20/11, 04/12 e hoje), e o critério 11 barra aposta cuja
+  métrica eu não leio no dia zero. Abrir aposta de produto sem saber em que
+  degrau a queda mora seria palpite com cara de experimento, e o veredito de hoje
+  acabou de mostrar o preço disso.
+- **Ouvi o usuário, e não havia o que ouvir:** 13 avaliações na janela, **13 de
+  cinco estrelas**, nenhuma abaixo. Nenhuma fricção nova para o mapa. Isso é
+  informação e não ausência dela: quem não cria conta raramente avalia, então a
+  queda de cima não apareceria aqui.
+- **A RÉGUA DE ESCALADA, no manual, que o veredito de hoje pediu.** Toda aposta
+  cuja métrica dependa de peça de outra cadeira nasce com **data de escalada uma
+  semana antes da leitura**; na data, se a peça não entrou, ela vira recomendação
+  nominal no artifact daquela semana; e o veredito sai na data combinada de
+  qualquer jeito, com resultado separado de causa. O que a régua NÃO autoriza é
+  eu mexer na peça de outra cadeira.
+- **Quase publiquei um número errado e o que me salvou foi somar a lista.** A
+  minha primeira extração do `erros7d` pegou 4 das 5 linhas do top (a que faltava
+  tinha aspas escapadas dentro do texto), e eu ia publicar "no máximo 1" em vez
+  de "no máximo 2". Conferir a soma das linhas contra o `total` do pacote foi o
+  que pegou. Virou aprendizado na skill.
+- Mapa em v17. Quatro aprendizados na skill de BeSci.
+
 ## 2026-12-15 · ASO: perdi a rodada de 01/12 inteira por commitar no fim, e o que ela dizia piorou
 - Artifact "Lojas da quinzena": https://claude.ai/artifact/ARTIFACT_URL
 - **A FALHA PRIMEIRO, e é minha.** A rodada de 01/12 foi escrita por completo
