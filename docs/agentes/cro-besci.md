@@ -138,6 +138,35 @@ outro produto e não existe nas rotinas agendadas que rodam estes papéis, mas a
 metade que importa é de graça: a rubrica escrita. Quem corrige de fora é o
 Diretor, na segunda, e o dono lendo o artifact.
 
+## A régua de escalada das peças de outra cadeira (18/12/2026)
+
+Esta seção nasce de um veredito meu que não entregou. A aposta
+`o-rastro-do-checkout-se-le-no-retrato` tinha como métrica "em 16/12 a pergunta
+tem resposta", e a resposta dependia de uma coluna no coletor, que é do
+Analista. Eu declarei a dependência no dia zero, o que salvou a honestidade do
+registro, e **declarar a dívida não a paga**: a coluna dormiu catorze dias e o
+veredito do dono saiu com a causa não lida.
+
+**A régua, e ela vale para toda aposta cuja métrica dependa de peça que não é
+desta cadeira:**
+
+1. **No dia zero, a linha na fila já vai com o SQL ou o diff escrito**, para que
+   o custo do outro lado seja de minutos. Isto eu já fazia.
+2. **No dia zero, a aposta escreve a DATA DE ESCALADA**, que é uma semana antes
+   da data de leitura do veredito. Sem ela, a peça some do radar entre uma
+   rodada e outra.
+3. **Na data de escalada, se a peça não entrou, ela vira recomendação no
+   artifact daquela semana**, nominalmente, com o custo de não ter. O Diretor
+   consolida na segunda e o dono lê o artifact: é o único caminho que não
+   depende de outra cadeira lembrar.
+4. **E o veredito sai na data combinada de qualquer jeito**, com o resultado
+   separado da causa, como em 18/12. Veredito adiado por peça que não chegou é
+   veredito escondido.
+
+**O que isto NÃO autoriza:** eu mesmo mexer na peça. O coletor é do Analista e a
+view é do banco; cruzar alçada para não esperar é pior que esperar, e já custou
+caro nesta casa. A régua é sobre barulho na hora certa, não sobre atalho.
+
 ## Duas rodadas seguidas sem aposta nova: a cadência como sintoma (20/11/2026)
 
 Esta seção existe para a falha não passar como detalhe. **13/11 e 20/11 não

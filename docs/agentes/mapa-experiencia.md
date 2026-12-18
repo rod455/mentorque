@@ -16,14 +16,86 @@ Formato de cada tela/fluxo:
 
 ## Estado
 
-v16 em 2026-12-11: rodada de RETENÇÃO, e ela corrige uma conclusão minha. A
-volta da primeira semana está **testada** como parada (seis coortes fechadas,
-chi-quadrado 5,09 com 5 graus de liberdade contra um crítico de 11,1: são UMA
-taxa de 19,1 por 100). Mas **as duas janelas da coorte se sobrepõem e eu lia só
-a primeira**, então a volta em 30 dias é uma faixa de 22 a 44 por 100 e não os
-19 que eu publiquei como retenção em 20/11. A aposta da semana faz a frase do
-retrato dizer isso. Próxima rodada alterna para CONVERSÃO, e os dois vereditos
-da compra avulsa vencem em 16/12.
+v17 em 2026-12-18: rodada de CONVERSÃO, e ela fecha os dois vereditos de 16/12 e
+abre um problema novo. **Ninguém comprou a oferta avulsa em 148 exposições, e a
+causa disso NÃO está lida** (a coluna que separaria desinteresse de defeito está
+com o Analista há catorze dias). E **a conversão de visitante em cadastro caiu
+5,5 pontos, fora do ruído**, sem que eu consiga dizer onde a pessoa some.
+**Nenhuma aposta nova, e o motivo é um só e já tem nome:** três linhas minhas de
+corte de leitura estão na fila, e o critério 11 barra aposta cuja métrica eu não
+leio no dia zero. Próxima rodada alterna para RETENÇÃO.
+
+# A CONVERSÃO DE VISITANTE EM CADASTRO CAIU, E ISSO É SINAL (18/12)
+
+Retrato de 18/12 às 09h00 UTC, `funilSemanas`, por pessoa:
+
+| Semana | Visitantes | Cadastros | Cadastro por visitante |
+| --- | --- | --- | --- |
+| 02/11 | 399 | 113 | 28,3% |
+| 09/11 | 366 | 82 | 22,4% |
+| 16/11 | 439 | 127 | 28,9% |
+| 23/11 | 487 | 134 | 27,5% |
+| 30/11 | 460 | 117 | 25,4% |
+| 07/12 | 415 | 86 | **20,7%** |
+| 14/12 (parcial) | 285 | 50 | 17,5% |
+
+**O teste, porque três semanas caindo pode ser ruído e aqui não é.** As quatro
+semanas cheias de 09/11 a 30/11 somam 460 de 1.752, ou 26,3 por 100. A semana de
+07/12 é 86 de 415, ou 20,7. A diferença de 5,5 pontos dá **z = 2,33**, fora do
+ruído a 95%. A semana de 14/12 está parcial (cinco dias dos sete) e por isso não
+entra na conta, mas aponta para o mesmo lado.
+
+**O que eu NÃO consigo dizer, e é o principal: onde a pessoa some.** Os degraus
+entre abrir o app e criar a conta (`comecou_onboarding`, `terminou_onboarding`,
+`abriu_cadastro_de_carro`, `cadastrou_carro`) só aparecem no `quebraFunil`, que
+vale desde 22/08 e portanto soma períodos de antes e depois de toda mudança
+deste trimestre. A consulta por etapa JÁ RODA (ela está no `tempos` do retrato de
+hoje), e o que falta é publicá-la por semana. Virou linha na fila.
+
+**O que eu já descartei, com o que dá para ler.** A composição da chegada em 28
+dias quase não se mexeu: Facebook Ads 266 contra 274 em 27/11, orgânico 97 contra
+98, Google 26 contra 33, direto 29 contra 25. Então não é uma troca grosseira de
+fonte. **Mas janela de 28 dias alisa mudança de semana**, então isto reduz a
+hipótese de mix e não a fecha. É a aplicação da regra de 16/10 (cortar por onde a
+exposição nasce ANTES de concluir que as pessoas mudaram), com o limite do corte
+declarado.
+
+**E o que eu não vou fazer:** inventar a causa. "Então deve ser porque" é
+hipótese e precisa de um teste que a separe das outras, e o teste aqui é uma
+leitura, não uma aposta.
+
+# O QUE OS USUÁRIOS DISSERAM NESTA JANELA: NADA DE RUIM (18/12)
+
+Treze avaliações nas duas lojas, **13 de 5 estrelas e zero abaixo disso**
+(`porNota`). Não há fricção relatada para o mapa absorver nesta rodada. Isto é
+informação e não ausência dela: a queda de cadastro de cima não aparece como
+reclamação de quem avalia, o que é esperado, porque quem não cria conta
+raramente avalia.
+
+# OS DOIS VEREDITOS DE 16/12, FECHADOS EM 18/12
+
+**A compra avulsa do dono: RESULTADO MEDIDO, CAUSA NÃO LIDA.** Em 30 dias, 162
+podiam ver, **148 viram a folha, 9 aparelhos tocaram 12 vezes e ninguém
+comprou**, com 26 recusas de limite. A regra de decisão dele pedia mais de 100
+exposições e o relógio da versão fechou, então **o zero é veredito e não falta de
+volume**. Mas a regra (a) dele conclui que "o problema não é a forma do preço", e
+**essa conclusão tem uma premissa que a regra não escreveu: a de que a porta do
+pagamento abria.** O rastro que separaria as duas coisas existe em `app_erros`
+desde 02/12 e não chegou ao retrato.
+
+O único limite que deu para pôr: o `erros7d` publica os cinco erros mais
+frequentes de sete dias (11, 11, 3, 2 e 2, somando 29 de 34), então qualquer
+mensagem fora da lista aconteceu **no máximo 2 vezes**, e nenhuma é de checkout;
+na mesma janela houve 4 toques. **No máximo 2 dos 4 toques da semana bateram numa
+exceção da rota.** E o limite do limite: o rastro só nasce quando a rota lança, e
+no Android o pagamento abre FORA do app, que é a parte sem medidor nenhum.
+
+**A minha aposta de instrumento: NÃO FUNCIONOU como aposta, FUNCIONOU como
+trava.** A métrica era "em 16/12 a pergunta tem resposta", e ela não tem. O que
+ela entregou foi impedir que o veredito de hoje virasse "ninguém quis comprar".
+O aprendizado de desenho virou régua no manual: **aposta cuja métrica depende de
+peça de outra cadeira não é aposta, é pedido com data**, e agora toda aposta
+assim nasce com data de escalada.
 
 # A VOLTA DA PRIMEIRA SEMANA ESTÁ PARADA, E AGORA COM TESTE (11/12)
 

@@ -397,4 +397,34 @@ experimentos alimentam a seção final.
   para evitar desde 28/09. Escrevi o grau que reprova se a faixa escapar com
   janela aberta, e ele foi plantado junto com os outros. **Toda ressalva nova
   precisa de um grau que a limite, não só de um grau que a exija.**
+- **2026-12-18: regra de decisão escrita pelo dono pode ter uma premissa que ela
+  não escreveu, e o trabalho é achar a premissa antes de aplicar a regra.** A
+  regra (a) da compra avulsa diz: zero compras com mais de 100 exposições quer
+  dizer que o problema não é a forma do preço. São 148 exposições e zero compras,
+  então pela letra a regra se aplica. **Só que ela supõe que a porta do pagamento
+  abria**, e isso ninguém mediu. Aplicar a regra sem a premissa seria a ausência
+  virando causa, com a assinatura do dono por cima. **Antes de aplicar qualquer
+  regra de decisão combinada semanas antes, reler o que ela supõe sem dizer.**
+- **2026-12-18: lista de "top N" dá um limite superior para o que NÃO está nela,
+  e esse limite é número, não palpite.** O `erros7d` publica os cinco erros mais
+  frequentes: 11, 11, 3, 2 e 2, somando 29 de 34 em sete dias. Como o corte é por
+  contagem e sem piso, **qualquer mensagem fora da lista aconteceu no máximo 2
+  vezes**. Com 4 toques na mesma janela, no máximo 2 deles bateram numa exceção
+  da rota. Não é a resposta, mas é um teto honesto tirado de uma lista truncada,
+  em vez de "não aparece, então não existe".
+- **2026-12-18: contar a soma da lista antes de confiar na lista, porque o meu
+  regex comeu uma linha.** Eu quase publiquei "no máximo 1" porque a minha
+  primeira extração pegou 4 das 5 linhas do top: a que faltava tinha aspas
+  escapadas no texto (`permissão do sistema está \"prompt\"`). O que me salvou
+  foi conferir a soma das linhas contra o `total` do pacote e ver que não
+  fechava. **Toda vez que eu extrair linhas de um relatório com regex, somar as
+  linhas e comparar com o total declarado antes de concluir qualquer coisa.**
+- **2026-12-18: declarar a dívida não a paga, e por isso dívida precisa de data
+  de escalada.** A minha aposta de 04/12 dependia de uma coluna do Analista. Eu
+  declarei a dependência no dia zero e a linha foi para a fila com o SQL pronto,
+  o que manteve o registro honesto e **não fez a coluna chegar**: catorze dias
+  depois o veredito do dono saiu com a causa não lida. A régua nova está no
+  manual: data de escalada uma semana antes da leitura, e na data a peça vira
+  recomendação nominal no artifact. O que a régua não autoriza é eu mexer na
+  peça de outra cadeira.
 
