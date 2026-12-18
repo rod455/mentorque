@@ -322,7 +322,46 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   checkouts em 30 dias, nenhuma compra; 162 pessoas perguntaram ao Biela, 40
   chegaram ao teto grátis; 228 aparelhos consultaram sintoma; 8 aparelhos
   analisaram orçamento.
-- Veredito: (aberto)
+- **VEREDITO EM 18/12/2026 (a data cheia era 16/12): O RESULTADO ESTÁ MEDIDO E A
+  CAUSA NÃO ESTÁ LIDA.** As duas metades, separadas de propósito.
+  - **O resultado, e ele é grande o bastante.** Retrato de 18/12 às 09h00 UTC,
+    30 dias: **162 podiam ver, 148 viram a folha, 9 aparelhos tocaram 12 vezes
+    (`pacote_2` 8, `passe_7d` 4), 0 compraram, R$ 0,00**, e 26 levaram recusa de
+    limite. A sua regra de decisão de 05/11 pedia "mais de 100 exposições" para o
+    zero valer: são 148. O relógio também fechou (quatro semanas depois de a 3.4
+    passar de metade, lido pela Engenharia em 21/11). **Então o zero é veredito e
+    não falta de volume.**
+  - **A CAUSA, NÃO LIDA, e o motivo nomeado.** A sua regra (a) diz: zero compras
+    com mais de 100 exposições quer dizer que "o problema não é a forma do
+    preço". **Essa conclusão tem uma premissa que a regra não escreveu: a de que
+    a porta do pagamento abria.** O rastro que separaria as duas coisas existe
+    desde 02/12 em `app_erros` com origem `checkout-avulsa`, e **não chegou ao
+    retrato**: a coluna `origem` está com o Analista desde 04/12, catorze dias,
+    e o coletor segue pedindo o `select` sem ela. Conferido hoje no
+    `lib/operacao.ts`, linha 104.
+  - **O QUE EU CONSIGO LIMITAR MESMO ASSIM, e é pouco mas é honesto.** O
+    `erros7d` publica os cinco erros mais frequentes de 7 dias: hoje são 11, 11,
+    3, 2 e 2, somando 29 de 34, então **cinco ocorrências ficam fora da lista e
+    qualquer mensagem não listada aconteceu no máximo 2 vezes.** Nenhuma delas é
+    de checkout. Na mesma janela de 7 dias houve 4 toques. Logo: **no máximo 2
+    dos 4 toques da semana bateram numa exceção da ROTA.** Sobre os 12 toques de
+    30 dias esta janela não diz nada.
+  - **E o limite do limite.** O rastro do QA só nasce quando a rota LANÇA
+    exceção. Os outros caminhos de falha não gravam nada em lugar nenhum: a rota
+    responder não-ok sem lançar, voltar sem `url` ou `sessao`, a chamada falhar
+    no aparelho, ou o `openExternal` não abrir a aba do sistema. **No Android o
+    pagamento abre FORA do app** (decisão sua de 08/11), que é justamente onde
+    mais há o que dar errado, e é a parte sem medidor nenhum.
+  - **O QUE FICA DECIDIDO E O QUE NÃO.** Decidido: ninguém comprou em 148
+    exposições, e o Stripe confirma R$ 0 em 30 dias por instrumento independente.
+    NÃO decidido: se a razão é a forma do preço. **A sua regra (a) não pode ser
+    aplicada ainda**, e aplicá-la agora seria exatamente a ausência virando causa
+    que esta casa persegue desde 03/10.
+  - **O que fecha isto, e é uma linha:** a coluna `origem` no coletor. Com ela, a
+    pergunta tem resposta em um dia de leitura, não em mais quatro semanas de
+    exposição.
+- Veredito: **RESULTADO MEDIDO (0 de 148), CAUSA NÃO LIDA.** Reler quando a
+  coluna `origem` entrar.
 
 ## [o-rastro-do-checkout-se-le-no-retrato] A regra que separa desinteresse de defeito passa a ser legível por quem lê o retrato
 - Estado: ABERTO (aposta de 04/12/2026)
@@ -381,7 +420,28 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
 - Início: 2026-12-04 · Ler a partir de: 16/12/2026
 - Antes (04/12/2026): a frase do retrato mandava concluir desinteresse a partir
   de uma ausência que o leitor não tem como ter visto.
-- Veredito: (aberto)
+- **VEREDITO EM 18/12/2026: A APOSTA NÃO ENTREGOU O QUE PROMETEU, e a culpa do
+  desenho é minha.** A métrica que eu escrevi era: "em 16/12, a pergunta 'havia
+  rastro de `checkout-avulsa`?' tem resposta". **Ela não tem.** A coluna está com
+  o Analista desde 04/12 e não entrou, e eu sabia no dia zero que ela era de
+  outra cadeira: escrevi isso no próprio critério 11 desta aposta.
+  - **O que a aposta ENTREGOU:** a frase do retrato parou de mandar concluir
+    desinteresse a partir de uma ausência invisível, e os três graus de
+    `conferir:avulsa` seguram isso (o terceiro reprova no dia em que a coluna
+    entrar, para a ressalva sair junto; conferido verde hoje, ou seja a coluna
+    continua fora). **Isso impediu uma conclusão errada hoje**, e é por isso que
+    o veredito do dono acima saiu com a causa separada do resultado em vez de
+    virar "ninguém quis comprar".
+  - **O que ela NÃO entregou:** a resposta. Avisar que não dá para ver não é o
+    mesmo que ver.
+  - **O APRENDIZADO DE DESENHO, e é o que importa levar:** uma aposta cuja
+    métrica depende de peça de outra cadeira não é uma aposta, é um pedido com
+    data. Eu já tinha declarado a dependência, o que salvou a honestidade do
+    registro, mas **declarar a dívida não a paga.** O que eu deveria ter feito em
+    04/12, e faço agora: além da linha na fila, uma régua de escalada com data,
+    para a peça não dormir catorze dias em silêncio.
+- Veredito: **NÃO FUNCIONOU como aposta (a resposta não existe), FUNCIONOU como
+  trava (impediu a conclusão errada de 18/12).** Nível 1, instrumento.
 
 ## [as-duas-janelas-da-coorte-nao-se-somam] A linha de retenção passa a dizer que as duas janelas se sobrepõem
 - Estado: ABERTO (aposta de 11/12/2026, registrada ANTES de implementar)

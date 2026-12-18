@@ -128,6 +128,62 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   dez que seguem em dívida continuam sem prova de ninguém, com a ordem de estrago
   agora escrita para a próxima rodada pegar da quarta para baixo.
 
+## 2026-12-11 · CRO: eu estava lendo metade da retenção, e a frase não avisava
+
+**Registrada com atraso, em 18/12.** A rodada está nos commits `ec8ab7c`,
+`c8610e4`, `1c65317` e `ae4a7f8`, e o reinício da sessão pegou na aprovação do
+artifact, antes desta entrada. O Diretor cobrou isto no retorno de 14/12, com
+razão e pela segunda vez: "registrar a rodada velha não substitui registrar a
+nova". O artifact de 11/12 nunca foi publicado.
+
+- **A volta da primeira semana está parada, e agora com TESTE.** Seis coortes com
+  a janela de 1 a 7 dias fechada: 18 de 124, 23 de 126, 22 de 103, 17 de 86, 31
+  de 126 e 22 de 132. Agregado 133 de 697, **19,1 por 100**. O chi-quadrado de
+  homogeneidade dá **5,09 com 5 graus de liberdade** contra um crítico de 11,1:
+  as seis são indistinguíveis de uma taxa só. Em 20/11 eu disse "parado" com
+  argumento; agora está medido.
+- **O ERRO QUE EU CARREGUEI POR TRÊS SEMANAS: as duas janelas da coorte se
+  sobrepõem.** Em `supabase/uso_views.sql` (linhas 80 a 93), `voltaram_d1_7` e
+  `voltaram_d8_30` são dois `exists` INDEPENDENTES sobre janelas de tempo
+  disjuntas. **Quem voltou nas duas é contado nas duas**, logo as colunas se
+  sobrepõem como conjuntos de gente e não se somam. As duas leituras erradas que
+  a frase convidava: somar (45 de 103, "44 por 100", que é TETO) ou usar só a
+  primeira e chamar de retenção (21 por 100, que é PISO). **Eu fiz a segunda em
+  20/11.**
+- **A correção da minha própria conclusão.** Em 20/11 eu publiquei que a volta
+  estava parada em ~18 por 100, o que está certo e é da primeira janela, e
+  concluí que "nada do que está no app hoje faz a pessoa voltar sozinha". **Essa
+  segunda frase é forte demais para o que eu medi:** se há gente voltando entre
+  o oitavo e o trigésimo dia, gente volta sozinha e eu não olhei para lá. A
+  volta em 30 dias da coorte de 02/11 está **entre 22 e 44 por 100**.
+- **O indício sobre qual ponta, declarado como indício.** Nas quatro coortes com
+  as duas janelas lidas as colunas andam a dois pontos uma da outra (14,5 contra
+  12,9; 18,3 contra 19,0; 21,4 contra 22,3; 19,8 contra 18,6). Uma segunda onda
+  de gente diferente não teria motivo para ter o tamanho da primeira quatro
+  vezes seguidas, então o provável é ser a mesma gente fiel voltando, com a
+  união perto do piso. Mas as duas colunas crescem com a qualidade da coorte nos
+  dois mundos, então **isto não decide**; quem decide é a coluna de união, que
+  foi para a fila do Analista com o SQL escrito.
+- **A aposta da semana, registrada ANTES de implementar** (a ordem que eu
+  inverti em 04/12): a linha de retenção passa a dizer que as janelas se
+  sobrepõem, que não se somam, e publica a FAIXA com o maior dos dois como piso
+  e a soma como teto. Quatro graus em `conferir:legivel`, três plantados e
+  mordendo, inclusive o erro silencioso de usar a primeira coluna como piso em
+  vez do maior dos dois. **E um grau que impede o conserto de virar o problema:**
+  com a segunda janela aberta, nenhuma faixa é publicada, porque piso e teto
+  sobre janela que não fechou misturariam número com chão.
+- **As duas cobranças do Diretor de 07/12, cumpridas.** A entrada de 04/12 foi
+  registrada com a data real; e a decisão da jornada de e-mail virou linha na
+  lista do dono **com a data de 20/11**, que é quando ela nasceu, com 1.219
+  envios, 14 aberturas e 4 cliques e as três saídas escritas.
+- **Vermelho declarado:** a `conferir:agentes` passou a reprovar para toda a casa
+  por falta do veredito da minha rodada de 04/12 no manual. Conferi num worktree
+  em HEAD limpo que lá ela passa com 0 dia, ou seja a vermelha não nasceu com o
+  meu texto, e sim com a rodada passando a existir no diário, que foi o que o
+  Diretor cobrou. Empurrei com ela declarada e abri linha na fila pedindo o
+  veredito, que é o caminho que o Conteúdo e o Guardião tomaram em 07/12. O
+  veredito chegou em 14/12.
+
 ## 2026-12-08 · Conteúdo: a fila dos 19 sintomas FECHOU, e uma conferência morreu pelo nosso próprio acerto
 
 - Ordem desta rodada, a nova: entrega escrita, conferências rodadas, **commit e
