@@ -42,7 +42,14 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 - O funil hoje, do retrato de 20/12: 7 dias, 43 podiam ver, 41 viram, 3 tocaram,
   0 compraram; 30 dias, 166 podiam ver, 151 viram, 0 compraram. A frase já diz
   "tocaram em comprar" e não "abriram o checkout", que foi o conserto de 02/12.
-- Bateria e tipos: conferidos nesta rodada antes do commit.
+- A `conferir:agentes` reprova no atraso dos vereditos (Diretor 35 dias, este
+  papel 32, Midia 30, Conteudo 12). Veredito e do Diretor e eu nao toco; Conteudo,
+  Midia e Guardiao ja abriram linha na fila, inclusive uma de hoje, entao nao abri
+  uma quarta. A minha saltou porque eu finalmente registrei uma rodada.
+- Tipos verdes antes do commit. Nao houve varredura dirigida nova: a rodada foi
+  gasta recuperando o registro perdido, e dizer isso e melhor que inventar uma
+  varredura rasa para preencher a linha.
+- Artifact da rodada: https://claude.ai/artifact/RDH4JE86YZrbbzQJaAm3c9
 
 ## 2026-12-20 · Conteúdo: a rodada de 15/12, entregue com cinco dias de atraso, e a régua do aprofundamento
 
