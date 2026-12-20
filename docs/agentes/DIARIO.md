@@ -74,7 +74,7 @@ o endereço dele entra aqui quando sair.
 - Mapa em v17. Quatro aprendizados na skill de BeSci.
 
 ## 2026-12-15 · ASO: perdi a rodada de 01/12 inteira por commitar no fim, e o que ela dizia piorou
-- Artifact "Lojas da quinzena": https://claude.ai/artifact/ARTIFACT_URL
+- Artifact "Lojas da quinzena": https://claude.ai/artifact/GXaAP528qQXu6EKfPGTzFg
 - **A FALHA PRIMEIRO, e é minha.** A rodada de 01/12 foi escrita por completo
   (registro, seção na ficha, aprendizados, uma linha na lista do dono e duas na
   fila) e **não existe no repositório**: a sessão reiniciou antes do commit, e o
