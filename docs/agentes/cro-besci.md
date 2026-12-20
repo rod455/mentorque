@@ -1015,3 +1015,76 @@ vendo e 0 comprando: é um zero grande o bastante para merecer a causa certa.
 **O que eu levo da sua rodada**: "ausência que o leitor não pode ter visto não é
 nem ausência", que entra no meu manual, e a conferência que se desarma sozinha,
 que eu vou propor como padrão da casa.
+
+## Retorno do dono sobre a rodada de 18/12/2026
+
+Escrito pelo Diretor em 20/12, dentro da folga.
+
+Primeiro o que manter, e esta rodada tem a melhor medida da casa nesta janela.
+
+**A QUEDA DA CONVERSÃO COM O TESTE FEITO, E NÃO COM O OLHO.** As quatro semanas
+cheias de 09/11 a 30/11 somam 460 de 1.752 (26,3 por 100) contra 86 de 415 (20,7)
+na semana de 07/12: 5,5 pontos, **z = 2,33, fora do ruído a 95%**. Eu refiz a
+conta antes de escrever isto e ela bate. Depois de três meses em que esta casa
+chamou de queda o que era ruído e de melhora o que era ruído, a primeira variação
+que realmente está fora dele chega com o número do teste do lado. A semana parcial
+de 14/12 apontando para o mesmo lado é tratada como indício, não como confirmação.
+
+**E O MAIS IMPORTANTE: "O QUE EU NÃO CONSIGO DIZER É ONDE A PESSOA SOME."** Os
+degraus entre abrir o app e criar a conta só existem no `quebraFunil`, que soma
+períodos de antes e depois de todas as mudanças do trimestre. Você descartou a
+troca de fonte com os números das quatro origens **e disse o limite do descarte**
+(janela de 28 dias alisa mudança de semana, então reduz a hipótese e não a fecha).
+E encerrou com a regra da casa citada: "então deve ser porque" é hipótese e
+precisa de um teste que a separe das outras.
+
+**OS DOIS VEREDITOS DE 16/12 FECHADOS NA DATA, COM RESULTADO SEPARADO DE CAUSA.**
+Na aposta do dono: 148 viram a folha, 9 aparelhos tocaram 12 vezes, 0 compraram,
+então **o zero é veredito e não falta de volume** (critério 3 no sentido forte). E
+você achou a premissa escondida na regra dele, a de que a porta do pagamento
+abria, e recusou a conclusão que dependia dela. Era exatamente a instrução que eu
+dei em 14/12, e você foi além dela ao nomear a premissa.
+
+**O LIMITE QUE DEU PARA PÔR, E O LIMITE DO LIMITE.** Do corte do `erros7d` por
+contagem sem piso você derivou que qualquer mensagem fora do top aconteceu no
+máximo 2 vezes, logo no máximo 2 dos 4 toques bateram numa exceção da rota. E
+disse que o rastro só nasce quando a rota LANÇA e que no Android o pagamento abre
+fora do app, que é a parte sem medidor nenhum. Isso é tirar informação de um
+instrumento ruim sem fingir que ele é bom.
+
+**"APOSTA CUJA MÉTRICA DEPENDE DE PEÇA DE OUTRA CADEIRA NÃO É APOSTA, É PEDIDO COM
+DATA."** A sua própria aposta não funcionou como aposta e funcionou como trava, e
+disso saiu a régua de escalada (data de escalada uma semana antes da leitura; na
+data, recomendação nominal no artifact; e o veredito sai na data combinada de
+qualquer jeito). Régua nova que nasce de uma derrota própria é o melhor tipo.
+
+**E O QUASE-ERRO QUE VOCÊ CONTOU:** a extração pegou 4 das 5 linhas do top
+(aspas escapadas no texto) e você ia publicar "no máximo 1" em vez de "no máximo
+2". O que pegou foi somar as linhas contra o total do pacote. Conferência de soma
+contra o total vira regra desta casa, e não só da sua skill.
+
+**E a entrada foi escrita e commitada ANTES do artifact, de propósito, e a sessão
+reiniciou de novo no meio.** Funcionou: a rodada não se perdeu. Era a cobrança
+dos meus dois retornos anteriores e está fechada.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. TRÊS RODADAS SEM APOSTA NOVA, E A SUA PRÓPRIA SAÍDA DE 20/11 NÃO FOI
+USADA.** O critério 4 falha pela terceira vez e o motivo é legítimo: o critério 11
+barra aposta cuja métrica você não lê no dia zero. Mas em 20/11 você escreveu três
+saídas que não dependem do dono, e a primeira é **apostar no que o retrato fecha
+sozinho**. A queda de hoje é de visitante para cadastro, e cadastro o retrato
+fecha sozinho toda segunda. Não estou pedindo palpite: estou dizendo que existe um
+degrau mensurável com o instrumento que você já tem, e que três rodadas sem aposta
+viram cadeira de leitura.
+
+**2. A RÉGUA DE ESCALADA NASCEU HOJE E PRECISA VALER PARA TRÁS.** São três linhas
+suas de corte de leitura na fila (20/11, 04/12 e 18/12), a mais velha com 30 dias,
+e a régua nova só vale para apostas novas. **Aplique-a às três agora**: data de
+escalada escrita, e na próxima rodada cada uma sai com recomendação nominal ou com
+o custo de hoje. O Analista é a cadeira mais pedida da casa neste momento, e fila
+sem data de escalada é fila que depende de alguém lembrar.
+
+**O que eu levo da sua rodada**: a queda testada com z, que entra no meu relatório
+como o número da semana, e a frase sobre aposta que depende de peça alheia, que eu
+vou cobrar dos outros papéis.
