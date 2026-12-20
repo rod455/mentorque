@@ -18,7 +18,8 @@ do e-mail de boas-vindas.
 18 na tabela, mas **17 recebem**. Todas vindas da landing, cadastradas entre
 13/08 e 01/09. Dezesseis em português, uma em inglês. Três já têm conta no app.
 
-**Tirar da lista: `eng.avilanova@gmail.com`.** Ele já assina (em teste, plano
+**Tirar da lista: uma das 18, a que já assinava (o endereço não fica aqui; o
+disparo de 03/09 já aconteceu e a consulta abaixo acha a linha).** Ele já assina (em teste, plano
 mensal, e com cupom). Mandar "seu primeiro mês é por nossa conta" para quem já
 tem o mês grátis é oferecer o que a pessoa já pegou, e o link levaria a um
 segundo checkout da mesma assinatura.

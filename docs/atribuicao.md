@@ -1,7 +1,7 @@
 # Atribuição de anúncios (AppsFlyer): o que está pronto e o que é do dono
 
 Ligada em 29/08 para as campanhas de Meta e Google Ads que começam na
-segunda. Conta criada com admin@mentorque.com.br, plano gratuito, moeda BRL,
+segunda. Conta criada com uma caixa do domínio da casa, plano gratuito, moeda BRL,
 fuso São Paulo, apps Android e iOS cadastrados.
 
 ## O que está no app (1.4)

@@ -165,7 +165,8 @@ Pulou numa rodada? Diga a data da próxima ali mesmo.
 |---|---|
 | 20/09/2026 | (pulei 27/09, dito na rodada) |
 | 04/10/2026 | 01/11/2026 |
-| 04/11/2026 (a rodada disparou em 01/11 e fechou em 04/11, com as leituras refeitas no dia de fechar) | **06/12/2026** |
+| 04/11/2026 (a rodada disparou em 01/11 e fechou em 04/11, com as leituras refeitas no dia de fechar) | 06/12/2026 |
+| 20/12/2026, 14 dias atrasado porque as rodadas de 22/11 a 13/12 não escreveram nada, e três das quatro portas não responderam (n8n pede autenticação, Supabase nega permissão, GitHub devolve 403 pelo proxy). Respondeu a Vercel: 1 membro, o dono, OWNER. A resposta de verdade veio de fora da lista: o repositório é público, então quem lê o código é todo mundo | **03/01/2027** |
 
 ## O relato começa pela decisão do dono
 
@@ -215,6 +216,34 @@ linha de contadores, sem virar parágrafo. É o contrário de "achado repetido":
 aqui o repetido é o que dá data ao que mudar depois.
 
 ## Aprendizados
+
+### Três regras da rodada 10 (20/12/2026)
+
+**1. Saber se o repositório é público é a primeira medição, não a última.** Nove
+rodadas eu varri "forma de chave" sem nunca ter perguntado quem lê este
+repositório. Em 20/12 perguntei, com dois instrumentos que concordam (`gh api`
+responde `visibility: public`, e um `curl` sem credencial nenhuma baixa arquivo
+pelo raw.githubusercontent), e a resposta mudou o que "vazar" quer dizer aqui:
+num repositório aberto, dado de pessoa é exposição mesmo quando chave nenhuma
+escapou. Essa pergunta agora abre a rodada, e o modo `--enderecos` do
+`verifica-segredo.mjs` é o instrumento que ela deixou.
+
+**2. Agrupe antes de concluir, principalmente quando o grupo é grande.** A
+primeira medição de endereços disse "dois de fora" porque comparou cada
+endereço com UM endereço conhecido, o do dono. Agrupar por domínio mostrou 186
+ocorrências em grupos óbvios (molde, casa, serviço, ruído da expressão) e
+quatro arquivos que a primeira passada nunca abriu, onde estão os dois
+endereços da casa no gmail. A conta errada ia publicar dois clientes expostos
+onde há um, e ia deixar de fora que o endereço pessoal do dono está na árvore
+pública sete vezes. É a regra dos dois instrumentos aplicada a uma varredura:
+**um grupo grande demais para abrir inteiro se divide, não se amostra.**
+
+**3. Escreva o diário ANTES do artifact, e commite antes de publicar.** Quatro
+disparos deste papel (22/11, 29/11, 06/12 e 13/12) não deixaram nada escrito, e
+a ASO e o Conteúdo perderam rodadas inteiras pelo mesmo motivo: commitar no
+fim. Cinco semanas de varredura que não existem não se recuperam, e o pior não
+é o trabalho perdido, é que nenhuma delas tem data de "nada mudou". A ordem que
+vale é: medir, escrever no diário, commitar, e só então publicar o artifact.
 
 ### Duas regras da rodada 9 (15/11/2026)
 

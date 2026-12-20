@@ -94,7 +94,8 @@
     "conferir:fila": "node --experimental-strip-types scripts/verifica-fila.ts",
     "conferir:aquisicao": "node --experimental-strip-types scripts/verifica-aquisicao.ts",
     "conferir:publicacao": "node --experimental-strip-types scripts/verifica-publicacao.ts",
-    "conferir:segredo": "node scripts/verifica-segredo.mjs"
+    "conferir:segredo": "node scripts/verifica-segredo.mjs",
+    "conferir:enderecos": "node scripts/verifica-segredo.mjs --enderecos"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.0.0",

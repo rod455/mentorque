@@ -3,6 +3,153 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-20 · Segurança: rodada 10, o repositório é público, e isso muda o que "vazar" quer dizer
+
+Rodada de SEGURANÇA E DEPENDÊNCIAS. Escrevo antes do artifact de propósito, e
+por um motivo que o time inteiro já pagou: a ASO perdeu a rodada de 01/12 e o
+Conteúdo a de 24/11 por commitar no fim. **Esta é a primeira entrada deste
+papel desde 15/11.** Os disparos de 22/11, 29/11, 06/12 e 13/12 existiram e não
+deixaram nada escrito, então cinco semanas de varredura não aconteceram, e eu
+não tenho como dizer o que teria aparecido nelas. A janela da varredura de hoje
+foi aberta em 35 dias para cobrir o buraco.
+
+```
+CONTADORES: avisos Supabase seguranca R/W/I nao lido/nao lido/nao lido/nao lido
+| performance nao lido/nao lido/nao lido/nao lido
+| banco definer nao lido (sem pg_temp nao lido, anon executa nao lido) | tabelas nao lido (sem RLS nao lido, anon le nao lido)
+| views nao lido (sem declarar nao lido) | npm producao 6/14 (criticas 0) | so dev 22
+```
+
+Os campos de Supabase estão "nao lido", e não repetidos da rodada 9. A conexão
+responde `MCP error -32600: You do not have permission` em `execute_sql` e em
+`get_advisors`, na terceira tentativa, a última hoje às 11h49 UTC. Número que
+não foi lido não se arrasta: se eu copiasse o de 15/11, a próxima mudança
+nasceria sem data, que é exatamente o defeito que esta linha existe para
+consertar.
+
+### O achado da rodada: o repositório é público
+
+Medido hoje às 11h48 UTC por **dois instrumentos que concordam**: a API do
+GitHub responde `visibility: public` e `private: false` para `rod455/mentorque`
+(criado em 20/06/2026, 0 fork), e um `curl` **sem nenhuma credencial** baixou o
+`package.json` pelo raw.githubusercontent com status 200. São 1.322 arquivos
+versionados.
+
+Isso não é vazamento de chave. A varredura de 15 formas não achou nenhuma: nem
+na árvore (960 arquivos), nem em 93 commits e 53.238 linhas somadas nos últimos
+35 dias, com os 4 merges incluídos. A regra invertida de `.env*` no
+`.gitignore` está intacta.
+
+O que muda é o **significado do resto**. Nove rodadas eu medi "segredo
+escapando" como se o repositório fosse fechado, e a pergunta certa num
+repositório aberto é outra: o que está escrito aqui que não deveria estar na
+rua? Varri endereço de e-mail em todos os arquivos versionados e agrupei por
+domínio, que é o único jeito de separar pessoa de molde:
+
+- domínio da casa, 38 ocorrências, a maioria em `.env.example`;
+- domínios de exemplo (`example.com` 112, `exemplo.com` 11, `email.com` 6),
+  que são molde de formulário e de documentação de skill;
+- ruído que a expressão pega e não é endereço: um nome de arquivo no
+  `Contents.json` do ícone, um DSN do Sentry, um autor no `package-lock`;
+- **`gmail.com`, 8 ocorrências.** Sete são os dois endereços da própria casa,
+  um deles o do dono, usados como filtro de "contas de fora" em três views do
+  `supabase/` e como destino do Sentinela. A oitava era outra coisa.
+
+A oitava: `docs/lancamento/email-lista-de-espera.md`, linha 21, o endereço de
+**uma assinante**, ao lado da frase de que ela assina, em que plano e com
+cupom. Dado de cliente, publicado. Achei junto `docs/atribuicao.md`, linha 4, a
+**caixa do domínio da casa** que abriu a conta da AppsFlyer, que não é chave e é
+metade de um par de login de console de terceiro.
+
+**Eu quase publiquei esta parte errada.** A primeira medição disse "dois
+endereços de fora" porque comparou só com o endereço do dono, e tratou o
+domínio da casa como "de fora". Foi agrupar por domínio que mostrou os outros
+sete do `gmail.com`, nos quatro arquivos que a primeira passada não tinha
+aberto. Se eu tivesse publicado a primeira conta, teria dito que havia dois
+clientes expostos onde há um, e teria deixado de fora que o endereço pessoal do
+dono está na árvore pública sete vezes.
+
+Tirei os dois dos arquivos hoje, porque é a direção segura e cabe na minha
+alçada (mudança em `docs/`, reversível). Os sete da casa ficam, porque são
+filtro de view e destino de alerta, e tirar quebraria a consulta. **E isso
+conserta menos do que parece:** limpa a árvore de hoje, que é o que buscador e
+visitante leem, e não limpa o histórico público, que continua com tudo.
+Reescrever histórico e avisar a pessoa são decisões do dono, e estão na lista
+dele com as duas saídas, sendo que uma delas (virar privado) resolve o
+histórico junto, sem reescrever nada.
+
+**Dois limites que eu não alcanço, e digo em vez de arredondar:** não sei desde
+quando o repositório é público. O commit `0fa1396`, de 12/11, entrou com 1.307
+arquivos e 202.505 inserções, ou seja, o histórico foi recriado naquele dia e o
+commit mais antigo é de lá. "Pelo menos desde 12/11, 38 dias" é piso, não
+duração. E não tenho instrumento para saber se algum buscador ou cópia de
+terceiro já guardou o conteúdo; 0 fork mede o GitHub, não a internet.
+
+### As dependências, em três baldes
+
+Medido hoje às 11h48 UTC com `npm audit --json`, e o `node_modules` bate com o
+lockfile (`next` 15.5.28 nos dois).
+
+**Produção, 6 pacotes e 14 avisos, 3 altos e 3 médios, nenhum crítico.** O que
+mudou desde 06/12 é um aviso novo, `GHSA-rfgr-cjwv-66j6` em `semver`, por
+caminho `next` para `sharp` para `semver`. `sharp` é a biblioteca do otimizador
+de imagem, e o otimizador está desligado (`images.unoptimized` em
+`next.config.mjs`), então o que esse aviso permite acontecer aqui, hoje, é
+nada.
+
+**E o que destravou:** `next@15.5.31` é **patch**, `isSemVerMajor: false`, e
+fecha **7 dos 14** (os 3 do próprio `next` e os 4 do `postcss`, que entra por
+dentro dele). Nove rodadas seguidas esse conserto era semver-major e por isso
+ficou parado. É o momento mais barato que esta dívida vai ter, e virou linha
+para a Engenharia. Os 7 que sobram (`nanoid` 2, `qs` 3, `semver` 1,
+`source-map-js` 1) são bump de lockfile e não dependem dessa subida.
+
+**Só desenvolvimento: 22 pacotes, contados e não listados.** Eu não rodei
+`npm audit fix`, e não troquei dependência nenhuma.
+
+### O inventário mensal de dezembro saiu quase todo cego
+
+Ele vencia em 06/12 e está 14 dias atrasado, pelas rodadas que não escreveram.
+Tentei hoje as quatro portas, e três não respondem: o n8n pede autenticação
+(tentado hoje, recusado com a credencial que existe), o Supabase nega permissão
+e o GitHub devolve 403 "not permitted through this proxy" para colaboradores,
+convites, chaves e webhooks. Respondeu uma: a **Vercel, 1 membro, o dono, papel
+OWNER**.
+
+A resposta honesta do inventário deste mês não veio de nenhuma dessas portas:
+**quem tem acesso de leitura ao código é todo mundo**, porque o repositório é
+público, e isso nenhuma lista de colaboradores ia contar.
+
+### O que estava parado, com os dias
+
+- **Três portas do n8n sem uso aparente** (lista do dono, 04/11): **46 dias**.
+  Continua sem decisão e eu continuo sem desligar nada, que não é minha alçada.
+- **App Secret da Meta numa credencial do n8n** (lista do dono, 08/11): **42
+  dias**. O custo de hoje é o mesmo medido na rodada 9: o webhook
+  `dY9UPGPghiPYrO0S` aceita POST sem conferir assinatura e responde no Direct
+  pela nossa conta, com uma regra ativa, de campanha de setembro. A Meta já
+  manda `x-hub-signature-256` em toda entrega, então falta só a conferência.
+- **Conferir a assinatura da Meta** (fila da Engenharia, 08/11): **42 dias**.
+  Mesma porta, do outro lado.
+
+Os três passaram dos 21 dias e voltam com custo de hoje, não com recomendação
+repetida.
+
+### A régua, e o critério que eu não cumpri
+
+**Critério 1 (as quatro fontes foram consultadas).** NÃO cumprido em
+substância. Duas das quatro fontes ficaram mudas, e eu as nomeei em vez de
+omitir, que é o que a prova pede, mas metade da rodada é leitura que não
+aconteceu. Não sei o estado do RLS, dos `search_path`, das views nem das
+políticas do banco desde 15/11, e não vou escrever que estão como estavam.
+
+O critério 9 (achado repetido fecha desfecho) fechou dois: o `next` saiu de
+"semver-major, parado" para "patch, na fila com versão"; e o webhook do
+Instagram continua aberto, com o porquê e os dias. Os outros sete critérios se
+provam acima.
+
+**O que esta varredura não alcança:** o binário das lojas e o WebView do
+aparelho. E, neste mês, mais do que o normal: o banco inteiro e o n8n.
 ## 2026-12-20 · QA: três rodadas sem registro, e a conta disso vem antes de qualquer achado
 
 - **Começo pelo que falhou, porque é o item mais importante desta entrada.** Desde

@@ -165,10 +165,107 @@ function relata(onde, { nome, tamanho, liberado }) {
   }
 }
 
+/**
+ * ENDEREÇO DE PESSOA NA ÁRVORE (20/12/2026).
+ *
+ * Em 20/12 eu medi, com dois instrumentos que concordam, que este repositório é
+ * PÚBLICO: a API do GitHub diz `visibility: public`, e um `curl` sem credencial
+ * nenhuma baixa arquivo pelo raw.githubusercontent. Nove rodadas eu varri
+ * "forma de chave" como se o repositório fosse fechado, e num repositório
+ * aberto existe uma segunda exposição que forma de chave não alcança: dado de
+ * pessoa. Havia um endereço de assinante num doc, ao lado da frase de que ela
+ * assina.
+ *
+ * As listas abaixo nasceram do INVENTÁRIO daquele dia, não de memória: varri
+ * todo arquivo versionado, agrupei por domínio e abri cada grupo. Foi o
+ * agrupamento que corrigiu a primeira medição, que comparava só com o endereço
+ * do dono e por isso chamou o domínio da casa de "de fora" e não abriu os
+ * quatro arquivos onde estão os endereços da casa no gmail.
+ *
+ * Este modo fica FORA do `npm run conferir` de propósito. Reprovar o push de
+ * quem programa por causa de um endereço num doc castiga a pessoa errada; quem
+ * roda é a rodada de segurança, com `node scripts/verifica-segredo.mjs
+ * --enderecos`.
+ */
+const DOMINIO_DA_CASA = "mentorque.com.br";
+const DOMINIOS_DE_MOLDE = ["example.com", "exemplo.com", "email.com"];
+/** Identidade de máquina, não de pessoa: conta de serviço e DSN de coletor. */
+const DOMINIOS_DE_SERVICO = ["gserviceaccount.com", "ingest.sentry.io", "sentry.io"];
+/** Terminação que a expressão pega e não é domínio nenhum. */
+const FALSO_DOMINIO = ["png", "jpg", "jpeg", "svg", "webp", "json", "js", "ts", "mjs", "css"];
+/**
+ * Par arquivo+domínio liberado, com o motivo. Vale só para aquele arquivo: o
+ * mesmo domínio em qualquer outro lugar vira achado.
+ */
+const ENDERECOS_DE_PROPOSITO = [
+  ["supabase/contas_criadas.sql", "gmail.com", "os dois endereços da casa, um do dono, como filtro de contas de fora na view"],
+  ["supabase/convite_premium.sql", "gmail.com", "mesmo filtro, mesma dupla"],
+  ["supabase/estado_da_base.sql", "gmail.com", "mesmo filtro, mesma dupla"],
+  ["docs/agentes/sentinela.md", "gmail.com", "destino do alerta do Sentinela, a mesma dupla da casa"],
+  ["package-lock.json", "*", "endereço de autor de biblioteca de fora, escrito pelo npm"],
+];
+
 const argumentos = process.argv.slice(2);
 const modoSemana = argumentos.includes("--semana");
+const modoEnderecos = argumentos.includes("--enderecos");
 
-if (modoSemana) {
+if (modoEnderecos) {
+  console.log("Endereços: tem endereço de pessoa na árvore de um repositório público?");
+
+  const arquivos = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: RAIZ, encoding: "utf8" })
+    .split("\n")
+    .filter(Boolean);
+
+  const grupos = new Map();
+  const achados = [];
+  let lidos = 0;
+
+  for (const arquivo of arquivos) {
+    let fonte;
+    try {
+      fonte = readFileSync(`${RAIZ}${arquivo}`, "utf8");
+    } catch {
+      continue;
+    }
+    if (fonte.includes("\u0000")) continue;
+    lidos++;
+
+    const linhas = fonte.split("\n");
+    for (let i = 0; i < linhas.length; i++) {
+      const encontrados = linhas[i].match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+      for (const endereco of encontrados) {
+        const dominio = endereco.split("@")[1].toLowerCase();
+        const terminacao = dominio.split(".").pop();
+        if (FALSO_DOMINIO.includes(terminacao)) continue;
+
+        let destino = "pessoa";
+        if (dominio === DOMINIO_DA_CASA) destino = "casa";
+        else if (DOMINIOS_DE_MOLDE.includes(dominio)) destino = "molde";
+        else if (DOMINIOS_DE_SERVICO.some((d) => dominio === d || dominio.endsWith(`.${d}`))) destino = "serviço";
+        else if (ENDERECOS_DE_PROPOSITO.some(([a, d]) => a === arquivo && (d === "*" || d === dominio))) destino = "de propósito";
+
+        grupos.set(destino, (grupos.get(destino) || 0) + 1);
+        // NUNCA o valor: arquivo, linha, domínio e tamanho do lado esquerdo.
+        if (destino === "pessoa") {
+          achados.push(`  ${arquivo}:${i + 1} · domínio ${dominio} · ${endereco.split("@")[0].length} caracteres antes do @`);
+        }
+      }
+    }
+  }
+
+  const resumo = [...grupos.entries()].map(([k, n]) => `${k} ${n}`).join(", ");
+  console.log(`Endereços: ${lidos} arquivos de texto lidos. Por destino: ${resumo || "nenhum endereço"}.`);
+
+  if (achados.length) {
+    console.error(`\n${achados.length} endereço(s) que não são da casa, nem molde, nem serviço, nem exceção nomeada:`);
+    for (const a of achados) console.error(a);
+    console.error("\nNÃO cite o valor em relatório nenhum: arquivo, linha e domínio bastam.");
+    console.error("Se for da casa ou de molde, acrescente o par a ENDERECOS_DE_PROPOSITO com o motivo.");
+    process.exit(1);
+  }
+  console.log(`Endereços: nenhum de pessoa fora das ${ENDERECOS_DE_PROPOSITO.length} exceções nomeadas.`);
+  console.log("Endereços: não alcança histórico, só a árvore de hoje; e não lê nome nem telefone.");
+} else if (modoSemana) {
   const dias = Number(argumentos[argumentos.indexOf("--semana") + 1]) || 7;
   console.log(`Segredo: entrou alguma chave com forma de verdade nos últimos ${dias} dias?`);
 
