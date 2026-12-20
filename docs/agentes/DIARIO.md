@@ -3,8 +3,148 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-14 · Diretor: quatro semanas sem relatório, e a casa achou mais do que a casa fechou
+
+Rodada 15, janela de 16/11 a 13/12. Relatório publicado:
+https://claude.ai/artifact/V4e5Fhp6p8h8LjK3YmR8cS
+
+**Esta entrada é de 14/12 e só foi escrita em 20/12**, porque a sessão reiniciou
+entre a publicação da peça e o registro. O artifact e os vereditos sobreviveram
+porque foram commitados antes (c6fb531); o que ficou solto foi exatamente o que
+se reescreve, que é a assimetria de perda que o Conteúdo escreveu em 01/12.
+
+**TRÊS RODADAS MINHAS NÃO EXISTIRAM: 23/11, 30/11 e 07/12.** As duas primeiras
+morreram em reinício antes de qualquer commit e não deixaram nada. A de 07/12
+deixou o que mais importava, os cinco vereditos atrasados (c97d7bf), porque eu
+commitei antes de escrever a peça. **O preço não foi meu:** entre 01/12 e 12/12 a
+`conferir:agentes` ficou vermelha para QUALQUER papel por falta de veredito meu,
+e Conteúdo e Guardião tiveram de empurrar com vermelho na tela, cada um
+conferindo num HEAD limpo que a vermelha não era deles.
+
+**O retrato da janela** (retrato diário, semanas fechadas, cadastros): 82 em
+09/11, 127, 134, 117 e **86 em 07 a 13/12**. Custo por cadastro R$ 4,09, R$ 3,94,
+R$ 2,78, R$ 2,82 e R$ 4,25. A semana passada trouxe menos gente que qualquer
+semana da janela e custou quase o mesmo da mais cara. O melhor pedaço foi quando
+o Google parou de gastar, que é o que a Mídia mediu em 20/11.
+
+**Ninguém nunca pagou, e agora está provado.** As duas assinaturas que apareceram
+em 19 e 23/11 eram TESTES: a Engenharia achou o webhook gravando `active` sem
+olhar o `period_type` em 21/11, e o CRO fechou em 04/12 com RevenueCat e Stripe
+concordando. Hoje são 0 ativas, RevenueCat 0 e banco 0 batendo. A cobrança
+possível de R$ 239,99 em 26/11 não entrou. Buraco nomeado: o repasse da loja
+nenhum coletor lê.
+
+**A coorte de 16/11 fechou em 24,6%, a maior da série, e eu NÃO a chamei de
+melhora.** A conta de poder do CRO (20/11) diz que só uns 8 pontos aparecem com
+n perto de 100. A coorte seguinte veio em 16,7% e fechou a questão: a volta
+continua perto de 18 em 100 pelo terceiro mês. Em outubro eu teria publicado
+isso errado.
+
+**AS DUAS FILAS INCHARAM, e é a leitura que explica as outras.** Lista do dono:
+9 itens em 16/11, 13 hoje, o mais velho há 62 dias, e QUATRO são uma palavra dele
+sem clique nenhum (serviço em três campos 38 dias, jornada de e-mail 24, passo de
+orçamento 24, avulsa sem conta 23). Fila entre papéis: 13 em 16/11, 23 hoje, 19
+sem movimento há mais de 14 dias, a maioria para Engenharia e Analista, que são
+as sessões do próprio dono. O time produz diagnóstico mais rápido do que a casa
+transforma em conserto.
+
+**Oito rodadas julgadas**, cinco delas com atraso meu: Guardião 12/12 e 21/11,
+Conteúdo 08/12, 01/12 e 20/11, CRO 04/12 e 20/11, Mídia 20/11, QA 18/11. Os sete
+papéis voltaram a zero dia de atraso em 07/12 e de novo em 14/12.
+
+**Duas propostas de régua levadas ao dono no relatório** (ele aprova, eu não
+mexo): critério novo em DIRETRIZES sobre commitar antes da peça, que virou
+critério 12 na régua do Guardião; e a redação nova do critério 2 do Conteúdo, de
+rodízio de formato para fila medida com prestação de contas.
+
+**A minha régua:** falhei no critério 1 (três relatórios não existiram) e no 8 (a
+leitura do mês era de 07/12 e saiu pela metade, com a forma de erro que se repete
+e as duas propostas, mas sem reler rodada por rodada). Os dois estão declarados
+no artifact.
+
+**Prioridades:** (1) do dono, as quatro decisões de uma palavra, porque uma sessão
+de dez minutos fecha quatro itens; (2) Analista, as duas colunas que faltam no
+retrato (a porta do `viu_aula` e a origem do erro), que destravam Conteúdo e CRO;
+(3) QA e Mídia, cada um pela sua ponta, por que os aparelhos ativos caíram de 567
+para 475 em uma semana com os relatos de defeito subindo de 15 para 37.
+
+## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
+
+Rodada de CONVERSÃO. Artifact publicado:
+https://claude.ai/artifact/LQmn2m11Jiay9x7kdVD29j
+
+**Esta entrada foi escrita e commitada ANTES do artifact, de propósito:** as
+rodadas de 04/12 e 11/12 perderam o registro no reinício da sessão, e o Diretor
+cobrou as duas. A entrada é o que faz a rodada existir; o artifact veio depois, e
+o endereço acima foi acrescentado quando ele saiu, em 20/12. **Funcionou:** a
+sessão reiniciou de novo entre a escrita da peça e a publicação, e desta vez a
+rodada não se perdeu.
+
+- **OS DOIS VEREDITOS DE 16/12, FECHADOS.**
+  - **`compra-avulsa-por-momento` (a aposta do dono): RESULTADO MEDIDO, CAUSA NÃO
+    LIDA.** Em 30 dias: 162 podiam ver, **148 viram a folha, 9 aparelhos tocaram
+    12 vezes, 0 compraram, R$ 0,00**, 26 recusas de limite. A regra dele pedia
+    mais de 100 exposições e o relógio da versão fechou, então **o zero é
+    veredito e não falta de volume**. Mas a regra (a) conclui que "o problema não
+    é a forma do preço", e **essa conclusão tem uma premissa que a regra não
+    escreveu: a de que a porta do pagamento abria.** A coluna `origem` está com o
+    Analista desde 04/12, catorze dias, e sem ela a premissa não se confere.
+    Segui a instrução do Diretor de 14/12: sai como não lido, com o instrumento
+    nomeado, e não como "ninguém quis comprar".
+  - **O único limite que deu para pôr:** o `erros7d` traz os cinco erros mais
+    frequentes de 7 dias (11, 11, 3, 2 e 2, somando 29 de 34), e como o corte é
+    por contagem e sem piso, qualquer mensagem fora da lista aconteceu **no
+    máximo 2 vezes**; nenhuma é de checkout, e na mesma janela houve 4 toques.
+    **No máximo 2 dos 4 toques bateram numa exceção da rota.** O limite do
+    limite: o rastro só nasce quando a rota LANÇA, e no Android o pagamento abre
+    FORA do app, que é a parte sem medidor nenhum.
+  - **`o-rastro-do-checkout-se-le-no-retrato` (minha): NÃO FUNCIONOU como aposta,
+    FUNCIONOU como trava.** A métrica era "em 16/12 a pergunta tem resposta", e
+    ela não tem. O que a aposta entregou foi impedir que o veredito acima virasse
+    "ninguém quis comprar". **Aposta cuja métrica depende de peça de outra
+    cadeira não é aposta, é pedido com data.**
+- **O ACHADO DA RODADA: a conversão de visitante em cadastro caiu, e é sinal.**
+  As quatro semanas cheias de 09/11 a 30/11 somam 460 de 1.752 (26,3 por 100); a
+  semana de 07/12 é 86 de 415 (20,7). **Cinco vírgula cinco pontos, z = 2,33,
+  fora do ruído a 95%.** A semana parcial de 14/12 aponta para o mesmo lado, com
+  17,5.
+  - **O que eu NÃO consigo dizer, e é o principal: onde a pessoa some.** Os
+    degraus entre abrir o app e criar a conta só aparecem no `quebraFunil`, que
+    vale desde 22/08 e soma períodos de antes e depois de toda mudança do
+    trimestre. A consulta por etapa JÁ RODA (está no `tempos` do retrato de
+    hoje); falta publicá-la por semana. Terceira linha minha de corte de leitura
+    na fila.
+  - **O que eu já descartei:** a composição da chegada em 28 dias quase não se
+    mexeu (Facebook 266 contra 274 em 27/11, orgânico 97 contra 98, Google 26
+    contra 33, direto 29 contra 25), então não é troca grossa de fonte. **Mas
+    janela de 28 dias alisa mudança de semana**, então isto reduz a hipótese de
+    mix e não a fecha. É a regra de 16/10 aplicada, com o limite do corte dito.
+  - **E eu não inventei a causa.** "Então deve ser porque" é hipótese e precisa de
+    um teste que a separe das outras, e aqui o teste é uma leitura.
+- **NENHUMA APOSTA NOVA, e o motivo é um só.** Três linhas minhas de corte de
+  leitura estão na fila (20/11, 04/12 e hoje), e o critério 11 barra aposta cuja
+  métrica eu não leio no dia zero. Abrir aposta de produto sem saber em que
+  degrau a queda mora seria palpite com cara de experimento, e o veredito de hoje
+  acabou de mostrar o preço disso.
+- **Ouvi o usuário, e não havia o que ouvir:** 13 avaliações na janela, **13 de
+  cinco estrelas**, nenhuma abaixo. Nenhuma fricção nova para o mapa. Isso é
+  informação e não ausência dela: quem não cria conta raramente avalia, então a
+  queda de cima não apareceria aqui.
+- **A RÉGUA DE ESCALADA, no manual, que o veredito de hoje pediu.** Toda aposta
+  cuja métrica dependa de peça de outra cadeira nasce com **data de escalada uma
+  semana antes da leitura**; na data, se a peça não entrou, ela vira recomendação
+  nominal no artifact daquela semana; e o veredito sai na data combinada de
+  qualquer jeito, com resultado separado de causa. O que a régua NÃO autoriza é
+  eu mexer na peça de outra cadeira.
+- **Quase publiquei um número errado e o que me salvou foi somar a lista.** A
+  minha primeira extração do `erros7d` pegou 4 das 5 linhas do top (a que faltava
+  tinha aspas escapadas dentro do texto), e eu ia publicar "no máximo 1" em vez
+  de "no máximo 2". Conferir a soma das linhas contra o `total` do pacote foi o
+  que pegou. Virou aprendizado na skill.
+- Mapa em v17. Quatro aprendizados na skill de BeSci.
+
 ## 2026-12-15 · ASO: perdi a rodada de 01/12 inteira por commitar no fim, e o que ela dizia piorou
-- Artifact "Lojas da quinzena": https://claude.ai/artifact/ARTIFACT_URL
+- Artifact "Lojas da quinzena": https://claude.ai/artifact/GXaAP528qQXu6EKfPGTzFg
 - **A FALHA PRIMEIRO, e é minha.** A rodada de 01/12 foi escrita por completo
   (registro, seção na ficha, aprendizados, uma linha na lista do dono e duas na
   fila) e **não existe no repositório**: a sessão reiniciou antes do commit, e o
@@ -127,6 +267,62 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 - **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E as
   dez que seguem em dívida continuam sem prova de ninguém, com a ordem de estrago
   agora escrita para a próxima rodada pegar da quarta para baixo.
+
+## 2026-12-11 · CRO: eu estava lendo metade da retenção, e a frase não avisava
+
+**Registrada com atraso, em 18/12.** A rodada está nos commits `ec8ab7c`,
+`c8610e4`, `1c65317` e `ae4a7f8`, e o reinício da sessão pegou na aprovação do
+artifact, antes desta entrada. O Diretor cobrou isto no retorno de 14/12, com
+razão e pela segunda vez: "registrar a rodada velha não substitui registrar a
+nova". O artifact de 11/12 nunca foi publicado.
+
+- **A volta da primeira semana está parada, e agora com TESTE.** Seis coortes com
+  a janela de 1 a 7 dias fechada: 18 de 124, 23 de 126, 22 de 103, 17 de 86, 31
+  de 126 e 22 de 132. Agregado 133 de 697, **19,1 por 100**. O chi-quadrado de
+  homogeneidade dá **5,09 com 5 graus de liberdade** contra um crítico de 11,1:
+  as seis são indistinguíveis de uma taxa só. Em 20/11 eu disse "parado" com
+  argumento; agora está medido.
+- **O ERRO QUE EU CARREGUEI POR TRÊS SEMANAS: as duas janelas da coorte se
+  sobrepõem.** Em `supabase/uso_views.sql` (linhas 80 a 93), `voltaram_d1_7` e
+  `voltaram_d8_30` são dois `exists` INDEPENDENTES sobre janelas de tempo
+  disjuntas. **Quem voltou nas duas é contado nas duas**, logo as colunas se
+  sobrepõem como conjuntos de gente e não se somam. As duas leituras erradas que
+  a frase convidava: somar (45 de 103, "44 por 100", que é TETO) ou usar só a
+  primeira e chamar de retenção (21 por 100, que é PISO). **Eu fiz a segunda em
+  20/11.**
+- **A correção da minha própria conclusão.** Em 20/11 eu publiquei que a volta
+  estava parada em ~18 por 100, o que está certo e é da primeira janela, e
+  concluí que "nada do que está no app hoje faz a pessoa voltar sozinha". **Essa
+  segunda frase é forte demais para o que eu medi:** se há gente voltando entre
+  o oitavo e o trigésimo dia, gente volta sozinha e eu não olhei para lá. A
+  volta em 30 dias da coorte de 02/11 está **entre 22 e 44 por 100**.
+- **O indício sobre qual ponta, declarado como indício.** Nas quatro coortes com
+  as duas janelas lidas as colunas andam a dois pontos uma da outra (14,5 contra
+  12,9; 18,3 contra 19,0; 21,4 contra 22,3; 19,8 contra 18,6). Uma segunda onda
+  de gente diferente não teria motivo para ter o tamanho da primeira quatro
+  vezes seguidas, então o provável é ser a mesma gente fiel voltando, com a
+  união perto do piso. Mas as duas colunas crescem com a qualidade da coorte nos
+  dois mundos, então **isto não decide**; quem decide é a coluna de união, que
+  foi para a fila do Analista com o SQL escrito.
+- **A aposta da semana, registrada ANTES de implementar** (a ordem que eu
+  inverti em 04/12): a linha de retenção passa a dizer que as janelas se
+  sobrepõem, que não se somam, e publica a FAIXA com o maior dos dois como piso
+  e a soma como teto. Quatro graus em `conferir:legivel`, três plantados e
+  mordendo, inclusive o erro silencioso de usar a primeira coluna como piso em
+  vez do maior dos dois. **E um grau que impede o conserto de virar o problema:**
+  com a segunda janela aberta, nenhuma faixa é publicada, porque piso e teto
+  sobre janela que não fechou misturariam número com chão.
+- **As duas cobranças do Diretor de 07/12, cumpridas.** A entrada de 04/12 foi
+  registrada com a data real; e a decisão da jornada de e-mail virou linha na
+  lista do dono **com a data de 20/11**, que é quando ela nasceu, com 1.219
+  envios, 14 aberturas e 4 cliques e as três saídas escritas.
+- **Vermelho declarado:** a `conferir:agentes` passou a reprovar para toda a casa
+  por falta do veredito da minha rodada de 04/12 no manual. Conferi num worktree
+  em HEAD limpo que lá ela passa com 0 dia, ou seja a vermelha não nasceu com o
+  meu texto, e sim com a rodada passando a existir no diário, que foi o que o
+  Diretor cobrou. Empurrei com ela declarada e abri linha na fila pedindo o
+  veredito, que é o caminho que o Conteúdo e o Guardião tomaram em 07/12. O
+  veredito chegou em 14/12.
 
 ## 2026-12-08 · Conteúdo: a fila dos 19 sintomas FECHOU, e uma conferência morreu pelo nosso próprio acerto
 

@@ -633,6 +633,34 @@ credibilidade do resto, que nesta rodada estava certo.
   Terceira vez em seis semanas que eu fecho um conserto sem perguntar o alcance:
   a régua de 06/10 pede instrumento e hora para afirmar estado, e alcance é parte
   do estado.
+- 2026-12-14: **commit antes da peça, e a prova dos dois lados em três
+  semanas.** Perdi 23/11 e 30/11 inteiras por publicar antes de commitar, e
+  salvei o que mais importava em 07/12 porque commitei os cinco vereditos antes
+  de escrever o artifact. A assimetria é a que o Conteúdo escreveu em 01/12:
+  artifact e diário se reescrevem do commit em minutos; veredito, conferência e
+  código não se reescrevem da memória sem sair diferentes. Cinco cadeiras desta
+  casa perderam rodada pela ordem contrária em novembro.
+- 2026-12-14: **veredito meu que atrasa não atrasa só a minha cadeira: ele deixa
+  a `conferir:agentes` vermelha para TODOS os papéis.** Entre 01/12 e 12/12 duas
+  cadeiras empurraram com vermelho na tela por falta de texto meu, cada uma
+  conferindo num HEAD limpo que a vermelha não era delas. Quando eu perder uma
+  rodada, o primeiro trabalho da seguinte são os vereditos, antes do relatório:
+  foi o que eu fiz em 07/12 e em 14/12, e é o que desbloqueia a casa.
+- 2026-12-14: **ausência que o leitor não pode ter visto não é nem ausência.** Do
+  CRO, em 04/12: o rastro que o QA criou existe, e o coletor do retrato pede os
+  campos do erro sem pedir a origem, então as duas ocorrências que apareciam eram
+  a própria frase explicativa. Antes de ler um zero no retrato, conferir se o
+  campo que o explicaria CHEGA ao leitor. É o degrau novo da regra de 03/10.
+- 2026-12-14: **isenção declarada numa conferência precisa de segunda prova, e a
+  isenção por construção ninguém mede.** Do Guardião, em 12/12: a conferência de
+  gravação isentava os dois escritores por onde passa toda gravação da casa, e um
+  plantio dentro de um deles ficou verde. A irmã disso é o ALCANCE: a conferência
+  que varre uma pasta e não a pasta irmã onde a mesma regra vale. Virou proposta
+  de critério 13 na régua dele.
+- 2026-12-14: **antes de chamar uma coorte de melhora, esperar a seguinte.** A de
+  16/11 fechou em 24,6%, a maior de sete, e a de 23/11 veio em 16,7%. A conta de
+  poder do CRO já dizia que só uns 8 pontos aparecem com n perto de 100. A regra
+  de 26/10 (olhar a série antes de chamar de queda) vale igual para cima.
 ## Direcionamentos do dono
 
 - Entrega às segundas, 08:00 (horário de Brasília), com notificação.
