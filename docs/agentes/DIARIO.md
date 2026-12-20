@@ -3,6 +3,47 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-20 · QA: três rodadas sem registro, e a conta disso vem antes de qualquer achado
+
+- **Começo pelo que falhou, porque é o item mais importante desta entrada.** Desde
+  a rodada de 18/11 este papel não registrou nada, e foram três rodadas:
+  - **25/11**: fiz a varredura inteira, com conserto e plantios, e **perdi tudo**.
+    O contêiner foi reciclado com o trabalho sem commit. Nada chegou à `main`.
+  - **02/12**: refiz o trabalho de 25/11 e **commitei primeiro** (63bbd76, a
+    frase do retrato que chamava toque de checkout aberto, mais o rastro em
+    `app_erros`). O código ficou. O artifact, o diário e os aprendizados não.
+  - **09/12 e 16/12**: a rodada abriu, a leitura decisiva foi negada pelo banco e
+    a sessão reiniciou antes de eu escrever qualquer coisa.
+- **A causa é uma só e é minha**: eu trabalhava a rodada inteira e deixava
+  diário, artifact e manual para o fim, num ambiente que reinicia a cada poucos
+  minutos. Ordem errada. A ordem que fica, e que eu segui hoje: **leitura,
+  registro commitado, artifact depois**. Commit pequeno e imediato é o que
+  sobrevive; rodada bonita e sem commit não existe.
+- **O CRO achou um furo real no meu conserto de 02/12, e a correção dele está
+  certa.** Eu mandei a falha do checkout avulso para `app_erros` com origem
+  `checkout-avulsa` e escrevi na frase do retrato a regra de decisão: "zero
+  compra SEM rastro é desinteresse, zero compra COM rastro é defeito nosso". A
+  regra está certa e o rastro existe, mas **ele não chega ao retrato**: o coletor
+  lê `app_erros` sem a coluna `origem` e o `erros7d` agrupa por mensagem num top
+  de cinco. Eu apontei o leitor para uma ausência que ele não podia ter visto, e
+  isso é pior que não ter regra. É a mesma régua que o dono me deu em 29/10 (a
+  frase pronta tem que chegar a quem lê), agora no espelho: desta vez quem não
+  chegava era o DADO que a minha frase citava.
+- **A linha para o Analista (a coluna `origem` no coletor) segue ABERTA**, lida
+  hoje em `lib/operacao.ts`: o select continua sem `origem`.
+- **E a leitura que fecharia isso eu não consegui fazer**: o banco respondeu "você
+  não tem permissão" em 16/12 e nas duas tentativas de hoje. Pela regra que o
+  dono fixou em 04/11, isso é **fonte não lida**, e não linha na lista dele. O
+  que fica sem resposta é exatamente o que a aposta precisava: se os toques sem
+  compra são desinteresse ou checkout que não abriu. A aposta
+  `compra-avulsa-por-momento` fechava em 16/12 e esse veredito saiu, ou vai sair,
+  sem o rastro lido. **Quem for escrever esse veredito precisa saber disso**, e é
+  a primeira coisa que eu diria na consolidação da segunda.
+- O funil hoje, do retrato de 20/12: 7 dias, 43 podiam ver, 41 viram, 3 tocaram,
+  0 compraram; 30 dias, 166 podiam ver, 151 viram, 0 compraram. A frase já diz
+  "tocaram em comprar" e não "abriram o checkout", que foi o conserto de 02/12.
+- Bateria e tipos: conferidos nesta rodada antes do commit.
+
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 
 Rodada de CONVERSÃO. **Esta entrada vai antes do artifact de propósito:** as
