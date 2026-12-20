@@ -5,10 +5,15 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 
-Rodada de CONVERSÃO. **Esta entrada vai antes do artifact de propósito:** as
+Rodada de CONVERSÃO. Artifact publicado:
+https://claude.ai/artifact/LQmn2m11Jiay9x7kdVD29j
+
+**Esta entrada foi escrita e commitada ANTES do artifact, de propósito:** as
 rodadas de 04/12 e 11/12 perderam o registro no reinício da sessão, e o Diretor
-cobrou as duas. A entrada é o que faz a rodada existir; o artifact vem depois e
-o endereço dele entra aqui quando sair.
+cobrou as duas. A entrada é o que faz a rodada existir; o artifact veio depois, e
+o endereço acima foi acrescentado quando ele saiu, em 20/12. **Funcionou:** a
+sessão reiniciou de novo entre a escrita da peça e a publicação, e desta vez a
+rodada não se perdeu.
 
 - **OS DOIS VEREDITOS DE 16/12, FECHADOS.**
   - **`compra-avulsa-por-momento` (a aposta do dono): RESULTADO MEDIDO, CAUSA NÃO
