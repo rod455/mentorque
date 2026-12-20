@@ -52,8 +52,11 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   ficado para trás pelo mesmo motivo. Cinco dias de atraso, e o custo é concreto:
   a consolidação do Diretor de segunda não teve entrada minha de novo, pela
   segunda vez em quatro semanas.
-- **E o artifact de 08/12 foi publicado hoje, marcado como atrasado no próprio
-  cabeçalho.** A entrega e o registro daquela rodada já estavam na main desde
+- Artifact "Conteúdo da semana · 15/12", criado hoje depois do commit e com o
+  link na mão, que é a regra que saiu do erro de 01/12:
+  https://claude.ai/artifact/6TzrgHNbU9qW77oY6fzakL
+- **E o artifact de 08/12 foi criado hoje também, marcado como atrasado no
+  próprio cabeçalho** (https://claude.ai/artifact/668jyYtAoW6DzVrftoXxEW). A entrega e o registro daquela rodada já estavam na main desde
   08/12 (abfc94f e 96f7270); o que faltava era só a peça. Os números dentro dela
   são do dia 08 e estão datados; não retoquei nada.
 - ENTREGA, a primeira do ramo novo: **`vid-manual-habitos` aprofundada**, que é a
