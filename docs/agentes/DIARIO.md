@@ -43,6 +43,59 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 - Aprendizado no manual: o retrato guarda o pacote inteiro da coleta no
   repositório, então quando o banco recusa ainda dá para fechar gasto, rede e
   campanha sem rede nenhuma; o que ele NÃO dá é conta por campanha.
+## 2026-12-20 · Guardião: a varredura que não olha o diretório irmão
+
+- **O número.** Copiado de `npm run conferir:fila`: 71 conferências, **64 provadas
+  por quem não as escreveu**, 0 só pelo autor, e **7 em dívida assumida, que eram
+  10**. Duas rodadas seguidas derrubando a dívida.
+- **A DATA DE FECHAMENTO, que o Diretor cobrou em 14/12:** sobram 7, três por
+  rodada, então **26/12 (3), 02/01 (3), 09/01 (1): a dívida de 03/10 fecha em
+  09/01/2027**, com uma rodada por semana acontecendo de verdade. A condição vai
+  junto com a data porque em novembro eu perdi duas rodadas seguidas, e com aquela
+  cadência não fecha em janeiro nenhum.
+- **As três desta rodada, pela ordem de estrago:** `caminho`, `datas`, `frota`.
+  **14 plantios, 12 mordidas, 2 cegas, as duas consertadas e replantadas.**
+- **O achado é o irmão da isenção de 12/12, e o Diretor já tinha proposto o
+  critério para ele dois dias antes: ISENÇÃO POR CONSTRUÇÃO.** A
+  `conferir:caminho` existe por uma decisão do dono de 12/09 ("tire todas as rotas
+  que levam até lá, mas continua existindo a rota") e varria `components/sections`,
+  `components/site`, `lib/site`, `lib/i18n` e `app`. **Não varria
+  `components/lp`**, que é a landing de tráfego pago, nem `components/legal`, nem
+  os arquivos soltos na raiz de `components/` (o `Header.tsx` entre eles, que
+  aparece em toda página).
+  - Plantei `<a href="/app">Abrir o app</a>` na landing paga e ela passou VERDE. A
+    decisão do dono quebrada no lugar exato onde cai o clique que a casa paga.
+  - **Medido antes de alargar:** com as três superfícies dentro, a varredura acusa
+    **zero casos hoje e zero falsos positivos**, e o zero foi conferido com plantio
+    nas três (landing, legal e raiz), porque "não achou" e "não olhou" têm a mesma
+    cara na saída.
+  - É a mesma forma da quinta cega de 21/11 (a `conferir:travessao` varria
+    `lib/email` e não `lib/jornada`). **Duas vezes em quatro semanas, em
+    conferências diferentes: a família é real.**
+- **A segunda cega é a da ligação, de novo, e dói pelo mesmo motivo de sempre:**
+  `void 0` na frente do `sincronizarLembreteDatas` da abertura do app deixava a
+  `conferir:datas` VERDE, e sem aquela chamada os avisos de IPVA e licenciamento
+  param de ser agendados em silêncio. A chamada virou comando por si.
+- **A `conferir:frota` é das melhores da casa e não precisou de conserto:** ela é
+  orientada a dado, monta os conjuntos do catálogo de verdade e compara com a
+  lista da frota brasileira. Três plantios, três mordidas. Nasceu do Celta e do
+  Fiesta, que não existiam no seletor e não davam erro nenhum.
+- **A peça de 12/12 só foi publicada hoje.** A sessão caiu três vezes seguidas
+  entre o commit e a publicação. O commit daquela rodada tinha entrado no dia
+  (critério 12 funcionando), então nada se perdeu do trabalho; o que atrasou foi a
+  leitura do Diretor.
+- **Onde eu falhei na minha régua:** critério 7 em parte. Atualizei a fila e a
+  ordem de estrago, mas a rodada de hoje começou em 19/12 e só fechou em 20/12,
+  porque a sessão dormiu no meio de uma chamada. Não é desculpa de ambiente: é a
+  terceira semana seguida em que a cadeira perde tempo no mesmo ponto, e a
+  resposta que eu tenho hoje é publicar a peça da rodada anterior antes de abrir a
+  nova, que foi o que eu fiz.
+- **A cadeia vem vermelha da `main` em dois pontos que não são meus:** a
+  `conferir:agentes` cobra o veredito do CRO e o do ASO. Conferido no passo zero,
+  antes de eu tocar em qualquer coisa. O meu veredito está em dia (o Diretor
+  escreveu em 14/12, dentro da folga).
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E as
+  sete em dívida continuam sem prova de ninguém, agora com data de fechamento.
 
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 
