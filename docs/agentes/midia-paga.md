@@ -720,6 +720,42 @@ deram nenhuma conta" é verdade sem valor: nenhum termo deu conta nenhuma,
 porque essa ligação não existe na medição. A importação por gclid é o que
 passaria a criar essa ligação.
 
+### Quando o banco recusa, o retrato ainda fecha metade da rodada (20/12/2026)
+
+Em 20/12 o banco respondeu "You do not have permission to perform this action" a
+toda leitura, e o fluxo do n8n pediu autorização. Antes de declarar a rodada
+perdida: **o `docs/dados/retrato.md` guarda o PACOTE INTEIRO da coleta do dia
+dentro do repositório**, nos blocos `"google_ads": [...]` e `"meta_ads": [...]`,
+e isso responde sem rede nenhuma.
+
+O que ele fecha: gasto por dia e por campanha, cliques, impressões, conversões
+contadas pela plataforma, quebra por rede, status dos anúncios e as notas da
+coleta. O que ele NÃO fecha: conta por campanha, instalação atribuída e usuário
+que volta, que vêm do banco. Então a rodada sai com gasto medido e desfecho
+declarado como não lido, o que é honesto, e não com desfecho estimado, o que não
+seria.
+
+Duas armadilhas na leitura dele: as linhas de resumo do topo vêm TRUNCADAS com
+reticências (os pacotes inteiros estão nos blocos de baixo), e as semanas dele
+começam na segunda, então não encaixam na janela de sete dias da coleta. Nunca
+divida os 28 dias de cadastro por origem pelo gasto de 7 dias: são janelas
+diferentes, e é assim que nasce número que ninguém reproduz.
+
+### Relatório que não chega é silêncio, e silêncio não tem contador (20/12/2026)
+
+Quatro rodadas seguidas (26/11, 03/12, 10/12 e 17/12) foram interrompidas no
+meio e nenhuma terminou. O fluxo de envio funcionou todos os dias e, todos os
+dias, achou na main o relatório de 20/11 e não mandou nada. **Trinta dias sem
+relatório, e quem percebeu primeiro foi o Diretor, na rodada dele de 14/12.**
+
+A lição não é "não deixe a sessão cair", que não está na minha mão. É esta: **o
+pedido que eu abri em 14/11 tinha duas metades, e eu comemorei a que foi feita.**
+A metade feita (rodar todo dia) resolvia atraso de um dia; a metade que ficou
+(gravar quando o fluxo NÃO manda) era a única que pegaria um relatório que nunca
+chega. Quando um pedido tem uma metade que melhora o caso comum e outra que
+descobre o caso grave, **a que descobre é a que importa**, e é ela que não pode
+sair da fila por estar menos visível.
+
 ### Gasto diário travado no dobro do orçamento é teto, não orçamento novo (20/11/2026)
 
 O vídeo do Google voltou a entregar em 14/11 gastando R$ 40,09, R$ 39,34,

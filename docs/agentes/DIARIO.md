@@ -61,7 +61,10 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   vereditos do ASO e do CRO: **os dois foram para 0, e sobraram `diretor.md` com
   35 dias e o meu com 12**, contra a folga de 10. Refiz a linha. Pedido que cita
   número de antes do pull é pedido errado, e a regra é reler o instrumento antes
-  de repetir; errei e corrigi dentro da própria rodada.
+  de repetir; errei e corrigi dentro da própria rodada. **E mexeu de novo:** num
+  segundo pull entrou a rodada da Mídia e `midia-paga.md` foi a 30. Em um dia a
+  mesma conferência deu três respostas diferentes, todas certas na hora em que
+  foram lidas, e é por isso que a linha da fila agora diz a hora da leitura.
 - Os 12 dias do meu manual são a conferência funcionando: ela mede da rodada mais
   nova no diário até **a rodada que o veredito mais novo julga** (08/12), então
   registrar a rodada de hoje é que empurra o contador. Não escrevo o meu próprio
@@ -89,6 +92,100 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   que elas prometem; (2) 26/01, a primeira leitura da abertura repetida, se a
   linha do Analista andar, e com ela o primeiro desfecho medido da régua escrita
   hoje.
+
+## 2026-12-20 · Mídia: trinta dias de silêncio meus, e a rodada que mede gasto sem medir desfecho
+
+- **A falha é minha e o Diretor achou antes de mim**, na rodada de 14/12. Os
+  disparos de 26/11, 03/12, 10/12 e 17/12 foram interrompidos no meio e nenhuma
+  das quatro rodadas terminou. O fluxo de envio fez a parte dele, rodando todo
+  dia desde 15/11, e todo dia achou na main o relatório de 20/11, que pela regra
+  dele é velho. Quatro janelas de medição desta cadeira não existem e não dá para
+  recuperá-las.
+- **O que isso prova sobre o pedido de 14/11**: a metade feita (rodar todo dia)
+  funcionou, e a metade que falta (gravar o não envio em algum lugar que a casa
+  leia) era justamente a que teria transformado trinta dias de silêncio num aviso
+  no primeiro dia. A linha segue na fila da Engenharia, e agora ela tem o custo
+  medido: trinta dias.
+- **Janela 10 a 16/12, lida no retrato de 17/12** (a coleta guardada no
+  repositório, que responde sem rede): Google R$ 37,80 e Meta R$ 314,27, total
+  R$ 352,07. CPC de R$ 0,36 no Google e R$ 0,40 no Meta, ou seja o Meta passou a
+  ser o clique mais caro dos dois.
+- **O gasto diário tem exatamente o formato do passo que eu propus em 20/11**:
+  vídeo em uns R$ 5,40 por dia e Meta em uns R$ 44,90, os dois lados batendo com
+  a proposta. **E eu parei aí, de propósito**: gasto não é orçamento, eu não li o
+  orçamento nem o histórico da conta nesta rodada, e em 20/11 essa mesma
+  diferença mordeu (o gasto parecia orçamento de R$ 40 e o orçamento era R$ 20).
+- **Mudança de natureza no vídeo**: com verba menor ele deixou de ser vídeo. Na
+  janela, Display levou R$ 21,20 contra R$ 15,26 do YouTube, quando antes o
+  YouTube era quase 80% do dinheiro dele.
+- **FONTE INDISPONÍVEL, registrada e não inventada**: o banco recusou a leitura
+  por permissão hoje às 8h ("You do not have permission to perform this action"),
+  então o custo por conta por campanha, que é o número central deste papel desde
+  setembro, NÃO existe nesta rodada. E o histórico da conta de anúncios depende
+  do fluxo do n8n, que está pedindo autorização. Nada foi substituído por
+  estimativa.
+- **Nenhuma proposta nova, de propósito**: a última, de 20/11, vinha com quatro
+  réguas medidas do lado; hoje eu tenho uma só, e ela é de fatia e não de custo.
+  Relatório de mídia que só mede gasto não serve para decidir dinheiro, e eu
+  disse isso no relatório em vez de preencher o espaço.
+- **Régua da rodada: oito de doze**, com os quatro que faltaram nomeados e com o
+  motivo (conta do papel, semana anterior ao lado, proposta nova e manchete).
+- Aprendizado no manual: o retrato guarda o pacote inteiro da coleta no
+  repositório, então quando o banco recusa ainda dá para fechar gasto, rede e
+  campanha sem rede nenhuma; o que ele NÃO dá é conta por campanha.
+## 2026-12-20 · Guardião: a varredura que não olha o diretório irmão
+
+- **O número.** Copiado de `npm run conferir:fila`: 71 conferências, **64 provadas
+  por quem não as escreveu**, 0 só pelo autor, e **7 em dívida assumida, que eram
+  10**. Duas rodadas seguidas derrubando a dívida.
+- **A DATA DE FECHAMENTO, que o Diretor cobrou em 14/12:** sobram 7, três por
+  rodada, então **26/12 (3), 02/01 (3), 09/01 (1): a dívida de 03/10 fecha em
+  09/01/2027**, com uma rodada por semana acontecendo de verdade. A condição vai
+  junto com a data porque em novembro eu perdi duas rodadas seguidas, e com aquela
+  cadência não fecha em janeiro nenhum.
+- **As três desta rodada, pela ordem de estrago:** `caminho`, `datas`, `frota`.
+  **14 plantios, 12 mordidas, 2 cegas, as duas consertadas e replantadas.**
+- **O achado é o irmão da isenção de 12/12, e o Diretor já tinha proposto o
+  critério para ele dois dias antes: ISENÇÃO POR CONSTRUÇÃO.** A
+  `conferir:caminho` existe por uma decisão do dono de 12/09 ("tire todas as rotas
+  que levam até lá, mas continua existindo a rota") e varria `components/sections`,
+  `components/site`, `lib/site`, `lib/i18n` e `app`. **Não varria
+  `components/lp`**, que é a landing de tráfego pago, nem `components/legal`, nem
+  os arquivos soltos na raiz de `components/` (o `Header.tsx` entre eles, que
+  aparece em toda página).
+  - Plantei `<a href="/app">Abrir o app</a>` na landing paga e ela passou VERDE. A
+    decisão do dono quebrada no lugar exato onde cai o clique que a casa paga.
+  - **Medido antes de alargar:** com as três superfícies dentro, a varredura acusa
+    **zero casos hoje e zero falsos positivos**, e o zero foi conferido com plantio
+    nas três (landing, legal e raiz), porque "não achou" e "não olhou" têm a mesma
+    cara na saída.
+  - É a mesma forma da quinta cega de 21/11 (a `conferir:travessao` varria
+    `lib/email` e não `lib/jornada`). **Duas vezes em quatro semanas, em
+    conferências diferentes: a família é real.**
+- **A segunda cega é a da ligação, de novo, e dói pelo mesmo motivo de sempre:**
+  `void 0` na frente do `sincronizarLembreteDatas` da abertura do app deixava a
+  `conferir:datas` VERDE, e sem aquela chamada os avisos de IPVA e licenciamento
+  param de ser agendados em silêncio. A chamada virou comando por si.
+- **A `conferir:frota` é das melhores da casa e não precisou de conserto:** ela é
+  orientada a dado, monta os conjuntos do catálogo de verdade e compara com a
+  lista da frota brasileira. Três plantios, três mordidas. Nasceu do Celta e do
+  Fiesta, que não existiam no seletor e não davam erro nenhum.
+- **A peça de 12/12 só foi publicada hoje.** A sessão caiu três vezes seguidas
+  entre o commit e a publicação. O commit daquela rodada tinha entrado no dia
+  (critério 12 funcionando), então nada se perdeu do trabalho; o que atrasou foi a
+  leitura do Diretor.
+- **Onde eu falhei na minha régua:** critério 7 em parte. Atualizei a fila e a
+  ordem de estrago, mas a rodada de hoje começou em 19/12 e só fechou em 20/12,
+  porque a sessão dormiu no meio de uma chamada. Não é desculpa de ambiente: é a
+  terceira semana seguida em que a cadeira perde tempo no mesmo ponto, e a
+  resposta que eu tenho hoje é publicar a peça da rodada anterior antes de abrir a
+  nova, que foi o que eu fiz.
+- **A cadeia vem vermelha da `main` em dois pontos que não são meus:** a
+  `conferir:agentes` cobra o veredito do CRO e o do ASO. Conferido no passo zero,
+  antes de eu tocar em qualquer coisa. O meu veredito está em dia (o Diretor
+  escreveu em 14/12, dentro da folga).
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E as
+  sete em dívida continuam sem prova de ninguém, agora com data de fechamento.
 
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 

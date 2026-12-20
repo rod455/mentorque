@@ -63,7 +63,13 @@ conferir("vencida há mais de 60 dias sai do Início", dataParaOInicio({ datas: 
   conferir("o lembrete cancela o que não é mais agendado antes de agendar", lembrete.indexOf("cancelar(id)") < lembrete.indexOf("await agendar("));
   conferir("o lembrete desligado cancela os doze", /if \(!o\.quer \|\| !o\.veiculo\) \{[\s\S]{0,120}for \(const id of ids\) await cancelar\(id\)/.test(lembrete));
   const abertura = leia("lib/app/aberturaDoApp.ts");
-  conferir("a abertura sincroniza os avisos das datas e reage a mudança de data", /sincronizarLembreteDatas\(\{/.test(abertura) && /JSON\.stringify\(veiculo\?\.datas/.test(abertura));
+  // A CHAMADA COMO COMANDO POR SI (20/12/2026, rodada que atacou a dívida pela
+  // ordem de estrago). Era `/sincronizarLembreteDatas\(\{/`, a chamada solta.
+  // Plantei `void 0 && sincronizarLembreteDatas({` na abertura do app e esta
+  // conferência ficou VERDE: os avisos de IPVA e licenciamento param de ser
+  // agendados, em silêncio, e isso é a promessa central do produto. Mesma
+  // família da varredura de 28/11, em chamada que ela não cobria.
+  conferir("a abertura sincroniza os avisos das datas e reage a mudança de data", /^[ \t]*void sincronizarLembreteDatas\(\{/m.test(abertura) && /JSON\.stringify\(veiculo\?\.datas/.test(abertura));
   conferir("o calendário de revisões mostra as datas", /<DatasDoCarro v=\{v\} \/>/.test(leia("components/app/screens/Revisions.tsx")));
   conferir("o Diagnóstico do carro tem o passo das datas", /rotulo: d\.datas, ganho: d\.datasGanho/.test(leia("components/app/screens/CarHub.tsx")));
   const home = leia("components/app/screens/Home.tsx");

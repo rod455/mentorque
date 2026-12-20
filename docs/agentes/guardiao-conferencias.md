@@ -307,9 +307,9 @@ gasto > número que a pessoa lê > conteúdo > ferramenta de agente.** A estimat
 | 1 | `gravacao` | assinatura paga gravada em silêncio e perdida: a pessoa pagou e fica sem o Premium, para sempre. Já aconteceu três vezes | **provada em 12/12** |
 | 2 | `campanha` | a etiqueta de origem não gruda e o dinheiro de mídia é decidido com número errado. Nasceu de R$ 44,16 em 23 cliques sem um evento etiquetado | **provada em 12/12** |
 | 3 | `precos` | a faixa de preço que a pessoa lê na tela sai errada, ou a tabela que alimenta a faixa para de receber | **provada em 12/12** |
-| 4 | `caminho` | o site deixa de levar ao app e a chegada inteira se perde, calada | em dívida |
-| 5 | `datas` | data de revisão e de IPVA erradas, que é a promessa central do produto | em dívida |
-| 6 | `frota` | carro de verdade que não cabe no cadastro, e a pessoa não termina o primeiro passo | em dívida |
+| 4 | `caminho` | o site deixa de levar ao app e a chegada inteira se perde, calada | **provada em 20/12** |
+| 5 | `datas` | data de revisão e de IPVA erradas, que é a promessa central do produto | **provada em 20/12** |
+| 6 | `frota` | carro de verdade que não cabe no cadastro, e a pessoa não termina o primeiro passo | **provada em 20/12** |
 | 7 | `agenda` | aula agendada vazando antes do dia | em dívida |
 | 8 | `appsflyer` | trecho de terceiro rearmado sem ninguém pedir | em dívida |
 | 9 | `guias` | guia de sintoma fora das regras que a casa escreveu | em dívida |
@@ -317,6 +317,13 @@ gasto > número que a pessoa lê > conteúdo > ferramenta de agente.** A estimat
 | 11 | `combustivel` | gasto de combustível somado errado na tela | 1 elo provado em 28/11 |
 | 12 | `motorista` | ganho do motorista somado errado na tela | 1 elo provado em 28/11 |
 | 13 | `skills` | skill apontando para arquivo que não existe mais | em dívida |
+
+**A DATA DE FECHAMENTO DA DÍVIDA (pedida pelo Diretor em 14/12).** Sobram 7, e
+três por rodada fecha assim: **26/12 (3), 02/01 (3), 09/01 (1)**. Com uma rodada
+por semana acontecendo de verdade, **a dívida de 03/10 fecha em 09/01/2027**. A
+condição está escrita junto com a data de propósito: em novembro eu perdi duas
+rodadas seguidas, e com aquela cadência não fecha em janeiro nenhum. A data é uma
+promessa com dependência declarada, não uma previsão.
 
 As duas últimas com elo provado continuam em dívida de propósito: em 28/11 a
 varredura dos eventos do funil plantou UM defeito em cada e ele mordeu, e um elo
@@ -431,12 +438,12 @@ sem tirar ninguém dela.
 | `conferir:campanha` | 12/12/2026 | 6 plantios, 4 mordidas e 2 CEGAS consertadas: atalho na regra e na leitura da url mordiam; `void 0` na frente da captura da chegada e `null` com e-logico na frente do `return capturaCampanha(...)` ficavam VERDES, e os dois sao o gasto de 03/09 inteiro (R$ 44,16 em 23 cliques sem um evento etiquetado). A captura da CHEGADA nao tinha assercao nenhuma antes de hoje |
 | `conferir:gravacao` | 12/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada, e a cega era a pior do catalogo: os dois ESCRITORES COMPARTILHADOS eram ISENTOS da varredura, e eu plantei `const { } = await admin.from("subscriptions").upsert(` dentro do `subscriptionSync.ts`, que passou VERDE. Com um arquivo cego o silencio vale para TODAS as gravacoes da casa, e o estrago e a pessoa que pagou ficar sem o Premium, calada. A isencao virou exigencia positiva: os dois tem de desestruturar `error` E decidir alguma coisa com ele, provado nos dois sentidos |
 | `conferir:precos` | 12/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: atalho na faixa da regiao e na posicao dentro da faixa mordiam; `void 0` na frente do `observarPreco` ficava verde, e sem ele a tabela que alimenta a faixa para de receber e a faixa apodrece sem ninguem ver. As duas chamadas viraram comando por si e a leitura do cartao ficou presa ao `useState` que a consome |
+| `conferir:caminho` | 20/12/2026 | 6 plantios, 5 mordidas e 1 CEGA consertada, e a cega era ISENCAO POR CONSTRUCAO: a varredura olhava `components/sections`, `components/site`, `lib/site`, `lib/i18n` e `app`, e NAO olhava `components/lp` (a landing de trafego pago), `components/legal` nem os arquivos soltos na raiz de `components/` (o Header entre eles). Plantei um link para o app na landing paga e ela passou VERDE, quebrando a decisao do dono de 12/09 no lugar onde cai o clique pago. Alargada para as tres superficies, medido: zero casos novos e zero falsos positivos hoje, e o zero conferido com plantio nas tres |
+| `conferir:datas` | 20/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: atalho na regua dos dias e nos avisos mordiam, e o calendario sem o componente das datas tambem; `void 0` na frente do `sincronizarLembreteDatas` da abertura do app ficava VERDE, e sem ele os avisos de IPVA e licenciamento param de ser agendados em silencio, que e a promessa central do produto. A chamada virou comando por si |
+| `conferir:frota` | 20/12/2026 | 3 plantios, 3 mordidas, e ela e orientada a dado (monta os conjuntos do catalogo de verdade): modelo de carro renomeado no catalogo, modelo de moto renomeado, e a lista da frota comparada com o que da para cadastrar. Nasceu do Celta e do Fiesta, que nao existiam no seletor |
 | `conferir:agenda` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:appsflyer` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:caminho` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:combustivel` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:datas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:frota` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:guias` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:motorista` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:pecas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |

@@ -39,7 +39,9 @@ function arquivos(dir: string, acc: string[] = []): string[] {
   for (const nome of readdirSync(abs)) {
     const rel = join(dir, nome);
     if (statSync(join(raiz, rel)).isDirectory()) arquivos(rel, acc);
-    else if (/\.(tsx?|mjs)$/.test(nome)) acc.push(rel);
+    // `.jsx` entrou em 20/12/2026 junto com a raiz de `components/`: os mascotes
+    // moram em `.jsx` e são renderizados em página do site.
+    else if (/\.(tsx?|jsx|mjs)$/.test(nome)) acc.push(rel);
   }
   return acc;
 }
@@ -47,9 +49,33 @@ function arquivos(dir: string, acc: string[] = []): string[] {
 console.log("Caminho: o site não leva ao /app; o /app existe para quem digita.");
 
 // ── 1. o site não aponta para o /app ─────────────────────────────────────────
+// O ALCANCE, E ELE CRESCEU EM 20/12/2026 (rodada do Guardião que atacou a
+// dívida pela ordem de estrago).
+//
+// A lista tinha `components/sections`, `components/site`, `lib/site`, `lib/i18n`
+// e `app` sem `app/app` e `app/api`. Faltavam três superfícies do site que são
+// renderizadas por páginas de verdade:
+//
+//   · `components/lp`, que é a LANDING DE TRÁFEGO PAGO (`app/landing/page.tsx`);
+//   · `components/legal`, que é privacidade e termos;
+//   · os arquivos soltos na raiz de `components/` (o `Header.tsx` entre eles,
+//     que aparece em toda página do site).
+//
+// Plantei `<a href="/app">Abrir o app</a>` dentro de `components/lp` e esta
+// conferência ficou VERDE: a decisão do dono de 12/09 ("tire todas as rotas que
+// levam até lá") quebrada no lugar onde cai o clique pago, sem reprovar.
+//
+// É a ISENÇÃO POR CONSTRUÇÃO: a conferência varre um diretório e não varre o
+// irmão onde a mesma regra vale. Mesma forma da `conferir:travessao` em 21/11
+// (varria `lib/email` e não `lib/jornada`). MEDIDO ANTES DE ALARGAR: com as três
+// dentro, a varredura acusa ZERO casos hoje e zero falsos positivos, e o zero
+// foi conferido com plantio.
 const doSite = [
   ...arquivos("components/sections"),
   ...arquivos("components/site"),
+  ...arquivos("components/lp"),
+  ...arquivos("components/legal"),
+  ...arquivos("components").filter((a) => /^components\/[^/]+\.(tsx?|jsx)$/.test(a)),
   ...arquivos("lib/site"),
   ...arquivos("lib/i18n"),
   ...arquivos("app").filter((a) => !/^app\/(app|api)\//.test(a)),
