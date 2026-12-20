@@ -5,6 +5,7 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
 ## 2026-12-20 · Mídia: trinta dias de silêncio meus, e a rodada que mede gasto sem medir desfecho
 
+- Artifact "Mídia da semana": https://claude.ai/artifact/3Rt9Z6B6VWEnQZ5Q5As8Q5
 - **A falha é minha e o Diretor achou antes de mim**, na rodada de 14/12. Os
   disparos de 26/11, 03/12, 10/12 e 17/12 foram interrompidos no meio e nenhuma
   das quatro rodadas terminou. O fluxo de envio fez a parte dele, rodando todo
