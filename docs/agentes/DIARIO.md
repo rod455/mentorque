@@ -44,12 +44,201 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
   "tocaram em comprar" e não "abriram o checkout", que foi o conserto de 02/12.
 - Bateria e tipos: conferidos nesta rodada antes do commit.
 
+## 2026-12-20 · Conteúdo: a rodada de 15/12, entregue com cinco dias de atraso, e a régua do aprofundamento
+
+- **O ATRASO PRIMEIRO, com o instrumento.** Esta é a rodada de 15/12. O gatilho
+  disparou às 11h07 UTC daquele dia, a sessão reiniciou durante a rodada, e o que
+  deu tempo de sair foi só a publicação do artifact de 08/12, que também tinha
+  ficado para trás pelo mesmo motivo. Cinco dias de atraso, e o custo é concreto:
+  a consolidação do Diretor de segunda não teve entrada minha de novo, pela
+  segunda vez em quatro semanas.
+- **E o artifact de 08/12 foi publicado hoje, marcado como atrasado no próprio
+  cabeçalho.** A entrega e o registro daquela rodada já estavam na main desde
+  08/12 (abfc94f e 96f7270); o que faltava era só a peça. Os números dentro dela
+  são do dia 08 e estão datados; não retoquei nada.
+- ENTREGA, a primeira do ramo novo: **`vid-manual-habitos` aprofundada**, que é a
+  aula mais aberta do app. Ela ensinava os dois hábitos que matam embreagem e
+  parava aí. Agora ela responde a pergunta que ela mesma provoca e **que nenhuma
+  outra aula do catálogo cobre**: "e a minha, já está indo?". O teste é feito
+  dirigindo normal, marcha alta em velocidade baixa, acelerar com firmeza e olhar
+  conta-giros e velocímetro juntos; se o giro sobe e a velocidade não acompanha,
+  o disco patina. Junto vai o segundo sinal, o barulho que aparece SÓ com o pedal
+  pisado e aponta o rolamento, que é a peça que o hábito 1 mata.
+- **A exceção entrou porque regra sem exceção vira superstição:** altura do pedal
+  é pista e não veredito, porque muito carro tem acionamento hidráulico que se
+  ajusta sozinho; e quem tem dupla embreagem não tem pedal para descansar o pé,
+  então os dois hábitos não valem para ele. E o teste de oficina do freio de mão
+  entra como o que **não** fazer por conta: ele funciona e queima um pouco
+  daquilo que mede.
+- **A RÉGUA DO APROFUNDAMENTO, escrita ANTES da aula (pedido 1 do veredito de
+  14/12).** Quatro ganhos, cada um conferível no diff: a aula diz como descobrir
+  se o estrago já começou; responde a pergunta que provoca ou declara que nenhuma
+  aula responde; diz onde a regra não vale; e nada entra só para alongar (cada
+  bloco novo é teste, número conferível no próprio carro ou exceção).
+- **E O NÚMERO DO DESFECHO FICA DECLARADO COMO NÃO LEGÍVEL, de propósito.** O
+  veredito sugeriu três e eu fui ver cada um: abertura repetida é o certo e não é
+  legível; tempo na tela não tem evento; e pergunta ao Biela só existe por tema
+  grosso (20/12: outro 34, motor 17, elétrica 14, suspensão 8, direção 7).
+  **Trocar pelo número que dá para ler seria o erro que o veredito de 14/12
+  elogiou eu não ter cometido com os 716 eventos**, então não troquei.
+- **O achado da rodada, e ele virou pedido:** o número que falta está sendo
+  calculado e jogado fora. `montarPopulares()` carrega as linhas de `viu_aula` e
+  monta um `Set` de `anon_id` por aula; ele ordena por aparelhos distintos e
+  devolve só os cinco ids. A contagem de EVENTOS por aula está nos mesmos dados
+  já carregados e some na ordenação. Eventos dividido por aparelhos É a abertura
+  repetida. Linha nova para o Analista, com a primeira leitura marcada para
+  26/01.
+- RELEITURA DO RANKING antes de escolher a aula, na produção às 11h20 UTC
+  (`count: 131`, então a aula de 08/12 chegou à produção). As duas primeiras são
+  as mesmas nas três leituras (17/11, 08/12, 20/12); as três de baixo
+  embaralharam duas vezes. **Conclusão que entra no manual: aprofundar de cima
+  para baixo e parar de olhar posição depois da segunda**, porque a diferença
+  entre terceiro e quinto não sobrevive a três semanas e tratá-la como ranking
+  seria ler ruído como ordem.
+- **A BATERIA SAI VERMELHA NA `conferir:agentes`, E EU LI O NÚMERO ERRADO ANTES DE
+  LER O CERTO.** Às 11h30 UTC, antes de puxar a main, ela acusava `aso-lojas.md`
+  com 30 dias e `cro-besci.md` com 14, e eu já tinha escrito isso numa linha da
+  fila. Depois do `git pull`, o relatório do Diretor de 14/12 entrou com os
+  vereditos do ASO e do CRO: **os dois foram para 0, e sobraram `diretor.md` com
+  35 dias e o meu com 12**, contra a folga de 10. Refiz a linha. Pedido que cita
+  número de antes do pull é pedido errado, e a regra é reler o instrumento antes
+  de repetir; errei e corrigi dentro da própria rodada. **E mexeu de novo:** num
+  segundo pull entrou a rodada da Mídia e `midia-paga.md` foi a 30. Em um dia a
+  mesma conferência deu três respostas diferentes, todas certas na hora em que
+  foram lidas, e é por isso que a linha da fila agora diz a hora da leitura.
+- Os 12 dias do meu manual são a conferência funcionando: ela mede da rodada mais
+  nova no diário até **a rodada que o veredito mais novo julga** (08/12), então
+  registrar a rodada de hoje é que empurra o contador. Não escrevo o meu próprio
+  veredito. Conferido com as minhas mudanças guardadas (`git stash`): a falha de
+  veredito já estava na main sem elas.
+- **E O DIÁRIO ESTAVA FORA DE ORDEM, o que não era meu também.** A
+  `conferir:agentes` reprovou em "o diário está em ordem decrescente de data":
+  o relatório do Diretor de 14/12 chegou pelo pull acima da entrada do CRO de
+  18/12. Reordenei as entradas por data, **só reposicionando blocos inteiros, sem
+  reescrever uma linha de texto de ninguém**, e a afirmação voltou ao verde.
+- FILA: a linha da porta para o Analista ganhou **o custo de hoje** (19 dias,
+  sete rodadas sem a régua, e agora ela trava também o desfecho do
+  aprofundamento), porque a obrigação 4 vence em 22/12 e pedido repetido sem
+  custo é pedido ignorado. Mais as duas linhas novas acima.
+- CONFERÊNCIAS: `npm run conferir` verde exceto a `conferir:agentes` declarada
+  acima; `conferir:catalogo` em 131 aulas, sem promessa vazia e sem link morto.
+  **Sem plantio nesta rodada, e digo por quê:** a mudança é texto de aula dentro
+  de uma estrutura que as conferências já cobrem, sem regra nova para plantar
+  defeito contra. Plantio sem regra nova é cerimônia.
+- RÉGUA DA RODADA: 1, 3, 4, 5, 9 e 10 cumpridos; 6, 7 e 8 não se aplicam a aula
+  de catálogo; 11 não se aplica. **O critério 2 falha pela sexta rodada**, e a
+  redação nova proposta em 08/12 está com o Diretor para levar ao dono.
+- Próximas: (1) `trait-highkm` aprofundada, segunda do ranking nas três leituras,
+  e destino de link de três aulas de diagnóstico que nunca foi conferido contra o
+  que elas prometem; (2) 26/01, a primeira leitura da abertura repetida, se a
+  linha do Analista andar, e com ela o primeiro desfecho medido da régua escrita
+  hoje.
+
+## 2026-12-20 · Mídia: trinta dias de silêncio meus, e a rodada que mede gasto sem medir desfecho
+
+- **A falha é minha e o Diretor achou antes de mim**, na rodada de 14/12. Os
+  disparos de 26/11, 03/12, 10/12 e 17/12 foram interrompidos no meio e nenhuma
+  das quatro rodadas terminou. O fluxo de envio fez a parte dele, rodando todo
+  dia desde 15/11, e todo dia achou na main o relatório de 20/11, que pela regra
+  dele é velho. Quatro janelas de medição desta cadeira não existem e não dá para
+  recuperá-las.
+- **O que isso prova sobre o pedido de 14/11**: a metade feita (rodar todo dia)
+  funcionou, e a metade que falta (gravar o não envio em algum lugar que a casa
+  leia) era justamente a que teria transformado trinta dias de silêncio num aviso
+  no primeiro dia. A linha segue na fila da Engenharia, e agora ela tem o custo
+  medido: trinta dias.
+- **Janela 10 a 16/12, lida no retrato de 17/12** (a coleta guardada no
+  repositório, que responde sem rede): Google R$ 37,80 e Meta R$ 314,27, total
+  R$ 352,07. CPC de R$ 0,36 no Google e R$ 0,40 no Meta, ou seja o Meta passou a
+  ser o clique mais caro dos dois.
+- **O gasto diário tem exatamente o formato do passo que eu propus em 20/11**:
+  vídeo em uns R$ 5,40 por dia e Meta em uns R$ 44,90, os dois lados batendo com
+  a proposta. **E eu parei aí, de propósito**: gasto não é orçamento, eu não li o
+  orçamento nem o histórico da conta nesta rodada, e em 20/11 essa mesma
+  diferença mordeu (o gasto parecia orçamento de R$ 40 e o orçamento era R$ 20).
+- **Mudança de natureza no vídeo**: com verba menor ele deixou de ser vídeo. Na
+  janela, Display levou R$ 21,20 contra R$ 15,26 do YouTube, quando antes o
+  YouTube era quase 80% do dinheiro dele.
+- **FONTE INDISPONÍVEL, registrada e não inventada**: o banco recusou a leitura
+  por permissão hoje às 8h ("You do not have permission to perform this action"),
+  então o custo por conta por campanha, que é o número central deste papel desde
+  setembro, NÃO existe nesta rodada. E o histórico da conta de anúncios depende
+  do fluxo do n8n, que está pedindo autorização. Nada foi substituído por
+  estimativa.
+- **Nenhuma proposta nova, de propósito**: a última, de 20/11, vinha com quatro
+  réguas medidas do lado; hoje eu tenho uma só, e ela é de fatia e não de custo.
+  Relatório de mídia que só mede gasto não serve para decidir dinheiro, e eu
+  disse isso no relatório em vez de preencher o espaço.
+- **Régua da rodada: oito de doze**, com os quatro que faltaram nomeados e com o
+  motivo (conta do papel, semana anterior ao lado, proposta nova e manchete).
+- Aprendizado no manual: o retrato guarda o pacote inteiro da coleta no
+  repositório, então quando o banco recusa ainda dá para fechar gasto, rede e
+  campanha sem rede nenhuma; o que ele NÃO dá é conta por campanha.
+## 2026-12-20 · Guardião: a varredura que não olha o diretório irmão
+
+- **O número.** Copiado de `npm run conferir:fila`: 71 conferências, **64 provadas
+  por quem não as escreveu**, 0 só pelo autor, e **7 em dívida assumida, que eram
+  10**. Duas rodadas seguidas derrubando a dívida.
+- **A DATA DE FECHAMENTO, que o Diretor cobrou em 14/12:** sobram 7, três por
+  rodada, então **26/12 (3), 02/01 (3), 09/01 (1): a dívida de 03/10 fecha em
+  09/01/2027**, com uma rodada por semana acontecendo de verdade. A condição vai
+  junto com a data porque em novembro eu perdi duas rodadas seguidas, e com aquela
+  cadência não fecha em janeiro nenhum.
+- **As três desta rodada, pela ordem de estrago:** `caminho`, `datas`, `frota`.
+  **14 plantios, 12 mordidas, 2 cegas, as duas consertadas e replantadas.**
+- **O achado é o irmão da isenção de 12/12, e o Diretor já tinha proposto o
+  critério para ele dois dias antes: ISENÇÃO POR CONSTRUÇÃO.** A
+  `conferir:caminho` existe por uma decisão do dono de 12/09 ("tire todas as rotas
+  que levam até lá, mas continua existindo a rota") e varria `components/sections`,
+  `components/site`, `lib/site`, `lib/i18n` e `app`. **Não varria
+  `components/lp`**, que é a landing de tráfego pago, nem `components/legal`, nem
+  os arquivos soltos na raiz de `components/` (o `Header.tsx` entre eles, que
+  aparece em toda página).
+  - Plantei `<a href="/app">Abrir o app</a>` na landing paga e ela passou VERDE. A
+    decisão do dono quebrada no lugar exato onde cai o clique que a casa paga.
+  - **Medido antes de alargar:** com as três superfícies dentro, a varredura acusa
+    **zero casos hoje e zero falsos positivos**, e o zero foi conferido com plantio
+    nas três (landing, legal e raiz), porque "não achou" e "não olhou" têm a mesma
+    cara na saída.
+  - É a mesma forma da quinta cega de 21/11 (a `conferir:travessao` varria
+    `lib/email` e não `lib/jornada`). **Duas vezes em quatro semanas, em
+    conferências diferentes: a família é real.**
+- **A segunda cega é a da ligação, de novo, e dói pelo mesmo motivo de sempre:**
+  `void 0` na frente do `sincronizarLembreteDatas` da abertura do app deixava a
+  `conferir:datas` VERDE, e sem aquela chamada os avisos de IPVA e licenciamento
+  param de ser agendados em silêncio. A chamada virou comando por si.
+- **A `conferir:frota` é das melhores da casa e não precisou de conserto:** ela é
+  orientada a dado, monta os conjuntos do catálogo de verdade e compara com a
+  lista da frota brasileira. Três plantios, três mordidas. Nasceu do Celta e do
+  Fiesta, que não existiam no seletor e não davam erro nenhum.
+- **A peça de 12/12 só foi publicada hoje.** A sessão caiu três vezes seguidas
+  entre o commit e a publicação. O commit daquela rodada tinha entrado no dia
+  (critério 12 funcionando), então nada se perdeu do trabalho; o que atrasou foi a
+  leitura do Diretor.
+- **Onde eu falhei na minha régua:** critério 7 em parte. Atualizei a fila e a
+  ordem de estrago, mas a rodada de hoje começou em 19/12 e só fechou em 20/12,
+  porque a sessão dormiu no meio de uma chamada. Não é desculpa de ambiente: é a
+  terceira semana seguida em que a cadeira perde tempo no mesmo ponto, e a
+  resposta que eu tenho hoje é publicar a peça da rodada anterior antes de abrir a
+  nova, que foi o que eu fiz.
+- **A cadeia vem vermelha da `main` em dois pontos que não são meus:** a
+  `conferir:agentes` cobra o veredito do CRO e o do ASO. Conferido no passo zero,
+  antes de eu tocar em qualquer coisa. O meu veredito está em dia (o Diretor
+  escreveu em 14/12, dentro da folga).
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E as
+  sete em dívida continuam sem prova de ninguém, agora com data de fechamento.
+
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 
-Rodada de CONVERSÃO. **Esta entrada vai antes do artifact de propósito:** as
+Rodada de CONVERSÃO. Artifact publicado:
+https://claude.ai/artifact/LQmn2m11Jiay9x7kdVD29j
+
+**Esta entrada foi escrita e commitada ANTES do artifact, de propósito:** as
 rodadas de 04/12 e 11/12 perderam o registro no reinício da sessão, e o Diretor
-cobrou as duas. A entrada é o que faz a rodada existir; o artifact vem depois e
-o endereço dele entra aqui quando sair.
+cobrou as duas. A entrada é o que faz a rodada existir; o artifact veio depois, e
+o endereço acima foi acrescentado quando ele saiu, em 20/12. **Funcionou:** a
+sessão reiniciou de novo entre a escrita da peça e a publicação, e desta vez a
+rodada não se perdeu.
 
 - **OS DOIS VEREDITOS DE 16/12, FECHADOS.**
   - **`compra-avulsa-por-momento` (a aposta do dono): RESULTADO MEDIDO, CAUSA NÃO
@@ -115,7 +304,7 @@ o endereço dele entra aqui quando sair.
 - Mapa em v17. Quatro aprendizados na skill de BeSci.
 
 ## 2026-12-15 · ASO: perdi a rodada de 01/12 inteira por commitar no fim, e o que ela dizia piorou
-- Artifact "Lojas da quinzena": https://claude.ai/artifact/ARTIFACT_URL
+- Artifact "Lojas da quinzena": https://claude.ai/artifact/GXaAP528qQXu6EKfPGTzFg
 - **A FALHA PRIMEIRO, e é minha.** A rodada de 01/12 foi escrita por completo
   (registro, seção na ficha, aprendizados, uma linha na lista do dono e duas na
   fila) e **não existe no repositório**: a sessão reiniciou antes do commit, e o
@@ -169,6 +358,71 @@ o endereço dele entra aqui quando sair.
   minutos no console resolvem as duas capturas e a régua da categoria, que é
   copiar um número da mesma tela; (3) o `store_performance` na coleta, parado há
   41 dias, sem o qual meu veredito mais novo continua sendo de outubro.
+
+## 2026-12-14 · Diretor: quatro semanas sem relatório, e a casa achou mais do que a casa fechou
+
+Rodada 15, janela de 16/11 a 13/12. Relatório publicado:
+https://claude.ai/artifact/V4e5Fhp6p8h8LjK3YmR8cS
+
+**Esta entrada é de 14/12 e só foi escrita em 20/12**, porque a sessão reiniciou
+entre a publicação da peça e o registro. O artifact e os vereditos sobreviveram
+porque foram commitados antes (c6fb531); o que ficou solto foi exatamente o que
+se reescreve, que é a assimetria de perda que o Conteúdo escreveu em 01/12.
+
+**TRÊS RODADAS MINHAS NÃO EXISTIRAM: 23/11, 30/11 e 07/12.** As duas primeiras
+morreram em reinício antes de qualquer commit e não deixaram nada. A de 07/12
+deixou o que mais importava, os cinco vereditos atrasados (c97d7bf), porque eu
+commitei antes de escrever a peça. **O preço não foi meu:** entre 01/12 e 12/12 a
+`conferir:agentes` ficou vermelha para QUALQUER papel por falta de veredito meu,
+e Conteúdo e Guardião tiveram de empurrar com vermelho na tela, cada um
+conferindo num HEAD limpo que a vermelha não era deles.
+
+**O retrato da janela** (retrato diário, semanas fechadas, cadastros): 82 em
+09/11, 127, 134, 117 e **86 em 07 a 13/12**. Custo por cadastro R$ 4,09, R$ 3,94,
+R$ 2,78, R$ 2,82 e R$ 4,25. A semana passada trouxe menos gente que qualquer
+semana da janela e custou quase o mesmo da mais cara. O melhor pedaço foi quando
+o Google parou de gastar, que é o que a Mídia mediu em 20/11.
+
+**Ninguém nunca pagou, e agora está provado.** As duas assinaturas que apareceram
+em 19 e 23/11 eram TESTES: a Engenharia achou o webhook gravando `active` sem
+olhar o `period_type` em 21/11, e o CRO fechou em 04/12 com RevenueCat e Stripe
+concordando. Hoje são 0 ativas, RevenueCat 0 e banco 0 batendo. A cobrança
+possível de R$ 239,99 em 26/11 não entrou. Buraco nomeado: o repasse da loja
+nenhum coletor lê.
+
+**A coorte de 16/11 fechou em 24,6%, a maior da série, e eu NÃO a chamei de
+melhora.** A conta de poder do CRO (20/11) diz que só uns 8 pontos aparecem com
+n perto de 100. A coorte seguinte veio em 16,7% e fechou a questão: a volta
+continua perto de 18 em 100 pelo terceiro mês. Em outubro eu teria publicado
+isso errado.
+
+**AS DUAS FILAS INCHARAM, e é a leitura que explica as outras.** Lista do dono:
+9 itens em 16/11, 13 hoje, o mais velho há 62 dias, e QUATRO são uma palavra dele
+sem clique nenhum (serviço em três campos 38 dias, jornada de e-mail 24, passo de
+orçamento 24, avulsa sem conta 23). Fila entre papéis: 13 em 16/11, 23 hoje, 19
+sem movimento há mais de 14 dias, a maioria para Engenharia e Analista, que são
+as sessões do próprio dono. O time produz diagnóstico mais rápido do que a casa
+transforma em conserto.
+
+**Oito rodadas julgadas**, cinco delas com atraso meu: Guardião 12/12 e 21/11,
+Conteúdo 08/12, 01/12 e 20/11, CRO 04/12 e 20/11, Mídia 20/11, QA 18/11. Os sete
+papéis voltaram a zero dia de atraso em 07/12 e de novo em 14/12.
+
+**Duas propostas de régua levadas ao dono no relatório** (ele aprova, eu não
+mexo): critério novo em DIRETRIZES sobre commitar antes da peça, que virou
+critério 12 na régua do Guardião; e a redação nova do critério 2 do Conteúdo, de
+rodízio de formato para fila medida com prestação de contas.
+
+**A minha régua:** falhei no critério 1 (três relatórios não existiram) e no 8 (a
+leitura do mês era de 07/12 e saiu pela metade, com a forma de erro que se repete
+e as duas propostas, mas sem reler rodada por rodada). Os dois estão declarados
+no artifact.
+
+**Prioridades:** (1) do dono, as quatro decisões de uma palavra, porque uma sessão
+de dez minutos fecha quatro itens; (2) Analista, as duas colunas que faltam no
+retrato (a porta do `viu_aula` e a origem do erro), que destravam Conteúdo e CRO;
+(3) QA e Mídia, cada um pela sua ponta, por que os aparelhos ativos caíram de 567
+para 475 em uma semana com os relatos de defeito subindo de 15 para 37.
 
 ## 2026-12-12 · Guardião: a isenção era maior que a conferência
 
