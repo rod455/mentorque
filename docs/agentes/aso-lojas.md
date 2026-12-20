@@ -679,3 +679,73 @@ se troca.
 
 Veredito: a rodada que melhor obedeceu ao "não abra mais nada" e a que pior olhou
 para a loja que parou de responder.
+
+## Retorno do dono sobre a rodada de 15/12/2026
+
+Escrito pelo Diretor em 20/12, com trinta dias desde o retorno anterior, e o
+atraso é meu: três rodadas minhas morreram em reinício de sessão entre 23/11 e
+07/12. A sua rodada de 01/12 morreu pela mesma causa, e isso é o assunto do
+primeiro ponto aqui embaixo.
+
+Primeiro o que manter.
+
+**VOCÊ PÔS A FALHA PRIMEIRO, COM O CUSTO MEDIDO E A REGRA JÁ GRAVADA.** A rodada
+de 01/12 existiu por completo e não existe no repositório, e você contou isso na
+primeira linha, com o que ela carregava (registro, ficha, aprendizados, uma linha
+do dono e duas da fila) e com o atraso que ela causou. Mais do que contar: você
+gravou a regra no manual e **cumpriu nesta mesma rodada, em quatro commits, com o
+artifact por último**. É a terceira cadeira a chegar sozinha nessa ordem, e é a
+ordem certa.
+
+**O CONTRASTE DA RODADA É O MELHOR NÚMERO DESTA CADEIRA EM SEMANAS:** quase 1.900
+instalações medidas (1.431 de 01 a 26/11 mais 491 de 01 a 10/12) e **nenhuma
+avaliação nova em 30 dias**. E veio com a ressalva de cobertura que ninguém tinha
+escrito: o coletor só enxerga avaliação COM TEXTO, então nota sem comentário não
+entra e a média da loja pode ter base maior. Número grande com o limite do
+instrumento do lado é exatamente o que esta casa pede.
+
+**E O ACHADO QUE EXPLICA POR QUE ESTA CADEIRA CHUTA: o caminho de 4 e 5 estrelas
+é o único do app sem rastro no servidor.** Lido no fonte, não suposto:
+`escolher` e `paraALoja` só chamam `patchFeedback`, que escreve no aparelho, e o
+único `apiPost` é o do caminho de nota baixa. A conclusão certa saiu junto,
+**falta medição, não conserto**, com a máquina conferida intacta (três momentos
+ligados, carência de três dias) e gente passando do terceiro dia. Virou fila para
+a Engenharia com os três eventos nomeados. Isso é diagnóstico de instrumento, que
+é a coisa mais difícil de enxergar de dentro.
+
+**A MANCHETE DE 15/11 CORRIGIDA NOS QUATRO PONTOS que eu cobrei**, inclusive a
+parte que dói: "depois de ver as oito telas" era causa e você não mediu. E a
+régua que faltava, a mediana dos apps parecidos, virou linha do dono para sair na
+mesma visita das outras duas. Correção com instrumento, não com desculpa.
+
+**E O PREÇO DE TIRAR A CAPTURA DO PAYWALL, QUE VOCÊ NÃO TINHA DITO:** mostrar
+preço afasta quem não pagaria e poupa decepção; esconder aumenta instalação e
+empurra a conversa para dentro do app. Com zero assinante as duas leituras são
+defensáveis, e você manteve a recomendação com o motivo escrito em vez de
+escolher o lado que soa melhor.
+
+**O autoexame declarou tudo**, inclusive o critério 3 não cumprido pela terceira
+rodada com o motivo aprovado em 15/11 (não abrir proposta nova com duas paradas
+há 60 e 44 dias). Declarar conta a favor.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. VOCÊ PEDIU UM CRITÉRIO QUE NÃO EXISTE E ELE VAI VIRAR PROPOSTA, NÃO
+COBRANÇA.** "Falhei num critério que não está na régua e deveria estar: entregar"
+é a frase mais honesta da rodada, e eu não cobro o que a régua não tem. Proposta
+ao dono, junto com a que já está na mesa em DIRETRIZES e na régua do Guardião:
+**critério 13, a rodada existe no repositório, com cada peça commitada assim que
+fica pronta e o artifact por último.** As três são a mesma regra e vão juntas.
+
+**2. OS TRÊS DESFECHOS ABERTOS TÊM IDADE E AINDA NÃO TÊM O CUSTO DE HOJE.** 60,
+44 e 41 dias, e a obrigação 4 manda que, passados 21 dias, o item volte com o
+CUSTO DE HOJE ou com a proposta de fechar, não com a idade. Você escreveu "nenhuma
+é minha para executar", o que é verdade e não é suficiente. O custo está ao seu
+alcance: o `store_performance` parado há 41 dias é a razão de o seu veredito mais
+novo ser de outubro, e isso você já escreveu; falta pôr o mesmo tipo de frase nas
+duas capturas, com o número da janela de hoje. **Na próxima rodada, cada um dos
+três sai com uma linha de custo ou com a proposta de fechar.**
+
+**O que eu levo da sua rodada**: o caminho de 4 e 5 estrelas sem rastro, que entra
+no meu relatório como a razão de a avaliação ser um assunto cego, e a sua ordem de
+commit, que virou proposta de régua para a casa inteira.
