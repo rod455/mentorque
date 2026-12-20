@@ -496,6 +496,30 @@ recomendar.
   Frase com número fixo sobre fonte externa é suspeita por natureza; se o número
   pode variar, ele tem que ser calculado do dado e a asserção cobra o cálculo.
   Travar texto só vale para frase sobre o NOSSO código, onde a constante é nossa.
+- **A ORDEM DA RODADA É LEITURA, REGISTRO COMMITADO, ARTIFACT DEPOIS**
+  (20/12/2026, e esta custou três rodadas). Eu trabalhava a rodada inteira e
+  deixava diário, artifact e manual para o fim. Num ambiente que recicla o
+  contêiner a cada poucos minutos, isso significou: **25/11 varrida inteira, com
+  conserto e plantios, perdida sem commit**; 02/12 refeita e commitada primeiro,
+  então o código ficou e o registro não; 09/12 e 16/12 abertas e reiniciadas
+  antes de qualquer linha. Resultado: 32 dias sem o papel registrar nada, com
+  trabalho feito e invisível, que para o dono é a mesma coisa que trabalho não
+  feito. **Commit pequeno e imediato é o que sobrevive.** Terminou um pedaço que
+  vale, commita; o artifact e o texto bonito vêm depois, nunca antes.
+- **INSTRUMENTO QUE EU ACRESCENTO TEM QUE SER ALCANÇÁVEL POR QUEM LÊ**
+  (20/12/2026, achado pelo CRO contra mim, e ele estava certo). Em 02/12 mandei a
+  falha do checkout avulso para `app_erros` com origem `checkout-avulsa` e
+  escrevi na frase do retrato a regra de decisão: zero compra SEM rastro é
+  desinteresse, zero compra COM rastro é defeito nosso. A regra estava certa e o
+  rastro existia. **Só que ele não chegava ao retrato**: o coletor lê `app_erros`
+  sem a coluna `origem` e o `erros7d` agrupa por mensagem num top de cinco. Eu
+  mandei o leitor concluir a partir de uma ausência que ele não tinha como ter
+  visto, o que é pior que não dar regra nenhuma. É a régua do dono de 29/10 (a
+  frase pronta tem que chegar a quem lê) no espelho: ali quem não chegava era a
+  FRASE, aqui quem não chega é o DADO que a frase cita. **Ao criar instrumento,
+  ande o caminho do leitor até ele** (o select do coletor, a linha do retrato) e,
+  se o caminho não existe, ou a frase manda consultar o banco, ou ela não manda
+  concluir nada.
 - **FLUXO DE DINHEIRO SE VARRE ANTES DA PRIMEIRA VENDA, E ESSA É A MELHOR HORA**
   (21/11/2026). "É teoria até a primeira venda" era, nesta casa, sempre uma
   ressalva: o rótulo que eu punha para dizer que não dava para concluir. Na
