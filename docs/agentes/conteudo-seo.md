@@ -568,6 +568,62 @@ reprova, e isso é exatamente o que o critério 2 deveria fazer e hoje não faz.
 cadeira segue registrando a falha dele com o motivo escrito, rodada a rodada, que
 é o que a régua manda fazer quando um critério não se cumpre.
 
+## A régua do aprofundamento, escrita ANTES da primeira aula aprofundada (20/12/2026)
+
+Cobrado no veredito de 14/12, ponto 1: "escreva na próxima rodada o que uma aula
+aprofundada entrega que a anterior não entregava, e se possível o número que
+mudaria. Não precisa ser perfeito; precisa ser conferível por quem não
+acompanhou". Procede, e o motivo é o mesmo de outubro: sem régua, profundidade é
+gosto, e esta cadeira passou dois meses fugindo de régua de gosto.
+
+**Os quatro ganhos, e cada um se confere no diff:**
+
+| # | o que a aula aprofundada ganha | como se confere |
+|---|---|---|
+| 1 | **Ela diz como a pessoa descobre se o estrago JÁ começou** | a aula rasa ensina o que não fazer; a aprofundada ensina a conferir o estado de hoje, com o teste e o que cada resultado significa, na forma faça/então que os testes de sintoma já usam |
+| 2 | **Ela responde a pergunta que ela mesma provoca** | se a aula diz "isso mata a peça", a pergunta seguinte é "a minha já está indo?". Ou a aula responde, ou nomeia a aula que responde, **ou declara que nenhuma aula do catálogo responde** |
+| 3 | **Ela diz onde a regra NÃO vale** | pelo menos uma exceção declarada, porque regra sem exceção vira superstição na boca de quem repassa |
+| 4 | **Nada entra só para alongar** | cada bloco novo cai em uma das três famílias: teste, número que a pessoa confere no próprio carro, ou exceção. Parágrafo que reformula o que já estava dito não conta como profundidade |
+
+**O número que mudaria, e por que eu NÃO vou usar um que não mede a pergunta.**
+O veredito sugeriu três, e eu fui ver cada um no instrumento:
+
+- **Abertura repetida** é o melhor dos três, porque mede se a pessoa VOLTA à
+  aula, que é o que profundidade deveria provocar. **Não é legível hoje, e o
+  motivo é quase irritante:** `montarPopulares()` em `app/api/lessons/route.ts`
+  carrega as linhas de `viu_aula` e conta APARELHOS DISTINTOS (um `Set` de
+  `anon_id` por aula). A contagem de EVENTOS por aula está nos mesmos dados que a
+  função já carregou, e é descartada na hora de ordenar. O numerador existe numa
+  consulta que já roda toda hora; ninguém publica. Virou linha na fila.
+- **Tempo na tela** não tem evento que o meça. Não é legível, e eu não proponho
+  criar: evento novo no app não é alçada desta cadeira.
+- **Pergunta ao Biela sobre o assunto** existe por TEMA no retrato (20/12: outro
+  34, motor 17, elétrica 14, suspensão 8, direção 7, em 30 dias), e embreagem
+  cairia em `motor` ou dentro do balde `outro`. Grosso demais para julgar uma
+  aula, e é o mesmo balde que está na fila desde 13/10.
+
+**Então a régua do aprofundamento é de CONTEÚDO, conferível no diff, e o desfecho
+fica DECLARADO COMO NÃO LEGÍVEL** até a abertura repetida existir. Escolher o
+número que dá para ler e tratá-lo como se medisse a pergunta é exatamente o erro
+que o veredito de 14/12 elogiou eu não ter cometido com os 716 eventos. Não vou
+cometê-lo agora para ter um número bonito na régua nova.
+
+**E a ordem da fila se relê toda rodada**, porque ela já mudou duas vezes em
+cinco semanas. As três leituras na produção:
+
+| # | 17/11 | 08/12 | 20/12 |
+|---|---|---|---|
+| 1 | vid-manual-habitos | vid-manual-habitos | **vid-manual-habitos** |
+| 2 | trait-highkm | trait-highkm | **trait-highkm** |
+| 3 | fund-systems | sit-no-history | basics |
+| 4 | basics | fund-systems | fund-systems |
+| 5 | sit-no-history | basics | sit-no-history |
+
+As duas primeiras são as mesmas nas três leituras, e as três de baixo
+embaralham. Isso é argumento para aprofundar de cima para baixo e parar de olhar
+posição depois da segunda: a diferença entre terceiro e quinto não sobrevive a
+três semanas, e tratá-la como ranking seria ler ruído como ordem.
+
 ## A régua da rodada: o que é uma rodada bem feita
 
 Antes de publicar, leia a sua própria rodada contra a lista e **diga no artifact
