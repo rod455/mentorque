@@ -827,6 +827,31 @@ trocar essa regra sem o dono ver custa mais do que seis semanas de espera.
 
 ## Aprendizados
 
+- **QUANDO COBRAREM UM NÚMERO QUE NÃO EXISTE, A RESPOSTA É "NÃO É LEGÍVEL", E NÃO
+  O NÚMERO MAIS PARECIDO (20/12/2026).** O veredito pediu o número que mudaria
+  com o aprofundamento e sugeriu três. Nenhum dos três mede a pergunta: abertura
+  repetida é o certo e não é publicada, tempo na tela não tem evento, e o tema do
+  Biela é grosso demais. Havia saída fácil: usar aparelhos distintos do
+  `populares`, que dá para ler toda hora, e torcer para ninguém perguntar o que
+  ele mede. **Ele mede chegada, não profundidade.** A régua nasceu com o desfecho
+  declarado como não legível, e isso é mais honesto do que uma régua que mede
+  outra coisa com confiança.
+
+  **O irmão disto, e foi o achado da rodada:** antes de dizer que um número não
+  existe, vá ver se ele já está sendo CALCULADO em algum lugar. O
+  `montarPopulares()` monta um `Set` de aparelhos por aula e descarta a contagem
+  de eventos que estava nos mesmos dados. O número que faltava existia a uma
+  linha de distância, e eu só soube porque fui ler a função antes de usá-la como
+  instrumento.
+
+- **ORDEM MEDIDA TAMBÉM TEM RUÍDO, E TRATAR POSIÇÃO COMO VERDADE É O MESMO ERRO
+  DE OUTUBRO EM OUTRA ROUPA (20/12/2026).** Três leituras do `populares` em cinco
+  semanas: as duas primeiras aulas não mexeram nenhuma vez, e as três de baixo
+  trocaram de lugar duas vezes. A fila do aprofundamento vai de cima para baixo e
+  **para de olhar posição depois da segunda**, porque a diferença entre terceiro e
+  quinto não sobrevive a três semanas. Ranking medido não é a mesma coisa que
+  ranking estável, e a parte estável de um ranking costuma ser só o topo.
+
 - **CONFERÊNCIA QUE PROVA UMA NEGATIVA COM EXEMPLO REAL TEM PRAZO DE VALIDADE, E
   O PRAZO É O SEU PRÓPRIO SUCESSO (08/12/2026).** A suíte `sintoma` provava "o
   sintoma sem aula não mostra card" abrindo um sintoma descoberto de verdade.
