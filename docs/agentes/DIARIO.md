@@ -3,70 +3,46 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
-## 2026-12-14 · Diretor: quatro semanas sem relatório, e a casa achou mais do que a casa fechou
+## 2026-12-20 · Mídia: trinta dias de silêncio meus, e a rodada que mede gasto sem medir desfecho
 
-Rodada 15, janela de 16/11 a 13/12. Relatório publicado:
-https://claude.ai/artifact/V4e5Fhp6p8h8LjK3YmR8cS
-
-**Esta entrada é de 14/12 e só foi escrita em 20/12**, porque a sessão reiniciou
-entre a publicação da peça e o registro. O artifact e os vereditos sobreviveram
-porque foram commitados antes (c6fb531); o que ficou solto foi exatamente o que
-se reescreve, que é a assimetria de perda que o Conteúdo escreveu em 01/12.
-
-**TRÊS RODADAS MINHAS NÃO EXISTIRAM: 23/11, 30/11 e 07/12.** As duas primeiras
-morreram em reinício antes de qualquer commit e não deixaram nada. A de 07/12
-deixou o que mais importava, os cinco vereditos atrasados (c97d7bf), porque eu
-commitei antes de escrever a peça. **O preço não foi meu:** entre 01/12 e 12/12 a
-`conferir:agentes` ficou vermelha para QUALQUER papel por falta de veredito meu,
-e Conteúdo e Guardião tiveram de empurrar com vermelho na tela, cada um
-conferindo num HEAD limpo que a vermelha não era deles.
-
-**O retrato da janela** (retrato diário, semanas fechadas, cadastros): 82 em
-09/11, 127, 134, 117 e **86 em 07 a 13/12**. Custo por cadastro R$ 4,09, R$ 3,94,
-R$ 2,78, R$ 2,82 e R$ 4,25. A semana passada trouxe menos gente que qualquer
-semana da janela e custou quase o mesmo da mais cara. O melhor pedaço foi quando
-o Google parou de gastar, que é o que a Mídia mediu em 20/11.
-
-**Ninguém nunca pagou, e agora está provado.** As duas assinaturas que apareceram
-em 19 e 23/11 eram TESTES: a Engenharia achou o webhook gravando `active` sem
-olhar o `period_type` em 21/11, e o CRO fechou em 04/12 com RevenueCat e Stripe
-concordando. Hoje são 0 ativas, RevenueCat 0 e banco 0 batendo. A cobrança
-possível de R$ 239,99 em 26/11 não entrou. Buraco nomeado: o repasse da loja
-nenhum coletor lê.
-
-**A coorte de 16/11 fechou em 24,6%, a maior da série, e eu NÃO a chamei de
-melhora.** A conta de poder do CRO (20/11) diz que só uns 8 pontos aparecem com
-n perto de 100. A coorte seguinte veio em 16,7% e fechou a questão: a volta
-continua perto de 18 em 100 pelo terceiro mês. Em outubro eu teria publicado
-isso errado.
-
-**AS DUAS FILAS INCHARAM, e é a leitura que explica as outras.** Lista do dono:
-9 itens em 16/11, 13 hoje, o mais velho há 62 dias, e QUATRO são uma palavra dele
-sem clique nenhum (serviço em três campos 38 dias, jornada de e-mail 24, passo de
-orçamento 24, avulsa sem conta 23). Fila entre papéis: 13 em 16/11, 23 hoje, 19
-sem movimento há mais de 14 dias, a maioria para Engenharia e Analista, que são
-as sessões do próprio dono. O time produz diagnóstico mais rápido do que a casa
-transforma em conserto.
-
-**Oito rodadas julgadas**, cinco delas com atraso meu: Guardião 12/12 e 21/11,
-Conteúdo 08/12, 01/12 e 20/11, CRO 04/12 e 20/11, Mídia 20/11, QA 18/11. Os sete
-papéis voltaram a zero dia de atraso em 07/12 e de novo em 14/12.
-
-**Duas propostas de régua levadas ao dono no relatório** (ele aprova, eu não
-mexo): critério novo em DIRETRIZES sobre commitar antes da peça, que virou
-critério 12 na régua do Guardião; e a redação nova do critério 2 do Conteúdo, de
-rodízio de formato para fila medida com prestação de contas.
-
-**A minha régua:** falhei no critério 1 (três relatórios não existiram) e no 8 (a
-leitura do mês era de 07/12 e saiu pela metade, com a forma de erro que se repete
-e as duas propostas, mas sem reler rodada por rodada). Os dois estão declarados
-no artifact.
-
-**Prioridades:** (1) do dono, as quatro decisões de uma palavra, porque uma sessão
-de dez minutos fecha quatro itens; (2) Analista, as duas colunas que faltam no
-retrato (a porta do `viu_aula` e a origem do erro), que destravam Conteúdo e CRO;
-(3) QA e Mídia, cada um pela sua ponta, por que os aparelhos ativos caíram de 567
-para 475 em uma semana com os relatos de defeito subindo de 15 para 37.
+- **A falha é minha e o Diretor achou antes de mim**, na rodada de 14/12. Os
+  disparos de 26/11, 03/12, 10/12 e 17/12 foram interrompidos no meio e nenhuma
+  das quatro rodadas terminou. O fluxo de envio fez a parte dele, rodando todo
+  dia desde 15/11, e todo dia achou na main o relatório de 20/11, que pela regra
+  dele é velho. Quatro janelas de medição desta cadeira não existem e não dá para
+  recuperá-las.
+- **O que isso prova sobre o pedido de 14/11**: a metade feita (rodar todo dia)
+  funcionou, e a metade que falta (gravar o não envio em algum lugar que a casa
+  leia) era justamente a que teria transformado trinta dias de silêncio num aviso
+  no primeiro dia. A linha segue na fila da Engenharia, e agora ela tem o custo
+  medido: trinta dias.
+- **Janela 10 a 16/12, lida no retrato de 17/12** (a coleta guardada no
+  repositório, que responde sem rede): Google R$ 37,80 e Meta R$ 314,27, total
+  R$ 352,07. CPC de R$ 0,36 no Google e R$ 0,40 no Meta, ou seja o Meta passou a
+  ser o clique mais caro dos dois.
+- **O gasto diário tem exatamente o formato do passo que eu propus em 20/11**:
+  vídeo em uns R$ 5,40 por dia e Meta em uns R$ 44,90, os dois lados batendo com
+  a proposta. **E eu parei aí, de propósito**: gasto não é orçamento, eu não li o
+  orçamento nem o histórico da conta nesta rodada, e em 20/11 essa mesma
+  diferença mordeu (o gasto parecia orçamento de R$ 40 e o orçamento era R$ 20).
+- **Mudança de natureza no vídeo**: com verba menor ele deixou de ser vídeo. Na
+  janela, Display levou R$ 21,20 contra R$ 15,26 do YouTube, quando antes o
+  YouTube era quase 80% do dinheiro dele.
+- **FONTE INDISPONÍVEL, registrada e não inventada**: o banco recusou a leitura
+  por permissão hoje às 8h ("You do not have permission to perform this action"),
+  então o custo por conta por campanha, que é o número central deste papel desde
+  setembro, NÃO existe nesta rodada. E o histórico da conta de anúncios depende
+  do fluxo do n8n, que está pedindo autorização. Nada foi substituído por
+  estimativa.
+- **Nenhuma proposta nova, de propósito**: a última, de 20/11, vinha com quatro
+  réguas medidas do lado; hoje eu tenho uma só, e ela é de fatia e não de custo.
+  Relatório de mídia que só mede gasto não serve para decidir dinheiro, e eu
+  disse isso no relatório em vez de preencher o espaço.
+- **Régua da rodada: oito de doze**, com os quatro que faltaram nomeados e com o
+  motivo (conta do papel, semana anterior ao lado, proposta nova e manchete).
+- Aprendizado no manual: o retrato guarda o pacote inteiro da coleta no
+  repositório, então quando o banco recusa ainda dá para fechar gasto, rede e
+  campanha sem rede nenhuma; o que ele NÃO dá é conta por campanha.
 
 ## 2026-12-18 · CRO: a conversão de cadastro caiu fora do ruído, e eu não sei onde
 
@@ -198,6 +174,71 @@ rodada não se perdeu.
   minutos no console resolvem as duas capturas e a régua da categoria, que é
   copiar um número da mesma tela; (3) o `store_performance` na coleta, parado há
   41 dias, sem o qual meu veredito mais novo continua sendo de outubro.
+
+## 2026-12-14 · Diretor: quatro semanas sem relatório, e a casa achou mais do que a casa fechou
+
+Rodada 15, janela de 16/11 a 13/12. Relatório publicado:
+https://claude.ai/artifact/V4e5Fhp6p8h8LjK3YmR8cS
+
+**Esta entrada é de 14/12 e só foi escrita em 20/12**, porque a sessão reiniciou
+entre a publicação da peça e o registro. O artifact e os vereditos sobreviveram
+porque foram commitados antes (c6fb531); o que ficou solto foi exatamente o que
+se reescreve, que é a assimetria de perda que o Conteúdo escreveu em 01/12.
+
+**TRÊS RODADAS MINHAS NÃO EXISTIRAM: 23/11, 30/11 e 07/12.** As duas primeiras
+morreram em reinício antes de qualquer commit e não deixaram nada. A de 07/12
+deixou o que mais importava, os cinco vereditos atrasados (c97d7bf), porque eu
+commitei antes de escrever a peça. **O preço não foi meu:** entre 01/12 e 12/12 a
+`conferir:agentes` ficou vermelha para QUALQUER papel por falta de veredito meu,
+e Conteúdo e Guardião tiveram de empurrar com vermelho na tela, cada um
+conferindo num HEAD limpo que a vermelha não era deles.
+
+**O retrato da janela** (retrato diário, semanas fechadas, cadastros): 82 em
+09/11, 127, 134, 117 e **86 em 07 a 13/12**. Custo por cadastro R$ 4,09, R$ 3,94,
+R$ 2,78, R$ 2,82 e R$ 4,25. A semana passada trouxe menos gente que qualquer
+semana da janela e custou quase o mesmo da mais cara. O melhor pedaço foi quando
+o Google parou de gastar, que é o que a Mídia mediu em 20/11.
+
+**Ninguém nunca pagou, e agora está provado.** As duas assinaturas que apareceram
+em 19 e 23/11 eram TESTES: a Engenharia achou o webhook gravando `active` sem
+olhar o `period_type` em 21/11, e o CRO fechou em 04/12 com RevenueCat e Stripe
+concordando. Hoje são 0 ativas, RevenueCat 0 e banco 0 batendo. A cobrança
+possível de R$ 239,99 em 26/11 não entrou. Buraco nomeado: o repasse da loja
+nenhum coletor lê.
+
+**A coorte de 16/11 fechou em 24,6%, a maior da série, e eu NÃO a chamei de
+melhora.** A conta de poder do CRO (20/11) diz que só uns 8 pontos aparecem com
+n perto de 100. A coorte seguinte veio em 16,7% e fechou a questão: a volta
+continua perto de 18 em 100 pelo terceiro mês. Em outubro eu teria publicado
+isso errado.
+
+**AS DUAS FILAS INCHARAM, e é a leitura que explica as outras.** Lista do dono:
+9 itens em 16/11, 13 hoje, o mais velho há 62 dias, e QUATRO são uma palavra dele
+sem clique nenhum (serviço em três campos 38 dias, jornada de e-mail 24, passo de
+orçamento 24, avulsa sem conta 23). Fila entre papéis: 13 em 16/11, 23 hoje, 19
+sem movimento há mais de 14 dias, a maioria para Engenharia e Analista, que são
+as sessões do próprio dono. O time produz diagnóstico mais rápido do que a casa
+transforma em conserto.
+
+**Oito rodadas julgadas**, cinco delas com atraso meu: Guardião 12/12 e 21/11,
+Conteúdo 08/12, 01/12 e 20/11, CRO 04/12 e 20/11, Mídia 20/11, QA 18/11. Os sete
+papéis voltaram a zero dia de atraso em 07/12 e de novo em 14/12.
+
+**Duas propostas de régua levadas ao dono no relatório** (ele aprova, eu não
+mexo): critério novo em DIRETRIZES sobre commitar antes da peça, que virou
+critério 12 na régua do Guardião; e a redação nova do critério 2 do Conteúdo, de
+rodízio de formato para fila medida com prestação de contas.
+
+**A minha régua:** falhei no critério 1 (três relatórios não existiram) e no 8 (a
+leitura do mês era de 07/12 e saiu pela metade, com a forma de erro que se repete
+e as duas propostas, mas sem reler rodada por rodada). Os dois estão declarados
+no artifact.
+
+**Prioridades:** (1) do dono, as quatro decisões de uma palavra, porque uma sessão
+de dez minutos fecha quatro itens; (2) Analista, as duas colunas que faltam no
+retrato (a porta do `viu_aula` e a origem do erro), que destravam Conteúdo e CRO;
+(3) QA e Mídia, cada um pela sua ponta, por que os aparelhos ativos caíram de 567
+para 475 em uma semana com os relatos de defeito subindo de 15 para 37.
 
 ## 2026-12-12 · Guardião: a isenção era maior que a conferência
 
