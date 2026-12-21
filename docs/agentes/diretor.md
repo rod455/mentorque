@@ -661,6 +661,33 @@ credibilidade do resto, que nesta rodada estava certo.
   16/11 fechou em 24,6%, a maior de sete, e a de 23/11 veio em 16,7%. A conta de
   poder do CRO já dizia que só uns 8 pontos aparecem com n perto de 100. A regra
   de 26/10 (olhar a série antes de chamar de queda) vale igual para cima.
+- 2026-12-21: **"os dois instrumentos batem" pode querer dizer que as duas
+  CONTAGENS batem.** O retrato diz "RevenueCat 1 e banco 1: batem" enquanto um
+  lado conta um teste e o outro conta uma assinatura ativa. Antes de aceitar uma
+  linha de conciliação, perguntar o que cada lado está contando, porque
+  conciliação por contagem esconde exatamente a diferença que ela deveria
+  mostrar. É a regra de 03/10 (dois números do Play que eu nunca conferi se eram
+  comparáveis) dentro de uma linha que existe para me poupar o trabalho.
+- 2026-12-21: **tentar a fonte na própria rodada antes de declarar que ela está
+  fora.** Eu ia publicar "não tentei o banco" porque cinco cadeiras relataram
+  recusa desde 15/11. Tentei antes de fechar o relatório: a recusa é real e agora
+  tem hora, instrumento e o que apareceu no lugar (duas bases de outra
+  organização). Recusa herdada de outro papel é relato; recusa própria é
+  instrumento.
+- 2026-12-21: **alcance é parte da conferência, e "não achou" e "não olhou" têm a
+  mesma cara na saída.** Do Guardião, em 20/12, depois de plantar um link para o
+  app na landing paga e ver a conferência passar verde. Duas vezes em quatro
+  semanas, em conferências diferentes: quando eu ler um verde, perguntar o que
+  aquela varredura ALCANÇA, não só o que ela afirma.
+- 2026-12-21: **prioridade que se resolve sozinha ainda precisa de registro.** Os
+  aparelhos ativos caíram 16% numa semana, eu fiz disso prioridade 3, e na semana
+  seguinte eles voltaram sem ninguém investigar. A pergunta morreu sem resposta, e
+  escrever isso é o que impede a casa de achar, daqui a um mês, que sabe por quê.
+- 2026-12-21: **a fila que eu mesmo meço virou o meu próprio defeito.** 30 pedidos
+  entre papéis, 21 parados há mais de duas semanas, e eu cobrei dois numa rodada
+  em que escrevi cinco vereditos. Cobrar a fila é trabalho de chefe tanto quanto o
+  veredito, e ele não cabe no tempo que sobra: ou entra na rodada com hora
+  marcada, ou não acontece.
 ## Direcionamentos do dono
 
 - Entrega às segundas, 08:00 (horário de Brasília), com notificação.

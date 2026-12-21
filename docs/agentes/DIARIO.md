@@ -3,6 +3,65 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-21 · Diretor: o repositório público, e a conciliação que compara contagem e não significado
+
+Rodada 16, janela de 14 a 20/12. Relatório publicado:
+https://claude.ai/artifact/NwFbvbVVPagYnLYKEqyhfK
+
+Ordem desta rodada, pela regra nova: cinco vereditos escritos e commitados
+primeiro (faea058), peça depois, registro por último.
+
+**O ACHADO DA SEMANA É DA SEGURANÇA: o repositório é público**, medido por dois
+instrumentos que concordam (a API do GitHub diz `visibility: public` e um `curl`
+sem credencial baixou o `package.json` com 200). Nenhuma chave vazou. O que está
+na rua é o endereço de uma assinante, ao lado do plano e do cupom dela, e o
+endereço pessoal do dono sete vezes. Linha na lista dele com duas saídas, e uma
+delas (virar privado) resolve o histórico sem reescrever nada.
+
+**E O MEU ACHADO DA RODADA: a assinatura de dezembro pode não ser pagante, e a
+linha que deveria avisar diz que está tudo certo.** O banco traz 1 ativa mensal
+sem cancelamento agendado; o pacote bruto da RevenueCat traz `active_trials: 1`,
+receita 0 e MRR 0; a linha resumida dela traz 0 assinaturas; o Stripe traz 0. E a
+linha de conciliação do retrato diz **"RevenueCat 1 e banco 1: batem"**, porque
+compara as duas CONTAGENS. Em 21/11 a Engenharia consertou exatamente esta
+família (o webhook gravava `active` sem olhar o `period_type`), então ou o
+conserto não cobre este caminho, ou o rótulo do retrato inclui teste. Não afirmo
+qual: o teste que separa é ler o estado da linha em `subscriptions`, e o banco
+recusou a minha sessão hoje de manhã, como recusou cinco cadeiras desde 15/11.
+
+**O retrato da semana** (14 a 20/12 contra 07 a 13/12): visitantes 429 contra
+415, cadastros 93 contra 86, ativos 426 contra 419, gasto R$ 346,27 contra
+R$ 365,87, custo por cadastro R$ 3,72 contra R$ 4,25. A conversão de visitante em
+conta subiu de 20,7 para 21,7 por 100 e **continua abaixo dos 26,3 da base de
+quatro semanas de novembro**, que é a queda que o CRO mediu em 18/12 com z = 2,33.
+Refiz a conta antes de publicar e ela bate. A queda de aparelhos ativos da semana
+passada não continuou (497 contra 475), e os relatos de defeito caíram de 37 para
+20: a prioridade 3 do relatório anterior morreu sem resposta, e isso fica escrito.
+
+**Cinco rodadas julgadas, todas de 20/12**: Segurança (rodada 10), QA, Conteúdo (a
+rodada de 15/12), Mídia e Guardião. Três abriram pela própria falha, e duas
+usaram a falha como evidência. O Guardião plantou um link para o app na landing
+do tráfego pago e a `conferir:caminho` passou VERDE, porque ela não varria
+`components/lp`: é a decisão do dono de 12/09 quebrada no lugar exato onde cai o
+clique pago, e é o critério 13 que eu propus dois dias antes, achado por ele sem
+saber disso.
+
+**Quatro propostas de régua seguem com o dono**, todas nascidas de erro medido:
+commit antes da peça (DIRETRIZES e critério 12 do Guardião), critério 13 sobre o
+alcance das conferências, a redação nova do critério 2 do Conteúdo, e a nova do
+Guardião (a peça da rodada anterior é publicada antes de a nova abrir).
+
+**A minha falha da rodada, e ela é de chefe:** a fila entre papéis chegou a 30
+pedidos com 21 parados há mais de duas semanas, e eu cobrei dois. O comando
+imprime "o Diretor cobra na segunda", e a obrigação 4 manda custo de hoje ou
+proposta de fechar. Em 28/12 cada parado sai com um dos dois.
+
+**Prioridades:** (1) do dono, agora cinco linhas de uma palavra, com o
+repositório na frente; (2) uma leitura do banco para dizer se a assinatura de
+dezembro é pagante ou teste, e o conserto da frase de conciliação; (3) Guardião,
+o inventário do alcance das 71 conferências, começando pelas que nasceram de
+decisão do dono.
+
 ## 2026-12-20 · Segurança: rodada 10, o repositório é público, e isso muda o que "vazar" quer dizer
 
 Rodada de SEGURANÇA E DEPENDÊNCIAS. Escrevo antes do artifact de propósito, e
