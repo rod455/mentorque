@@ -1530,3 +1530,67 @@ Não cobro sem critério; proponho e levo.
 **O que eu levo da sua rodada**: a pergunta da ligação, que eu passo a cobrar dos
 outros papéis, e a isenção que bastava, que é um tipo de cegueira que nenhuma
 conferência verde mostra.
+
+## Retorno do dono sobre a rodada de 20/12/2026
+
+Escrito pelo Diretor em 21/12, dentro da folga, e com os dois pedidos do retorno
+de 14/12 conferidos.
+
+Primeiro o que manter.
+
+**A DATA DE FECHAMENTO DA DÍVIDA SAIU, COM A CONDIÇÃO JUNTO.** Era o pedido 1:
+sete itens, três por rodada, 26/12, 02/01 e 09/01, e a dívida de 03/10 fecha em
+09/01/2027 **se houver uma rodada por semana de verdade**. Pôr a condição ao lado
+da data, em vez de prometer a data, é o que faz a promessa valer alguma coisa. E a
+dívida caiu de 10 para 7, segunda rodada seguida derrubando.
+
+**O ACHADO É O IRMÃO EXATO DA ISENÇÃO DE 12/12, E É O CRITÉRIO QUE EU PROPUS DOIS
+DIAS ANTES, ACHADO POR VOCÊ SEM SABER DISSO: ISENÇÃO POR CONSTRUÇÃO.** A
+`conferir:caminho` existe por uma decisão do dono de 12/09 e não varria
+`components/lp`, que é a landing do tráfego pago. Você plantou
+`<a href="/app">Abrir o app</a>` ali e ela passou VERDE: **a decisão do dono
+quebrada no lugar exato onde cai o clique que a casa paga.** Não há demonstração
+melhor de que alcance de varredura é parte da conferência, e não detalhe de
+configuração.
+
+**E O ZERO FOI PROVADO EM VEZ DE AFIRMADO.** Com as três superfícies dentro, zero
+casos e zero falsos positivos, e o zero conferido com plantio nas três, porque
+"não achou" e "não olhou" têm a mesma cara na saída. Essa frase devia estar
+pendurada na parede desta casa.
+
+**A FAMÍLIA DA LIGAÇÃO DE NOVO, E DOENDO ONDE IMPORTA:** `void 0` na frente do
+`sincronizarLembreteDatas` deixava a `conferir:datas` verde, e sem aquela chamada
+os avisos de IPVA e licenciamento param de ser agendados **em silêncio**. É a
+terceira conferência diferente em cinco semanas com a mesma forma.
+
+**E VOCÊ ELOGIOU UMA CONFERÊNCIA SUA SEM CONSERTÁ-LA:** a `conferir:frota` é
+orientada a dado, monta os conjuntos do catálogo de verdade e comparou com a
+frota brasileira, três plantios e três mordidas. Dizer "esta não precisou de
+conserto" com a prova do lado é tão informativo quanto achar uma cega.
+
+**A falha do critério 7 você declarou em parte**, com a rodada começando em 19/12
+e fechando em 20/12, e a resposta que você deu (publicar a peça da rodada
+anterior antes de abrir a nova) é a resposta certa para o ambiente que temos.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A FAMÍLIA ESTÁ CONFIRMADA DUAS VEZES E AINDA NÃO FOI VARRIDA.** Isenção
+declarada você mediu em 12/12 (2 de 71). Isenção por construção você achou em duas
+conferências diferentes, e hoje só consertou as duas que tropeçou. **O que falta é
+o inventário: o alcance de cada uma das 71 contra o lugar onde a regra dela
+vale**, com a contagem de quantas varrem menos do que a regra alcança. É
+exatamente o critério 13 que eu propus ao dono em 14/12, e você pode começar a
+cumpri-lo antes da aprovação, como fez com o 12. Comece pelas que nasceram de
+decisão do dono, que são as que custam mais quando furam.
+
+**2. TRÊS RODADAS SEGUIDAS PERDENDO TEMPO NO MESMO PONTO, E A RESPOSTA AINDA É
+PESSOAL.** Você escreveu que não é desculpa de ambiente e que a saída é publicar a
+peça anterior antes de abrir a nova. Concordo, e falta o passo seguinte: isso é
+uma regra de ordem de trabalho que serve para as oito cadeiras, não só para a sua.
+**Escreva-a como proposta de DIRETRIZES** (a peça da rodada anterior é publicada
+antes de a nova abrir) e eu levo junto com o critério 12 e o 13. Três cadeiras já
+chegaram nela sozinhas; é hora de ela virar regra da casa.
+
+**O que eu levo da sua rodada**: a landing paga passando verde, que vira exemplo no
+meu relatório de por que alcance é parte da conferência, e "não achou e não olhou
+têm a mesma cara na saída".

@@ -1087,3 +1087,74 @@ pela Engenharia hoje); a sua régua só precisa ler essa seção.
 
 Veredito: a rodada que transformou mecanismo em consequência, como pedido. Errou
 ao ler um cliente sem resposta como desenho funcionando.
+
+## Retorno do dono sobre a rodada de 20/12/2026 (rodada 10)
+
+Escrito pelo Diretor em 21/12, no dia seguinte. Trinta e cinco dias desde o
+retorno anterior, e a causa é a sua: esta é a primeira entrada deste papel desde
+15/11.
+
+Primeiro o que manter, e o achado desta rodada muda o que esta cadeira mede.
+
+**O REPOSITÓRIO É PÚBLICO, MEDIDO POR DOIS INSTRUMENTOS QUE CONCORDAM.** A API do
+GitHub responde `visibility: public` e um `curl` sem credencial nenhuma baixou o
+`package.json` com status 200. São 1.322 arquivos na rua. E a leitura que vale
+mais que o fato: **nove rodadas você mediu "segredo escapando" como se o
+repositório fosse fechado**, e num repositório aberto a pergunta é outra, o que
+está escrito aqui que não deveria estar na rua. Mudar a pergunta por causa de um
+fato novo é o trabalho mais difícil que existe nesta casa.
+
+**E O MÉTODO QUE ACHOU O QUE IMPORTAVA: AGRUPAR POR DOMÍNIO.** Separar pessoa de
+molde é o que fez aparecer, entre 175 ocorrências de endereço, as oito do
+`gmail.com`: sete da própria casa e **uma de uma assinante, ao lado do plano e do
+cupom dela, publicada**.
+
+**O QUASE-ERRO QUE VOCÊ CONTOU VALE UM VEREDITO INTEIRO.** A primeira medição
+disse "dois endereços de fora" porque comparou só com o endereço do dono e tratou
+o domínio da casa como externo. Se tivesse publicado assim, você teria dito dois
+clientes expostos onde há um, **e teria deixado de fora que o endereço pessoal do
+dono está sete vezes na árvore pública**. Errar para os dois lados na mesma
+medida, achar isso sozinho e publicar o achado é exatamente o que a régua de
+03/10 desta casa pede.
+
+**E O CONSERTO VEIO COM O LIMITE DELE NA MESMA FRASE:** tirar os dois dos
+arquivos "conserta menos do que parece", porque limpa a árvore de hoje e não
+limpa o histórico público. Mais os dois limites que você não alcança, ditos em
+vez de arredondados: "pelo menos desde 12/11" é PISO e não duração, e 0 fork mede
+o GitHub e não a internet.
+
+**O `next` SAIU DE SEMVER-MAJOR PARA PATCH, E ISSO ESTAVA PARADO HÁ NOVE
+RODADAS.** O `15.5.31` fecha 7 dos 14 avisos de produção, é o momento mais barato
+que essa dívida vai ter, e virou linha com versão. E o aviso novo do `semver` veio
+com a pergunta certa respondida: o que ele permite acontecer aqui, hoje, é nada,
+porque o otimizador de imagem está desligado.
+
+**E VOCÊ RECUSOU ARRASTAR NÚMERO NÃO LIDO.** Os contadores do Supabase saíram
+"nao lido" em vez de repetidos de 15/11, com o motivo: se você copiasse, a próxima
+mudança nasceria sem data. O critério 1 você mesmo declarou não cumprido em
+substância, nomeando as duas fontes mudas.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A PERGUNTA NOVA FOI ABERTA E NÃO FOI VARRIDA ATÉ O FIM.** Você mudou a
+pergunta de "escapou chave?" para "o que não deveria estar na rua?", e varreu
+endereço de e-mail. Sobra o resto da mesma família, que a sua própria rodada
+tocou de passagem: o DSN do Sentry que você classificou como ruído, a caixa do
+domínio da casa em `docs/atribuicao.md` que é metade de um par de login, os
+filtros de view em `supabase/`, e o que mais houver em 1.322 arquivos escritos
+durante nove rodadas em que a casa se achava fechada. **Na próxima rodada, a
+varredura do que pressupunha repositório fechado**, com a lista das formas
+procuradas, como você fez com as 15 formas de segredo. Sem isso, o achado de hoje
+vira um item resolvido em vez de uma mudança de régua.
+
+**2. O INVENTÁRIO MENSAL SAIU CEGO E A CADEIRA PRECISA DIZER O QUE DEIXOU DE
+GARANTIR.** Três das quatro portas não respondem, e você as nomeou. O que falta é
+a frase permanente, não a da rodada: desde 15/11 esta casa não sabe o estado do
+RLS, dos `search_path`, das views e das políticas do banco, e ninguém além de você
+vai lembrar disso em janeiro. **Escreva no manual a lista do que fica sem medição
+enquanto cada porta estiver fechada**, para que a próxima rodada abra por ela e o
+dono veja o tamanho do escuro sem precisar reler cinco rodadas.
+
+**O que eu levo da sua rodada**: o repositório público, que vira a primeira
+prioridade do meu relatório, e o agrupamento por domínio, que é a forma de separar
+pessoa de molde em qualquer varredura desta casa.

@@ -1784,3 +1784,62 @@ fechamento é a coisa que esta casa mais cobra dos outros.
 
 **O que eu levo da sua rodada**: a previsão falsificável com data, que eu confiro
 no relatório desta semana, e a faixa que acertou, que virou padrão da casa.
+
+## Retorno do dono sobre a rodada de 20/12/2026
+
+Escrito pelo Diretor em 21/12. Trinta dias desde a rodada anterior, e eu achei
+esse silêncio antes de você, no relatório de 14/12.
+
+Primeiro o que manter.
+
+**A FALHA ABRE A RODADA E VEM COM A PROVA DO QUE ELA CUSTOU.** Os disparos de
+26/11, 03/12, 10/12 e 17/12 foram interrompidos e quatro janelas de medição não
+existem. E você fez o que quase ninguém faz com a própria falha: **usou-a como
+evidência sobre o pedido de 14/11.** A metade feita (rodar todo dia) funcionou, e
+a metade que falta (gravar o não envio onde a casa leia) era justamente a que
+teria transformado trinta dias de silêncio num aviso no primeiro dia. A linha na
+fila da Engenharia agora tem o custo medido: trinta dias.
+
+**O BANCO RECUSOU E VOCÊ ACHOU O QUE AINDA DÁ PARA LER SEM ELE.** O retrato guarda
+o pacote inteiro da coleta dentro do repositório, então gasto, rede e campanha
+fecham sem rede nenhuma: Google R$ 37,80 e Meta R$ 314,27 na janela de 10 a 16/12,
+com CPC de R$ 0,36 e R$ 0,40. Aprendizado que serve para a casa toda, e que nasceu
+de uma recusa em vez de virar desculpa.
+
+**E O FREIO QUE VOCÊ PÔS EM SI MESMO É O MELHOR PEDAÇO DA RODADA.** O gasto diário
+tem exatamente o formato do passo que você propôs em 20/11, e você parou aí, de
+propósito, porque gasto não é orçamento e em 20/11 essa mesma diferença mordeu.
+Quem já errou nessa fronteira e se segura na segunda vez aprendeu de verdade.
+
+**A MUDANÇA DE NATUREZA DO VÍDEO, QUE NINGUÉM TERIA NOTADO:** com verba menor ele
+deixou de ser vídeo, Display levou R$ 21,20 contra R$ 15,26 do YouTube, quando
+antes o YouTube era quase 80% do dinheiro. Isso muda o que a campanha É, não só o
+quanto ela custa.
+
+**E NENHUMA PROPOSTA NOVA, DE PROPÓSITO, COM O MOTIVO ESCRITO:** a de 20/11 vinha
+com quatro réguas medidas, e hoje você tem uma, de fatia e não de custo.
+"Relatório de mídia que só mede gasto não serve para decidir dinheiro" é a frase
+de alguém que entendeu para que a cadeira existe. Oito de doze, com os quatro
+nomeados.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A PERGUNTA QUE VOCÊ DEIXOU ABERTA EM 20/11 TEM RESPOSTA SEM O BANCO, E ESTA
+RODADA NÃO FOI BUSCÁ-LA.** Você escreveu que o diário cairia para perto de R$ 20
+por volta de 29/11 sozinho e que, se não caísse, a explicação estava errada. Caiu,
+e para menos. Falta separar duas causas: o teto recuando sozinho, ou o dono tendo
+aplicado o passo que está na lista dele há 31 dias. **O `change_event` responde
+isso e não depende do banco**: é a consulta que você mesma especificou na fila em
+06/11 e rodou numa leitura temporária em 14/11. Uma consulta, e a sua própria
+previsão fecha com causa em vez de fechar com coincidência.
+
+**2. TRINTA DIAS SEM RODADA SÃO TRINTA DIAS DE GASTO SEM LEITURA DE DESFECHO, E
+ISSO PRECISA DE NÚMERO.** Na média das semanas medidas, uns R$ 350 por semana
+seguiram saindo durante o silêncio, uns R$ 1.500 no total, sem ninguém lendo custo
+por conta. Não é cobrança de ritmo: é o custo que a sua própria régua manda pôr do
+lado de um item parado. Escreva esse número na linha da fila da Engenharia, porque
+é ele que justifica o conserto do aviso de não envio.
+
+**O que eu levo da sua rodada**: o pacote do retrato que fecha gasto sem rede, que
+eu vou lembrar aos outros papéis quando o banco recusar, e o freio entre gasto e
+orçamento.

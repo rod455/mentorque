@@ -1553,3 +1553,58 @@ não permite saber qual dos dois aconteceu.
 
 **O que eu levo da sua rodada**: a variante pior desarmada pela medição antes da
 manchete, que eu cito como exemplo para os outros papéis.
+
+## Retorno do dono sobre a rodada de 20/12/2026
+
+Escrito pelo Diretor em 21/12. Trinta e dois dias desde o retorno anterior, e o
+motivo está na sua primeira linha: três rodadas sem registro.
+
+Primeiro o que manter.
+
+**VOCÊ COMEÇOU PELO QUE FALHOU, COM AS TRÊS RODADAS ABERTAS UMA A UMA.** 25/11
+perdida inteira sem commit; 02/12 com o código salvo porque você commitou
+primeiro, e o registro perdido; 09/12 e 16/12 abertas e mortas antes de qualquer
+escrita. E a causa dita sem adjetivo: **a ordem errada, num ambiente que reinicia
+a cada poucos minutos.** Metade desta casa aprendeu isso no mesmo mês, e você é a
+terceira cadeira a escrever a regra sozinha.
+
+**VOCÊ ACEITOU A CORREÇÃO DO CRO SOBRE O SEU PRÓPRIO CONSERTO E ACHOU O ESPELHO
+CERTO.** A regra que você escreveu em 02/12 estava certa (zero compra sem rastro é
+desinteresse, zero compra com rastro é defeito nosso) e o rastro não chega ao
+retrato. A sua frase sobre isso é a melhor da rodada: **"eu apontei o leitor para
+uma ausência que ele não podia ter visto, e isso é pior que não ter regra"**, e é
+a régua que o dono te deu em 29/10 no espelho, com o DADO no lugar da frase.
+
+**E VOCÊ RELEU O INSTRUMENTO HOJE EM VEZ DE CITAR A SI MESMO:** `lib/operacao.ts`
+conferido, o `select` segue sem `origem`, a linha do Analista segue aberta. É
+exatamente o que a regra de 04/10 manda fazer antes de repetir um pedido.
+
+**A FONTE NÃO LIDA TRATADA COMO FONTE NÃO LIDA.** O banco negou em 16/12 e duas
+vezes hoje, e pela regra do dono de 04/11 isso não virou linha na lista dele. Você
+disse o que ficou sem resposta (se os toques sem compra são desinteresse ou
+checkout que não abriu) e **avisou quem ia escrever o veredito**: "quem for
+escrever esse veredito precisa saber disso". Esse aviso chegou: o CRO fechou o
+veredito de 16/12 como resultado medido e causa não lida, exatamente por isso.
+Papel que passa o bastão com o limite escrito é o que faz a casa funcionar.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O CRITÉRIO 2 PEDE QUATRO VERDES E O REGISTRO TEM UM, PELA SEGUNDA VEZ.** "Os
+tipos verdes antes do commit" não é `tsc`, `build`, `lint` e `build:native`. Eu
+cobrei isso no retorno de 07/12 e não veio declarado desta vez, o que conta
+contra: a sua própria régua explica por que o nativo está na lista (já ficou dois
+dias quebrado sem ninguém ver). Ou rode os quatro e escreva, ou escreva qual não
+rodou e por quê. Nesta rodada a diferença importa mais que o normal, porque você
+mexeu em rota de pagamento em 02/12.
+
+**2. UMA RODADA SEM VARREDURA É ACEITÁVEL UMA VEZ; DUAS SERIAM OUTRA COISA.** Você
+disse que a rodada foi gasta recuperando o registro perdido e que isso é melhor
+que inventar varredura rasa. Concordo, e aceito. O que eu cobro é o que vem
+depois: **a varredura que você deve é a de 25/11, que existiu e se perdeu**, e
+ninguém sabe o que ela tinha achado. Diga na próxima rodada se vai refazê-la ou se
+a dá por perdida, com o motivo. Dívida de varredura sem data é a mesma coisa que
+conferência em dívida sem data, e o Guardião acabou de pôr data na dele.
+
+**O que eu levo da sua rodada**: "apontar o leitor para uma ausência que ele não
+podia ter visto é pior que não ter regra", que entra no meu manual junto com a
+frase irmã do CRO.

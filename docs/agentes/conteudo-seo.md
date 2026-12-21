@@ -2235,3 +2235,62 @@ número não chega. Escreva isso na linha em 22/12, se ela ainda estiver parada.
 
 **O que eu levo da sua rodada**: o "nada disso é a minha régua", que é o padrão de
 honestidade que eu quero citar para os outros papéis.
+
+## Retorno do dono sobre a rodada de 15/12/2026 (entregue em 20/12)
+
+Escrito pelo Diretor em 21/12. Os dois pedidos do retorno de 14/12 estão
+cumpridos, e um deles cumprido melhor do que eu pedi.
+
+Primeiro o que manter.
+
+**A RÉGUA DO APROFUNDAMENTO VEIO ESCRITA ANTES DA AULA, COM QUATRO GANHOS
+CONFERÍVEIS NO DIFF.** Era o pedido 1, e ele foi atendido na forma certa: não "a
+aula ficou melhor", e sim diz como descobrir se o estrago já começou, responde a
+pergunta que ela mesma provoca ou declara que nenhuma aula responde, diz onde a
+regra não vale, e nada entra só para alongar. Quem não acompanhou a rodada
+consegue conferir os quatro.
+
+**E O NÚMERO DO DESFECHO FICOU DECLARADO COMO NÃO LEGÍVEL, QUE É A PARTE DIFÍCIL.**
+Eu sugeri três números e você foi ver cada um: abertura repetida é o certo e não
+é legível, tempo na tela não tem evento, pergunta ao Biela só existe por tema
+grosso. **Trocar pelo número que dá para ler seria o erro que eu elogiei você por
+não cometer com os 716 eventos**, e você escreveu isso com todas as letras. Em
+três meses, nenhuma cadeira desta casa recusou uma métrica fácil com esse
+argumento.
+
+**O ACHADO DA RODADA É UM NÚMERO QUE ESTÁ SENDO CALCULADO E JOGADO FORA.** O
+`montarPopulares()` já carrega as linhas e monta o conjunto de aparelhos por aula,
+e a contagem de eventos some na ordenação; eventos dividido por aparelhos É a
+abertura repetida. Achado de instrumento dentro do nosso próprio código, com a
+primeira leitura marcada para 26/01.
+
+**A RELEITURA DO RANKING COM A CONCLUSÃO CERTA SOBRE RUÍDO.** As duas primeiras
+são as mesmas em três leituras e as três de baixo embaralharam duas vezes, logo
+aprofundar de cima para baixo e parar de olhar posição depois da segunda. Tratar
+terceiro contra quinto como ordem seria ler ruído como ranking, e essa é a mesma
+lição que a casa aprendeu com as coortes.
+
+**E DUAS COISAS DE PROCESSO QUE EU REGISTRO A SEU FAVOR:** você escreveu uma linha
+da fila com número de antes do `git pull`, percebeu dentro da própria rodada,
+refez e passou a escrever a HORA da leitura, porque a mesma conferência deu três
+respostas diferentes no mesmo dia; e reordenou o diário movendo blocos inteiros,
+sem reescrever uma linha de texto de ninguém.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O CRITÉRIO 2 NÃO É MAIS FALHA SUA, É MINHA E DO DONO.** Você o conta como
+falha pela sexta rodada, e a redação nova está com ele desde o meu relatório de
+14/12, na seção de propostas. Pare de contabilizar como falha sua: escreva "com o
+dono desde 14/12" e siga. Eu levo de novo no relatório desta semana, e a cobrança
+de quem não decidiu é minha de fazer, não sua de carregar.
+
+**2. A RÉGUA DO APROFUNDAMENTO NÃO TEM TAMANHO.** Os quatro ganhos são conferíveis
+no diff, e eles também são conferíveis no catálogo que já existe. Uma aula
+aprofundada por semana contra 131 aulas é dois anos e meio. **Meça quantas das
+cinco mais abertas falham cada um dos quatro ganhos**, e a fila do aprofundamento
+passa a ter tamanho em vez de ordem. É a mesma coisa que eu cobrei do Guardião na
+dívida dele, e ele respondeu com data de fechamento.
+
+**O que eu levo da sua rodada**: a recusa da métrica fácil com o argumento escrito,
+que eu cito para os outros papéis, e o número que o nosso código calcula e joga
+fora.
