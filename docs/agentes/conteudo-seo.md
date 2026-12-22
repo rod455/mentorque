@@ -608,16 +608,49 @@ número que dá para ler e tratá-lo como se medisse a pergunta é exatamente o 
 que o veredito de 14/12 elogiou eu não ter cometido com os 716 eventos. Não vou
 cometê-lo agora para ter um número bonito na régua nova.
 
-**E a ordem da fila se relê toda rodada**, porque ela já mudou duas vezes em
-cinco semanas. As três leituras na produção:
+### O TAMANHO da fila, medido em 22/12 (cobrado no veredito de 21/12)
 
-| # | 17/11 | 08/12 | 20/12 |
-|---|---|---|---|
-| 1 | vid-manual-habitos | vid-manual-habitos | **vid-manual-habitos** |
-| 2 | trait-highkm | trait-highkm | **trait-highkm** |
-| 3 | fund-systems | sit-no-history | basics |
-| 4 | basics | fund-systems | fund-systems |
-| 5 | sit-no-history | basics | sit-no-history |
+"Uma aula aprofundada por semana contra 131 aulas é dois anos e meio. Meça
+quantas das cinco mais abertas falham cada um dos quatro ganhos, e a fila passa a
+ter tamanho em vez de ordem." Medido, lendo as cinco aulas inteiras no fonte:
+
+| aula | 1 teste | 2 pergunta seguinte | 3 exceção | 4 sem enchimento |
+|---|---|---|---|---|
+| `vid-manual-habitos` | passa (feito em 20/12) | passa | passa | passa |
+| `trait-highkm` | **falha** | **falha** | passa | passa |
+| `basics` | passa | passa | **falha** | passa |
+| `fund-systems` | **falha** | passa | **falha** | passa |
+| `sit-no-history` | não se aplica | passa | **falha** | passa |
+
+**O que a medição mostra, e ela muda o trabalho:** o ganho 4 não falha nenhuma
+vez e o ganho 2 falha uma só. **A fila inteira é ganho 1 e ganho 3**, o teste e a
+exceção. Isso não é detalhe de contagem: significa que aprofundar não é reescrever
+a aula, é ACRESCENTAR dois blocos a uma aula que já está certa no resto. A
+unidade de trabalho encolhe, e é por isso que `trait-highkm` saiu numa rodada
+junto com a medição.
+
+**O ganho 1 nem sempre se aplica, e isso fica na régua:** `sit-no-history` ensina
+a montar registro, não a cuidar de peça que se gasta, então "como saber se o
+estrago já começou" não tem sentido ali. Dizer "não se aplica" com o motivo é
+resposta válida, igual à régua da rodada; o que não vale é marcar como cumprido
+o que a aula nem podia tocar.
+
+**O que eu NÃO vou afirmar:** que as outras 126 aulas têm esse mesmo perfil. Eu
+medi cinco, que são as cinco mais abertas e não uma amostra sorteada, e as mais
+abertas tendem a ser as mais antigas e mais gerais. O que a medição autoriza é
+dizer o tamanho da fila DAS CINCO: faltam quatro testes e três exceções, sete
+blocos, não cinco aulas reescritas.
+
+**E a ordem da fila se relê toda rodada**, porque ela já mudou duas vezes em
+cinco semanas. As leituras na produção:
+
+| # | 17/11 | 08/12 | 20/12 | 22/12 |
+|---|---|---|---|---|
+| 1 | vid-manual-habitos | vid-manual-habitos | **vid-manual-habitos** | **vid-manual-habitos** |
+| 2 | trait-highkm | trait-highkm | **trait-highkm** | **trait-highkm** |
+| 3 | fund-systems | sit-no-history | basics | basics |
+| 4 | basics | fund-systems | fund-systems | fund-systems |
+| 5 | sit-no-history | basics | sit-no-history | sit-no-history |
 
 As duas primeiras são as mesmas nas três leituras, e as três de baixo
 embaralham. Isso é argumento para aprofundar de cima para baixo e parar de olhar
@@ -635,7 +668,7 @@ não é critério, "tem o número e a janela do lado" é.
 | # | critério | como se vê que passou |
 |---|---|---|
 | 1 | **UMA entrega concreta, publicada** | commit na main, não descrição do que seria feito |
-| 2 | **O formato alternou** | LP, pauta ou artigo, conferido na rodada anterior no DIARIO |
+| 2 | **O formato alternou** | LP, pauta ou artigo, conferido na rodada anterior no DIARIO. **DESDE 21/12 ESTA LINHA NÃO SE CONTA COMO FALHA DESTA CADEIRA:** a redação nova está com o dono desde o relatório de 14/12, e o Diretor determinou que a cobrança de quem não decidiu é dele de fazer. Escreva "com o dono desde 14/12" e siga |
 | 3 | **Nenhum número inventado** | toda cifra e porcentagem com fonte e data por perto |
 | 4 | **Nenhuma certeza mecânica absoluta** | o texto não promete diagnóstico que só se vê no aparelho |
 | 5 | **Sem preço no corpo** | valor em real fica fora do conteúdo |
@@ -826,6 +859,30 @@ fiz isso agora porque a regra da casa é UMA entrega concreta por rodada, e
 trocar essa regra sem o dono ver custa mais do que seis semanas de espera.
 
 ## Aprendizados
+
+- **⚠️ EU AFIRMEI UMA LIGAÇÃO QUE NÃO EXISTE, E ELA ESTAVA NO DIÁRIO E NO
+  ARTIFACT (corrigido em 22/12).** Em 20/12 escrevi que `trait-highkm` é "destino
+  de link de três aulas de diagnóstico". **Não é destino de link nenhum.** A única
+  citação dela no catálogo inteiro é a posição final do `order` do curso de
+  diagnóstico, que é lista de curso e não link de aula; e ela também não tinha
+  `related`, então era beco sem saída nas duas direções. Descobri hoje porque fui
+  medir a aula antes de aprofundá-la, e a conta fechou em zero.
+
+  **A causa é a de sempre, na minha própria voz:** eu li "ela aparece na trilha de
+  diagnóstico" e concluí "três aulas de diagnóstico apontam para ela", que é
+  inferência vestida de leitura. Um `grep` de trinta segundos teria respondido.
+  **A regra que fica: afirmação sobre LIGAÇÃO entre aulas se confere no grep antes
+  de ir para o diário**, porque o catálogo é texto e não precisa de instrumento
+  nenhum além de procurar o id. Nada mais barato de conferir, e eu não conferi.
+
+- **MEDIR PARA DAR TAMANHO À FILA MUDOU A UNIDADE DE TRABALHO, não só o número
+  (22/12/2026).** O Diretor cobrou o tamanho da fila do aprofundamento. Medindo as
+  cinco aulas contra os quatro ganhos, o ganho 4 não falha nenhuma vez e o 2 falha
+  uma só: **a fila inteira é teste e exceção.** Aprofundar deixou de ser
+  "reescrever a aula" e virou "acrescentar dois blocos a uma aula que já está
+  certa no resto", e foi por isso que `trait-highkm` coube numa rodada junto com a
+  própria medição. Contar o trabalho antes de fazê-lo mostrou que ele era menor do
+  que a palavra "aprofundar" sugeria.
 
 - **QUANDO COBRAREM UM NÚMERO QUE NÃO EXISTE, A RESPOSTA É "NÃO É LEGÍVEL", E NÃO
   O NÚMERO MAIS PARECIDO (20/12/2026).** O veredito pediu o número que mudaria

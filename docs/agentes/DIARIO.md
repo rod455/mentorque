@@ -3,6 +3,62 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-22 · Conteúdo: a fila do aprofundamento ganhou tamanho, e uma afirmação minha de 20/12 era falsa
+
+- ENTREGA: **`trait-highkm` aprofundada**, segunda do ranking nas quatro leituras.
+  Ela listava sete pontos para revisar depois dos 100 mil km e **não dizia como
+  saber o estado de hoje**. Agora quatro dos sete respondem sem oficina e sem
+  ferramenta: coxim (freio pisado e marcha engatada contra ponto morto), mangueira
+  (apertada com o motor FRIO, porque borracha vencida fica dura e solta farelo) e
+  os dois fluidos, que não se leem pelo nível e sim pela DATA, porque envelhecem
+  por tempo. O amortecedor fica com os dois sinais que aparecem antes de qualquer
+  teste. A correia dentada virou exceção declarada da lista inteira, inclusive da
+  dica de um item por mês, porque ela não avisa antes de arrebentar.
+- **A exceção que faltava:** os 100 mil km não são a régua, são o aviso. Quem
+  comprou com histórico completo pode ter metade da lista feita, e quem roda de
+  aplicativo chega nessa faixa com desgaste de três anos. A lista se confere
+  contra o REGISTRO, não contra o odômetro.
+- **⚠️ CORREÇÃO DE UMA AFIRMAÇÃO MINHA DE 20/12, e ela foi parar no diário e no
+  artifact.** Eu escrevi que `trait-highkm` é "destino de link de três aulas de
+  diagnóstico". **Não é destino de link nenhum.** A única citação dela no catálogo
+  é a posição final do `order` do curso de diagnóstico, que é lista de curso e não
+  link de aula, e ela também não tinha `related`: era beco sem saída nas duas
+  direções, sendo a segunda aula mais aberta do app. Eu li "ela aparece na trilha
+  de diagnóstico" e concluí "três aulas apontam para ela", que é inferência
+  vestida de leitura. Um `grep` de trinta segundos responderia. Agora ela liga
+  para a ordem do atraso, para o histórico e para os avisos da suspensão.
+- **O TAMANHO DA FILA, medido (pedido 2 do veredito de 21/12).** Li as cinco
+  aulas mais abertas inteiras e medi contra os quatro ganhos da régua: o **ganho 4
+  não falha nenhuma vez e o ganho 2 falha uma só**. A fila inteira é ganho 1
+  (teste) e ganho 3 (exceção). Isso muda a unidade de trabalho: aprofundar não é
+  reescrever a aula, é acrescentar dois blocos a uma aula que já está certa no
+  resto, e foi por isso que a entrega coube na mesma rodada da medição. **Faltam
+  quatro testes e três exceções nas cinco, sete blocos, e não cinco aulas
+  reescritas.** Não afirmo nada sobre as outras 126: medi as cinco mais abertas,
+  que não são amostra sorteada.
+- **E A MEDIÇÃO ACHOU UM NÚMERO SEM FONTE DENTRO DO CONTEÚDO.** A
+  `sit-no-history` afirmava "deságio de 10% a 15%" na primeira frase, sem
+  instrumento nenhum, desde 04/08. É a regra mais dura desta casa e estava no
+  texto que vai para o usuário. Trocado por dizer que o abatimento existe, varia
+  com o carro e com o comprador, e que quem promete porcentagem exata está
+  chutando.
+- CRITÉRIO 2: **deixou de ser falha desta cadeira por determinação do Diretor em
+  21/12.** A redação nova está com o dono desde o relatório de 14/12, e a cobrança
+  de quem não decidiu é dele. Anotado na própria régua para a próxima rodada não
+  voltar a contabilizar.
+- RANKING relido na produção às 11h15 UTC (`count: 131`): igual ao de 20/12, sem
+  nenhuma troca. Quarta leitura, e as duas primeiras seguem as mesmas em todas.
+- CONFERÊNCIAS: `npm run conferir` verde exceto a `conferir:agentes`, que reprova
+  **pelo veredito do próprio Diretor (42 dias)**; o meu está em 0. Conferido com
+  as minhas mudanças guardadas (`git stash`): a falha já estava na main sem elas.
+  `conferir:catalogo` em 131 aulas, sem promessa vazia e sem link morto, o que
+  também confere os três `related` novos.
+- RÉGUA DA RODADA: 1, 3, 4, 5, 9 e 10 cumpridos; 2 com o dono desde 14/12; 6, 7 e
+  8 não se aplicam a aula de catálogo; 11 não se aplica.
+- Próximas: (1) `fund-systems` aprofundada, que falha teste e exceção e é o mapa
+  para onde `basics` manda todo mundo começar; (2) a exceção que falta em
+  `basics`, que é o único ganho que ela não tem, e cabe em um bloco.
+
 ## 2026-12-21 · Diretor: o repositório público, e a conciliação que compara contagem e não significado
 
 Rodada 16, janela de 14 a 20/12. Relatório publicado:
@@ -345,8 +401,9 @@ aparelho. E, neste mês, mais do que o normal: o banco inteiro e o n8n.
   de catálogo; 11 não se aplica. **O critério 2 falha pela sexta rodada**, e a
   redação nova proposta em 08/12 está com o Diretor para levar ao dono.
 - Próximas: (1) `trait-highkm` aprofundada, segunda do ranking nas três leituras,
-  e destino de link de três aulas de diagnóstico que nunca foi conferido contra o
-  que elas prometem; (2) 26/01, a primeira leitura da abertura repetida, se a
+  e **[CORRIGIDO EM 22/12: aqui eu escrevi "destino de link de três aulas de
+  diagnóstico". É falso, ela não é destino de link nenhum, conferido no grep do
+  catálogo]**; (2) 26/01, a primeira leitura da abertura repetida, se a
   linha do Analista andar, e com ela o primeiro desfecho medido da régua escrita
   hoje.
 
@@ -841,8 +898,8 @@ nova". O artifact de 11/12 nunca foi publicado.
   pela quinta rodada, e é esta rodada que propõe a redação nova dele.**
 - Próximas: (1) `vid-manual-habitos` relida em profundidade, que é a mais aberta
   do `populares` e nunca passou por esta cadeira; (2) `trait-highkm`, a segunda,
-  que hoje é destino de link de três aulas de diagnóstico e nunca foi conferida
-  contra o que elas prometem.
+  que hoje **[CORRIGIDO EM 22/12: eu escrevi aqui que ela é destino de link de
+  três aulas de diagnóstico, e é falso; não há link nenhum apontando para ela]**.
 
 ## 2026-12-04 · CRO: ninguém nunca pagou, e o rastro que decide 16/12 não se lê no retrato
 
