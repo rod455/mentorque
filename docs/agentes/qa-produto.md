@@ -628,6 +628,26 @@ recomendar.
   chamar `tsc` e `lint` na mão: ela já inclui os dois e mais dez.
 - `build:native` confirmado necessário e passando (aprendizado de 23/08). Os
   dois builds continuam verdes nesta rodada.
+- **O RETORNO QUE MENTE APAGA O AVISO QUE A TELA JÁ TEM** (23/12/2026). A folha da
+  compra avulsa já tinha o `avulsaErro` escrito e pronto, e mesmo assim a pessoa
+  via o nada em silêncio: `openExternal` era `void` e engolia toda falha, então
+  `abrirCheckout` devolvia `true` e ninguém nunca chegava no ramo do aviso. A
+  lição é maior que este arquivo: **quando for varrer uma tela de erro, não basta
+  conferir se a mensagem existe; tem que conferir quem decide mostrá-la.** Função
+  que não devolve se conseguiu transforma toda tela de erro em enfeite. E o irmão
+  disso no retrato: `tentou_avulsa` já saía no toque, então falha silenciosa e
+  desinteresse ficavam IDÊNTICOS no número; evento que marca intenção antes de a
+  ação acontecer não distingue quem desistiu de quem foi impedido, e isso precisa
+  estar escrito ao lado do número.
+- **CLÁUSULA NEGATIVA SE PLANTA NOS DOIS SENTIDOS, NÃO SÓ NO DEFEITO** (23/12/2026,
+  e é a segunda vez: a primeira foi o `/i` do `conferir:acoes` em 21/11). Eu
+  proibi `openExternal(data.url);` seguido de `return true` e a conferência
+  reprovou o código CERTO, porque `return openExternal(data.url);` casa com o
+  mesmo texto por causa do ramo da web logo abaixo. Asserção que diz "isto não
+  pode aparecer" precisa de dois plantios: um com o defeito, que tem que
+  reprovar, **e um com o código certo, que tem que passar**. Só o primeiro prova
+  que ela morde; só o segundo prova que ela não morde a mão de quem acerta. Sem o
+  segundo, a próxima pessoa afrouxa a asserção em vez de entender.
 
 ## Fila (fluxos ainda não varridos, um por semana)
 

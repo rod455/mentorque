@@ -91,7 +91,7 @@ Todo manual tem uma seção **"A régua da rodada"**: a lista do que é uma roda
 bem feita, em critérios que alguém de fora consegue conferir. "Está bom" não é
 critério; "tem o número e a janela do lado" é.
 
-Cinco obrigações saem disso, e elas valem para todos:
+Seis obrigações saem disso, e elas valem para todos:
 
 1. **Antes de publicar, a rodada se mede contra a própria régua** e diz, no
    artifact e no diário, qual critério não cumpriu e por quê. Falhar com o
@@ -115,6 +115,21 @@ Cinco obrigações saem disso, e elas valem para todos:
    diário é onde se explica para quem vem depois; o manual é o que o agente
    abre antes da rodada seguinte. Veredito que mora só no diário não chega a
    quem ele deveria mudar.
+6. **O TRABALHO DA RODADA É COMMITADO E EMPURRADO ANTES DE PUBLICAR A PEÇA**,
+   num primeiro commit; artifact e diário vêm num segundo. E **a peça da rodada
+   anterior é publicada antes de a nova abrir**, para a leitura do Diretor não
+   depender de uma sessão sobreviver duas vezes. Aprovada pelo dono em
+   23/12/2026, proposta no relatório de 14/12 e de 21/12.
+
+**De onde sai a 6 (23/12/2026), e ela custou oito rodadas.** Entre 24/11 e 16/12,
+oito rodadas desta casa foram escritas por completo e não chegaram à `main`: o
+Conteúdo em 24/11, o QA em 25/11, 09/12 e 16/12, o CRO em 27/11, o ASO em 01/12,
+o Guardião em 05/12 e o Diretor em 23/11, 30/11 e 07/12. Todas pela mesma ordem
+errada, publicar a peça primeiro e commitar depois, num ambiente que reinicia a
+sessão no meio do trabalho. O argumento é assimetria de perda: **artifact e
+diário se reescrevem do commit em minutos; entrega, conferência e veredito não se
+reescrevem da memória sem sair diferentes.** Três cadeiras chegaram à regra
+sozinhas antes de ela existir, e o Guardião a cumpriu antes da aprovação.
 
 **De onde sai a 5 (03/10/2026), e é a obrigação 3 virada contra nós.** O dono
 perguntou se a casa havia dado retorno a todos os agentes na semana. Medido:
