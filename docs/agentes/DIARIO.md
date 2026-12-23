@@ -3,6 +3,47 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-23 · QA: o checkout avulso dizia que tinha aberto quando não tinha
+
+- **Varredura do caminho da compra avulsa**, que é o lugar onde a casa tem
+  dinheiro parado: 19 toques acumulados em "comprar", ZERO compras, e nenhum
+  rastro de falha em lugar nenhum. Nesta semana foram 5 toques em 7 dias, o
+  maior número desde que a oferta existe, ainda com zero.
+- **O achado, e ele explica o padrão inteiro.** `openExternal` era `void` e
+  engolia toda falha: o `browser.open` que rejeita cai no `window.open`, cujo
+  retorno ninguém olhava, e o `window.open` do fim também não era olhado. Em
+  WebView ele devolve `null` quando é bloqueado, e aí **nada acontece**. Com
+  isso `abrirCheckout` devolvia `true` de qualquer jeito, e o resultado era:
+  - a folha NÃO mostrava o aviso que ela já tem escrito (`avulsaErro`);
+  - a rota tinha funcionado, então nenhum rastro em `app_erros`, nem o que eu
+    acrescentei em 02/12 exatamente para este caso;
+  - o `tentou_avulsa` já havia saído no toque.
+  Ou seja: a pessoa toca, não abre nada, não vê aviso, e no retrato isso fica
+  **idêntico** a quem olhou o preço e desistiu.
+- **O que subiu**: `openExternal` devolve se conseguiu, `window.open` bloqueado
+  conta como não aberto, e o checkout devolve o que ele disse. Quem só quer
+  abrir um link continua podendo ignorar o retorno. Três plantios, três mordidas.
+- **E ISTO NÃO PROVA QUE É A CAUSA DO ZERO.** Eu não reproduzi em aparelho. O
+  que está provado é que existe um caminho que produziria exatamente este padrão
+  e que nenhum instrumento nosso distinguia de desinteresse. **O teste que
+  separa é tocar em comprar num Android de verdade**, e ele vale mais que
+  qualquer leitura minha: está escrito no código e na conferência com essa
+  palavra.
+- **A minha cláusula negativa nasceu falso positivo** e reprovou o código certo:
+  ela proibia `openExternal(data.url);` seguido de `return true`, e o próprio
+  `return openExternal(data.url);` casava com isso por causa do ramo da web logo
+  abaixo. Apertada para a chamada SEM `return`, que é o defeito de verdade.
+- **O rastro de 02/12 continua sem chegar ao retrato**: a coluna `origem` no
+  coletor segue fora do select (lido hoje em `lib/operacao.ts`), e a linha com o
+  Analista é de 04/12.
+- **Banco: fonte não lida.** Quarta recusa seguida ("você não tem permissão"),
+  depois de 16/12 e das duas de 20/12. Pela regra de 04/11 isso não vira pedido
+  de clique ao dono. O que segue sem resposta é se algum daqueles 19 toques
+  deixou rastro de rota falhando.
+- Tipos verdes e bateria verde fora do atraso de veredito do Diretor, que já tem
+  linha na fila por três papéis e não é deste papel escrever.
+- Artifact da rodada: https://claude.ai/artifact/PJyE1DPe41HjCzp3wBFsMj
+
 ## 2026-12-22 · Conteúdo: a fila do aprofundamento ganhou tamanho, e uma afirmação minha de 20/12 era falsa
 
 - Artifact "Conteúdo da semana · 22/12", criado depois do commit e com o link na
