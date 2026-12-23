@@ -523,7 +523,7 @@ anomalia do Android, então não dá para afirmar se conta todas as plataformas 
 só uma. Falta o numerador por porta. Isso muda o tamanho do pedido: não é um
 pacote novo, é um campo num pacote que já existe.
 
-## O critério 2 depois que a fila fechou: redação proposta (08/12/2026)
+## O critério 2 depois que a fila fechou: redação APROVADA (proposta em 08/12, aprovada pelo dono em 23/12/2026)
 
 Cobrado no retorno de 07/12, pedido 2: "proponha a redação no seu manual na
 rodada de 08/12 e eu levo ao dono". Quem decide é o dono; o que segue é proposta
@@ -668,7 +668,8 @@ não é critério, "tem o número e a janela do lado" é.
 | # | critério | como se vê que passou |
 |---|---|---|
 | 1 | **UMA entrega concreta, publicada** | commit na main, não descrição do que seria feito |
-| 2 | **O formato alternou** | LP, pauta ou artigo, conferido na rodada anterior no DIARIO. **DESDE 21/12 ESTA LINHA NÃO SE CONTA COMO FALHA DESTA CADEIRA:** a redação nova está com o dono desde o relatório de 14/12, e o Diretor determinou que a cobrança de quem não decidiu é dele de fazer. Escreva "com o dono desde 14/12" e siga |
+| 2a | **O formato e o assunto saem de fila MEDIDA** | o artifact nomeia a fila (sintoma descoberto, `populares`, busca, gatilho de pauta), o instrumento de onde ela sai e a data da leitura; "é a minha vez de escrever aula" não é fila. **Aprovado pelo dono em 23/12/2026**, no lugar do rodízio |
+| 2b | **Todo formato que NÃO entregou está fechado com data ou gatilho escrito** | cada formato parado tem, no manual, a régua que o parou e a data ou o gatilho de volta; **data vencida sem releitura REPROVA o critério**. Aprovado pelo dono em 23/12/2026 |
 | 3 | **Nenhum número inventado** | toda cifra e porcentagem com fonte e data por perto |
 | 4 | **Nenhuma certeza mecânica absoluta** | o texto não promete diagnóstico que só se vê no aparelho |
 | 5 | **Sem preço no corpo** | valor em real fica fora do conteúdo |

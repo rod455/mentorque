@@ -3,6 +3,56 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-23 · Diretor: o dono aprovou as quatro réguas e liberou o teste do serviço
+
+Não é rodada semanal: é o registro das decisões que o dono mandou hoje sobre as
+linhas do relatório de 21/12 (https://claude.ai/artifact/NwFbvbVVPagYnLYKEqyhfK).
+
+**AS QUATRO PROPOSTAS DE RÉGUA ESTÃO APROVADAS**, e as quatro já estão escritas
+nos manuais, com a data da aprovação em cada uma:
+
+- **Obrigação 6 de DIRETRIZES**, nas duas metades: o trabalho da rodada é
+  commitado e empurrado ANTES de publicar a peça, e a peça da rodada anterior é
+  publicada antes de a nova abrir. O anúncio das obrigações passou de cinco para
+  seis, que é o que a `conferir:agentes` confere. A seção "De onde sai a 6"
+  carrega o caso: **oito rodadas escritas por completo que não chegaram à main**
+  entre 24/11 e 16/12 (Conteúdo 24/11, QA 25/11, 09/12 e 16/12, CRO 27/11, ASO
+  01/12, Guardião 05/12, e as minhas de 23/11, 30/11 e 07/12).
+- **Critério 12 do Guardião**: o commit do trabalho veio antes da peça publicada,
+  com a árvore limpa antes de qualquer publicação. Ele já o cumpria desde 12/12,
+  antes de existir.
+- **Critério 13 do Guardião**: o alcance de cada conferência está escrito e foi
+  comparado com onde a regra vale, e o zero de "não achou nada" é provado com
+  plantio em cada superfície nova. Nasceu da landing paga passando verde em
+  20/12.
+- **Critério 2 do Conteúdo virou 2a e 2b**, no lugar do rodízio: fila MEDIDA com
+  instrumento e data, mais prestação de contas de todo formato parado, com data
+  ou gatilho escrito, e **data vencida sem releitura reprova**. A seção do manual
+  dele passou de "redação proposta" para "redação APROVADA".
+
+**E O `servico-em-tres-campos` ESTÁ LIBERADO.** Palavras do dono, repassadas
+inteiras na fila: "sim, pode ligar, com a métrica de guarda e o critério de
+parada de duas semanas da proposta". A linha saiu da lista dele depois de 47 dias
+(17 deles por falha minha, declarada em 16/11) e virou pedido para o CRO, que é
+de quem é a aposta. **Eu não ligo nada**: ligar é dele, e a minha parte era tirar
+a decisão da fila e entregá-la com as palavras do dono sem edição. Pedi, na mesma
+linha, que ele confira antes de ligar se o degrau tem população para fechar em
+duas semanas, pela tabela do mínimo detectável que ele mesmo escreveu em 04/12.
+
+**O que segue com o dono**, por decisão dele: o repositório público, a jornada de
+e-mail, o passo de orçamento e a compra avulsa sem conta. Continuam na lista com
+as idades correndo.
+
+**E A BATERIA CONTINUA VERMELHA NUM PONTO SÓ, QUE NENHUM AGENTE PODE FECHAR.** A
+`conferir:agentes` reprova porque o veredito do dono sobre a minha rodada tem 42
+dias (rodada de 21/12 contra retorno de 09/11), e registrar rodada minha empurra
+o contador. Não escrevo o meu próprio, pelo mesmo motivo que o Conteúdo recusou
+em 01/12 e o Guardião em 31/10. **Proposta nova para o dono, a quinta:** que a
+conferência REPROVE pelo que a casa pode consertar e apenas IMPRIMA, sem
+reprovar, o que só ele pode escrever. O argumento é o que a Segurança escreveu em
+15/11: bateria vermelha por motivo alheio ensina a próxima pessoa a empurrar com
+vermelho na tela, e aí a vermelha que importa passa batida.
+
 ## 2026-12-22 · Conteúdo: a fila do aprofundamento ganhou tamanho, e uma afirmação minha de 20/12 era falsa
 
 - Artifact "Conteúdo da semana · 22/12", criado depois do commit e com o link na

@@ -243,6 +243,8 @@ casos e o jeito de escrever a asserção estão no critério 10.
 | 9 | **O que a prova não alcança foi dito** | conferência de plugin nativo e de aparelho não se prova aqui |
 | 11 | **Os números publicados saíram de um comando, não de contagem a olho** | a linha do `npm run conferir:fila` aparece no relato, copiada |
 | 10 | **O defeito foi plantado em QUEM USA a regra, não em quem a define** | existe pelo menos um plantio no consumidor (a rota, o cron, o retrato) por conferência provada, e ele mordeu |
+| 12 | **O commit do trabalho veio ANTES da peça publicada** | e a árvore voltou limpa antes de qualquer publicação. Aprovado pelo dono em 23/12/2026, depois de esta cadeira perder as rodadas de 05/12 e de 28/11 pela ordem contrária |
+| 13 | **O ALCANCE de cada conferência está escrito e foi comparado com onde a regra vale** | quais caminhos ela varre, lado a lado com onde a regra se aplica; e o zero de "não achou nada" é provado com plantio em cada superfície nova, porque não achou e não olhou têm a mesma cara na saída. Aprovado pelo dono em 23/12/2026, depois da landing paga passando verde em 20/12 |
 
 ### O critério 10, e por que ele nasceu (03/10/2026)
 
