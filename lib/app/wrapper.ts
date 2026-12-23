@@ -80,15 +80,41 @@ export function isIPad(): boolean {
 // ficha carregando dentro do app, caso do dono em 12/09); vai pelo esquema
 // `itms-apps://`, que abre o app da App Store. A regra é pura, em
 // lib/app/saidaDoApp.ts.
-export function openExternal(url: string): void {
-  if (typeof window === "undefined") return;
+/**
+ * Abre fora do app. Devolve FALSO quando não deu para abrir.
+ *
+ * O RETORNO É O CONSERTO (varredura do QA, 23/12/2026), e ele importa porque
+ * aqui passa dinheiro. Antes isto era `void` e engolia toda falha: o
+ * `browser.open` que rejeita cai no `window.open`, cujo retorno ninguém olhava,
+ * e o `window.open` do fim também não era olhado. Em WebView ele devolve `null`
+ * quando é bloqueado, e aí NADA acontece.
+ *
+ * O estrago medido no caminho da compra avulsa: `abrirCheckout` devolvia `true`
+ * de qualquer jeito, então a folha não mostrava o erro que ela já tem escrito, a
+ * rota tinha funcionado (logo, nenhum rastro em `app_erros`) e o
+ * `tentou_avulsa` já havia saído no toque. A pessoa toca, não abre nada, não vê
+ * aviso nenhum, e no retrato isso fica idêntico a quem olhou o preço e
+ * desistiu. Em 23/12 são 19 toques acumulados e ZERO compras.
+ *
+ * Isto NÃO prova que é essa a causa daquele zero: eu não reproduzi em aparelho.
+ * Prova que existe um caminho que produziria exatamente esse padrão e que
+ * nenhum instrumento nosso distinguiria de desinteresse. O teste que separa é
+ * tocar em comprar num Android de verdade.
+ *
+ * Quem só quer abrir um link pode continuar ignorando o retorno.
+ */
+export function openExternal(url: string): boolean {
+  if (typeof window === "undefined") return false;
   const saida = comoSair(url, nativePlatform());
   const browser = capacitor()?.Plugins?.Browser;
   if (browser && saida.pelaAba) {
+    // O `open` do plugin é assíncrono e quem chama não espera: a promessa que
+    // rejeita cai no `window.open` como antes. O `true` aqui diz "a tentativa
+    // saiu", que é o máximo que dá para saber sem esperar.
     void browser.open({ url: saida.url }).catch(() => window.open(saida.url, "_blank", "noopener,noreferrer"));
-    return;
+    return true;
   }
-  window.open(saida.url, "_blank", "noopener,noreferrer");
+  return !!window.open(saida.url, "_blank", "noopener,noreferrer");
 }
 
 // Fecha a aba do sistema aberta por `openExternal` (fim do fluxo de OAuth).

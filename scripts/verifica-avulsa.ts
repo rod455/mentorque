@@ -158,7 +158,42 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
   }
   const cliente = leia("lib/app/compraAvulsa.ts");
   conferir("a folha não aparece no iPhone", /return nativePlatform\(\) !== "ios";/.test(cliente) && /if \(!disponivel\) return null;/.test(semComentarios(folha)));
-  conferir("no app, o checkout abre FORA da WebView (aba do sistema)", /if \(isNativeApp\(\)\) openExternal\(data\.url\)/.test(cliente) && !/window\.location[^;]*data\.url[^;]*;[\s\S]{0,40}isNativeApp/.test(cliente));
+  conferir("no app, o checkout abre FORA da WebView (aba do sistema)", /if \(isNativeApp\(\)\) return openExternal\(data\.url\)/.test(cliente) && !/window\.location[^;]*data\.url[^;]*;[\s\S]{0,40}isNativeApp/.test(cliente));
+
+  // ── O "ABRIU" TEM DE SER VERDADE (varredura do QA, 23/12/2026) ────────────
+  //
+  // `abrirCheckout` devolvia `true` mesmo quando nada abria, porque
+  // `openExternal` era `void` e engolia a falha: o `window.open` devolve `null`
+  // em WebView bloqueada e ninguém olhava. Com isso a folha não mostrava o aviso
+  // que ela já tem, a rota tinha funcionado (nenhum rastro em `app_erros`) e o
+  // `tentou_avulsa` já havia saído no toque. A pessoa tocava, não abria nada,
+  // não via nada, e no retrato isso fica idêntico a desinteresse: 19 toques
+  // acumulados e zero compras até 23/12.
+  //
+  // NÃO está provado que é a causa daquele zero (não reproduzi em aparelho), e
+  // é por isso que a conferência cobra o caminho honesto, não uma conclusão.
+  const wrapper = leia("lib/app/wrapper.ts");
+  conferir(
+    "openExternal diz se conseguiu abrir",
+    /export function openExternal\(url: string\): boolean/.test(wrapper),
+    "retorno `void` engole a falha e quem chama não tem como avisar a pessoa",
+  );
+  conferir(
+    "e o window.open bloqueado conta como NÃO abriu",
+    /return !!window\.open\(/.test(wrapper),
+    "em WebView o window.open devolve null quando é bloqueado, e ignorar isso é o defeito inteiro",
+  );
+  // A CLÁUSULA NEGATIVA NASCEU FALSO POSITIVO E EU APERTEI (23/12). A primeira
+  // versão proibia `openExternal(data.url);` seguido de `return true` em até 60
+  // caracteres, e reprovava o código CERTO: o próprio `return
+  // openExternal(data.url);` termina assim, e o `return true` do ramo da web vem
+  // logo abaixo. O que discrimina é a chamada SEM `return` na frente, que é
+  // exatamente o defeito.
+  conferir(
+    "o checkout do app devolve o que o openExternal disse",
+    /return openExternal\(data\.url\)/.test(cliente) && !/isNativeApp\(\)\) openExternal\(/.test(cliente),
+    "devolver true de qualquer jeito faz a folha calar quando devia avisar",
+  );
   // Lido cru: o tira-comentários come o "//" de dentro de "mentorque://".
   const clienteCru = readFileSync(new URL("../lib/app/compraAvulsa.ts", import.meta.url), "utf8");
   conferir("a volta pelo deep link fecha a aba e confirma", /url\.startsWith\("mentorque:\/\/compra"\)/.test(clienteCru) && /closeExternal\(\)/.test(cliente));

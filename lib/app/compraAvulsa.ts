@@ -71,8 +71,17 @@ export async function abrirCheckout(produto: ProdutoAvulso): Promise<boolean> {
     const data = (await res.json()) as { url?: string; sessao?: string };
     if (!data.url || !data.sessao) return false;
     guardar(PENDENTE, data.sessao);
-    if (isNativeApp()) openExternal(data.url);
-    else window.location.assign(data.url);
+    // E O "ABRIU" TEM DE SER VERDADE (conserto do QA, 23/12/2026).
+    //
+    // Isto devolvia `true` mesmo quando o `openExternal` não conseguia abrir
+    // nada, porque ele era `void` e engolia a falha. Resultado: a folha não
+    // mostrava o aviso que ela já tem (`avulsaErro`), a rota tinha funcionado
+    // (logo, nenhum rastro em `app_erros`) e o `tentou_avulsa` já havia saído no
+    // toque. A pessoa tocava, não abria nada e não via nada, e no retrato isso
+    // fica igual a desinteresse. Agora o retorno é o do `openExternal`, e a
+    // folha avisa quando não abriu.
+    if (isNativeApp()) return openExternal(data.url);
+    window.location.assign(data.url);
     return true;
   } catch {
     return false;
