@@ -5,6 +5,9 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
 ## 2026-12-22 · Conteúdo: a fila do aprofundamento ganhou tamanho, e uma afirmação minha de 20/12 era falsa
 
+- Artifact "Conteúdo da semana · 22/12", criado depois do commit e com o link na
+  mão: https://claude.ai/artifact/L1sHZ2jGrfXAynbk8yTQ7G . O de 15/12 também foi
+  atualizado, com a frase falsa marcada à vista em vez de apagada.
 - ENTREGA: **`trait-highkm` aprofundada**, segunda do ranking nas quatro leituras.
   Ela listava sete pontos para revisar depois dos 100 mil km e **não dizia como
   saber o estado de hoje**. Agora quatro dos sete respondem sem oficina e sem
