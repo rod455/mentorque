@@ -628,6 +628,24 @@ recomendar.
   chamar `tsc` e `lint` na mão: ela já inclui os dois e mais dez.
 - `build:native` confirmado necessário e passando (aprendizado de 23/08). Os
   dois builds continuam verdes nesta rodada.
+- **CONCLUSÃO QUE VEM COM AUTORIDADE PASSA PELA MESMA RÉGUA DOS DOIS
+  INSTRUMENTOS** (24/12/2026). O dono testou a compra num Android, disse que deu
+  certo, e mandou registrar que a compra funciona e as pessoas é que não compram.
+  Na MESMA mensagem veio o fato que contradiz: nenhuma sessão de checkout criada
+  hoje no Stripe live. A rota cria a sessão no servidor antes de abrir qualquer
+  coisa, então as duas frases não podem valer juntas. **Registrar a conclusão
+  como fato seria publicar número errado com a assinatura do dono em cima.** O
+  que eu faço: registro o relato dele inteiro e com as palavras dele, registro o
+  número ao lado, digo qual dos dois eu li por mim (o fonte) e qual chegou
+  relatado (o Stripe), e nomeio o teste que separa. Isso não é discordar do dono,
+  é a régua que ele mesmo escreveu em 03/10 aplicada ao caso mais difícil, que é
+  quando a conclusão vem de cima. A régua não tem exceção para quem fala.
+- **UM APARELHO NÃO FECHA UMA POPULAÇÃO** (24/12/2026, irmão do item acima). Um
+  toque que funciona no aparelho do dono derruba a versão forte da teoria NAQUELE
+  aparelho, e isso é resultado de verdade que estreita a busca. Não derruba os
+  outros 19 toques, porque a teoria nunca foi "não abre em lugar nenhum". Antes
+  de deixar um teste de aparelho fechar um número, pergunte de quantos aparelhos
+  ele fala, e escreva esse tamanho ao lado da conclusão.
 - **O RETORNO QUE MENTE APAGA O AVISO QUE A TELA JÁ TEM** (23/12/2026). A folha da
   compra avulsa já tinha o `avulsaErro` escrito e pronto, e mesmo assim a pessoa
   via o nada em silêncio: `openExternal` era `void` e engolia toda falha, então

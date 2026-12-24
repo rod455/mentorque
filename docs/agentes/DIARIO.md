@@ -62,6 +62,65 @@ estado envelhece.**
 
 Nada disto muda o que está em espera nem o n8n.
 
+## 2026-12-24 · QA: o dono tocou em comprar num Android, e o Stripe não viu
+
+O teste que eu pedi em 23/12 foi feito, e ele vale: **o dono tocou em comprar num
+Android hoje e diz que deu certo**. A conclusão dele, repassada nas palavras dele:
+a compra está funcionando e as pessoas é que não estão comprando.
+
+**Eu não registro essa conclusão como fato, porque um segundo instrumento diz o
+contrário, e os dois medem a mesma coisa.** Junto com o relato veio este número:
+no Stripe live não aparece nenhuma sessão de checkout criada hoje, e a mais
+recente é de 20/12.
+
+- **LIDO NO FONTE POR MIM, 24/12** (`app/api/avulsa/checkout/route.ts`): a sessão
+  do Stripe é criada **no servidor, antes** de qualquer coisa abrir na tela, e a
+  rota só devolve `url` e `sessao` depois que o Stripe aceitou. Pagou ou não
+  pagou, **checkout que abriu de verdade deixa sessão criada**.
+- **LIDO NO FONTE POR MIM, 24/12** (`lib/app/apiBase.ts`, `lib/app/wrapper.ts`):
+  todo build nativo fala com `www.mentorque.com.br` por padrão, que é o Stripe
+  live. Só um build feito com `NEXT_PUBLIC_SITE_URL` apontado para outro ambiente
+  falaria com outro Stripe.
+- **LIDO NO FONTE POR MIM, 24/12**: na compra avulsa **não existe caminho de
+  demonstração**. O "local demo toggle" citado em `lib/stripe.ts` é da assinatura,
+  não daqui, então "deu certo" não se explica por uma simulação local.
+- **RELATADO, NÃO LIDO POR MIM**: o número do Stripe chegou por outra sessão. O
+  servidor do Stripe não conecta nesta máquina (403 no proxy), então eu não abri
+  o painel. Pela régua de 03/10, isto fica declarado como não conferido por mim.
+- **BANCO: FONTE NÃO LIDA, QUINTA RECUSA SEGUIDA.** O `app_erros` com
+  `origem = 'checkout-avulsa'` e o evento do toque responderiam sozinhos se a
+  rota falhou hoje. Pela regra do dono de 04/11, isso não vira pedido de clique.
+
+**As duas frases não podem valer as duas ao mesmo tempo, e o que as separa é
+barato de perguntar.** Três hipóteses, cada uma com o seu teste:
+
+1. **O aparelho dele falou com outro Stripe.** Teste: qual build era (APK de
+   desenvolvimento ou o app da loja) e se foi feito com `NEXT_PUBLIC_SITE_URL`
+   apontando para outro ambiente.
+2. **A leitura do Stripe não cobriu o que a gente acha que cobriu** (modo de
+   teste de fora, conta errada, ou a janela de data). Teste: listar as sessões
+   dos dias 23 e 24 **nos dois modos**. E aqui a fonte responde melhor do que
+   perguntaram: a rota carimba `metadata.tipo = "avulsa"`, `produto`,
+   `plataforma` e `versao` em toda sessão, então dá para perguntar
+   "houve sessão de avulsa vinda de android hoje", e não só "houve sessão".
+3. **"Deu certo" descreve um passo antes da página do Stripe carregar.** Teste:
+   se ele chegou a ver a tela de pagamento com o valor, ou parou antes.
+
+**E mesmo que o toque dele tenha aberto o checkout, isso ainda não fecha o zero
+de vendas.** Um aparelho, uma versão de Android, um caminho de instalação. A
+teoria de 23/12 nunca foi "não abre em lugar nenhum", foi "não abre em parte dos
+aparelhos, e a casa não distinguia isso de desinteresse". O que o teste dele
+derruba é a versão forte da teoria no aparelho dele, que é um resultado de
+verdade e estreita a busca. O que ele não derruba é o resto dos 19 toques, que
+seguem sem instrumento que os separe. Conclusão sobre 19 toques tirada de 1 toque
+é a régua de 03/10 outra vez.
+
+**O que eu recomendo, e é uma pergunta, não um clique**: a resposta 1 ou 2 acima
+custa um minuto para quem tem o painel aberto e fecha a contradição. Enquanto ela
+não vier, o estado honesto da compra avulsa é **"conserto publicado, aberto por um
+aparelho segundo o dono, sem confirmação no instrumento do dinheiro"**, e não
+"funcionando".
+
 ## 2026-12-24 (noite) · Diretor: quatro mudanças em espera, e o time segue igual
 
 Complemento da correção do dono, recebido hoje à noite. Duas coisas, e elas são
