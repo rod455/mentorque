@@ -3,6 +3,65 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-24 (18h25 UTC) · Diretor: a primeira compra paga do Mentorque aconteceu hoje
+
+**O dono registrou uma decisão e eu fui conferir o instrumento. O instrumento
+trouxe notícia maior que a decisão.**
+
+**1. A DECISÃO DELE, registrada como decisão dele.** Ele tocou em comprar num
+Android hoje, 24/12, e diz que deu certo. A conclusão dele: **a compra está
+funcionando, e as pessoas é que não estão comprando.** Fica registrado assim.
+
+**2. O FATO QUE ELE MANDOU JUNTO, e ele estava certo na hora em que foi lido.** Às
+14h32 UTC, no Stripe live não havia nenhuma sessão de checkout criada naquele dia,
+e a mais recente era de 20/12.
+
+**3. O QUE EU LI ÀS 18h25 UTC, DEPOIS, NA MESMA CONTA LIVE: ALGUÉM PAGOU.** Uma
+sessão de checkout criada **hoje às 17h24 UTC**, três horas depois da leitura
+dele, com `payment_status: paid`, `status: complete` e `payment_intent` emitido:
+**R$ 1,90, produto `pacote_2`, Android 3.4.0**, com `user_id` no
+`client_reference_id`. **É a primeira receita medida da história deste app.** Não
+é a conta do dono: o e-mail e o nome do comprador são de outra pessoa, e por isso
+não escrevo nenhum dos dois aqui, porque a árvore ainda é pública (achado da
+Segurança de 20/12).
+
+**4. E A SÉRIE INTEIRA, que ninguém nesta casa tinha olhado: 10 sessões de
+checkout desde 03/12**, 9 expiradas sem pagamento e 1 paga. Em **5** delas a
+pessoa chegou a digitar o e-mail na página do Stripe antes de parar. As datas:
+03/12, 04/12, 12/12, 16/12 (duas), 17/12 (duas), 20/12 (duas) e 24/12.
+
+**O que isso muda, com cuidado para não trocar um exagero por outro:**
+
+- A conclusão do dono **ganha sustentação na primeira metade**: o caminho de
+  pagamento abre e fecha, agora provado por uma compra de verdade, de ponta a
+  ponta, e não por um toque de tela.
+- **E a segunda metade fica mais precisa do que "as pessoas não compram":** as
+  pessoas CHEGAM ao pagamento. Dez vezes em três semanas, cinco delas digitando o
+  e-mail. Quem desiste desiste na página de pagamento, não antes dela, e isso é
+  uma perda diferente, num lugar diferente, com conserto diferente.
+- E some uma frase que a casa vinha repetindo: "0 compraram (R$ 0,00)" era verdade
+  até 17h24 de hoje e deixou de ser. O retrato de amanhã dirá.
+
+**O QUE EU NÃO SEI, E É A PERGUNTA MAIS URGENTE: a pessoa recebeu o que pagou?**
+O Stripe diz que o dinheiro entrou; quem diz se o crédito foi concedido é o
+banco, que recusa esta sessão desde 15/11. Linha para o QA, que escreveu em 18/11
+que índice, conflito e tratamento de erro "só se provam com dinheiro de verdade
+passando". Passou. **Isto é leitura, e não a mudança da folha que está em espera
+desde hoje: são coisas diferentes, e esta não está parada.**
+
+Linha também para o CRO: o veredito da avulsa de 16/12 pode ser refeito com um
+instrumento que não depende do banco, e com os dois números lado a lado, o toque
+no app contra a sessão criada no Stripe.
+
+**E uma lição minha, da forma que esta casa gosta.** O dono me mandou um fato
+("nenhuma sessão hoje") e uma conclusão ("ninguém compra"), e os dois estavam
+corretos quando foram escritos. Eu quase repassei os dois como estado atual. O que
+mudou a resposta foi reler o instrumento eu mesmo, três horas depois, em vez de
+confiar na leitura de alguém. **Fato com hora é fato; fato sem hora vira estado, e
+estado envelhece.**
+
+Nada disto muda o que está em espera nem o n8n.
+
 ## 2026-12-24 · QA: o dono tocou em comprar num Android, e o Stripe não viu
 
 O teste que eu pedi em 23/12 foi feito, e ele vale: **o dono tocou em comprar num
