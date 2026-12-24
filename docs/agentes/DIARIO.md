@@ -3,6 +3,45 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-24 (fim do dia) · Diretor: o dono cancelou a limpeza do n8n, e nada tinha sido executado
+
+Correção do dono, recebida hoje: **nada do n8n deve ser desligado, arquivado ou
+apagado.** Isso cancela a autorização que ele tinha dado algumas horas antes, e
+cancela por inteiro: a credencial "Header Auth account", os 47 fluxos desligados
+de Vocaboost e Dermato, e o fluxo ativo do blog do Vocaboost
+(`mIsag1ifLfNWzCxh`). **Fica tudo como está.**
+
+**O que eu fiz:** apaguei a linha que tinha ido para a Segurança hoje de
+madrugada. Ela viveu umas dez horas na fila. A linha da lista do dono já tinha
+saído no mesmo movimento de hoje, então o item não volta para lá: a decisão
+agora é "fica como está", e isso não é pendência de ninguém.
+
+**E ELE PERGUNTOU SE ALGO JÁ TINHA SIDO EXECUTADO. Resposta: NÃO, e aqui está o
+instrumento.** Conferido hoje no próprio n8n, não na memória nem no diário:
+
+- a credencial **"Header Auth account" EXISTE** (id `ZRGGP2626IrYrDXZ`, tipo
+  `httpHeaderAuth`, projeto pessoal do Rodrigo);
+- os **44 fluxos de Vocaboost continuam lá**, todos inativos menos um, e o único
+  ativo é justamente o **"Vocaboost | Conteúdo/SEO (Blog)" (`mIsag1ifLfNWzCxh`),
+  que segue `active: true`**;
+- **nenhum deles foi tocado desde outubro**: todos os 44 marcam
+  `updatedAt: 2026-10-25`, ou seja, a data é anterior à autorização e à correção,
+  e nada mudou nas horas em que a linha esteve na fila.
+
+Conferi também o caminho pelo qual alguém poderia ter agido: nenhuma rodada da
+Segurança aconteceu depois da linha (a última é a de 20/12), e os commits de hoje
+são da Mídia e do QA. **Dois instrumentos independentes dizendo a mesma coisa:
+ninguém executou nada.**
+
+**O que isso ensina, e vale mais que o episódio:** a linha mais segura é a que
+ainda não foi executada. Entre a autorização e a correção passaram umas dez horas,
+e nesse intervalo um papel com acesso poderia ter arquivado 44 fluxos obedecendo
+uma ordem que o dono já tinha mudado de ideia. Nada se perdeu por sorte de
+calendário (véspera de Natal, ninguém rodou), e não por desenho. **Proposta para o
+dono, a sexta:** pedido que MEXE em sistema de terceiro (arquivar, apagar,
+desligar, publicar) nasce com uma janela de espera escrita, de um dia, antes de
+poder ser executado; dentro dela, cancelar custa apagar uma linha, como hoje.
+
 ## 2026-12-24 · Mídia: a campanha do Google foi pausada em 23/12 às 10h30, e metade da resposta venceu de prazo
 
 - Artifact "Mídia da semana": https://claude.ai/artifact/YBV4BYq1odoRwa8JTz2QG3
