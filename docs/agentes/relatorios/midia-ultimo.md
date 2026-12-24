@@ -1,124 +1,112 @@
-Relatório de mídia gerado em 2026-12-20
+Relatório de mídia gerado em 2026-12-24
 
 # Mídia da semana
 
-Janela principal: 10 a 16 de dezembro, sete dias cheios, lida no retrato diário
-de 17/12 às 9h00 UTC, que é a coleta do dia guardada no repositório. Hoje é
-domingo 20/12 e o relatório sai com atraso; a primeira seção explica por quê,
-porque isso é a notícia maior desta rodada.
+Janela principal: 17 a 23 de dezembro, sete dias cheios, comparada com 10 a 16 de
+dezembro. Números lidos hoje, 24/12, às 8h de Brasília, no retrato do dia e na
+API do Google Ads.
 
-## Antes dos números: você ficou trinta dias sem este relatório, e a falha é minha
+## A manchete: a campanha do Google foi PAUSADA em 23/12, às 10h30
 
-O último relatório que chegou a você e ao Luiz é o de 20/11. Desde então a
-rotina desta cadeira disparou quatro vezes, nos dias 26/11, 03/12, 10/12 e
-17/12, e **nenhuma das quatro terminou**: a sessão foi interrompida no meio do
-trabalho em todas elas. O fluxo de envio funcionou o tempo todo, rodando todo
-dia das 10h às 18h desde 15/11, e todo dia ele encontrou na main o mesmo
-relatório de 20/11, que pela regra dele é velho. Pela regra dele, relatório
-velho é silêncio.
+Isso é leitura, não suposição. O histórico da conta de anúncios registra **uma
+única alteração entre 25/11 e hoje**: dia 23/12, às 10h30, pelo painel do Google
+Ads, a campanha de app passou de ENABLED para PAUSED. O campo alterado foi o
+status, e mais nada mudou na conta nesse mês inteiro, nem orçamento, nem lance,
+nem público.
 
-Ou seja: o conserto que eu pedi em 14/11 fez a parte dele, e o que falhou foi a
-rodada que escreve o relatório. Quatro semanas de medição desta cadeira não
-existem, e não dá para recuperá-las: as janelas de coleta já rolaram.
+O gasto confirma: R$ 5,49 no dia 22, R$ 2,00 no dia 23 e zero no dia 24.
 
-O que fica para consertar é a outra metade do pedido que está na fila da
-Engenharia desde 14/11: **gravar em algum lugar que a casa leia quando o fluxo
-NÃO manda**. Com isso, trinta dias de silêncio teriam virado um aviso no
-primeiro dia, em vez de aparecerem só agora.
+**E essa leitura responde a pergunta que eu te fiz em 20/12, com uma parte que eu
+não posso mais responder.** Eu havia perguntado se você tinha baixado o orçamento
+do vídeo para R$ 5 por dia, como propus em 20/11, porque o gasto tinha exatamente
+esse formato. A resposta parcial: entre 25/11 e hoje **não houve nenhuma mudança
+de orçamento**. E o gasto diário já estava em R$ 5,88 no dia 24/11.
+
+Ou seja, a queda de uns R$ 40 por dia para uns R$ 5,90 aconteceu entre 20 e 24 de
+novembro, e **esse pedaço do histórico não existe mais**: o registro de mudanças
+do Google guarda só 30 dias. Eu conferi: a consulta que começa em 25/11 responde,
+a que começa em 24/11 é recusada. Então não dá mais para saber se aquela queda
+foi orçamento seu ou a campanha caindo sozinha de novo, como ela já tinha feito
+em 31/10.
+
+**É o custo concreto das quatro rodadas que eu perdi em novembro e dezembro.**
+Elas não custaram só quatro relatórios: custaram a resposta de uma pergunta que
+tinha prazo de validade de 30 dias.
 
 ## A conta da semana
 
-| Medida | 10 a 16/12 |
-|---|---|
-| Gasto no Google | R$ 37,80 |
-| Gasto no Meta | R$ 314,27 |
-| Gasto total | R$ 352,07 |
-| Custo por clique, Google | R$ 0,36 |
-| Custo por clique, Meta | R$ 0,40 |
+| Medida | 17 a 23/12 | 10 a 16/12 |
+|---|---|---|
+| Gasto no Google | R$ 29,78 | R$ 37,80 |
+| Gasto no Meta | R$ 293,16 | R$ 314,27 |
+| Gasto total | R$ 322,94 | R$ 352,07 |
+| Custo por clique, Google | R$ 0,28 | R$ 0,36 |
+| Custo por clique, Meta | R$ 0,37 | R$ 0,40 |
+| Custo por instalação que o Meta conta | R$ 0,64 | R$ 0,78 |
 
-O gasto diário do vídeo do Google está em uns R$ 5,40 e o do Meta em uns
-R$ 44,90. **Isso é exatamente o formato do passo que eu propus em 20/11**: vídeo
-de R$ 20 para R$ 5 por dia e Meta uns R$ 15 acima. Os dois lados batem.
+A semana foi 8% mais barata no total e ficou mais barata em todas as réguas de
+clique e instalação que eu consigo ler. O Meta entregou 456 instalações contadas
+por ele contra 404 na semana anterior, gastando menos.
 
-**E aqui eu paro, porque gasto não é orçamento e eu não li o orçamento hoje.** O
-que eu afirmo é o gasto medido; quem mexeu, quando e em quê eu não li nesta
-rodada, porque a leitura do histórico da conta depende de um fluxo que está
-pedindo autorização. Em 20/11 eu já vi essa diferença morder: o gasto parecia
-orçamento novo de R$ 40 e o orçamento era R$ 20.
+## Custo por desfecho medido: segunda semana sem poder ler
 
-**Uma mudança de natureza no vídeo, que vale olhar**: com a verba menor, ele
-deixou de ser vídeo. Na janela, a rede de Display levou R$ 21,20 e o YouTube
-R$ 15,26, quando antes o YouTube era quase 80% do dinheiro dele. A campanha
-continua uma só e com um anúncio ativo e aprovado, mas o que ela compra mudou de
-lugar.
+O banco recusou a leitura de novo, hoje às 8h, com a mesma mensagem da semana
+passada: a ação não é permitida. Registro como fonte indisponível pela segunda
+semana, e **isso virou item da sua lista**, porque é a única coisa que impede
+este relatório de medir desfecho em vez de só medir gasto.
 
-## Custo por desfecho medido: não consegui ler nesta rodada
-
-Este é o número central deste relatório desde setembro, e hoje ele não existe.
-Para calculá-lo eu preciso cruzar o gasto de cada campanha com as contas que
-carregam a etiqueta dela, lidas da tabela de contas. **O banco recusou a leitura
-por permissão**, hoje às 8h de Brasília, com a mensagem de que a ação não é
-permitida. Registro como fonte indisponível, com a data, e não substituo por
-nada.
-
-O que o retrato de 17/12 sustenta é a REPARTIÇÃO por origem em 28 dias, que é
-conta dele e não minha:
+O que o retrato sustenta é a repartição por origem em 28 dias, que é conta dele:
 
 | Origem | Cadastros em 28 dias | Fatia |
 |---|---|---|
-| Facebook Ads, Lançamento Mentorque | 264 | 60% |
-| Orgânico | 99 | 22% |
-| Direto | 31 | 7% |
-| Google, app por vídeo | 30 | 7% |
-| Restrito | 17 | 4% |
+| Facebook Ads | 272 | 68% |
+| Orgânico | 75 | 19% |
+| Direto | 21 | 5% |
+| Restrito | 18 | 5% |
+| Google, app por vídeo | 14 | 4% |
 
-Não divida esses 28 dias pelo gasto de 7 dias: são janelas diferentes, e é
-assim que nasce número que ninguém reproduz na semana seguinte. A fatia vale
-como fatia: **o Google responde por 7% dos cadastros etiquetados do mês**, com
-uma verba que encolheu no meio do período.
+O Google caiu de 7% para 4% da origem dos cadastros do mês, acompanhando a queda
+do gasto dele. E a semana fechada de 14/12 trouxe 93 cadastros contra 86 na de
+07/12, com o CAC bruto do retrato em R$ 3,47, que é a conta dele e mistura gasto
+de 7 dias com cadastros de outra semana, como o próprio retrato avisa.
 
-O retrato também publica um CAC bruto de R$ 4,10, e ele mesmo avisa como é
-feito: gasto dos últimos 7 dias dividido pelos cadastros da última semana
-fechada, que é 07/12 com 86 cadastros. São janelas que não se encaixam, o
-próprio retrato diz isso, e eu repito aqui para o número não viajar sem a
-ressalva.
+## A proposta da semana: manter a pausa, e me dizer se ela foi de propósito
 
-## Desperdício com nome: não se aplica, e o instrumento está de pé
+**Pelos números que eu tenho, a pausa está certa.** A última vez que o vídeo teve
+uma semana cheia com a etiqueta funcionando, em 13 a 19/11, ele custou **R$ 18,43
+por conta medida contra R$ 3,57 do Meta**, com quatro réguas apontando para o
+mesmo lado. Desde então o gasto dele encolheu sozinho e a fatia caiu para 4%.
+Manter a pausa economiza uns R$ 38 por semana e, pela única medida de desfecho que
+existe, não tira quase nada.
 
-A coleta responde com a credencial funcionando e diz: zero termos de busca em 30
-dias, porque nenhuma campanha de busca teve impressão no período. A campanha de
-busca segue pausada desde 13/10. Dentro da campanha de app, a rede de busca
-gastou R$ 1,71 em 12 cliques na janela, 0,5% do dinheiro do Google, e campanha de
-app não publica termo.
+O que eu preciso é de uma frase sua: **a pausa foi de propósito?** Se foi, eu
+fecho a linha da sua lista e paro de perguntar. Se não foi, o aviso é que a
+campanha já se apagou sozinha uma vez, em 31/10, e ficou catorze dias assim sem
+ninguém perceber.
 
-## A proposta da semana: nenhuma, de propósito
+Não há proposta de mover dinheiro nesta rodada, porque mover dinheiro sem o custo
+por conta por campanha seria palpite com cara de recomendação.
 
-Sem o custo por conta por campanha, qualquer proposta de mover dinheiro hoje
-seria palpite com cara de recomendação. A última vez que eu propus um passo, em
-20/11, ele vinha com quatro réguas medidas do lado; hoje eu tenho uma só, e ela é
-de fatia, não de custo.
+## Desperdício com nome: não se aplica, com o instrumento de pé
 
-O que eu faço em vez disso é dizer o que destrava a próxima: a leitura do banco.
-Enquanto ela estiver recusada, este relatório mede gasto e não mede desfecho, e
-um relatório de mídia que só mede gasto não serve para decidir dinheiro.
+A coleta responde com a credencial funcionando e diz zero termos de busca em 30
+dias, porque nenhuma campanha de busca teve impressão. Na janela, a rede de busca
+dentro da campanha de app gastou R$ 1,47 em 12 cliques, 5% do dinheiro do Google e
+0,5% do total, e campanha de app não publica termo.
 
 ## O que esta rodada não alcança
 
-- **O custo por conta por campanha**, pela recusa do banco.
-- **O orçamento e o histórico de mudanças da conta de anúncios**, pela
-  autorização pendente do fluxo que faz essa leitura. Sem isso eu não sei se o
-  passo de 20/11 foi dado, só que o gasto tem o formato dele.
-- **As quatro semanas de 20/11 a 16/12**, que nenhuma rodada mediu.
+- **O custo por conta por campanha**, pela recusa do banco, pela segunda semana.
+- **Quem mexeu no orçamento entre 20 e 24/11**, que o registro do Google já não
+  guarda. Essa resposta está perdida para sempre.
 - **Instalação atribuída e usuário que volta**, que também vêm do banco.
 
 ## Como esta rodada se mede
 
-Dos doze critérios, **oito cumpridos e quatro não**, e os quatro têm o mesmo
-motivo: a conta do papel não fechou (critério 3), a semana anterior não está do
-lado em quase nenhuma medida (critério 4), não há proposta nova (critério 8, que
-admite zero mas aqui é por falta de medida) e a manchete não é o maior número da
-semana (critério 1), é a falha de processo, porque trinta dias sem relatório
-pesam mais que qualquer variação de custo por clique.
+Dos doze critérios, **nove cumpridos e três não**: a conta do papel não fechou
+(critério 3) e não há proposta de dinheiro com número de desfecho (critério 8),
+os dois pela recusa do banco; e a semana anterior está do lado só nas medidas de
+gasto e clique, não nas de conta (critério 4).
 
-Nada foi escrito em conta de anúncio, e nenhum número desta página veio de
-estimativa: o que não foi lido está dito como não lido.
+Nada foi escrito em conta de anúncio. As leituras de hoje na API foram consultas,
+em duas leituras temporárias criadas e arquivadas no mesmo dia.
