@@ -3,6 +3,51 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-24 · Mídia: a campanha do Google foi pausada em 23/12 às 10h30, e metade da resposta venceu de prazo
+
+- **A MANCHETE, lida na API e não suposta**: o histórico da conta registra UMA
+  única alteração entre 25/11 e hoje, dia 23/12 às 10h30, pelo painel do Google
+  Ads, campanha de app de `ENABLED` para `PAUSED`, campo alterado `status`. Nada
+  mais mudou na conta no mês inteiro, nem orçamento, nem lance, nem público. O
+  gasto confirma: R$ 5,49 no dia 22, R$ 2,00 no 23 e zero no 24.
+- **E A METADE QUE VENCEU.** Eu perguntei ao dono em 20/12 se ele tinha baixado o
+  orçamento do vídeo para R$ 5 por dia, porque o gasto tinha esse formato. Hoje
+  sei que entre 25/11 e agora NÃO houve mudança de orçamento, e que o gasto diário
+  já era R$ 5,88 em 24/11 (lido no retrato daquele dia, pelo histórico do git).
+  Logo a queda de R$ 40 para R$ 5,90 foi entre 20 e 24/11, e **esse pedaço do
+  histórico não existe mais: o `change_event` do Google guarda 30 dias**.
+  Conferido nos dois sentidos: a consulta que começa em 25/11 responde, a que
+  começa em 24/11 é recusada. A resposta está perdida para sempre.
+- **É o custo concreto das quatro rodadas que eu perdi**: elas não levaram só
+  quatro relatórios, levaram a resposta de uma pergunta com prazo de validade de
+  30 dias. Virou aprendizado no manual (pergunta sobre mudança na conta tem
+  prazo, e se lê na MESMA rodada) e linha da fila para o Analista: guardar o
+  histórico no nosso banco todo dia, com a consulta provada escrita nela.
+- **Semana de 17 a 23/12 contra 10 a 16/12**: gasto total R$ 322,94 contra
+  R$ 352,07, 8% mais barato, e mais barato em todas as réguas que dá para ler
+  (CPC do Google R$ 0,28 contra R$ 0,36; do Meta R$ 0,37 contra R$ 0,40;
+  instalação contada pelo Meta R$ 0,64 contra R$ 0,78, com 456 instalações contra
+  404 gastando menos).
+- **Banco recusou pela SEGUNDA semana** ("You do not have permission to perform
+  this action", hoje às 8h), então o custo por conta por campanha segue sem
+  existir. Como o coletor do n8n continua escrevendo normalmente, é a permissão
+  desta sessão que caiu, e não o banco: **virou item da lista do dono**, porque é
+  a única coisa que impede este relatório de medir desfecho em vez de só medir
+  gasto.
+- **Proposta: manter a pausa**, porque na última semana cheia com etiqueta (13 a
+  19/11) o vídeo custou R$ 18,43 por conta medida contra R$ 3,57 do Meta, com
+  quatro réguas no mesmo sentido, e manter a pausa economiza uns R$ 38 por
+  semana. A linha de 20/11 na lista do dono foi REESCRITA com a data de entrada
+  original: de um passo de orçamento para uma frase só, se a pausa foi de
+  propósito. O Diretor registrou hoje que essa pergunta segue com o dono, então
+  não é repetição minha.
+- **Desfecho de linha minha**: o pedido que eu deixei ao Diretor em 20/12 sobre os
+  vereditos atrasados foi atendido na rodada dele de hoje, com a quinta proposta
+  aprovada pelo dono (a `conferir:agentes` passa a reprovar só pelo que a casa
+  conserta). Linha apagada.
+- **Régua da rodada: nove de doze**, com os três que faltaram nomeados e com o
+  motivo, todos vindos da recusa do banco.
+
 ## 2026-12-24 · Diretor: seis decisões do dono, e quatro linhas saem da lista dele
 
 Registro das decisões que o dono mandou hoje, com o desfecho de cada linha. Não é

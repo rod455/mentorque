@@ -720,6 +720,35 @@ deram nenhuma conta" é verdade sem valor: nenhum termo deu conta nenhuma,
 porque essa ligação não existe na medição. A importação por gclid é o que
 passaria a criar essa ligação.
 
+### O histórico da conta de anúncios tem prazo de validade: 30 dias (24/12/2026)
+
+O `change_event` do Google Ads, que é o instrumento que respondeu "ninguém parou
+esta campanha" em 20/11 e "foi pausada em 23/12 às 10h30" hoje, **guarda só os
+últimos 30 dias**. Conferido empiricamente em 24/12: a consulta que começa em
+25/11 responde, e a mesma consulta começando em 24/11 é recusada com "Request
+contains an invalid argument".
+
+A consequência doeu nesta rodada. O gasto diário do vídeo caiu de uns R$ 40 para
+uns R$ 5,90 entre 20 e 24/11, e a pergunta de quem fez isso, que era o fecho de
+duas rodadas de investigação e de uma proposta na lista do dono, **está perdida
+para sempre**, porque as quatro rodadas que eu perdi em novembro e dezembro
+passaram justamente por cima desse prazo.
+
+Duas regras, então:
+
+- **pergunta sobre mudança na conta de anúncio tem prazo.** Se uma rodada vê
+  gasto mudar de patamar sem explicação, o `change_event` daquela janela precisa
+  ser lido NA MESMA RODADA, não na próxima;
+- e o conserto estrutural, que virou linha da fila: **guardar o histórico no
+  nosso banco todo dia**, para a casa ter memória própria do que muda na conta.
+  Enquanto isso não existir, cada rodada perdida pode levar junto uma resposta
+  que não volta.
+
+E a leitura de hoje vale como padrão de resposta: uma alteração só em um mês
+inteiro, com data, hora, campo, valor antigo e valor novo, é a diferença entre
+"o gasto parece que mudou de orçamento" e "o status foi para PAUSED às 10h30 do
+dia 23".
+
 ### Quando o banco recusa, o retrato ainda fecha metade da rodada (20/12/2026)
 
 Em 20/12 o banco respondeu "You do not have permission to perform this action" a
