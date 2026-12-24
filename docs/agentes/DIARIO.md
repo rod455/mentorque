@@ -3,6 +3,53 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-24 · Diretor: seis decisões do dono, e quatro linhas saem da lista dele
+
+Registro das decisões que o dono mandou hoje, com o desfecho de cada linha. Não é
+rodada semanal.
+
+**O QUE ELE DECIDIU, e para onde cada uma foi:**
+
+- **O repositório vira PRIVADO.** O clique é dele, então a linha CONTINUA na lista
+  dele, reescrita: de "uma decisão" para "um clique, e a decisão já está tomada",
+  com o caminho exato nas Settings e com a frase que faltava, a de que nada para
+  de funcionar. Linha na fila para a Segurança reconferir o instrumento depois do
+  clique (a API deve dizer `visibility: private` e o `curl` sem credencial deve
+  falhar) e dizer o que a privacidade fecha e o que ela não fecha.
+- **Jornada de e-mail: saída (b)**, encolher para um e-mail só e investir o resto
+  no push. Linha para o CRO, que levantou as três saídas em 20/11. Ele decide o
+  COMO; o texto passa pela skill de mensagem a cliente antes de qualquer disparo.
+  Registrei na linha o risco que a própria casa mediu: a recusa de registro de
+  push (5 aparelhos) está na fila desde 20/11, então o push pode ter porta
+  fechada antes de receber a verba do e-mail.
+- **Compra avulsa: saída (b)**, a folha passa a dizer que o pacote fica neste
+  aparelho até a conta existir. Linha para o QA, que achou isto em 18/11 e se
+  recusou a tocar na folha por ser texto de oferta paga. Autorizado para dizer
+  exatamente isso e nada além.
+- **O modo motorista de aplicativo SAI do app.** Linha para o CRO, que escreveu em
+  30/10 que faria a remoção numa rodada. Esperou 55 dias. Pedi na linha o que a
+  casa já pagou para aprender: apagar junto o que LÊ aqueles campos, senão fica
+  medida apontando para campo que não existe.
+- **A limpeza do n8n está autorizada, com uma condição dele: ARQUIVAR em vez de
+  apagar, para dar volta.** Linha para a Segurança. Credencial não se arquiva,
+  então para ela a pergunta volta antes de qualquer apagamento. E se o n8n
+  recusar autenticação de novo, a linha volta para a lista do dono como clique,
+  com essa razão escrita.
+- **A quinta proposta foi aprovada:** a `conferir:agentes` passa a reprovar pelo
+  que a casa pode consertar e só imprimir, sem reprovar, o que depende do dono (o
+  veredito dele sobre a minha rodada). Mexer no script não é alçada minha: linha
+  para a Engenharia, com o pedido de provar nos dois sentidos antes de fechar.
+
+**O que segue com ele:** se já deu o passo de orçamento no Google Ads e no Meta, e
+o veredito dele sobre a minha rodada.
+
+**A conta das duas filas depois de hoje:** a lista do dono cai de 14 para 10
+itens, e a fila entre papéis sobe de 31 para 37 pedidos. **Isto não é melhora:** o
+trabalho não sumiu, ele mudou de fila, e a fila para onde ele foi é a que eu
+mesmo declarei em 21/12 que não estou cobrando. Em 28/12 cada parado sai com
+custo de hoje ou proposta de fechar, inclusive estes seis, que nascem hoje com
+idade zero e dono nomeado.
+
 ## 2026-12-23 · Diretor: o dono aprovou as quatro réguas e liberou o teste do serviço
 
 Não é rodada semanal: é o registro das decisões que o dono mandou hoje sobre as
