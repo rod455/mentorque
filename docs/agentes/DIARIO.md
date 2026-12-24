@@ -5,6 +5,7 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
 ## 2026-12-24 · Mídia: a campanha do Google foi pausada em 23/12 às 10h30, e metade da resposta venceu de prazo
 
+- Artifact "Mídia da semana": https://claude.ai/artifact/YBV4BYq1odoRwa8JTz2QG3
 - **A MANCHETE, lida na API e não suposta**: o histórico da conta registra UMA
   única alteração entre 25/11 e hoje, dia 23/12 às 10h30, pelo painel do Google
   Ads, campanha de app de `ENABLED` para `PAUSED`, campo alterado `status`. Nada
