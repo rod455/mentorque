@@ -3,6 +3,47 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-24 (noite) · Diretor: quatro mudanças em espera, e o time segue igual
+
+Complemento da correção do dono, recebido hoje à noite. Duas coisas, e elas são
+diferentes uma da outra.
+
+**1. O TIME SEGUE IGUAL.** As rotinas semanais de todos os agentes continuam
+normais. Nada do que está em espera muda a cadência de ninguém, e eu não mandei
+nenhum papel parar.
+
+**2. QUATRO MUDANÇAS DE 24/12 FICAM EM ESPERA, SEM APAGAR O REGISTRO.** Por
+decisão dele, até ele confirmar se ainda as quer:
+
+- encolher a jornada de e-mail para um e-mail só (linha do CRO);
+- tirar o modo motorista de aplicativo do app (linha do CRO);
+- a frase da compra avulsa dizendo que o pacote fica neste aparelho (linha do QA);
+- a quinta régua, a `conferir:agentes` passar a só imprimir o que depende do dono
+  (linha da Engenharia).
+
+As quatro linhas **continuam na fila**, cada uma com o aviso escrito no começo do
+pedido: em espera desde 24/12, não executar, a idade segue correndo. Não apaguei
+nenhuma e não desfiz o commit `897dfa9`, que é o registro de que a decisão
+existiu; o que muda é a hora, não o que foi decidido.
+
+**O QUE NÃO ESTÁ EM ESPERA, e eu digo porque o limite importa:**
+
+- **as quatro réguas aprovadas em 23/12** (obrigação 6 de DIRETRIZES, critérios 12
+  e 13 do Guardião, e o critério 2a/2b do Conteúdo) seguem valendo: a mensagem fala
+  da QUINTA régua, a de 24/12, e só dela;
+- **o `servico-em-tres-campos`** segue liberado para o CRO, porque foi decidido em
+  23/12 e não está na lista de hoje;
+- **o repositório privado** segue na lista do dono como clique dele.
+
+**NADA DAS QUATRO FOI EXECUTADO, e isto é instrumento e não memória.** Conferido
+no `git log` entre o commit `897dfa9` (24/12, 02h30) e agora: os únicos commits
+são a rodada da Mídia, dois de diário e o meu da correção do n8n, e **nenhum
+arquivo de jornada, de modo motorista, de avulsa ou da `verifica-agentes` foi
+tocado**. É a segunda vez no mesmo dia que uma ordem é desfeita antes de alguém
+executá-la, e a segunda vez em que isso se deve a ninguém ter rodado no
+intervalo, não a uma trava do desenho. A proposta da janela de espera de um dia,
+registrada de manhã, fica mais forte com o segundo caso.
+
 ## 2026-12-24 (fim do dia) · Diretor: o dono cancelou a limpeza do n8n, e nada tinha sido executado
 
 Correção do dono, recebida hoje: **nada do n8n deve ser desligado, arquivado ou
