@@ -688,6 +688,21 @@ credibilidade do resto, que nesta rodada estava certo.
   em que escrevi cinco vereditos. Cobrar a fila é trabalho de chefe tanto quanto o
   veredito, e ele não cabe no tempo que sobra: ou entra na rodada com hora
   marcada, ou não acontece.
+- 2026-12-24: **fato com hora é fato; fato sem hora vira estado, e estado
+  envelhece.** O dono mandou um fato correto ("nenhuma sessão de checkout criada
+  hoje, a mais recente é de 20/12", lido às 14h32 UTC) e uma conclusão em cima
+  dele ("a compra funciona, as pessoas é que não compram"). Eu quase repassei os
+  dois como estado atual. Reli o instrumento eu mesmo às 18h25 e achei uma sessão
+  **paga** das 17h24: a primeira receita medida deste app. Ninguém errou; o fato
+  simplesmente tinha três horas. Reler o instrumento antes de repassar vale também
+  quando quem mediu foi o dono, e principalmente quando a conclusão que vem junto
+  fecha uma pergunta que estava aberta.
+- 2026-12-24: **"ninguém comprou" e "ninguém chegou ao pagamento" são perdas
+  diferentes, em lugares diferentes.** As 10 sessões do Stripe desde 03/12 (9
+  expiradas, 5 delas com o e-mail já digitado) mostram que as pessoas CHEGAM à
+  página de pagamento e param ali. Antes de aceitar um "não querem comprar",
+  perguntar até que degrau elas foram, e procurar o instrumento do degrau, que
+  nem sempre é o nosso banco: aqui era o Stripe, que ninguém da casa tinha aberto.
 ## Direcionamentos do dono
 
 - Entrega às segundas, 08:00 (horário de Brasília), com notificação.
