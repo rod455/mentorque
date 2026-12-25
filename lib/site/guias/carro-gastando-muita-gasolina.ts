@@ -26,12 +26,13 @@ import type { Guia } from "./tipos";
 export const guia: Guia = {
   caminho: "/carro-gastando-muita-gasolina",
   publicadoEm: "2026-09-04",
-  atualizadoEm: "2026-09-08",
-  // A mistura de 32% foi aprovada em 14/07/2026 por 180 dias, com uma
-  // prorrogação possível: vence por volta de 10/01/2027. A partir dali o texto
+  atualizadoEm: "2026-12-25",
+  // RELIDO NA FONTE em 25/12/2026. A resolução é de 14/07/2026, mas ENTROU EM
+  // VIGOR em 01/08/2026 (art. 4º), e é daí que contam os 180 dias: o prazo
+  // acaba em 28/01/2027, e não em 10/01 como estava aqui. A partir dali o texto
   // do bloco "combustivel" e a resposta do FAQ precisam ser relidos contra o
   // que o CNPE decidiu, e a conferência reprova até isso acontecer.
-  relerEm: { quando: "2027-01-10", porque: "a mistura de 32% de etanol valia por 180 dias a partir de 14/07/2026" },
+  relerEm: { quando: "2027-01-28", porque: "a mistura de 32% de etanol vale por 180 dias a partir de 01/08/2026" },
   rotulo: "Guia de diagnóstico",
   h1: "Carro gastando muita gasolina: como descobrir se mudou mesmo",
   tituloSeo: "Carro gastando muita gasolina: causas e como medir | Mentorque",
@@ -80,7 +81,7 @@ export const guia: Guia = {
       quando: "Mudou o combustível, não o carro",
       som: "O consumo piorou sem nenhuma outra mudança perceptível no comportamento do carro.",
       causas: [
-        "A gasolina brasileira leva etanol anidro por obrigação legal, e esse percentual MUDA por decisão do governo. Etanol tem menos energia por litro que a gasolina pura, então quando o percentual sobe o consumo em quilômetros por litro tende a subir junto, mesmo com o carro perfeito.",
+        "A gasolina brasileira leva etanol anidro por obrigação legal, e esse percentual MUDA por decisão do governo. Etanol tem menos energia por litro que a gasolina pura, então quando o percentual sobe o carro tende a fazer menos quilômetros por litro, mesmo estando perfeito.",
         "Troca de posto ou de bandeira, principalmente quando o combustível anterior estava fora de especificação.",
         "Abastecer com etanol achando que a conta fecha. A regra prática dos 70% existe justamente porque etanol rende menos por litro.",
         "Combustível adulterado, que costuma vir acompanhado de falha, engasgo ou partida difícil, e não só de consumo alto.",
@@ -88,13 +89,13 @@ export const guia: Guia = {
       observar: [
         "A piora coincidiu com uma troca de posto ou com uma notícia sobre mudança na mistura?",
         "O carro apresentou algum outro sintoma junto, como engasgo ou perda de força?",
-        "Você comparou etanol e gasolina pelo preço por quilômetro rodado, ou só pelo preço do litro?",
+        "Você comparou etanol e gasolina pelo preço por quilômetro rodado, como faz a [[/etanol-ou-gasolina|calculadora de etanol ou gasolina]], ou só pelo preço do litro?",
       ],
       urgencia: {
         rotulo: "Observar",
         tom: "baixa",
         texto:
-          "Em 14/07/2026 o CNPE aprovou elevar a mistura obrigatória de 30% para 32% de etanol anidro na gasolina, por 180 dias e com uma prorrogação possível. Percentuais maiores seguiam em estudo naquela data. Confirme o que está valendo hoje antes de concluir que o defeito é do carro: essa regra muda, e não é raro.",
+          "Desde 01/08/2026 a gasolina comum leva 32% de etanol anidro, no lugar dos 30% de antes. A decisão é do CNPE, de 14/07/2026, vale por 180 dias e pode ser prorrogada uma vez. Confirme o que está valendo hoje antes de concluir que o defeito é do carro: essa regra muda, e não é raro.",
       },
     },
     {
@@ -201,7 +202,7 @@ export const guia: Guia = {
     },
     {
       p: "A mudança na gasolina afeta o consumo?",
-      r: "Afeta. A gasolina vendida no Brasil leva etanol anidro por obrigação legal, e o percentual muda por decisão do governo. Etanol tem menos energia por litro que a gasolina pura, então quando esse percentual sobe o rendimento em quilômetros por litro tende a cair mesmo com o carro em perfeito estado. Em 14/07/2026 o CNPE aprovou a elevação de 30% para 32%, por 180 dias. Confirme o que está valendo hoje antes de concluir que o problema é mecânico.",
+      r: "Afeta. A gasolina vendida no Brasil leva etanol anidro por obrigação legal, e o percentual muda por decisão do governo. Etanol tem menos energia por litro que a gasolina pura, então quando esse percentual sobe o rendimento em quilômetros por litro tende a cair mesmo com o carro em perfeito estado. Desde 01/08/2026 são 32%, por decisão do CNPE que vale por 180 dias. Confirme o que está valendo hoje antes de concluir que o problema é mecânico.",
     },
     {
       p: "Vale a pena limpar os bicos injetores para gastar menos?",

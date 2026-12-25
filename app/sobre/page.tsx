@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
+import { BotoesDasLojas } from "@/components/site/BotoesDasLojas";
 import { DEFINICAO_MENTORQUE, jsonLd } from "@/lib/jsonLd";
 import { getContent } from "@/lib/app/content";
 import { LINKS_DOS_GUIAS } from "@/lib/site/guias/links";
+import { LINKS_DAS_PAGINAS } from "@/lib/site/linksDasPaginas";
 import Link from "next/link";
 
 // mentorque.com.br/sobre — a resposta canônica sobre o produto.
@@ -163,26 +164,6 @@ const JSON_LD = jsonLd([
   },
 ]);
 
-function Lojas() {
-  const base =
-    "inline-flex h-12 items-center justify-center rounded-xl px-5 font-display text-sm font-semibold transition-colors";
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className={`${base} bg-amber text-graphite hover:bg-amber-300`}>
-        Baixar no Google Play
-      </a>
-      <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noreferrer"
-        className={`${base} bg-graphite-700 text-cream ring-1 ring-white/15 hover:bg-graphite-600`}
-      >
-        Baixar na App Store
-      </a>
-    </div>
-  );
-}
-
 export default function Page() {
   return (
     <div className="min-h-screen bg-graphite text-cream">
@@ -207,7 +188,7 @@ export default function Page() {
             Gratuito para usar, com assinatura opcional. Funciona em Android, iPhone e navegador, em português e inglês.
           </p>
           <div className="mt-8">
-            <Lojas />
+            <BotoesDasLojas origem="sobre" />
           </div>
         </section>
 
@@ -311,6 +292,9 @@ export default function Page() {
                 três seguintes ficaram sem link a partir das duas páginas com
                 mais autoridade do site. */}
             {LINKS_DOS_GUIAS.map((g) => (
+              <a key={g.caminho} href={g.caminho} className="underline underline-offset-4 hover:text-cream">{g.rotulo}</a>
+            ))}
+            {LINKS_DAS_PAGINAS.map((g) => (
               <a key={g.caminho} href={g.caminho} className="underline underline-offset-4 hover:text-cream">{g.rotulo}</a>
             ))}
             <a href="/privacidade" className="underline underline-offset-4 hover:text-cream">Privacidade</a>

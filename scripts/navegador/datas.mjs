@@ -67,7 +67,8 @@ export async function rodar({ nav, ok }) {
   await p3.locator('[data-sugestao-da-placa="ipva"]').getByRole("button", { name: /^Usar$/i }).click();
   await p3.waitForTimeout(500);
   const s3 = await app3.sessaoGravada();
-  ok("Usar grava o IPVA no carro (20 de janeiro, final 7 em SP)", /-01-20$/.test(s3?.vehicles?.[0]?.datas?.ipva?.em ?? ""), JSON.stringify(s3?.vehicles?.[0]?.datas));
+  // 19/01 desde o calendário de 2027 (era 20/01 no de 2026).
+  ok("Usar grava o IPVA no carro (19 de janeiro, final 7 em SP)", /-01-19$/.test(s3?.vehicles?.[0]?.datas?.ipva?.em ?? ""), JSON.stringify(s3?.vehicles?.[0]?.datas));
   ok("e a linha some, porque a data já está lá", (await p3.locator('[data-sugestao-da-placa="ipva"]').count()) === 0);
   await p3.locator('[data-data-do-carro="seguro"]').click();
   await p3.waitForTimeout(500);

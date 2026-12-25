@@ -16,6 +16,7 @@ import {
 } from "@/lib/jornada/aparelho";
 import type { Abastecimento, Ganho, ServiceRecord, Vehicle } from "@/lib/app/types";
 import { mesAnterior } from "@/lib/app/resumoDoMes";
+import { comCalendarioPublicado } from "@/lib/app/calendarioDaPlaca";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -227,7 +228,11 @@ async function carregarPessoas(admin: SupabaseClient, hoje: string): Promise<{ p
     if (!u.email) continue;
     const estado = estadoDe.get(u.id);
     const d = estado?.data ?? {};
-    const veiculos = (Array.isArray(d.vehicles) ? d.vehicles : []).filter((v) => v && !v.soldAt);
+    // A data estimada que o estado já publicou vira a certa ANTES de decidir o
+    // e-mail (25/12/2026): o servidor alcança quem ainda tem o app antigo.
+    const veiculos = (Array.isArray(d.vehicles) ? d.vehicles : [])
+      .filter((v) => v && !v.soldAt)
+      .map((v) => comCalendarioPublicado(v, d.state, hojeEmBrasilia(new Date())));
     const servicos = Array.isArray(d.services) ? d.services : [];
     const atividadeEstado = estado ? hojeEmBrasilia(new Date(estado.updated_at)) : null;
     const atividadeQuiz = d.quiz?.ultimoDia ?? null;
