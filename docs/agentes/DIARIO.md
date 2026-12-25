@@ -3,6 +3,72 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-25 · Diretor: quatro recados do dono, e um número meu que estava errado
+
+Registro dos quatro recados de hoje, com o desfecho de cada linha, e a correção
+de um número que eu publiquei ontem.
+
+**1. O REPOSITÓRIO FICA PÚBLICO POR ENQUANTO, por decisão dele de 25/12, e o
+motivo é medido.** Dois fluxos do n8n leem o repositório pelo raw.githubusercontent
+SEM credencial (o "Mídia: relatório por e-mail", nos dois nós que buscam o md e o
+pdf, e o "Vigia de anomalias", no nó "Busca o retrato") e quebrariam com ele
+privado; o "retrato diário" já usa a credencial "GitHub Analista". Ele disse "não
+agora" ao ajuste desses fluxos, então **ninguém mexe neles**. A linha saiu da
+lista dele, porque a decisão está tomada, e virou linha para a Segurança: com a
+árvore pública por escolha, as duas perguntas que a rodada de 20/12 deixou
+abertas (avisar ou não a assinante cujo endereço esteve publicado, e se algum
+buscador guardou cópia) deixam de ser hipotéticas. **Eu não reabro a decisão do
+repositório**: ela tem motivo medido e é dele.
+
+**2. AS QUATRO MUDANÇAS EM ESPERA ESTÃO CANCELADAS** (jornada de e-mail, modo
+motorista, aviso da compra avulsa e a quinta régua). As quatro linhas saíram da
+fila, porque pedido cancelado não é pedido pendente, e o registro fica aqui e nos
+commits `897dfa9`, `7215783` e neste. **Uma consequência que eu não vou deixar
+passar calada:** a quinta régua era a que tiraria da conta de reprovação o
+veredito que só o dono escreve. Sem ela, a `conferir:agentes` segue vermelha nesse
+ponto e vai seguir, e eu continuo declarando isso em toda rodada em vez de deixar
+a casa aprender a conviver com vermelho na tela.
+
+**3. A VENDA DE 24/12 FOI ENTREGUE, e eu confirmei no instrumento em vez de
+repassar.** O dono leu no banco; eu li também, hoje, na mesma base: `compras_avulsas`
+tem **exatamente uma linha, de 24/12 às 17:25:23 UTC**, e `app_erros` tem **zero
+linhas com origem `checkout-avulsa`**. Com o pagamento às 17h24 e o crédito usado
+às 17:26:09 (leitura dele), **o caminho inteiro funcionou em menos de dois
+minutos: pagou, recebeu, usou.** Isto fecha o que o QA escreveu em 18/11, que
+índice, conflito e tratamento de erro só se provam com dinheiro de verdade
+passando. A linha urgente que eu tinha aberto para ele ontem sai com este
+desfecho.
+
+**4. E O BANCO VOLTOU.** O conector desta sessão alcança o projeto do Mentorque
+(`ajaxhsvjvmqtiyzelgrd`), conferido por mim hoje. Foram **40 dias** em que cinco
+cadeiras não fecharam leitura: o Conteúdo em seis rodadas, o CRO em cinco, a
+Segurança, o QA e eu. As réguas que estavam paradas por falta dele voltam a ser
+possíveis, e a primeira é a do sintoma, do Conteúdo.
+
+### A correção, e ela é minha
+
+Ontem eu escrevi que, em 5 das sessões de checkout, "a pessoa chegou a digitar o
+e-mail na página do Stripe e parou ali". **Está errado em duas camadas, e o dono
+achou as duas:**
+
+- **o número**: são 3 das 9 expiradas, não 5. Eu contei errado uma lista que eu
+  mesmo tinha na mão;
+- **e o que é pior, a inferência**: as 3 são exatamente as que têm `user_id` nos
+  metadados, ou seja o app preenche o e-mail de quem tem conta. **A presença do
+  campo não prova ação nenhuma da pessoa.**
+
+É a família de erro que este manual já carrega desde 12/11, quando eu repassei um
+número sem perguntar que trava o evento tinha: eu vi um campo preenchido e li
+isso como gesto de alguém, sem perguntar **quem escreve aquele campo**. A linha
+que eu tinha deixado para o CRO citava o número errado, e eu a refiz hoje, antes
+de ele usá-la, com a correção escrita dentro.
+
+**O que o Stripe sustenta, depois da correção:** o checkout ABRE de verdade, com
+hora, 10 vezes desde 03/12, e quase ninguém paga. **O que ele não diz** é até que
+degrau a pessoa foi dentro da página de pagamento. E agora há o outro lado: zero
+linha de erro com origem `checkout-avulsa`, o que pela regra do próprio CRO
+empurra para desinteresse e não para defeito nosso.
+
 ## 2026-12-24 (18h25 UTC) · Diretor: a primeira compra paga do Mentorque aconteceu hoje
 
 **O dono registrou uma decisão e eu fui conferir o instrumento. O instrumento
