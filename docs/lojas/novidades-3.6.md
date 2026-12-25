@@ -55,6 +55,9 @@ Codemagic, antes de qualquer frase sobre o que o binário tem.)
 8. **O Início diz uma pergunta grátis por mês ao Biela** (25/12, commit
    4ed6390), que é o que o servidor dá. Dizia cinco.
 
+9. **Trocar o estado apaga a data sugerida do anterior** (25/12, commit
+   ed13256), na folha do IPVA e do licenciamento.
+
 ## Ficou FORA do binário, de propósito
 
 - A compra avulsa no iPhone, como na 3.4.
@@ -121,7 +124,9 @@ iPhone, cadastrar um carro não mostra o card.
 3. PA, final 1, num carro sem placa: 05/01/2027, e a linha que diz que a data
    muda com o penúltimo número. Com a placa ABC1D51 no cadastro: 12/01/2027, sem
    essa linha.
-4. Salvar, com os avisos ligados. Fechar e abrir o app: a data continua lá.
+4. Depois de sugerir por PE, trocar para PA: a frase some e a data volta à que
+   estava, até tocar de novo em "Sugerir a data".
+5. Salvar, com os avisos ligados. Fechar e abrir o app: a data continua lá.
 
 **Item 6, aparelho com a 3.4 e uma data estimada guardada.** Na 3.4, aceitar o
 IPVA de SP, final 0 (30/01/2027, estimada). Atualizar por cima, sem desinstalar,
