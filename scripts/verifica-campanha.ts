@@ -17,7 +17,7 @@
 //      que a pessoa digitou em campo de busca e o que um terceiro pendurar
 //
 // Rode com: npm run conferir:campanha
-import { campanhaDaInstalacao, capturaCampanha, campanhaGuardada, gclidGuardado, guardaCampanhaDaInstalacao, leDaUrl } from "../lib/app/campanha.ts";
+import { campanhaDaInstalacao, capturaCampanha, campanhaGuardada, gclidGuardado, guardaCampanhaDaInstalacao, leDaUrl, leDoReferrer } from "../lib/app/campanha.ts";
 
 import { readFileSync } from "node:fs";
 
@@ -73,6 +73,29 @@ const ANUNCIO = "?utm_source=google&utm_medium=cpc&utm_campaign=lancamento&gclid
   capturaCampanha("?utm_source=email&utm_campaign=lista-espera");
   conferir("a campanha mais recente é a que vale", campanhaGuardada()?.utm_campaign === "lista-espera");
   conferir("e a origem acompanha", campanhaGuardada()?.utm_source === "email");
+}
+
+// ── 3b. chegada orgânica sem etiqueta (25/12/2026) ──────────────────────────
+{
+  const de = (r: string) => { const c = leDoReferrer(r); return c ? `${c.utm_source}/${c.utm_medium}` : null; };
+  conferir("Bing vira busca", de("https://www.bing.com/") === "bing/busca");
+  conferir("Google do Brasil vira busca", de("https://www.google.com.br/") === "google/busca", String(de("https://www.google.com.br/")));
+  conferir("o app do Google no Android também", de("android-app://com.google.android.googlequicksearchbox/") === "google/busca");
+  conferir("Gemini é IA, e não busca do Google", de("https://gemini.google.com/app") === "gemini/ia");
+  conferir("ChatGPT usa o mesmo nome que ele mesmo põe na etiqueta", de("https://chatgpt.com/") === "chatgpt.com/ia");
+  conferir("login do Google não é busca", de("https://accounts.google.com/") === null);
+  conferir("domínio parecido não passa", de("https://bing.com.exemplo.net/") === null && de("https://naobing.com/") === null);
+  conferir("o próprio site não é origem", de("https://www.mentorque.com.br/") === null && de("") === null);
+  gaveta.clear();
+  capturaCampanha("", "https://www.bing.com/");
+  conferir("quem nunca teve etiqueta recebe a do navegador", campanhaGuardada()?.utm_source === "bing");
+  gaveta.clear();
+  capturaCampanha(ANUNCIO);
+  capturaCampanha("", "https://www.google.com/");
+  conferir("a volta pela busca não rouba o crédito do anúncio", campanhaGuardada()?.utm_campaign === "lancamento");
+  gaveta.clear();
+  capturaCampanha("?utm_source=instagram&utm_medium=social", "https://www.bing.com/");
+  conferir("a etiqueta do link ganha do navegador", campanhaGuardada()?.utm_source === "instagram");
 }
 
 // ── 4. só os campos conhecidos entram ───────────────────────────────────────

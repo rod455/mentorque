@@ -1,4 +1,5 @@
 import { alarmeDeErros, classeDoErro, contaDeErros, linhaDeErros } from "./alarmeDeErros";
+import { cliquesParaLoja, type CliqueDeLoja } from "@/lib/site/cliquesParaLoja";
 import { ETIQUETA_DESDE, lerPergunta, linhaDePerguntas, quadroDeTemas } from "./biela/perguntaLida";
 import { ORIGEM_VENDA_SEM_CONTA, conferenciaDaLoja, linhaDeVendaSemConta, rcComTestes } from "./loja/vendaSemConta";
 import { ehCortesia, ehVendaDeLoja } from "./assinaturaOrigem";
@@ -136,6 +137,13 @@ export async function coletarDadosOperacao() {
   // mora no banco pelo mesmo motivo do funil_canonico: consulta escrita à mão
   // em cada leitor produz um número diferente por leitor.
   const { data: anomalias } = await medir("anomalias", () => admin.rpc("anomalias_da_operacao", { p_dias: 14 }));
+  // DE ONDE SAIU CADA CLIQUE PARA A LOJA (25/12/2026): por origem de chegada
+  // (Bing, ChatGPT, Instagram) e por página. É a leitura semanal da mídia
+  // orgânica. São dezenas de cliques por mês, longe do teto de 1.000 linhas.
+  const d28 = new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString();
+  const { data: cliquesDeLoja } = await medir("cliques_para_loja", () =>
+    admin.from("funil_eventos").select("criado_em, anon_id, origem, extra").eq("evento", "clicou_baixar").gte("criado_em", d28).limit(1000),
+  );
   // A venda avulsa, degrau por degrau (14/11/2026). Ver lib/avulsa/leitura.ts.
   const { data: vendaAvulsaLinhas } = await medir("venda_avulsa_resumo", () => admin.from("venda_avulsa_resumo").select("*"));
   // O DENOMINADOR DOS ALARMES (28/09/2026), pela mesma porta e pelo mesmo
@@ -619,7 +627,7 @@ export async function coletarDadosOperacao() {
     },
     // Marketing: de onde vieram os cadastros dos últimos 28 dias (UTM da LP).
     // Cruzado com o gasto de meta_ads/google_ads, vira CAC por campanha.
-    marketing: { cadastrosPorCampanha: porCampanha ?? [] },
+    marketing: { cadastrosPorCampanha: porCampanha ?? [], cliquesParaLoja: cliquesParaLoja((cliquesDeLoja ?? null) as CliqueDeLoja[] | null, d7) },
     // Testes A/B em curso: eventos e pessoas por experimento e variante
     // (caderno em docs/agentes/experimentos.md).
     experimentos: experimentos ?? [],

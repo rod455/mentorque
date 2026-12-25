@@ -63,6 +63,38 @@ export function leDaUrl(busca: string): Campanha | null {
   return Object.keys(c).length ? c : null;
 }
 
+/**
+ * DE ONDE A PESSOA VEIO QUANDO NINGUÉM ETIQUETOU O LINK (25/12/2026). Pura.
+ *
+ * Busca e assistente de IA não põem UTM (o ChatGPT é a exceção: ele põe
+ * `utm_source=chatgpt.com`). Quem chegava pelo Bing ou pelo Gemini virava "sem
+ * origem", junto de quem digitou o endereço. O navegador diz de qual site a
+ * pessoa saiu, e só isso é lido: o DOMÍNIO, nunca o que ela pesquisou.
+ *
+ * Lista fechada, no vocabulário de docs/utms.md: site desconhecido devolve
+ * null em vez de virar uma origem nova a cada link espalhado por aí.
+ */
+const ORIGENS_ORGANICAS: [RegExp, string, "busca" | "ia"][] = [
+  [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt.com", "ia"],
+  [/(^|\.)perplexity\.ai$/, "perplexity", "ia"],
+  [/^gemini\.google\.com$/, "gemini", "ia"],
+  [/^copilot\.microsoft\.com$/, "copilot", "ia"],
+  [/(^|\.)claude\.ai$/, "claude", "ia"],
+  [/(^|\.)meta\.ai$/, "meta-ai", "ia"],
+  [/(^|\.)bing\.com$/, "bing", "busca"],
+  [/(^|\.)duckduckgo\.com$/, "duckduckgo", "busca"],
+  [/(^|\.)yahoo\.com$/, "yahoo", "busca"],
+  [/^(www\.)?google\.[a-z.]{2,6}$/, "google", "busca"],
+  [/^com\.google\.android\.googlequicksearchbox$/, "google", "busca"],
+];
+
+export function leDoReferrer(referrer: string | null | undefined): Campanha | null {
+  const host = /^(?:https?|android-app):\/\/([^/?#:]+)/i.exec(referrer ?? "")?.[1]?.toLowerCase();
+  if (!host) return null;
+  const achou = ORIGENS_ORGANICAS.find(([re]) => re.test(host));
+  return achou ? { utm_source: achou[1], utm_medium: achou[2] } : null;
+}
+
 /** A campanha guardada neste aparelho, se houver. */
 export function campanhaGuardada(): Campanha | null {
   try {
@@ -90,8 +122,11 @@ export function gclidGuardado(): string | null {
  * comum e a mais fácil de explicar; o que ela perde é o crédito do primeiro
  * toque, que a gente não tem como reconstruir de qualquer jeito.
  */
-export function capturaCampanha(busca: string): Campanha | null {
-  const nova = leDaUrl(busca);
+export function capturaCampanha(busca: string, referrer: string = typeof document === "undefined" ? "" : document.referrer): Campanha | null {
+  // A etiqueta do link manda. Sem ela, o que já está guardado fica; e só quem
+  // nunca teve etiqueta nenhuma recebe a origem lida do navegador, para a
+  // segunda visita, pelo Google, não roubar o crédito do anúncio.
+  const nova = leDaUrl(busca) ?? (campanhaGuardada() ? null : leDoReferrer(referrer));
   if (!nova) return campanhaGuardada();
   const completa: Campanha = { ...nova, em: new Date().toISOString() };
   try {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
+import { BotoesDasLojas } from "./BotoesDasLojas";
 import { jsonLd } from "@/lib/jsonLd";
 import { irmaosDe, type Bloco, type Guia } from "@/lib/site/guias";
+import { PAGINAS_DO_SITE } from "@/lib/site/paginas";
 import Link from "next/link";
 
 const SITE = "https://www.mentorque.com.br";
@@ -97,28 +98,11 @@ const TOM: Record<Bloco["urgencia"]["tom"], string> = {
   baixa: "bg-teal/15 text-teal ring-teal/25",
 };
 
-function Lojas() {
-  const base =
-    "inline-flex h-12 items-center justify-center rounded-xl px-5 font-display text-sm font-semibold transition-colors";
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className={`${base} bg-amber text-graphite hover:bg-amber-300`}>
-        Baixar no Google Play
-      </a>
-      <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noreferrer"
-        className={`${base} bg-graphite-700 text-cream ring-1 ring-white/15 hover:bg-graphite-600`}
-      >
-        Baixar na App Store
-      </a>
-    </div>
-  );
-}
-
 export function GuiaDeSintoma({ guia: g }: { guia: Guia }) {
-  const irmaos = irmaosDe(g.caminho);
+  const irmaos = [...irmaosDe(g.caminho), ...PAGINAS_DO_SITE];
+  // De qual guia saiu o clique para a loja. A coluna `origem` do funil corta em
+  // 32 caracteres, e ainda entram o lugar da página e a loja.
+  const de = g.caminho.slice(1, 17);
 
   // O DADO ESTRUTURADO DO GUIA, em três partes, sobre o grafo compartilhado de
   // lib/jsonLd.ts (aplicativo, organização, site), para o guia declarar o mesmo
@@ -196,24 +180,7 @@ export function GuiaDeSintoma({ guia: g }: { guia: Guia }) {
             <img src="/logo/mark.svg" alt="" className="h-7 w-7" />
             <span className="hidden font-display text-sm font-semibold text-cream/80 sm:inline">Mentorque</span>
           </Link>
-          <div className="flex shrink-0 items-center gap-2">
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center rounded-lg bg-amber px-3 font-display text-xs font-semibold text-graphite transition-colors hover:bg-amber-300"
-            >
-              Google Play
-            </a>
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center rounded-lg bg-graphite-700 px-3 font-display text-xs font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-graphite-600"
-            >
-              App Store
-            </a>
-          </div>
+          <BotoesDasLojas origem={`${de}-topo`} compacto />
         </div>
       </header>
 
@@ -334,7 +301,7 @@ export function GuiaDeSintoma({ guia: g }: { guia: Guia }) {
               O plano gratuito cobre a garagem, o diagnóstico por sintoma e as aulas introdutórias, sem cartão.
             </p>
             <div className="mt-6">
-              <Lojas />
+              <BotoesDasLojas origem={`${de}-fim`} />
             </div>
           </div>
         </section>
@@ -362,7 +329,7 @@ export function GuiaDeSintoma({ guia: g }: { guia: Guia }) {
             outros três em um passo. */}
         {irmaos.length > 0 && (
           <section className="mx-auto max-w-3xl py-10">
-            <h2 className="font-serif text-2xl font-bold">Outros guias de diagnóstico</h2>
+            <h2 className="font-serif text-2xl font-bold">Outros guias e ferramentas</h2>
             <ul className="mt-6 space-y-3">
               {irmaos.map((o) => (
                 <li key={o.caminho}>

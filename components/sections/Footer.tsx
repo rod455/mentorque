@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 import { LINKS_DOS_GUIAS } from "@/lib/site/guias/links";
+import { LINKS_DAS_PAGINAS } from "@/lib/site/linksDasPaginas";
 import { Logo } from "@/components/ui/Logo";
 import { LangSwitcher } from "@/components/ui/LangSwitcher";
 
@@ -28,6 +29,7 @@ export function Footer() {
     // site novo, link interno é metade da chance de ser rastreada, e nada disso
     // deu erro em lugar nenhum.
     ...(locale === "en" ? [] : LINKS_DOS_GUIAS.map((g) => ({ href: g.caminho, label: g.rotulo }))),
+    ...(locale === "en" ? [] : LINKS_DAS_PAGINAS.map((g) => ({ href: g.caminho, label: g.rotulo }))),
     // A /sobre vale nos DOIS idiomas: ela não é guia de busca, é a descrição de
     // referência do produto, e é dela que sai o resumo quando alguém pergunta a
     // uma IA se existe app para entender o carro. Sem link a partir da home,
