@@ -595,6 +595,74 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   sobrepõem, e a casa lia a primeira como "retenção".
 - Veredito: (aberto)
 
+## [o-convite-do-quiz-nomeia-o-que-a-pessoa-acabou-de-fazer] O pedido de aviso no quiz deixa de ser uma pergunta genérica
+- Estado: ABERTO (aposta de 25/12/2026, registrada ANTES de implementar)
+- Tipo: mudanca-direta (copy e ênfase de UM momento; sem variante e sem sorteio)
+- **O NÚMERO QUE ABRE ISTO, e é o achado da rodada.** Lido por mim no banco hoje,
+  sobre os 1.905 aparelhos que responderam o quiz do onboarding entre 19/10 e
+  14/12:
+  - **452 fizeram um quiz diário no dia 0 ou 1** (a aposta `quiz-no-dia-1`
+    funcionou, 23,7 por 100);
+  - desses 452, **423 viram o convite de aviso e só 75 concederam a permissão**;
+  - e aqui a separação é perfeita: **dos 75 com permissão, 12 voltaram ao quiz
+    entre o dia 2 e o 7. Dos 377 SEM permissão, voltaram ZERO.** Nenhum.
+- **A LEITURA, e ela muda o que esta casa achava da retenção.** O quiz diário não
+  traz ninguém de volta sozinho: **quem volta é quem recebeu aviso.** Em 11/12 eu
+  publiquei que a volta da primeira semana está parada em 19 por 100 e que o app
+  não traz a pessoa de volta sozinho; este corte diz POR QUÊ e onde fica a
+  torneira. A probabilidade de os 12 retornos caírem todos nos 75, se não
+  houvesse relação, é da ordem de (75/452)^12, uns 10 elevado a menos 9.
+- **O GARGALO ESTÁ NOMEADO: 75 de 423.** E o convite do quiz é o pior portão da
+  casa, enquanto o do carro é o melhor. Com o veredito de hoje do
+  `convite-do-carro-aparece-onde-a-pessoa-cai`: o do carro aceita **~45 de cada
+  100**; o do quiz, pela série semanal, aceita **de 8 a 20, perto de 10**.
+- **A CAUSA PROVÁVEL, lida no fonte e não suposta.** Os dois usam o MESMO
+  componente `ConviteDeAviso`, com as mesmas três travas. A diferença está no que
+  cada tela passa: o `<CarHub />` passa `titulo` e `corpo` próprios e **interpola
+  o nome do carro** (`c.cars.conviteAvisoCorpo.replace("{carro}", carName(v))`),
+  falando da coisa que a pessoa acabou de criar. O `<Quiz />` passa **só
+  `momento="quiz"`**, e cai no texto genérico `c.quiz.avisoTitulo`, "Quer receber
+  a pergunta de amanhã?". **Mesmo componente, mesmo portão, 4,5 vezes de
+  diferença no aceite.**
+- Tese BeSci: **concretude e posse.** O convite do carro nomeia um objeto que a
+  pessoa acabou de criar e que ela perde de vista sem aviso; o do quiz nomeia um
+  evento sem dono ("a pergunta de amanhã"), que não é dela e cuja falta não custa
+  nada. O complemento disso é a sequência: o `<Quiz />` já passa `sequencia` ao
+  componente e **não a usa no texto**, então a casa tem na mão o número de dias
+  seguidos da pessoa e não o mostra na hora de pedir.
+- A mudança, e só ela:
+  - o `<Quiz />` passa `titulo` e `corpo` próprios, como o carro já faz, nomeando
+    o que a pessoa acabou de fazer e a sequência que ela tem;
+  - **nada de mexer nas três travas, no componente, nas outras origens, na ordem
+    de nada, nem no texto do carro.** A única diferença é o quiz deixar de usar o
+    texto genérico.
+- Métrica: `aceitou_convite_aviso` sobre `convite_aviso` na origem `quiz`, por
+  semana. Hoje são ~50 convites por semana e perto de 10 de cada 100 de aceite ·
+  Guarda: a recusa por BOTÃO nessa origem não pode subir (o quiz já é onde mais
+  gente lê e diz não) · Duração: 4 semanas
+- **CRITÉRIO 11, cumprido e sem dívida com ninguém.** Numerador e denominador
+  estão no `funil_eventos`, por semana e por origem, e **eu li os dois hoje por
+  mim mesmo**. Não depende de coluna, de view nem de cadeira nenhuma.
+- **O DENOMINADOR ESPERADO e o mínimo detectável:** ~50 convites por semana dão
+  ~200 em quatro semanas. Com p perto de 0,12, o mínimo detectável a 95% é de uns
+  6,5 pontos, ou seja **de ~10 para ~17 de cada 100**. O do carro em 45 diz que
+  há espaço; eu não prometo chegar lá, e 17 já seria sinal.
+- Nível da régua: **2.** Mudança direta, sem braço; a comparação é contra as
+  semanas anteriores da mesma origem, que é a melhor base possível porque o
+  denominador é estável (33 a 64 por semana desde 19/10).
+- **O QUE ESTA APOSTA NÃO PROMETE:** retenção. Ela move permissão. Pelo número de
+  hoje, 6 permissões viram 1 volta ao quiz entre o dia 2 e o 7, então mesmo
+  dobrando o aceite o efeito na volta é de poucas pessoas por semana e **não
+  seria visível na coorte**. Dizer isso agora é o que impede o veredito de 22/01
+  de ser cobrado pela métrica errada.
+- Aprovação: não se aplica (copy e ênfase de um convite que já existe, sem
+  variante, sem tocar em preço, plano, produto, oferta de loja ou passo legal)
+- Início: 2026-12-25 · Ler a partir de: 22/01/2027
+- Antes (25/12/2026, lido por mim no banco): origem `quiz` com 33 a 64 convites
+  por semana e aceite entre 8 e 20 por 100 desde 19/10; 75 de 423 dos engajados
+  no dia 0 ou 1 com permissão concedida; 0 de 377 sem permissão voltaram ao quiz.
+- Veredito: (aberto)
+
 ## [a-conta-e-pedida-de-novo-a-quem-ja-tem-algo-a-perder] O convidado que disse "agora não" é perguntado uma segunda vez
 - Estado: ABERTO
 - Tipo: mudanca-direta
@@ -797,7 +865,31 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   e mais nada). A leitura separa por `versao`.
 - Antes: 46 de 341 (13 de cada 100) viram o convite do carro desde 25/09; 49 de
   423 contas com aviso ligado; aceite na origem `carro` em 27 de cada 100.
-- Veredito: (aberto)
+- **VEREDITO EM 25/12/2026: FUNCIONOU, e passou longe da barra que a própria
+  aposta pediu.** A aposta escreveu que "o sinal honesto é dobrar a razão, não
+  melhorá-la um pouco". Ela multiplicou por 6.
+  - **A métrica, na forma exata em que foi registrada** (de quem cadastra carro e
+    tem conta na semana, quantos gravam `convite_aviso` com origem `carro`), lida
+    por mim hoje no banco:
+
+        antes  (21/09 a 19/10)    62 de 428    14,5 por 100
+        depois (26/10 a 14/12)   753 de 861    87,5 por 100
+
+  - **E A MÉTRICA DE GUARDA NÃO SÓ SEGUROU, ELA SUBIU.** Estava escrito que o
+    aceite na origem `carro` "hoje é 27 de cada 100 e não deve cair". Depois da
+    mudança ele é **de 36 a 52 por 100, com média perto de 45**. Ou seja: o
+    convite passou a alcançar seis vezes mais gente **e** essa gente aceita mais.
+    Isso derruba a preocupação natural de que alcançar mais seria alcançar pior.
+  - **A causa estava lida no fonte desde 23/10 e não inferida:** o
+    `AddCarScreen.gravar()` marcava o convite e mandava a pessoa para o
+    `<CarHub />`, mas quem consumia a marca era a tela da GARAGEM, por onde a
+    pessoa não passava. O conserto foi o `<CarHub />` passar a consumir a marca.
+    Veredito compatível com a causa, que é o que falta na maioria dos vereditos
+    deste caderno.
+  - Nível da régua: **2**, como a aposta previu: mudança direta, sem braço
+    comparável, comparada contra as cinco semanas anteriores.
+- Veredito: **FUNCIONOU (nível 2).** De 14,5 para 87,5 por 100 no alcance, com o
+  aceite subindo de 27 para ~45 por 100. A vencedora é o padrão.
 
 ## [conta-que-sabe-que-veio-do-carro] Quem toca em "Criar minha conta" não cai numa tela de "Entrar"
 - Estado: ABERTO
