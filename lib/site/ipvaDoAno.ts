@@ -9,6 +9,13 @@ export const ANO_DO_IPVA = 2027;
 export const NOME_DA_UF: Record<string, string> = {
   SP: "São Paulo", RJ: "Rio de Janeiro", MG: "Minas Gerais", PR: "Paraná", SC: "Santa Catarina",
   RS: "Rio Grande do Sul", GO: "Goiás", BA: "Bahia", ES: "Espírito Santo",
+  DF: "Distrito Federal", MS: "Mato Grosso do Sul", CE: "Ceará", MA: "Maranhão", PI: "Piauí", PB: "Paraíba",
+  RN: "Rio Grande do Norte", AL: "Alagoas", SE: "Sergipe", PA: "Pará", AC: "Acre",
+};
+
+/** Os estados que ainda não publicaram o calendário do ano: a página diz isso, sem projetar data. */
+export const NOME_SEM_CALENDARIO: Record<string, string> = {
+  AM: "Amazonas", AP: "Amapá", MT: "Mato Grosso", PE: "Pernambuco", RO: "Rondônia", RR: "Roraima", TO: "Tocantins",
 };
 
 const ORDEM = Object.keys(NOME_DA_UF);
@@ -19,6 +26,13 @@ export function ipvaDoAno(ano = ANO_DO_IPVA): Calendario[] {
 }
 
 export const diaMes = (iso: string) => iso.split("-").slice(1).reverse().join("/");
+
+/** O vencimento de uma linha, com as três datas onde o estado também olha o penúltimo número (Pará). */
+export function vencimentos(c: Calendario, final: string): string {
+  const depois = c.porPenultimo?.[final];
+  const primeira = diaMes(c.porFinal[final]);
+  return depois ? `${primeira}, ${diaMes(depois[0])} ou ${diaMes(depois[1])}/${c.ano}` : `${primeira}/${c.ano}`;
+}
 
 /** Agrupa os finais que vencem no mesmo dia: [["1 e 2", "2027-02-15"], ...]. */
 export function porData(c: Calendario): { finais: string; em: string }[] {

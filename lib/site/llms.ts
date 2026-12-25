@@ -3,7 +3,7 @@ import { DEFINICAO_MENTORQUE } from "@/lib/jsonLd";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 import { GUIAS } from "./guias";
 import { PAGINAS_DO_SITE } from "./paginas";
-import { ANO_DO_IPVA, diaMes, ipvaDoAno, NOME_DA_UF, porData } from "./ipvaDoAno";
+import { ANO_DO_IPVA, ipvaDoAno, NOME_DA_UF, NOME_SEM_CALENDARIO, porData, vencimentos } from "./ipvaDoAno";
 
 // O resumo do site para modelos de linguagem: /llms.txt (curto) e
 // /llms-full.txt (com o texto inteiro de guias e páginas).
@@ -112,7 +112,7 @@ Site: ${SITE}
 export function textoCompletoParaIA(): string {
   const paginas = PAGINAS_DO_SITE.map((p) => {
     const extra = p.caminho === "/calendario-ipva"
-      ? `\n### Datas por estado\n\n${ipvaDoAno().map((c) => `- IPVA ${ANO_DO_IPVA} ${NOME_DA_UF[c.uf]} (${c.regra}): ${porData(c).map((l) => `${l.finais === "Todos" ? "todos os finais" : `final ${l.finais}`} em ${diaMes(l.em)}/${c.ano}`).join("; ")}. Fonte: ${c.fonte}`).join("\n")}\n`
+      ? `\n### Datas por estado\n\n${ipvaDoAno().map((c) => `- IPVA ${ANO_DO_IPVA} ${NOME_DA_UF[c.uf]} (${c.regra}): ${porData(c).map((l) => `${l.finais === "Todos" ? "todos os finais" : `final ${l.finais}`} em ${vencimentos(c, l.finais === "Todos" ? "1" : l.finais[0])}`).join("; ")}. Fonte: ${c.fonte}`).join("\n")}\n- Ainda sem calendário de ${ANO_DO_IPVA} em ${p.atualizadoEm}: ${Object.values(NOME_SEM_CALENDARIO).join(", ")}\n`
       : "";
     return `## ${p.h1}\n\nEndereço: ${SITE}${p.caminho}\nAtualizado em: ${p.atualizadoEm}\n\n${p.resposta}\n${extra}\n${p.faq.map((f) => `### ${f.p}\n\n${f.r}`).join("\n\n")}`;
   });

@@ -32,6 +32,13 @@ export type Calendario = {
   ano: number;
   /** final da placa ("0" a "9") → yyyy-mm-dd */
   porFinal: Record<string, string>;
+  /**
+   * Só onde o estado também olha o PENÚLTIMO número (Pará): final → as datas
+   * de quem tem o penúltimo de 4 a 6 e de 7 a 9. `porFinal` fica com a de 0 a
+   * 3, que é sempre a mais cedo: sem a placa inteira, o aviso sai antes do
+   * prazo, nunca depois.
+   */
+  porPenultimo?: Record<string, [string, string]>;
   fonte: string;
   /** Lido de Detran, Sefaz ou agência oficial do estado (true) ou de imprensa e blogs (false). */
   oficial: boolean;
@@ -46,6 +53,9 @@ function porMes(ano: number, meses: Record<string, number>): Record<string, stri
   for (const [final, mes] of Object.entries(meses)) r[final] = fim(ano, mes);
   return r;
 }
+
+/** Uma data só para os dez finais. */
+const todos = (em: string): Record<string, string> => Object.fromEntries("0123456789".split("").map((f) => [f, em]));
 
 export const CALENDARIOS: Calendario[] = [
   {
@@ -165,12 +175,173 @@ export const CALENDARIOS: Calendario[] = [
     oficial: true,
     regra: "data limite para quitar o IPVA e a taxa de licenciamento",
   },
+  // ── O resto do Brasil (25/12/2026) ────────────────────────────────────────
+  // Pedido do dono: "Ipva para o brasil inteiro". Onze estados já tinham o
+  // calendário de 2027 publicado. No MA, no CE, no AL e no PI o desconto tem
+  // um dia só para todo mundo, e é ele que o aviso protege. Em SE vale o
+  // vencimento pelo final, como na BA; o desconto antecipado está na regra.
+  {
+    uf: "DF", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-02-22", "2": "2027-02-22", "3": "2027-02-23", "4": "2027-02-23", "5": "2027-02-24", "6": "2027-02-24", "7": "2027-02-25", "8": "2027-02-25", "9": "2027-02-26", "0": "2027-02-26" },
+    fonte: "https://atlaspublico.com.br/estados/df/noticias/portaria-da-economia-do-df-fixa-vencimentos-do-ipva-2027-105037",
+    oficial: false,
+    regra: "cota única com 10% de desconto ou 1ª parcela",
+  },
+  {
+    uf: "MS", tipo: "ipva", ano: 2027,
+    porFinal: todos("2027-01-29"),
+    fonte: "https://agenciadenoticias.ms.gov.br/boleto-do-ipva-2027-esta-disponivel-desconto-e-de-15-no-pagamento-a-vista/",
+    oficial: true,
+    regra: "data única para todos os finais: valor inteiro sem desconto ou 1ª de 5 parcelas; quem paga até 28/12/2026 tem 15%",
+  },
+  {
+    uf: "CE", tipo: "ipva", ano: 2027,
+    porFinal: todos("2027-01-29"),
+    fonte: "https://diariodonordeste.verdesmares.com.br/ultima-hora/automovel/ipva-2027-no-ceara-tera-reducao-media-de-44-veja-calendario-de-pagamentos-1.3812814",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 5% de desconto; em 5 parcelas, a 1ª vence em 12/02",
+  },
+  {
+    uf: "MA", tipo: "ipva", ano: 2027,
+    porFinal: todos("2027-02-26"),
+    fonte: "https://www.despachantedok.com.br/blog/noticias/ipva-2027-maranhao-desconto-cota-unica/",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 10% de desconto; parcelado, a 1ª cota vence de 05 a 31/03, conforme o final",
+  },
+  {
+    uf: "PI", tipo: "ipva", ano: 2027,
+    porFinal: todos("2027-01-29"),
+    fonte: "https://atlaspublico.com.br/estados/pi/noticias/sefaz-pi-divulga-prazos-e-descontos-do-ipva-2027-no-piaui-114177",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 10% de desconto ou 1ª de 3 parcelas; o desconto cai para 6% até 26/02 e 3% até 31/03",
+  },
+  {
+    uf: "PB", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-29", "2": "2027-02-26", "3": "2027-03-31", "4": "2027-04-30", "5": "2027-05-31", "6": "2027-06-30", "7": "2027-07-30", "8": "2027-08-31", "9": "2027-09-30", "0": "2027-10-29" },
+    fonte: "https://blog.usezapay.com.br/ipva/calendario-do-ipva-2027-pb-divulgado",
+    oficial: false,
+    regra: "cota única com 10% de desconto ou 1ª de 3 parcelas",
+  },
+  {
+    uf: "RN", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-03-10", "2": "2027-03-10", "3": "2027-04-12", "4": "2027-04-12", "5": "2027-04-12", "6": "2027-05-10", "7": "2027-05-10", "8": "2027-05-10", "9": "2027-06-10", "0": "2027-06-10" },
+    fonte: "https://portaln10.com.br/economia/ipva-2027-rn-calendario-pagamento-desconto-parcelamento-361492/",
+    oficial: false,
+    regra: "cota única com 5% de desconto ou 1ª de até 7 parcelas",
+  },
+  {
+    uf: "AL", tipo: "ipva", ano: 2027,
+    porFinal: todos("2027-01-29"),
+    fonte: "https://www.tnh1.com.br/noticia/nid/sefaz-al-divulga-calendario-do-ipva-2027-com-parcelamento-em-ate-10-vezes/",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 5% de desconto; sem desconto ou parcelado em até 10 vezes, a data é 26/02",
+  },
+  {
+    uf: "SE", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-04-30", "2": "2027-04-30", "3": "2027-05-31", "4": "2027-05-31", "5": "2027-06-30", "6": "2027-07-30", "7": "2027-08-31", "8": "2027-09-30", "9": "2027-10-29", "0": "2027-11-30" },
+    fonte: "https://atlaspublico.com.br/estados/se/noticias/sefaz-se-fixa-calendario-do-ipva-2027-desconto-de-10pct-ate-104444",
+    oficial: false,
+    regra: "valor inteiro sem desconto; quem paga até 31/03, com qualquer final, tem 10%",
+  },
+  {
+    uf: "PA", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-05", "2": "2027-02-11", "3": "2027-02-26", "4": "2027-03-22", "5": "2027-04-19", "6": "2027-05-10", "7": "2027-06-14", "8": "2027-07-05", "9": "2027-07-26", "0": "2027-08-23" },
+    porPenultimo: {
+      "1": ["2027-01-12", "2027-01-19"],
+      "2": ["2027-02-16", "2027-02-23"],
+      "3": ["2027-03-08", "2027-03-15"],
+      "4": ["2027-04-05", "2027-04-12"],
+      "5": ["2027-04-26", "2027-05-03"],
+      "6": ["2027-05-17", "2027-06-07"],
+      "7": ["2027-06-21", "2027-06-28"],
+      "8": ["2027-07-12", "2027-07-19"],
+      "9": ["2027-08-02", "2027-08-16"],
+      "0": ["2027-09-06", "2027-09-13"],
+    },
+    fonte: "https://diariodopara.com.br/seu-bolso/para-tem-carro-com-ipva-de-r-105-milhao-entre-os-mais-caros-do-brasil/",
+    oficial: false,
+    regra: "data de quem tem o penúltimo número da placa de 0 a 3; de 4 a 6 e de 7 a 9, vence nas semanas seguintes. É a cota única com desconto ou a 1ª de 3 parcelas",
+  },
+  {
+    uf: "AC", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-28", "2": "2027-01-28", "3": "2027-02-25", "4": "2027-02-25", "5": "2027-03-30", "6": "2027-03-30", "7": "2027-04-29", "8": "2027-04-29", "9": "2027-05-26", "0": "2027-05-26" },
+    fonte: "https://agazetadoacre.com/2026/12/destaques/2o-destaque/ipva-2027-no-acre-tera-desconto-de-10-a-vista-e-parcelamento-em-ate-cinco-vezes-veja-calendario-e-valores/",
+    oficial: false,
+    regra: "cota única com 10% de desconto ou 1ª de 5 parcelas",
+  },
+  // ── Os sete que ainda não publicaram 2027 (lido em 25/12/2026) ────────────
+  // AM, AP, MT, PE, RO, RR e TO entram com 2026, e o app marca a data como
+  // ESTIMADA sozinho. Quando o estado publicar, acrescente a entrada de 2027
+  // (sem apagar esta) e tire a sigla de NOME_SEM_CALENDARIO em
+  // lib/site/ipvaDoAno.ts: a estimada guardada nos aparelhos se corrige.
+  {
+    uf: "AM", tipo: "ipva", ano: 2026,
+    porFinal: { "1": "2026-01-30", "2": "2026-02-27", "3": "2026-03-31", "4": "2026-04-30", "5": "2026-05-29", "6": "2026-06-30", "7": "2026-07-31", "8": "2026-08-31", "9": "2026-09-30", "0": "2026-10-30" },
+    fonte: "https://www.normasbrasil.com.br/norma/resolucao-34-2025-am_488513.html",
+    oficial: false,
+    regra: "cota única com 10% de desconto ou 1ª de 3 parcelas",
+  },
+  {
+    uf: "AP", tipo: "ipva", ano: 2026,
+    porFinal: todos("2026-03-16"),
+    fonte: "https://autopapo.com.br/noticia/ipva-ap-2026-calendario-valores-descontos/",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 20% de desconto ou 1ª parcela",
+  },
+  {
+    uf: "MT", tipo: "ipva", ano: 2026,
+    porFinal: { "1": "2026-03-10", "2": "2026-03-10", "3": "2026-03-10", "4": "2026-03-10", "5": "2026-04-10", "6": "2026-04-10", "7": "2026-04-10", "8": "2026-05-11", "9": "2026-05-11", "0": "2026-05-11" },
+    fonte: "https://www.normasbrasil.com.br/norma/portaria-196-2025-mt_488553.html",
+    oficial: false,
+    regra: "cota única com 5% de desconto; a 1ª parcela vence no fim do mês",
+  },
+  {
+    uf: "PE", tipo: "ipva", ano: 2026,
+    porFinal: { "1": "2026-02-05", "2": "2026-02-05", "3": "2026-02-10", "4": "2026-02-10", "5": "2026-02-19", "6": "2026-02-19", "7": "2026-02-20", "8": "2026-02-20", "9": "2026-02-25", "0": "2026-02-25" },
+    fonte: "https://www.sefaz.pe.gov.br/Noticias-Destaque/Paginas/Governo-de-Pernambuco-divulga-calend%C3%A1rio-do-IPVA-2026-com-al%C3%ADquota-mantida-em-2%2C4%2C-a-menor-do-Nordeste.aspx",
+    oficial: true,
+    regra: "cota única com 7% de desconto ou 1ª de 10 parcelas",
+  },
+  {
+    uf: "RO", tipo: "ipva", ano: 2026,
+    porFinal: { "1": "2026-01-30", "2": "2026-01-30", "3": "2026-01-30", "4": "2026-02-27", "5": "2026-03-31", "6": "2026-04-30", "7": "2026-05-29", "8": "2026-06-30", "9": "2026-07-31", "0": "2026-08-31" },
+    fonte: "https://autopapo.com.br/noticia/ipva-ro-2026-consulta-detran-prazos-descontos/",
+    oficial: false,
+    regra: "cota única com 10% de desconto; o desconto cai para 5% no mês seguinte",
+  },
+  {
+    uf: "RR", tipo: "ipva", ano: 2026,
+    porFinal: todos("2026-02-27"),
+    fonte: "https://www.idealsoftwares.com.br/idealnews/noticia.php?id=32609",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 10% de desconto; em 10 parcelas, a 1ª vence no fim de março",
+  },
+  {
+    uf: "TO", tipo: "ipva", ano: 2026,
+    porFinal: todos("2026-01-30"),
+    fonte: "https://autopapo.com.br/noticia/ipva-to-2026-sefaz-calendario-desconto-como-pagar/",
+    oficial: false,
+    regra: "data única para todos os finais: cota única com 10% de desconto ou 1ª de 10 parcelas",
+  },
 ];
 
 /** O último dígito da placa, ou null quando não há dígito. */
 export function finalDaPlaca(placa: string | null | undefined): string | null {
   const m = (placa ?? "").match(/\d(?!.*\d)/);
   return m ? m[0] : null;
+}
+
+/** O penúltimo número da placa inteira, ou null: "ABC1D23" → "2", "ABC-1234" → "3". */
+export function penultimoDaPlaca(placa: string | null | undefined): string | null {
+  const m = (placa ?? "").trim().match(/(\d)\d$/);
+  return m ? m[1] : null;
+}
+
+/** A data do calendário para o final, afinada pelo penúltimo número onde o estado o usa. */
+function dataNoCalendario(c: Calendario, final: string, penultimo: string | null): string | undefined {
+  const depois = c.porPenultimo?.[final];
+  if (!depois || !penultimo || Number(penultimo) <= 3) return c.porFinal[final];
+  return Number(penultimo) <= 6 ? depois[0] : depois[1];
 }
 
 /** Os estados com calendário na tabela para o tipo. */
@@ -186,6 +357,8 @@ export type Sugestao = {
   baseAno: number;
   fonte: string;
   oficial: boolean;
+  /** true quando o estado também olha o penúltimo número e não o temos: a data é a mais cedo das três. */
+  faltaPenultimo?: boolean;
 };
 
 /**
@@ -193,23 +366,29 @@ export type Sugestao = {
  * (yyyy-mm-dd): exata se algum calendário publicado ainda a tem à frente;
  * senão, a do último calendário conhecido projetada para o próximo ano em
  * que ainda não passou, marcada como estimada. Null sem calendário.
+ *
+ * `placa` é opcional e só afina a data no Pará; ela é ignorada se o último
+ * número não for o `final` que a pessoa informou.
  */
-export function sugestaoDeData(o: { uf: string | null | undefined; final: string | null | undefined; tipo: TipoComCalendario; hoje: string }): Sugestao | null {
+export function sugestaoDeData(o: { uf: string | null | undefined; final: string | null | undefined; tipo: TipoComCalendario; hoje: string; placa?: string | null }): Sugestao | null {
   const uf = (o.uf ?? "").toUpperCase();
   const final = o.final ?? "";
   if (!/^[0-9]$/.test(final)) return null;
   const cals = CALENDARIOS.filter((c) => c.uf === uf && c.tipo === o.tipo && c.porFinal[final]).sort((a, b) => a.ano - b.ano);
   if (!cals.length) return null;
+  const penultimo = finalDaPlaca(o.placa) === final ? penultimoDaPlaca(o.placa) : null;
+  const falta = (c: Calendario) => (c.porPenultimo && !penultimo ? { faltaPenultimo: true } : {});
   for (const c of cals) {
-    if (c.porFinal[final] >= o.hoje) return { em: c.porFinal[final], estimada: false, baseAno: c.ano, fonte: c.fonte, oficial: c.oficial };
+    const em = dataNoCalendario(c, final, penultimo)!;
+    if (em >= o.hoje) return { em, estimada: false, baseAno: c.ano, fonte: c.fonte, oficial: c.oficial, ...falta(c) };
   }
   const ultimo = cals[cals.length - 1];
-  const [, mes, dia] = ultimo.porFinal[final].split("-").map(Number);
+  const [, mes, dia] = dataNoCalendario(ultimo, final, penultimo)!.split("-").map(Number);
   let ano = Number(o.hoje.slice(0, 4));
   for (let i = 0; i < 3; i++) {
     const ultimoDia = new Date(ano, mes, 0).getDate();
     const em = `${ano}-${String(mes).padStart(2, "0")}-${String(Math.min(dia, ultimoDia)).padStart(2, "0")}`;
-    if (em >= o.hoje) return { em, estimada: true, baseAno: ultimo.ano, fonte: ultimo.fonte, oficial: ultimo.oficial };
+    if (em >= o.hoje) return { em, estimada: true, baseAno: ultimo.ano, fonte: ultimo.fonte, oficial: ultimo.oficial, ...falta(ultimo) };
     ano++;
   }
   return null;
@@ -237,7 +416,7 @@ export function comCalendarioPublicado<V extends { plate?: string | null; finalD
     const d = v.datas?.[tipo];
     if (!d?.estimada) continue;
     const cal = CALENDARIOS.find((c) => c.uf === (uf ?? "").toUpperCase() && c.tipo === tipo && String(c.ano) === d.em.slice(0, 4));
-    const certa = final ? cal?.porFinal[final] : undefined;
+    const certa = final && cal ? dataNoCalendario(cal, final, finalDaPlaca(v.plate) === final ? penultimoDaPlaca(v.plate) : null) : undefined;
     // Vencimento que já passou não vira aviso retroativo: fica como está.
     if (!certa || certa < hoje) continue;
     const { estimada: _projetada, ...resto } = d;

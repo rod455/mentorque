@@ -11,7 +11,8 @@
 // Rode com: npm run conferir:datas
 import { readFileSync } from "node:fs";
 import { ANTECEDENCIAS, avisosDasDatas, dataParaOInicio, datasDoCarro, diasAte, estadoDaData, idsDosAvisosDeData, TIPOS_DE_DATA } from "../lib/app/datasDoCarro.ts";
-import { CALENDARIOS, comCalendarioPublicado, finalDaPlaca, sugestaoDeData, ufsComCalendario } from "../lib/app/calendarioDaPlaca.ts";
+import { CALENDARIOS, comCalendarioPublicado, finalDaPlaca, penultimoDaPlaca, sugestaoDeData, ufsComCalendario } from "../lib/app/calendarioDaPlaca.ts";
+import { BR_STATES } from "../lib/app/ufs.ts";
 
 let falhas = 0;
 function conferir(nome: string, condicao: boolean, detalhe = "") {
@@ -109,7 +110,28 @@ conferir("vencida há mais de 60 dias sai do Início", dataParaOInicio({ datas: 
   const spLic1 = sugestaoDeData({ uf: "SP", final: "1", tipo: "licenciamento", hoje: "2026-09-13" });
   conferir("SP final 1, licenciamento já passou em julho: projeta julho de 2027, estimada", spLic1?.em === "2027-07-31" && spLic1.estimada === true, JSON.stringify(spLic1));
   conferir("no próprio dia do vencimento ainda é exata", sugestaoDeData({ uf: "SP", final: "0", tipo: "ipva", hoje: "2026-01-30" })?.estimada === false);
-  conferir("estado sem calendário: null", sugestaoDeData({ uf: "AC", final: "3", tipo: "ipva", hoje: "2026-09-13" }) === null);
+  // O Brasil inteiro (25/12/2026, pedido do dono).
+  const ipvaDe = (uf: string, final: string, placa?: string, hoje = "2026-12-25") => sugestaoDeData({ uf, final, tipo: "ipva", hoje, placa });
+  conferir("os 27 têm data de IPVA para os dez finais", BR_STATES.length === 27 && BR_STATES.every((uf) => "0123456789".split("").every((f) => ipvaDe(uf, f))), BR_STATES.filter((uf) => !ipvaDe(uf, "1")).join());
+  conferir("quem não publicou 2027 sai como estimada, e só eles", BR_STATES.filter((uf) => ipvaDe(uf, "0")?.estimada).sort().join() === "AM,AP,MT,PE,RO,RR,TO", BR_STATES.filter((uf) => ipvaDe(uf, "0")?.estimada).sort().join());
+  conferir("Pernambuco, final 3: 10/02/2027, estimada pelo de 2026", ipvaDe("PE", "3")?.em === "2027-02-10" && ipvaDe("PE", "3")?.baseAno === 2026);
+  conferir("Pará com a placa inteira: o penúltimo número escolhe a data", ipvaDe("PA", "1", "ABC1D21")?.em === "2027-01-05" && ipvaDe("PA", "1", "ABC1D51")?.em === "2027-01-12" && ipvaDe("PA", "1", "ABC-1291")?.em === "2027-01-19" && !ipvaDe("PA", "1", "ABC1D51")?.faltaPenultimo);
+  conferir("Pará só com o final: a mais cedo, e avisa que falta o penúltimo", ipvaDe("PA", "1")?.em === "2027-01-05" && ipvaDe("PA", "1")?.faltaPenultimo === true);
+  conferir("placa que não bate com o final informado é ignorada", ipvaDe("PA", "1", "ABC1D52")?.em === "2027-01-05" && ipvaDe("PA", "1", "ABC1D52")?.faltaPenultimo === true);
+  conferir("a estimada guardada no Pará também olha o penúltimo", comCalendarioPublicado({ plate: "ABC1D91", datas: { ipva: { em: "2027-01-06", estimada: true } } }, "PA", "2026-12-25").datas?.ipva?.em === "2027-01-19");
+  conferir("fora do Pará, a placa inteira não muda nada", ipvaDe("SP", "1", "ABC1D91")?.em === "2027-01-11" && !ipvaDe("SP", "1")?.faltaPenultimo);
+  conferir("o penúltimo da placa", penultimoDaPlaca("ABC1D23") === "2" && penultimoDaPlaca("ABC-1234") === "3" && penultimoDaPlaca("ABC") === null && penultimoDaPlaca(null) === null);
+  for (const c of CALENDARIOS.filter((x) => x.porPenultimo)) {
+    conferir(`${c.uf} ${c.ano}: as três datas de cada final sobem`, Object.entries(c.porFinal).every(([f, em]) => { const d = c.porPenultimo![f]; return d && em < d[0] && d[0] < d[1] && d[1].startsWith(`${c.ano}-`); }));
+  }
+  // Dia de vencimento em fim de semana é sinal de erro de digitação. SC fica
+  // fora: a regra lá é o último dia do mês, e o banco empurra para o dia útil.
+  for (const c of CALENDARIOS.filter((x) => x.tipo === "ipva" && x.uf !== "SC")) {
+    const fds = [...Object.values(c.porFinal), ...Object.values(c.porPenultimo ?? {}).flat()].filter((d) => [0, 6].includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
+    conferir(`${c.uf} ipva ${c.ano}: nenhum vencimento em fim de semana`, fds.length === 0, fds.join());
+  }
+  conferir("a tela passa a placa para afinar a data", (leia("components/app/DatasDoCarro.tsx").match(/placa: v\.plate \}\)/g) ?? []).length === 2 && /data-falta-penultimo/.test(leia("components/app/DatasDoCarro.tsx")));
+  conferir("estado sem calendário: null", sugestaoDeData({ uf: "AC", final: "3", tipo: "licenciamento", hoje: "2026-09-13" }) === null);
   conferir("final inválido: null", sugestaoDeData({ uf: "SP", final: "x", tipo: "ipva", hoje: "2026-09-13" }) === null && sugestaoDeData({ uf: "SP", final: "", tipo: "ipva", hoje: "2026-09-13" }) === null);
   conferir("a sigla aceita minúscula", sugestaoDeData({ uf: "sp", final: "3", tipo: "ipva", hoje: "2026-01-05" })?.em === "2026-01-14");
   conferir("SP está entre os estados com calendário dos dois tipos", ufsComCalendario("ipva").includes("SP") && ufsComCalendario("licenciamento").includes("SP"));

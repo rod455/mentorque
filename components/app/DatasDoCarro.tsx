@@ -62,7 +62,7 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
     if (!temCalendario(tipo)) return null;
     const d = porTipo.get(tipo);
     if (d && d.dias >= 0) return null;
-    return sugestaoDeData({ uf: ufGuardada, final: finalGuardado, tipo, hoje: hojeIso() });
+    return sugestaoDeData({ uf: ufGuardada, final: finalGuardado, tipo, hoje: hojeIso(), placa: v.plate });
   };
 
   const gravar = (tipo: TipoDeData, dado: { em: string; valor?: number; estimada?: boolean }) => {
@@ -84,7 +84,7 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
     if (!uf || !f) return;
     if (uf !== s.state) setState(uf);
     if (f !== v.finalDaPlaca) updateVehicle(v.id, { finalDaPlaca: f });
-    const sug = sugestaoDeData({ uf, final: f, tipo: aberta, hoje: hojeIso() });
+    const sug = sugestaoDeData({ uf, final: f, tipo: aberta, hoje: hojeIso(), placa: v.plate });
     setSugestao(sug);
     setSemCalendario(!sug);
     if (sug) setEm(sug.em);
@@ -165,6 +165,9 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
                       .replace("{final}", final).replace("{uf}", uf).replace("{data}", br(sugestao.em))
                       .replace("{ano}", sugestao.em.slice(0, 4)).replace("{base}", String(sugestao.baseAno))}
                   </p>
+                )}
+                {sugestao?.faltaPenultimo && (
+                  <p className="mt-1 text-xs text-cream/55" data-falta-penultimo>{t.faltaPenultimo.replace("{uf}", uf)}</p>
                 )}
                 {semCalendario && (
                   <p className="mt-2 text-xs text-amber/90" data-sem-calendario>

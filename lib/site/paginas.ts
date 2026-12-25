@@ -90,8 +90,8 @@ export const PAGINA_IPVA: PaginaDoSite = {
   h1: "Calendário do IPVA 2027 por final de placa",
   tituloSeo: "Calendário IPVA 2027 por final de placa, por estado | Mentorque",
   descricaoSeo:
-    "Veja quando vence o IPVA 2027 pelo final da placa em SP, RJ, MG, PR, SC, RS, GO, BA e ES, com o desconto à vista de cada estado e a fonte de cada data.",
-  palavras: ["calendário ipva 2027", "ipva 2027 sp", "ipva 2027 final de placa", "ipva 2027 mg", "ipva 2027 rj", "vencimento ipva 2027"],
+    "Veja quando vence o IPVA 2027 pelo final da placa em 19 estados e no Distrito Federal, com o desconto à vista de cada um e a fonte de cada data.",
+  palavras: ["calendário ipva 2027", "ipva 2027 sp", "ipva 2027 final de placa", "ipva 2027 mg", "ipva 2027 rj", "ipva 2027 ce", "ipva 2027 df", "ipva 2027 pa", "vencimento ipva 2027"],
   link: "Calendário do IPVA 2027",
   chamada: "Quando vence o IPVA 2027 do seu carro",
   resposta:
@@ -115,7 +115,7 @@ export const PAGINA_IPVA: PaginaDoSite = {
     },
     {
       p: "Meu estado não está na lista. O que eu faço?",
-      r: "Procure o calendário no site da Secretaria da Fazenda ou do Detran do seu estado. Esta página só publica data que foi possível conferir, e por isso começa com nove estados.",
+      r: "Até 25/12/2026, Amazonas, Amapá, Mato Grosso, Pernambuco, Rondônia, Roraima e Tocantins ainda não tinham publicado o calendário de 2027. Procure no site da Secretaria da Fazenda ou do Detran do seu estado: esta página só publica data que já saiu.",
     },
   ],
 };

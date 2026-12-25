@@ -1,6 +1,6 @@
 import { ConsultaDoIpva } from "@/components/site/ConsultaDoIpva";
 import { metadataDaPagina, PaginaDeConsulta, porExtenso, Secao } from "@/components/site/PaginaDeConsulta";
-import { ANO_DO_IPVA, diaMes, ipvaDoAno, NOME_DA_UF, porData } from "@/lib/site/ipvaDoAno";
+import { ANO_DO_IPVA, ipvaDoAno, NOME_DA_UF, NOME_SEM_CALENDARIO, porData, vencimentos } from "@/lib/site/ipvaDoAno";
 import { PAGINA_IPVA } from "@/lib/site/paginas";
 
 // As datas vêm de lib/app/calendarioDaPlaca.ts, a mesma tabela do app. O
@@ -42,7 +42,7 @@ export default function Page() {
                   {porData(c).map((l) => (
                     <tr key={l.em} className="border-t border-white/5 text-cream/80">
                       <td className="py-2 pr-3">{l.finais}</td>
-                      <td className="py-2">{diaMes(l.em)}/{c.ano}</td>
+                      <td className="py-2">{vencimentos(c, l.finais === "Todos" ? "1" : l.finais[0])}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -53,6 +53,9 @@ export default function Page() {
             </article>
           ))}
         </div>
+        <p data-sem-calendario>
+          Ainda sem calendário de {ANO_DO_IPVA} publicado em {porExtenso(PAGINA_IPVA.atualizadoEm)}: {Object.values(NOME_SEM_CALENDARIO).join(", ")}. Quando sair, a data entra aqui.
+        </p>
       </Secao>
 
       <Secao titulo="Perdi a data. E agora?">

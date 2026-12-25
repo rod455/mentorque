@@ -15,7 +15,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { PAGINAS_DO_SITE, PAGINA_IPVA } from "../lib/site/paginas.ts";
 import { LINKS_DAS_PAGINAS } from "../lib/site/linksDasPaginas.ts";
-import { ANO_DO_IPVA, diaMes, ipvaDoAno, NOME_DA_UF, porData } from "../lib/site/ipvaDoAno.ts";
+import { ANO_DO_IPVA, diaMes, ipvaDoAno, NOME_DA_UF, NOME_SEM_CALENDARIO, porData, vencimentos } from "../lib/site/ipvaDoAno.ts";
+import { BR_STATES } from "../lib/app/ufs.ts";
 import { cliquesParaLoja, paginaDoClique } from "../lib/site/cliquesParaLoja.ts";
 import { mudaramHaPouco, paginasComData } from "./indexnow.mjs";
 
@@ -58,6 +59,10 @@ for (const p of PAGINAS_DO_SITE) {
 {
   const cals = ipvaDoAno();
   conferir("todo estado do ano tem nome, e todo nome tem calendário", cals.map((c) => c.uf).join() === Object.keys(NOME_DA_UF).join(), cals.map((c) => c.uf).join());
+  conferir("os 27 estão na página: com data ou na lista de quem não publicou", [...Object.keys(NOME_DA_UF), ...Object.keys(NOME_SEM_CALENDARIO)].sort().join() === [...BR_STATES].sort().join());
+  const falta = PAGINA_IPVA.faq.find((f) => /não está na lista/.test(f.p))!.r;
+  conferir("o FAQ cita todos os que não publicaram, e a descrição conta os que publicaram", Object.values(NOME_SEM_CALENDARIO).every((n) => falta.includes(n)) && PAGINA_IPVA.descricaoSeo.includes(`${cals.length - 1} estados e no Distrito Federal`), `${cals.length}`);
+  conferir("o Pará mostra as três datas do final", vencimentos(cals.find((c) => c.uf === "PA")!, "1") === "05/01, 12/01 ou 19/01/2027", vencimentos(cals.find((c) => c.uf === "PA")!, "1"));
   const sp = cals.find((c) => c.uf === "SP")!;
   const faq = PAGINA_IPVA.faq[0].r;
   for (const [f, em] of Object.entries(sp.porFinal)) {

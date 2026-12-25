@@ -97,7 +97,8 @@ export async function rodar({ nav, ok }) {
   const app4 = await abrirApp(nav, { sessao: garagem({ quiz: sessao.quiz }), rota: "/app?ir=revisions" });
   const p4 = app4.pg;
   ok("sem estado e sem placa, nenhuma linha oferece data", (await p4.locator("[data-sugestao-da-placa]").count()) === 0);
-  await p4.locator('[data-data-do-carro="ipva"]').click();
+  // Licenciamento, e não IPVA: desde 25/12/2026 o IPVA tem os 27 estados.
+  await p4.locator('[data-data-do-carro="licenciamento"]').click();
   await p4.waitForTimeout(500);
   await p4.locator("[data-pela-placa] select").selectOption("AC");
   await p4.locator("[data-pela-placa] input").fill("3");

@@ -37,6 +37,11 @@ export function ConsultaDoIpva() {
           <>
             <p className="font-serif text-2xl font-bold text-amber">Vence em {diaMes(em)}/{ANO_DO_IPVA}</p>
             <p className="mt-2 text-sm leading-relaxed text-cream/75">{NOME_DA_UF[uf]}, placa com final {final}: {c.regra}.</p>
+            {c.porPenultimo && (
+              <p className="mt-2 text-sm leading-relaxed text-cream/75" data-penultimo>
+                Penúltimo número de 4 a 6: {diaMes(c.porPenultimo[final][0])}. De 7 a 9: {diaMes(c.porPenultimo[final][1])}.
+              </p>
+            )}
           </>
         ) : (
           <p className="text-sm leading-relaxed text-cream/60">Escolha o último número da placa para ver a data.</p>

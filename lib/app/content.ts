@@ -1104,6 +1104,7 @@ export function getContent(locale: Locale) {
       sugerir: T("Sugerir a data", "Suggest the date"),
       sugestaoExata: T("Final {final} em {uf}: vence {data}, pelo calendário de {ano}.", "Digit {final} in {uf}: due {data}, per the {ano} calendar."),
       sugestaoEstimada: T("Final {final} em {uf}: costuma vencer perto de {data}. O calendário de {ano} ainda não saiu; a data é estimada pelo de {base}. Confira e ajuste se mudar.", "Digit {final} in {uf}: usually due around {data}. The {ano} calendar is not out yet; the date is estimated from {base}. Check and adjust if it changes."),
+      faltaPenultimo: T("Em {uf}, a data também muda com o penúltimo número da placa. Esta é a mais cedo; com a placa inteira no cadastro do carro, o app acerta o dia.", "In {uf}, the date also depends on the plate's second-to-last digit. This is the earliest one; with the full plate on the car, the app gets the exact day."),
       semCalendario: T("Ainda não temos o calendário de {uf} para isto. Informe a data pelo site do Detran ou da Fazenda.", "We don't have the {uf} calendar for this yet. Enter the date from the DMV or tax site."),
       linhaSugestao: T("Pela placa: {data}{estimada}", "From the plate: {data}{estimada}"),
       estimadaCurta: T(" (estimada)", " (estimated)"),
