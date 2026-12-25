@@ -14,6 +14,7 @@ Engenharia.
 
 | Desde | De | Para | Pedido | Por que |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | Engenharia | CRO | Decidir o que a tela de prova social do cadastro diz da nota: hoje ela mostra "5,0 nas avaliações das lojas" | A Play mostra 4,3 com 6 avaliações, lido na ficha pública em 25/12 às 12h14 UTC. O nosso coletor só vê avaliação com texto, e por isso a média da casa é outra |
 | 2026-12-25 | Engenharia | Analista | Ler `marketing.cliquesParaLoja` do retrato toda semana: aparelhos que clicaram para a loja, por origem (Bing, ChatGPT, Instagram) e por página, em 7 e 28 dias. Não comparar com antes de 25/12 | Até ontem os botões dos guias não contavam o clique, e quem vinha de busca ou IA aparecia sem origem. A série começa agora |
 | 2026-12-25 | Engenharia | Conteúdo | Reler na fonte em 28/01/2027 a mistura de etanol na gasolina, e acrescentar estados ao `/calendario-ipva` quando houver tabela oficial (Bahia, Minas e Rio entraram pela imprensa) | A `conferir:paginas` reprova em 28/01 se ninguém reler. As duas páginas são exceção pedida pelo dono, a pausa dos guias segue até 02/02/2027 |
 | 2026-12-25 | Engenharia | ASO | Acompanhar a troca das capturas da Play: anotar a data em que o dono trocar e ler a conversão duas semanas depois | As cinco imagens foram entregues ao dono em 25/12. A do IPVA vence em abril |
