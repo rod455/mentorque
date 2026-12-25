@@ -143,7 +143,7 @@ export const PAGINA_COMPARACAO: PaginaDoSite = {
     },
     {
       p: "Qual app avisa quando vence o IPVA?",
-      r: "O Gringo consulta o débito do veículo e permite pagar por lá, nos estados que ele atende. O Mentorque avisa 30, 7 e 1 dia antes da data, mas não consulta débito nem recebe pagamento. São usos diferentes: um lembra, o outro resolve a conta.",
+      r: "O Gringo consulta o débito do veículo e permite pagar por lá, nos estados que ele atende. O Mentorque avisa 30, 7 e 1 dia antes da data, mas não consulta débito nem recebe pagamento. São usos diferentes: um lembra, o outro resolve a conta. O Drivvo também tem lembrete de IPVA, por data.",
     },
     {
       p: "Existe app que diz o que o carro tem?",

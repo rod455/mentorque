@@ -11,8 +11,9 @@ O Meu Carro e Gringo foram relidas na App Store do Brasil: nenhum preço mudou, 
 a data de leitura das quatro passou a ser 25/12. O Drivvo trocou de nome na loja
 ("Controle de Gastos"), e o link aponta para o endereço novo.
 
-**Em aberto com o dono:** a ficha do Drivvo cita lembrete de IPVA, e a nossa
-resposta "Qual app avisa quando vence o IPVA?" só fala de Gringo e Mentorque.
+**Completada no mesmo dia, às 18h UTC:** a ficha do Drivvo cita lembrete de IPVA,
+e o dono respondeu "Incluir". A resposta "Qual app avisa quando vence o IPVA?"
+passou a citar o Drivvo também.
 
 ## 2026-12-25 (12h20 UTC) · Engenharia: a mídia orgânica saiu do papel
 
