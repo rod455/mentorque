@@ -3,6 +3,17 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-25 (14h20 UTC) · Engenharia: a comparação de apps está no ar
+
+O dono leu o texto e respondeu "Publicar". Entrou em
+`/melhores-apps-manutencao-carro`. Antes de subir, as fichas de Drivvo, Fuelio,
+O Meu Carro e Gringo foram relidas na App Store do Brasil: nenhum preço mudou, e
+a data de leitura das quatro passou a ser 25/12. O Drivvo trocou de nome na loja
+("Controle de Gastos"), e o link aponta para o endereço novo.
+
+**Em aberto com o dono:** a ficha do Drivvo cita lembrete de IPVA, e a nossa
+resposta "Qual app avisa quando vence o IPVA?" só fala de Gringo e Mentorque.
+
 ## 2026-12-25 (12h20 UTC) · Engenharia: a mídia orgânica saiu do papel
 
 **O pedido, nas palavras dele:** "Vamos implementar, do que depende do nosso

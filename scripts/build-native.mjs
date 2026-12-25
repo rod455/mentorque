@@ -59,7 +59,7 @@ const SO_NO_SITE = [
   "og",
   // As páginas de consulta (lib/site/paginas.ts) e o resumo para IAs.
   "etanol-ou-gasolina",
-  "calendario-ipva",
+  "calendario-ipva", "melhores-apps-manutencao-carro",
   "llms.txt",
   "llms-full.txt",
 ];

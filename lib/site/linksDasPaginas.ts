@@ -9,4 +9,5 @@ import type { LinkDeGuia } from "./guias/links.ts";
 export const LINKS_DAS_PAGINAS: LinkDeGuia[] = [
   { caminho: "/etanol-ou-gasolina", rotulo: "Etanol ou gasolina" },
   { caminho: "/calendario-ipva", rotulo: "Calendário do IPVA 2027" },
+  { caminho: "/melhores-apps-manutencao-carro", rotulo: "Comparação de apps de carro" },
 ];
