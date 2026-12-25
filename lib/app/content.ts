@@ -1421,6 +1421,29 @@ export function getContent(locale: Locale) {
         "A gente manda um aviso quando a pergunta do dia sair. Nada além disso.",
         "We'll send one notification when the day's question is out. Nothing else."
       ),
+      // O CORPO DE QUEM ACABOU DE COMEÇAR (25/12/2026, aposta
+      // `o-convite-do-quiz-nomeia-o-que-a-pessoa-acabou-de-fazer`).
+      //
+      // Medido no banco em 25/12: dos 470 convites na origem `quiz` desde
+      // 19/10, **465 foram para alguém com 0 ou 1 dia de quiz**, e só 5 viram o
+      // argumento da sequência abaixo. Ou seja: a casa escreveu um bom
+      // argumento e ele alcança 1 de cada 100.
+      //
+      // E o portão do carro, com o MESMO componente e as MESMAS travas, aceita
+      // ~45 de cada 100 contra ~10 aqui. A diferença que dá para ler no fonte é
+      // que o `<CarHub />` passa texto próprio e interpola o nome do carro,
+      // falando da coisa que a pessoa acabou de criar, e o `<Quiz />` caía no
+      // texto genérico.
+      //
+      // O TÍTULO NÃO MUDA, DE PROPÓSITO: "Quer receber a pergunta de amanhã?" é
+      // frase do dono, palavra por palavra, de 07/09/2026, e ele já trocou uma
+      // pior por ela com o motivo escrito. Trocar a frase dele é decisão dele,
+      // não desta cadeira. O que muda é o corpo, que era genérico para 99% de
+      // quem lê.
+      avisoCorpoPrimeira: T(
+        "Você acabou de responder a primeira. A de amanhã sai de manhã, e o aviso é o que impede ela de passar batido. Nada além disso.",
+        "You just answered your first one. Tomorrow's comes out in the morning, and the reminder is what keeps it from slipping by. Nothing else."
+      ),
       // Depois de 2+ dias de sequência o convite muda de argumento: aí a
       // pessoa tem algo a perder, e falar disso é honesto em vez de genérico.
       avisoCorpoSequencia: T(

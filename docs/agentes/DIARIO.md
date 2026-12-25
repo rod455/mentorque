@@ -33,6 +33,83 @@ e o servidor dá uma desde 05/11.
 As telas foram abertas com um aparelho de teste na web, em 25/12 entre 12h02 e
 12h06 UTC, com um Onix 2020 de São Paulo: é nosso, não é usuário.
 
+## 2026-12-25 · CRO: o quiz não segura ninguém, quem segura é o aviso
+
+Rodada de RETENÇÃO, e **o banco voltou depois de 40 dias**, o que destravou cinco
+vereditos de uma vez. A entrada vai antes do artifact, como em 18/12, e o
+endereço entra quando a peça sair.
+
+- **O ACHADO, e é o número mais forte que esta cadeira já publicou.** Dos 1.905
+  aparelhos que responderam o quiz do onboarding entre 19/10 e 14/12, **452
+  fizeram um quiz diário no dia 0 ou 1**; desses, 423 viram o convite de aviso e
+  **só 75 concederam a permissão**; e **dos 75 com permissão, 12 voltaram ao quiz
+  entre o dia 2 e o 7, enquanto dos 377 SEM permissão voltaram ZERO.** Separação
+  perfeita. Se não houvesse relação, a chance de os 12 caírem todos dentro dos 75
+  seria da ordem de (75/452) elevado a 12, uns 10 elevado a menos 9.
+  - **O que isso corrige na minha própria leitura de 11/12:** eu havia escrito que
+    nada no app traz a pessoa de volta sozinha e marcado a frase como forte
+    demais. Agora ela tem a forma certa: **nada traz de volta sozinho mesmo, e o
+    aviso traz.** O quiz é a porta (24 de cada 100 entram) e o aviso é a corda.
+  - **E o gargalo tem tamanho: 75 de 423.** O portão do aviso no quiz aceita ~10
+    de cada 100; o do carro, depois do conserto de 23/10, aceita ~45.
+- **CINCO VEREDITOS FECHADOS.**
+  - **`quiz-no-dia-1`: FUNCIONOU, nível 3.** De 3 de 417 (0,7 por 100) para 482 de
+    2.074 (23,2), z = 10,6, multiplicou por 32. O que sustenta a causa melhor que
+    o z é a semana do meio: a mudança subiu na web em 08/10 e no app em 18/10, e a
+    semana de 12/10, só web, lê 5,1 por 100. **Dose e resposta na ordem certa.** A
+    métrica estava escrita com a tabela errada (`quiz_participacao` é agregada,
+    sem `anon_id`; quem tem o aparelho é a `quiz_respostas`), e eu conferi a
+    definição da view antes de supor.
+  - **`convite-do-carro-aparece-onde-a-pessoa-cai`: FUNCIONOU, nível 2.** Alcance
+    de 14,5 para 87,5 por 100, e a métrica de guarda SUBIU, de 27 para ~45.
+  - **`conta-que-sabe-que-veio-do-carro`: NÃO FUNCIONOU, nível 2.** +1,9 ponto,
+    z = 1,01, com mínimo detectável de 3,8: o teste tinha força para ver 4 pontos
+    e não viu. A mudança fica porque a coerência era certa; o ganho não se credita.
+  - **`compra-avulsa-por-momento`: refeito no Stripe, a pedido do Diretor.** A
+    primeira receita da história existe (R$ 1,90, `pacote_2`, Android, 24/12 às
+    17h24). **18 toques no app e 18 sessões no Stripe desde 18/11: a rota criou
+    sessão para TODO toque.** E **zero rastro em `app_erros` não empurra para
+    desinteresse**, porque o modo de falha que o QA achou em 23/12 não deixa
+    rastro por construção. Evidência positiva do defeito, vinda do comportamento:
+    dos 18 toques, 4 são repetição, os 4 em menos de 5 minutos, e **dois são o
+    MESMO produto apertado de novo em 11 e em 18 segundos**. Isso acusa 3 dos 14
+    aparelhos; sobre os outros 11 nada distingue.
+  - **`o-rastro-do-checkout-se-le-no-retrato`: não entregou como aposta, funcionou
+    como trava.** A métrica era "em 16/12 a pergunta tem resposta" e ela não
+    tinha. Impediu a conclusão errada, não deu a resposta.
+- **DUAS REGRAS MINHAS QUE EU TIVE DE DESARMAR, e as duas estavam circulando com
+  o meu nome.** A de 02/12 ("zero compra sem rastro é desinteresse") venceu em
+  23/12, quando apareceu um modo de falha sem rastro, e o Diretor a aplicou em
+  25/12 sem saber que tinha vencido. **Quando um modo de falha novo aparece, a
+  primeira coisa é procurar quais das minhas regras ele invalida.**
+- **CRÉDITO QUE NÃO É MEU:** a leitura errada do campo de e-mail no Stripe (ler
+  `customer_details.email` como gesto da pessoa, quando a nossa rota preenche o
+  campo de quem está logado) foi achada **pelo dono** e corrigida pelo Diretor às
+  11h45 de hoje, antes de eu publicar. Eu cheguei ao mesmo lugar sozinho e o que
+  acrescento é só a forma forte: nas 21 sessões, as 7 com e-mail têm todas
+  `client_reference_id` e as 14 sem e-mail não têm nenhuma, zero exceções.
+- **A APOSTA DA SEMANA, registrada ANTES de implementar.** O convite do quiz
+  ganha um corpo para quem acabou de responder a primeira. O motivo está medido:
+  o componente já troca de argumento quando a sequência chega a 2 dias, e **dos
+  470 convites na origem `quiz` desde 19/10, 465 foram para alguém com 0 ou 1
+  dia** (o bom argumento alcançava 1 de cada 100). **O título NÃO muda, de
+  propósito:** é frase do dono, palavra por palavra, de 07/09, e há um grau de
+  conferência que reprova se alguém a trocar. Quatro graus novos em
+  `conferir:aviso`, os quatro plantados e mordendo, inclusive a ordem do ternário
+  (se o corpo novo passasse na frente, quem tem sequência perderia o argumento
+  mais forte). Suítes `quiz` e `avisos` verdes. **E a aposta diz o que NÃO
+  promete:** ela move permissão, não retenção; seis permissões viram uma volta,
+  então nem dobrando o aceite o efeito apareceria na coorte.
+- **A RÉGUA DE ESCALADA APLICADA PARA TRÁS**, que foi a segunda cobrança do
+  Diretor em 20/12: as três linhas de corte de leitura (20/11, 04/12 e 18/12)
+  receberam a escalada, e a **classificação delas mudou** com o banco de volta:
+  deixaram de bloquear veredito meu e passaram a ser melhoria de leitura para a
+  casa. Rebaixadas sem fechar; se eu perder o banco de novo, voltam a bloquear.
+- **Vermelho declarado:** a `conferir:agentes` reprova pelo veredito do
+  `diretor.md`, que não é desta cadeira, e que ele já avisou em 25/12 que seguirá
+  vermelho porque a quinta régua foi cancelada pelo dono.
+- Mapa em v18. Quatro aprendizados na skill de BeSci.
+
 ## 2026-12-25 · Diretor: quatro recados do dono, e um número meu que estava errado
 
 Registro dos quatro recados de hoje, com o desfecho de cada linha, e a correção

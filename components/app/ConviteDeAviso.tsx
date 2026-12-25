@@ -119,7 +119,7 @@ export function ConviteDeAviso({
     <div className="mt-3 rounded-2xl bg-amber/[0.07] p-5 ring-1 ring-amber/20">
       <p className="font-display text-[15px] font-semibold text-cream">{titulo ?? q.avisoTitulo}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-cream/65">
-        {corpo ?? (comSequencia ? q.avisoCorpoSequencia.replace("{n}", String(sequencia)) : q.avisoCorpo)}
+        {corpo ?? (comSequencia ? q.avisoCorpoSequencia.replace("{n}", String(sequencia)) : momento === "quiz" ? q.avisoCorpoPrimeira : q.avisoCorpo)}
       </p>
       <div className="mt-4 flex gap-2">
         <button

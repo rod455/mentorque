@@ -286,6 +286,34 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
     "o convite aparece para quem o sistema já negou (o podeConvidar não distingue, de propósito), " +
       "e sem isto o cartão sumia sem nada acontecer: a pessoa disse sim e o app não respondeu"
   );
+
+  // O CORPO DE QUEM ACABOU DE COMEÇAR (25/12/2026). Medido no banco: dos 470
+  // convites na origem `quiz` desde 19/10, 465 foram para alguém com 0 ou 1 dia
+  // de quiz, então o argumento da sequência alcançava 1 de cada 100 e os outros
+  // 99 liam o texto genérico. Estes graus seguram as três coisas que importam:
+  // o corpo novo existe, ele vale SÓ no quiz (o carro passa o dele e não pode
+  // ser atropelado), e o argumento da sequência continua ganhando quando há
+  // sequência, porque ele é o melhor dos dois quando se aplica.
+  const conteudoQuiz = leia("lib/app/content.ts");
+  conferir(
+    "existe um corpo de convite para quem acabou de responder a primeira",
+    /avisoCorpoPrimeira: T\(/.test(conteudoQuiz) && /acabou de responder a primeira/.test(conteudoQuiz),
+  );
+  conferir(
+    "o corpo novo vale só no momento quiz",
+    /momento === "quiz" \? q\.avisoCorpoPrimeira : q\.avisoCorpo/.test(convite),
+    "sem o recorte por momento, o calendário também trocaria de texto, e ele não foi medido",
+  );
+  conferir(
+    "e a sequência continua ganhando do corpo novo quando existe sequência",
+    /comSequencia \? q\.avisoCorpoSequencia[\s\S]{0,80}momento === "quiz"/.test(convite),
+    "o argumento da sequência é mais forte que o da primeira resposta, então ele vem antes no ternário",
+  );
+  conferir(
+    "o título do dono NÃO foi trocado",
+    /avisoTitulo: T\("Quer receber a pergunta de amanhã\?"/.test(conteudoQuiz),
+    "é frase do dono palavra por palavra (07/09/2026); trocá-la é decisão dele, não desta cadeira",
+  );
 }
 
 // ── o espelho: quando o interruptor segue o aparelho, e quando não ─────────
