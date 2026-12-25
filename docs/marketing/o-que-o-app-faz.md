@@ -85,8 +85,8 @@ custa por km".
 estado e o final da placa uma vez, e o app sugere pelo calendário oficial
 daquele estado.
 
-**Estados com calendário hoje:** IPVA de SP, MG, RS e SC; licenciamento de SP e
-RJ. Quando o calendário do ano ainda não saiu, o app projeta a partir do ano
+**Estados com calendário hoje (25/12/2026):** IPVA 2027 de SP, RJ, MG, PR, SC,
+RS, GO, BA e ES; licenciamento de SP e RJ (2026) e de GO (2027). Quando o calendário do ano ainda não saiu, o app projeta a partir do ano
 anterior e marca a data como estimada, pedindo para conferir no Detran.
 
 **Onde vive:** card "Datas do carro" no Calendário, e no Início quando falta 30

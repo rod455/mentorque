@@ -83,16 +83,87 @@ export const CALENDARIOS: Calendario[] = [
     oficial: true,
     regra: "cota única até o fim do mês do final (1 = janeiro ... 0 = outubro)",
   },
-  // RJ e PR ficaram de fora do IPVA de propósito: as fontes que o proxy
-  // deixou ler discordam do dia por final (RJ: 21/01 a 03/02; PR: 09 a 15/01)
-  // e o site da Fazenda dos dois está bloqueado daqui. Entram quando o dono
-  // ou uma fonte oficial legível der a tabela.
   {
     uf: "RJ", tipo: "licenciamento", ano: 2026,
     porFinal: porMes(2026, { "0": 7, "1": 7, "2": 7, "3": 8, "4": 8, "5": 8, "6": 9, "7": 9, "8": 9, "9": 9 }),
     fonte: "https://www.despachantedok.com.br/blog/licenciamento/licenciamento-rj/",
     oficial: false,
     regra: "veículos de passeio; último dia do mês do final",
+  },
+  // ── IPVA 2027 (lido em 25/12/2026) ────────────────────────────────────────
+  // RJ e PR, que faltavam em 2026 porque as fontes discordavam do dia, entram
+  // agora: o PR pela Fazenda do estado, o RJ pela Resolução SEFAZ 930/2026
+  // reproduzida igual em dois veículos. O licenciamento de 2027 de SP e RJ
+  // ainda não tinha saído nesta data, e por isso segue estimado.
+  {
+    uf: "SP", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-11", "2": "2027-01-12", "3": "2027-01-13", "4": "2027-01-14", "5": "2027-01-15", "6": "2027-01-18", "7": "2027-01-19", "8": "2027-01-20", "9": "2027-01-21", "0": "2027-01-22" },
+    fonte: "https://www.sfp.sp.gov.br/sefaz/noticias/calendarioipva",
+    oficial: true,
+    regra: "cota única com 3% de desconto ou 1ª de até 5 parcelas",
+  },
+  {
+    uf: "PR", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-12", "2": "2027-01-12", "3": "2027-01-13", "4": "2027-01-13", "5": "2027-01-14", "6": "2027-01-14", "7": "2027-01-15", "8": "2027-01-15", "9": "2027-01-18", "0": "2027-01-18" },
+    fonte: "https://www.fazenda.pr.gov.br/Noticia/Estado-divulga-calendario-de-vencimentos-do-IPVA-2027-confira-datas",
+    oficial: true,
+    regra: "à vista com 6% de desconto ou 1ª de 5 parcelas",
+  },
+  {
+    uf: "GO", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-01-15", "2": "2027-01-15", "3": "2027-01-15", "4": "2027-01-15", "5": "2027-01-15", "6": "2027-01-15", "7": "2027-01-15", "8": "2027-01-15", "9": "2027-01-15", "0": "2027-01-15" },
+    fonte: "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/IN_231_2026_Calendario.pdf",
+    oficial: true,
+    regra: "data única para todos os finais: cota única com 8% de desconto ou 1ª parcela",
+  },
+  {
+    uf: "RJ", tipo: "ipva", ano: 2027,
+    porFinal: { "0": "2027-01-19", "1": "2027-01-21", "2": "2027-01-22", "3": "2027-01-26", "4": "2027-01-27", "5": "2027-01-28", "6": "2027-01-29", "7": "2027-02-01", "8": "2027-02-02", "9": "2027-02-03" },
+    fonte: "https://redemrio.com.br/governo-do-rj-divulga-calendario-de-pagamento-do-ipva-2027/",
+    oficial: false,
+    regra: "cota única com 3% de desconto ou 1ª de 3 parcelas",
+  },
+  {
+    uf: "MG", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-02-15", "2": "2027-02-15", "3": "2027-02-16", "4": "2027-02-16", "5": "2027-02-17", "6": "2027-02-17", "7": "2027-02-18", "8": "2027-02-18", "9": "2027-02-19", "0": "2027-02-19" },
+    fonte: "https://www.itatiaia.com.br/auto/ipva-2027-em-minas-comeca-a-vencer-em-fevereiro-veja-calendario-e-descontos/",
+    oficial: false,
+    regra: "cota única com 3% de desconto ou 1ª de 3 parcelas",
+  },
+  {
+    uf: "BA", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-03-08", "2": "2027-03-09", "3": "2027-04-08", "4": "2027-04-09", "5": "2027-05-06", "6": "2027-05-07", "7": "2027-06-08", "8": "2027-06-09", "9": "2027-07-08", "0": "2027-07-09" },
+    fonte: "https://bahia.ba/bahia/sefaz-ba-divulga-calendario-do-ipva-2027-com-desconto-de-ate-15/",
+    oficial: false,
+    regra: "8% de desconto ou 1ª de 5 parcelas; quem paga tudo até 12/02 tem 15%",
+  },
+  {
+    uf: "ES", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-04-01", "2": "2027-04-01", "3": "2027-04-02", "4": "2027-04-02", "5": "2027-04-06", "6": "2027-04-06", "7": "2027-04-07", "8": "2027-04-07", "9": "2027-04-08", "0": "2027-04-08" },
+    fonte: "https://sefaz.es.gov.br/media/IPVA/tabela_ipva_2027-1.pdf",
+    oficial: true,
+    regra: "cota única com 15% de desconto ou 1ª de 6 parcelas",
+  },
+  {
+    uf: "RS", tipo: "ipva", ano: 2027,
+    porFinal: { "1": "2027-04-30", "2": "2027-04-30", "3": "2027-04-30", "4": "2027-04-30", "5": "2027-04-30", "6": "2027-04-30", "7": "2027-04-30", "8": "2027-04-30", "9": "2027-04-30", "0": "2027-04-30" },
+    fonte: "https://estado.rs.gov.br/pagamento-do-ipva-2027-comeca-na-quarta-feira-16-com-estreia-do-pix-automatico-e-descontos-de-ate-26-21",
+    oficial: true,
+    regra: "data final única; quem paga antes tem desconto, e o parcelamento começa até 29/01",
+  },
+  {
+    uf: "SC", tipo: "ipva", ano: 2027,
+    porFinal: porMes(2027, { "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "0": 10 }),
+    fonte: "https://noticias.sc.gov.br/fazenda-divulga-calendario-do-ipva-para-2027-em-santa-catarina/",
+    oficial: true,
+    regra: "cota única até o fim do mês do final; em 3 parcelas, a 1ª vence no dia 10",
+  },
+  {
+    uf: "GO", tipo: "licenciamento", ano: 2027,
+    porFinal: { "1": "2027-09-15", "2": "2027-09-15", "3": "2027-10-15", "4": "2027-10-15", "5": "2027-10-15", "6": "2027-10-15", "7": "2027-10-15", "8": "2027-10-15", "9": "2027-10-15", "0": "2027-10-15" },
+    fonte: "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/IN_231_2026_Calendario.pdf",
+    oficial: true,
+    regra: "data limite para quitar o IPVA e a taxa de licenciamento",
   },
 ];
 
@@ -142,4 +213,35 @@ export function sugestaoDeData(o: { uf: string | null | undefined; final: string
     ano++;
   }
   return null;
+}
+
+/**
+ * Troca a data ESTIMADA que a pessoa guardou pela do calendário publicado.
+ *
+ * O DEFEITO QUE ISTO CONSERTA (25/12/2026). A sugestão do ano que vem nasce
+ * projetada do calendário anterior e fica gravada no carro. Quando o estado
+ * publica o calendário novo, a tabela daqui muda e a data guardada não: em
+ * 25/12 havia 15 IPVAs de SP guardados com a projeção de 2026, TODOS depois do
+ * vencimento de verdade (o final 0 dizia 30/01 e vence 22/01). O aviso sairia
+ * depois do prazo, que é o contrário do que ele promete.
+ *
+ * Só mexe em data marcada como estimada: a que a pessoa digitou é dela. Devolve
+ * o MESMO objeto quando não há o que trocar, para quem chama saber se gravou.
+ */
+export function comCalendarioPublicado<V extends { plate?: string | null; finalDaPlaca?: string; datas?: Partial<Record<TipoDeData, { em: string; valor?: number; estimada?: boolean }>> }>(
+  v: V, uf: string | null | undefined, hoje: string,
+): V {
+  const final = v.finalDaPlaca ?? finalDaPlaca(v.plate);
+  let datas = v.datas;
+  for (const tipo of ["ipva", "licenciamento"] as const) {
+    const d = v.datas?.[tipo];
+    if (!d?.estimada) continue;
+    const cal = CALENDARIOS.find((c) => c.uf === (uf ?? "").toUpperCase() && c.tipo === tipo && String(c.ano) === d.em.slice(0, 4));
+    const certa = final ? cal?.porFinal[final] : undefined;
+    // Vencimento que já passou não vira aviso retroativo: fica como está.
+    if (!certa || certa < hoje) continue;
+    const { estimada: _projetada, ...resto } = d;
+    datas = { ...datas, [tipo]: { ...resto, em: certa } };
+  }
+  return datas === v.datas ? v : { ...v, datas };
 }

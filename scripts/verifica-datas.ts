@@ -11,7 +11,7 @@
 // Rode com: npm run conferir:datas
 import { readFileSync } from "node:fs";
 import { ANTECEDENCIAS, avisosDasDatas, dataParaOInicio, datasDoCarro, diasAte, estadoDaData, idsDosAvisosDeData, TIPOS_DE_DATA } from "../lib/app/datasDoCarro.ts";
-import { CALENDARIOS, finalDaPlaca, sugestaoDeData, ufsComCalendario } from "../lib/app/calendarioDaPlaca.ts";
+import { CALENDARIOS, comCalendarioPublicado, finalDaPlaca, sugestaoDeData, ufsComCalendario } from "../lib/app/calendarioDaPlaca.ts";
 
 let falhas = 0;
 function conferir(nome: string, condicao: boolean, detalhe = "") {
@@ -87,7 +87,23 @@ conferir("vencida há mais de 60 dias sai do Início", dataParaOInicio({ datas: 
   const sp3 = sugestaoDeData({ uf: "SP", final: "3", tipo: "ipva", hoje: "2026-01-05" });
   conferir("SP final 3, em 05/01/2026: o IPVA é a data exata do calendário (14/01)", sp3?.em === "2026-01-14" && sp3.estimada === false && sp3.baseAno === 2026, JSON.stringify(sp3));
   const sp3dep = sugestaoDeData({ uf: "SP", final: "3", tipo: "ipva", hoje: "2026-09-13" });
-  conferir("depois de vencer, projeta o mesmo dia no ano seguinte e marca como estimada", sp3dep?.em === "2027-01-14" && sp3dep.estimada === true && sp3dep.baseAno === 2026, JSON.stringify(sp3dep));
+  conferir("depois de vencer, vale o calendário de 2027 publicado, exato", sp3dep?.em === "2027-01-13" && sp3dep.estimada === false && sp3dep.baseAno === 2027, JSON.stringify(sp3dep));
+  const sp3dep27 = sugestaoDeData({ uf: "SP", final: "3", tipo: "ipva", hoje: "2027-01-14" });
+  conferir("vencido o último calendário publicado, projeta o mesmo dia no ano seguinte e marca como estimada", sp3dep27?.em === "2028-01-13" && sp3dep27.estimada === true && sp3dep27.baseAno === 2027, JSON.stringify(sp3dep27));
+
+  // A data estimada que ficou guardada, quando o estado publica (25/12/2026).
+  // O caso real: SP final 0, projetado para 30/01, vence em 22/01.
+  const guardado = { finalDaPlaca: "0", datas: { ipva: { em: "2027-01-30", valor: 900, estimada: true }, seguro: { em: "2027-03-10" } } };
+  const certo = comCalendarioPublicado(guardado, "SP", "2026-12-25");
+  conferir("a estimada guardada vira a publicada, sem a marca e com o valor", JSON.stringify(certo.datas.ipva) === JSON.stringify({ em: "2027-01-22", valor: 900 }), JSON.stringify(certo.datas));
+  conferir("e as outras datas ficam como estavam", certo.datas.seguro.em === "2027-03-10");
+  const digitado = { finalDaPlaca: "0", datas: { ipva: { em: "2027-01-30" } } };
+  conferir("a data que a pessoa digitou não é trocada", comCalendarioPublicado(digitado, "SP", "2026-12-25") === digitado);
+  const semCal = { finalDaPlaca: "3", datas: { licenciamento: { em: "2027-08-31", estimada: true } } };
+  conferir("sem calendário publicado do ano, a estimada continua estimada", comCalendarioPublicado(semCal, "SP", "2026-12-25") === semCal);
+  conferir("o final sai da placa quando não foi informado", comCalendarioPublicado({ plate: "ABC1D20", datas: { ipva: { em: "2027-01-30", estimada: true } } }, "sp", "2026-12-25").datas?.ipva?.em === "2027-01-22");
+  conferir("a abertura do app corrige a estimada guardada", /^[ \t]*const certo = comCalendarioPublicado\(v, s\.state, hoje\);\n[ \t]*if \(certo !== v\) updateVehicle\(/m.test(leia("lib/app/aberturaDoApp.ts")));
+  conferir("e a jornada também, antes de decidir o e-mail", /^[ \t]*\.map\(\(v\) => comCalendarioPublicado\(v, d\.state,/m.test(leia("app/api/cron/jornada/route.ts")));
   const spLic = sugestaoDeData({ uf: "SP", final: "7", tipo: "licenciamento", hoje: "2026-09-13" });
   conferir("SP final 7, licenciamento: último dia de outubro, exato", spLic?.em === "2026-10-31" && spLic.estimada === false, JSON.stringify(spLic));
   const spLic1 = sugestaoDeData({ uf: "SP", final: "1", tipo: "licenciamento", hoje: "2026-09-13" });
