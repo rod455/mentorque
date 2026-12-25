@@ -55,7 +55,8 @@ carro.
 **Onde vive:** tela Biela, alcançável por Estudos, Problemas, busca,
 Equipamentos e OBD2.
 
-**Grátis ou pago:** **5 perguntas por mês, sem assinar e sem criar conta.** Sem
+**Grátis ou pago:** **1 pergunta por mês, sem assinar e sem criar conta** (o limite vale o que
+está em `lib/biela/limite.ts`; conferido em 25/12/2026). Sem
 limite no Premium. Este é o argumento mais forte que o app tem hoje para quem
 nunca usou.
 
@@ -73,7 +74,8 @@ automaticamente, então não recebe a pergunta mensal de quilometragem.
 
 **Onde vive:** card "Custo do carro" na tela Início, e no Histórico.
 
-**Grátis ou pago:** grátis.
+**Grátis ou pago:** registrar é grátis; ver o custo por km e o consumo é do
+Premium (decisão de 17/10/2026).
 
 **O gancho de imagem:** o número que ninguém sabe de cabeça, "quanto o meu carro
 custa por km".
@@ -85,8 +87,8 @@ custa por km".
 estado e o final da placa uma vez, e o app sugere pelo calendário oficial
 daquele estado.
 
-**Estados com calendário hoje:** IPVA de SP, MG, RS e SC; licenciamento de SP e
-RJ. Quando o calendário do ano ainda não saiu, o app projeta a partir do ano
+**Estados com calendário hoje (25/12/2026):** IPVA 2027 de SP, RJ, MG, PR, SC,
+RS, GO, BA e ES; licenciamento de SP e RJ (2026) e de GO (2027). Quando o calendário do ano ainda não saiu, o app projeta a partir do ano
 anterior e marca a data como estimada, pedindo para conferir no Detran.
 
 **Onde vive:** card "Datas do carro" no Calendário, e no Início quando falta 30
@@ -173,7 +175,8 @@ analisado por foto pode ser salvo direto no histórico, já preenchido.
 |---|---|---|
 | Carros na garagem | **2** | sem limite |
 | Serviços no histórico | **20** | sem limite |
-| Perguntas à Biela | **5 por mês** | sem limite |
+| Perguntas à Biela | **1 por mês** | sem limite |
+| Custo por km e consumo | não | sim |
 | Análises de orçamento por foto | **2 por mês** | sem limite |
 | Diagnóstico por sintoma, calendário, datas, abastecimento | tudo | tudo |
 | Acervo de aulas | parcial | completo |
@@ -213,7 +216,7 @@ ilustrada (as artes estão em `public/biela/`). Ela é referida no feminino.
    anúncio, legenda, imagem, e-mail. Use vírgula, dois-pontos ou ponto.
 2. **Ganho, não defeito.** "O app avisa 30 dias antes do IPVA", não
    "não esqueça mais do IPVA".
-3. **Número junto da promessa.** "5 perguntas por mês" é melhor que "grátis",
+3. **Número junto da promessa.** "1 pergunta por mês" é melhor que "grátis",
    porque "grátis" sem número a pessoa preenche sozinha para mais, e depois
    reclama.
 4. **Nunca acusar oficina.** O app explica e dá perguntas; ele não denuncia

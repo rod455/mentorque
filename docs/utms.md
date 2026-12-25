@@ -20,13 +20,19 @@ Tudo em minúsculas, sem acento e sem espaço. Sempre.
 
 | campo | o que responde | valores que usamos |
 | --- | --- | --- |
-| `utm_source` | de onde veio | `instagram`, `youtube`, `google`, `email` |
-| `utm_medium` | de que natureza | `social` (orgânico), `cpc` (pago), vazio no e-mail |
+| `utm_source` | de onde veio | `instagram`, `youtube`, `google`, `email`; sem link nosso: `bing`, `duckduckgo`, `yahoo`, `chatgpt.com`, `perplexity`, `gemini`, `copilot`, `claude`, `meta-ai` |
+| `utm_medium` | de que natureza | `social` (orgânico), `cpc` (pago), `busca` e `ia` (lidos do navegador, ver abaixo), vazio no e-mail |
 | `utm_campaign` | de qual esforço | `bio`, `lancamento`, `lista-espera` |
 | `utm_content` | de qual peça, quando houver mais de uma | `stories`, `reels`, `post-freio`, e nos guias: `barulho`, `nao-pega`, `injecao`, `gasolina` |
 
 A distinção que mais vale é `social` contra `cpc`: é ela que separa o que a
 gente ganhou do que a gente comprou, e sem isso o CAC vira ficção.
+
+**Busca e IA não têm link nosso para etiquetar (25/12/2026).** Quem chega pelo
+Bing ou pelo Gemini sem UTM recebe a origem lida do navegador, só o domínio, em
+`leDoReferrer` (`lib/app/campanha.ts`). A etiqueta de um link sempre ganha, e a
+volta pela busca não apaga a campanha que já estava guardada. Antes desta data
+essas pessoas aparecem como sem origem: não compare a série por cima da emenda.
 
 ## Os links prontos
 

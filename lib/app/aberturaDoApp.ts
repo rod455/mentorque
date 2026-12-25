@@ -19,6 +19,7 @@ import { sincronizarLembreteQuiz } from "./lembreteQuiz";
 import { sincronizarLembreteCarroParado } from "./lembreteCarroParado";
 import { sincronizarLembreteRevisaoVencida } from "./lembreteRevisaoVencida";
 import { sincronizarLembreteDatas } from "./lembreteDatas";
+import { comCalendarioPublicado } from "./calendarioDaPlaca";
 import { sincronizarLembreteTrilha } from "./lembreteTrilha";
 import { computeHealth } from "./health";
 import { ouvirToqueEmAviso, semearMarcaDeAgendamento } from "./notificacoes";
@@ -304,7 +305,7 @@ export function useConsentimentoDeAnuncios() {
  * interruptor no Perfil é que dispara o pedido.
  */
 export function useLembretes(c: Content) {
-  const { s, subscribed, subscriptionEndsAt, subscriptionCanceling } = usePrototype();
+  const { s, subscribed, subscriptionEndsAt, subscriptionCanceling, updateVehicle } = usePrototype();
   const { user, ready } = useAuth();
   const veiculo = activeVehicle(s);
 
@@ -415,6 +416,18 @@ export function useLembretes(c: Content) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.notifications, s.services, veiculo?.id, veiculo?.odometerKm, veiculo?.purchaseDate, c.revisions.vencidaAvisoTitulo]);
+
+  // O estado publicou o calendário novo (25/12/2026): a data que ficou guardada
+  // como estimada vira a certa, e o efeito logo abaixo refaz os avisos. Sem
+  // isto, quem aceitou a projeção do ano passado é avisado depois do prazo.
+  useEffect(() => {
+    const d = new Date();
+    const hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    for (const v of s.vehicles) {
+      const certo = comCalendarioPublicado(v, s.state, hoje);
+      if (certo !== v) updateVehicle(v.id, { datas: certo.datas });
+    }
+  }, [s.vehicles, s.state, updateVehicle]);
 
   // As datas do carro (13/09/2026): IPVA, licenciamento, seguro e CNH avisam
   // 30, 7 e 1 dia antes, às 9h. Refeitos a cada abertura e a cada mudança

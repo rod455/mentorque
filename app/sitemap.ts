@@ -5,6 +5,7 @@ import type { MetadataRoute } from "next";
 // recusa rota dinâmica. O conteúdo não depende de pedido nenhum.
 export const dynamic = "force-static";
 import { GUIAS } from "@/lib/site/guias";
+import { PAGINAS_DO_SITE } from "@/lib/site/paginas";
 
 // Mapa do site para os buscadores.
 //
@@ -47,6 +48,9 @@ const PAGINAS: Pagina[] = [
   // lê. Nada dá erro. Agora eles vêm do mesmo registro que as próprias páginas
   // usam (lib/site/guias), então guia novo entra no sitemap por construção.
   ...GUIAS.map((g) => ({ caminho: g.caminho, prioridade: 0.8, frequencia: "monthly" as const, atualizadoEm: g.atualizadoEm })),
+  // As páginas de consulta (calculadora, calendário), pelo mesmo motivo: vêm do
+  // registro delas (lib/site/paginas.ts).
+  ...PAGINAS_DO_SITE.map((p) => ({ caminho: p.caminho, prioridade: 0.8, frequencia: "monthly" as const, atualizadoEm: p.atualizadoEm })),
   // Página de referência do produto: é a que uma IA cita quando alguém
   // pergunta por app de manutenção de carro. Prioridade alta de propósito.
   { caminho: "/sobre", prioridade: 0.9, frequencia: "monthly" },

@@ -182,6 +182,9 @@ for (const arquivo of arquivos) {
   // 4. TODO LINK DO TEXTO APONTA PARA GUIA E ÂNCORA QUE EXISTEM. Link para
   //    caminho errado é 404 no meio do texto; âncora errada é rolagem para lugar
   //    nenhum. Os dois passam calados por qualquer leitura de código.
+  // As páginas de consulta (lib/site/paginas.ts) também são alvo válido, sem
+  // âncora conferível.
+  for (const m of readFileSync(join(RAIZ, "lib/site/paginas.ts"), "utf8").matchAll(/^  caminho:\s*"([^"]+)"/gm)) idsPorGuia.set(m[1], []);
   let linksNoTexto = 0;
   for (const arquivo of arquivos) {
     const nome = arquivo.replace(/\.ts$/, "");

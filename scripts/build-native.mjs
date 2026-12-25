@@ -57,6 +57,11 @@ const SO_NO_SITE = [
   "carro-gastando-muita-gasolina",
   "bateria-do-carro-descarregando",
   "og",
+  // As páginas de consulta (lib/site/paginas.ts) e o resumo para IAs.
+  "etanol-ou-gasolina",
+  "calendario-ipva",
+  "llms.txt",
+  "llms-full.txt",
 ];
 const PARK = path.join(root, ".build-native-parked");
 // Com `distDir` customizado, `output: "export"` grava o HTML dentro do próprio

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GUIAS } from "@/lib/site/guias";
+import { PAGINAS_DO_SITE } from "@/lib/site/paginas";
 
 // O cartão de compartilhamento de cada guia (1200 por 630, o formato que
 // WhatsApp, Instagram e buscadores mostram ao lado de um link).
@@ -21,7 +22,7 @@ const fonte = (arquivo: string) => readFileSync(join(process.cwd(), "assets/font
 // No Next 15 os parâmetros da rota chegam como Promise (18/10/2026).
 export async function GET(_req: Request, props: { params: Promise<{ guia: string }> }) {
   const params = await props.params;
-  const g = GUIAS.find((x) => x.caminho === `/${params.guia}`);
+  const g = [...GUIAS, ...PAGINAS_DO_SITE].find((x) => x.caminho === `/${params.guia}`);
   if (!g) return new Response("guia desconhecido", { status: 404 });
 
   return new ImageResponse(
