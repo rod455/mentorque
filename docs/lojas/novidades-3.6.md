@@ -39,6 +39,22 @@ Codemagic, antes de qualquer frase sobre o que o binário tem.)
    para `pesquisa_respostas` (tabela criada em 16/11, RLS sem política) pela
    rota `/api/pesquisa`. Na web vale desde o deploy.
 
+5. **O IPVA de 2027 no Brasil inteiro** (25/12, commits b0b80b3 e 2ffa349; pedido
+   do dono: "Ipva para o brasil inteiro"). Vinte publicaram o calendário de
+   2027 e saem com a data exata. AM, AP, MT, PE, RO, RR e TO ainda não
+   publicaram em 25/12, e saem com a data de 2026 marcada como estimada.
+   **É o item com prazo:** o primeiro vencimento é 05/01 (Pará) e o de São
+   Paulo começa em 11/01. Celular só recebe com a versão nova: a tabela vai
+   dentro do binário.
+6. **A data estimada que ficou guardada se corrige na abertura** (25/12, commit
+   b0b80b3). Quem aceitou a projeção do ano passado passa a ter a data certa,
+   sem tocar em nada.
+7. **O checkout da compra avulsa avisa quando não abriu** (23/12, commit
+   70eca91). Antes, a pessoa tocava em comprar e, se o navegador não abria,
+   nada aparecia.
+8. **O Início diz uma pergunta grátis por mês ao Biela** (25/12, commit
+   4ed6390), que é o que o servidor dá. Dizia cinco.
+
 ## Ficou FORA do binário, de propósito
 
 - A compra avulsa no iPhone, como na 3.4.
@@ -59,15 +75,17 @@ a loja. O seguro saiu da versão em 21/11.
 **Para a Play (Android):**
 
 ```
-Carro dando sinal? Agora dá para resolver o problema com a Biela por 7 dias, sem assinatura, e conferir o orçamento da oficina antes de pagar.
+Quando vence o seu IPVA? Informe o estado e o final da placa: o app mostra a data e avisa 30, 7 e 1 dia antes. Agora em todo o Brasil. Onde o estado ainda não publicou 2027, a data vem como estimada.
+
+Carro dando sinal? Resolva o problema com a Biela por 7 dias, sem assinatura, e confira o orçamento da oficina antes de pagar.
 
 Acabou de cadastrar o carro? Experimente o Premium por 7 dias, de graça.
 ```
 
-**Para a App Store (iPhone): não enviar por enquanto.** Sem o seguro, a 3.6 do
-iPhone leva só a pesquisa (a compra avulsa e a oferta de teste não aparecem
-lá). Não há ganho para escrever na loja, e a recomendação de 21/11 é mandar só
-o Android agora.
+**Para a App Store (iPhone):** a recomendação de 21/11 era não enviar, porque
+sem o seguro não havia ganho para escrever. O IPVA de 25/12 muda isso: ele vale
+no iPhone também. Se o dono quiser mandar, a nota é só o primeiro parágrafo da
+do Android. A compra avulsa e a oferta de teste continuam fora de lá.
 
 Na Apple, a versão nova se cria no App Store Connect com o MESMO número do
 binário: **3.6**. A 3.4 da loja levou o binário 3.5, e essa diferença não
@@ -95,6 +113,25 @@ mostra "Experimente o Premium por 7 dias, de graça" com o nome do carro.
 "Começar 7 dias grátis" abre o Premium, e a Play mostra a oferta de teste.
 Voltar, tocar em "Agora não", fechar e abrir o app: o card não volta. No
 iPhone, cadastrar um carro não mostra o card.
+
+**Item 5, qualquer aparelho.** Em Próximas revisões, Datas do carro, IPVA:
+
+1. SP, final 7: "vence 19/01/2027, pelo calendário de 2027".
+2. PE, final 3: "costuma vencer perto de 10/02/2027", com a palavra estimada.
+3. PA, final 1, num carro sem placa: 05/01/2027, e a linha que diz que a data
+   muda com o penúltimo número. Com a placa ABC1D51 no cadastro: 12/01/2027, sem
+   essa linha.
+4. Salvar, com os avisos ligados. Fechar e abrir o app: a data continua lá.
+
+**Item 6, aparelho com a 3.4 e uma data estimada guardada.** Na 3.4, aceitar o
+IPVA de SP, final 0 (30/01/2027, estimada). Atualizar por cima, sem desinstalar,
+e abrir: a linha passa a 22/01/2027, sem "estimada".
+
+**Item 7, Android sem Premium.** Tocar em "Resolver este problema": o pagamento
+abre no navegador, ou aparece o aviso de que não abriu. Não precisa pagar.
+
+**Item 8, Android sem Premium.** O texto do Premium no Início fala em 1 pergunta
+grátis por mês.
 
 **Item 4, aparelho que usa o app há mais de 3 dias.** O Início mostra "4
 perguntas rápidas". Responder as quatro liga o Enviar; enviar agradece e o
