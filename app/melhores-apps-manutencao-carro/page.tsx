@@ -29,7 +29,7 @@ const APPS: App[] = [
   {
     nome: "Fuelio",
     serve: "Quem quer acompanhar o consumo de combustível.",
-    faz: "Registro de abastecimento, consumo, histórico, gráficos e busca de postos por perto.",
+    faz: "Registro de abastecimento, consumo por tanque, histórico e gráficos.",
     gratis: "Registro de abastecimento e consumo, sem anúncios e sem criar conta.",
     pago: "R$ 24,90 por mês ou R$ 99,90 por ano. Pela ficha, inclui as outras despesas do carro e o lembrete de manutenção.",
     atencao: "Se a sua necessidade é manutenção, e não combustível, confira antes o que fica no plano pago.",
