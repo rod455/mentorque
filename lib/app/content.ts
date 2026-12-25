@@ -215,7 +215,7 @@ export function getContent(locale: Locale) {
       // com o seu `ctx` no paywall, para `viu_paywall` dizer qual puxa mais.
       premiumBlocoSub: T("O que fica de fora no gratuito", "What the free plan leaves out"),
       premiumBiela: T("O Biela sem limite de perguntas", "Biela with no question limit"),
-      premiumBielaSub: T("No gratuito são cinco por mês", "The free plan gives five a month"),
+      premiumBielaSub: T("No gratuito é uma por mês", "The free plan gives one a month"),
       premiumRevisoes: T("Plano de revisão completo do {carro}", "Full service plan for your {carro}"),
       premiumRevisoesSub: T("Intervalos pelo manual, custo estimado e aviso antes de vencer", "Manual intervals, estimated cost and a heads-up before it's due"),
       premiumHistorico: T("Histórico sem limite e relatório de gastos", "Unlimited history and spending report"),

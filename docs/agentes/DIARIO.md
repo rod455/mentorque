@@ -3,6 +3,36 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-25 (12h20 UTC) · Engenharia: a mídia orgânica saiu do papel
+
+**O pedido, nas palavras dele:** "Vamos implementar, do que depende do nosso
+lado, a estratégia orgânica. O que depende de coisas fora, me mande o arquivo
+para ser implementado. E vamos colocar essa parte de ipva tbm."
+
+**No ar:** `/etanol-ou-gasolina` e `/calendario-ipva` (2027, nove estados);
+`/llms.txt` e `/llms-full.txt` gerados dos registros; aviso ao Bing na
+publicação (IndexNow, primeira resposta 202 para três páginas); clique para a
+loja contado nos guias e na `/sobre`; origem lida do navegador para busca e IA.
+
+**IPVA no app:** as datas de 2027 entraram no calendário da placa, e a data
+estimada que a pessoa já tinha guardada é trocada pela publicada, ao abrir o app
+e antes do e-mail. Data digitada pela pessoa não muda. O app web e os e-mails já
+estão certos; Android e iPhone só recebem com versão nova. Em 25/12 havia 15
+carros de São Paulo com a data estimada, todas iguais ou depois da certa, então
+quem ficar na 3.4 recebe o lembrete do aparelho atrasado.
+
+**Correções de passagem:** o guia de consumo dizia que o km/l tende a subir com
+mais etanol, e é o contrário; o Início prometia cinco perguntas grátis ao Biela,
+e o servidor dá uma desde 05/11.
+
+**Fora do ar, à espera do dono:** a comparação de apps, no ramo
+`comparacao-de-apps`. Não mesclar sem o sim dele.
+
+**O que NÃO rodou:** as suítes de navegador. A verificação foi o build da Vercel
+(tipos e estilo), as conferências sem dependência e as telas abertas em produção.
+As telas foram abertas com um aparelho de teste na web, em 25/12 entre 12h02 e
+12h06 UTC, com um Onix 2020 de São Paulo: é nosso, não é usuário.
+
 ## 2026-12-25 · Diretor: quatro recados do dono, e um número meu que estava errado
 
 Registro dos quatro recados de hoje, com o desfecho de cada linha, e a correção

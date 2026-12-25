@@ -67,8 +67,8 @@ por quem comprou carro usado de histórico incerto.
 ## Preço
 
 - **Gratuito**: até ${carros} carros, até ${servicos} serviços no histórico, ${biela} pergunta à Biela
-  por mês, ${orcamentos} análises de orçamento por foto por mês, diagnóstico por sintoma com
-  a causa mais provável, datas do carro, abastecimento e parte das aulas.
+  por mês, ${orcamentos} análises de orçamento por foto por mês, o primeiro
+  diagnóstico por sintoma completo e os seguintes com a causa mais provável, datas do carro, abastecimento e parte das aulas.
 - **Premium**: ${mensal} por mês ou ${anual} por ano. Tira os limites acima,
   mostra todas as causas de cada sintoma e libera o acervo completo de aulas, o
   custo por quilômetro e os relatórios de gasto.

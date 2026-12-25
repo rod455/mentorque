@@ -23,6 +23,15 @@ páginas de busca do site.
 4. Artifact "Conteúdo da semana" com a entrega e as duas próximas sugeridas,
    DIARIO, commit/push.
 
+## 25/12/2026: duas páginas de consulta, por exceção do dono
+
+O dono pediu a calculadora de etanol ou gasolina e o calendário do IPVA. Elas
+moram em `lib/site/paginas.ts`, separadas dos guias. **A pausa dos guias não
+mudou: zero slot de guia até 02/02/2027.** Na leitura daquela data, separe as
+consultas das duas páginas novas das consultas dos guias, senão a mediana muda
+por composição e não por força do domínio. A comparação de apps está pronta no
+ramo `comparacao-de-apps` e só entra com o sim do dono.
+
 ## A aposta da busca: a régua de desfecho, escrita antes de reler
 
 Escrita em 06/10/2026 porque o dono cobrou, com razão: "leitura cujos dois

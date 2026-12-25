@@ -68,6 +68,19 @@ mecânica absoluta, sem depoimento. O `npm run conferir:guias` cobra as que dá
 para cobrar sozinho, e a suíte `site` passa a conferir o guia novo no dia em que
 ele nasce, porque também lê do registro.
 
+### Uma página de consulta no site (calculadora, calendário)
+
+1. o registro em `lib/site/paginas.ts` (título, datas, perguntas) e o link em
+   `lib/site/linksDasPaginas.ts`;
+2. `app/<caminho>/page.tsx`, com a moldura `components/site/PaginaDeConsulta.tsx`;
+3. o caminho em `SO_NO_SITE` de `scripts/build-native.mjs`.
+
+Sitemap, cartão de compartilhamento, resumo das IAs (`lib/site/llms.ts`, servido
+em `/llms.txt` e `/llms-full.txt`) e aviso ao Bing (`scripts/indexnow.mjs`, no
+fim do build de produção) leem do registro. A `npm run conferir:paginas` cobra
+tudo, inclusive fato com validade vencida. As datas do IPVA vêm de
+`lib/app/calendarioDaPlaca.ts`, a mesma tabela que o app usa para lembrar.
+
 ## A regra que faz o mapa funcionar
 
 **O nome da view no roteador é o nome do arquivo da tela.**
