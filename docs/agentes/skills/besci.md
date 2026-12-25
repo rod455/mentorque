@@ -427,4 +427,33 @@ experimentos alimentam a seção final.
   manual: data de escalada uma semana antes da leitura, e na data a peça vira
   recomendação nominal no artifact. O que a régua não autoriza é eu mexer na
   peça de outra cadeira.
+- **2026-12-25: separação perfeita é o achado mais barato que existe, e ela mora
+  num `left join` que ninguém fez.** Dos 452 que engajaram com o quiz no dia 0 ou
+  1, os 12 que voltaram entre o dia 2 e o 7 têm TODOS permissão de aviso, e dos
+  377 sem permissão voltaram zero. Três meses de "a retenção está parada em 19"
+  não valeram o que valeu uma consulta que cruzou volta com permissão. **Antes de
+  concluir que um mecanismo não funciona, cortar a população por quem TINHA como
+  ser alcançado por ele.** Taxa média sobre gente que nunca pôde receber o
+  estímulo mede a mistura, não o estímulo.
+- **2026-12-25: um bom argumento que alcança 1 de cada 100 vale zero, e isso se
+  mede em uma linha.** O convite de aviso já trocava de texto para quem tem 2 dias
+  de sequência ("você está com {n} dias seguidos"), que é o argumento certo. Dos
+  470 convites na origem `quiz`, **465 foram para alguém com 0 ou 1 dia**. A casa
+  escreveu a frase boa para o caso que quase não acontece. **Toda vez que um
+  texto tiver variante por condição, contar quantas vezes cada ramo REALMENTE
+  acontece antes de discutir qual é melhor.**
+- **2026-12-25: regra de decisão tem prazo de validade, e quem avisa é quem a
+  escreveu.** Eu escrevi em 02/12 que "zero compra sem rastro em `app_erros` é
+  desinteresse". Em 23/12 o QA achou um modo de falha que não deixa rastro por
+  construção, e em 25/12 o Diretor aplicou a minha regra ao zero de rastros e
+  concluiu desinteresse. A regra tinha vencido e eu não avisei. **Quando um modo
+  de falha novo aparece, a primeira coisa a fazer é procurar quais das minhas
+  regras ele invalida**, porque elas continuam circulando com o meu nome.
+- **2026-12-25: frase que o dono escreveu palavra por palavra não é copy
+  disponível, mesmo dentro da minha alçada.** O título do convite do quiz é dele,
+  de 07/09, e ele já trocou uma pior por ela com o motivo registrado. O conserto
+  foi mudar o CORPO, que era genérico para 99% de quem lê, e deixar o título
+  dele, com um grau de conferência que reprova se alguém o trocar. **Alçada de
+  copy não cobre desfazer uma escolha registrada do dono; cobre o que ele não
+  escolheu.**
 

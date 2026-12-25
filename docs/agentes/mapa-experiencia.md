@@ -16,14 +16,82 @@ Formato de cada tela/fluxo:
 
 ## Estado
 
-v17 em 2026-12-18: rodada de CONVERSÃO, e ela fecha os dois vereditos de 16/12 e
-abre um problema novo. **Ninguém comprou a oferta avulsa em 148 exposições, e a
-causa disso NÃO está lida** (a coluna que separaria desinteresse de defeito está
-com o Analista há catorze dias). E **a conversão de visitante em cadastro caiu
-5,5 pontos, fora do ruído**, sem que eu consiga dizer onde a pessoa some.
-**Nenhuma aposta nova, e o motivo é um só e já tem nome:** três linhas minhas de
-corte de leitura estão na fila, e o critério 11 barra aposta cuja métrica eu não
-leio no dia zero. Próxima rodada alterna para RETENÇÃO.
+v18 em 2026-12-25: rodada de RETENÇÃO, e **o banco voltou depois de 40 dias**, o
+que destravou cinco vereditos de uma vez. O achado é este: **o quiz diário não
+traz ninguém de volta sozinho. Quem volta é quem recebeu aviso.** Dos 452 que
+fizeram um quiz no dia 0 ou 1, os 12 que voltaram entre o dia 2 e o 7 têm TODOS
+permissão de aviso, e dos 377 sem permissão voltaram ZERO. Isso explica a
+retenção parada em 19 por 100 e diz onde fica a torneira. Próxima rodada alterna
+para CONVERSÃO.
+
+# O QUIZ ENGAJA E NÃO SEGURA, E O QUE SEGURA É O AVISO (25/12)
+
+Lido por mim no banco hoje, sobre os 1.905 aparelhos que responderam o quiz do
+onboarding entre 19/10 e 14/12:
+
+| Degrau | Quantos |
+| --- | --- |
+| Responderam o quiz do onboarding | 1.905 |
+| Fizeram um quiz DIÁRIO no dia 0 ou 1 | 452 (23,7 por 100) |
+| Desses, viram o convite de aviso | 423 |
+| **Concederam a permissão** | **75** (17,7 de cada 100 dos convidados) |
+| Dos 75 com permissão, voltaram ao quiz no dia 2 a 7 | **12** |
+| Dos 377 SEM permissão, voltaram ao quiz no dia 2 a 7 | **0** |
+
+**A separação é perfeita e é o número mais forte que esta cadeira já publicou.**
+Se não houvesse relação, a chance de os 12 retornos caírem todos dentro dos 75
+seria da ordem de (75/452) elevado a 12, uns 10 elevado a menos 9.
+
+**O que isso corrige na leitura da casa.** Em 11/12 eu escrevi que a volta da
+primeira semana está parada em 19 por 100 e que nada no app traz a pessoa de
+volta sozinho. A segunda frase eu mesmo marquei como forte demais naquele dia, e
+agora ela tem a forma certa: **nada traz de volta sozinho mesmo, e o aviso traz.**
+O quiz é a porta de engajamento (24 de cada 100 entram nela) e o aviso é a única
+corda.
+
+**E o gargalo tem tamanho: 75 de 423.** O portão do aviso no quiz é o pior da
+casa. Com o veredito de hoje do convite do carro, a comparação fica assim:
+
+| Origem do convite | Aceite |
+| --- | --- |
+| carro (depois do conserto de 23/10) | ~45 de cada 100 |
+| calendário | ~8 de cada 100 |
+| quiz | ~10 de cada 100 |
+
+# POR QUE O CONVITE DO CARRO ACEITA 4,5 VEZES MAIS, LIDO NO FONTE (25/12)
+
+Os dois usam o **mesmo** componente `ConviteDeAviso`, com as **mesmas** três
+travas. A diferença está no que cada tela passa:
+
+- o `<CarHub />` passa `titulo` e `corpo` próprios e **interpola o nome do
+  carro**, falando da coisa que a pessoa acabou de criar;
+- o `<Quiz />` passava **só** `momento="quiz"` e caía no texto genérico.
+
+E tem mais, medido hoje: o componente já troca de argumento quando a sequência
+chega a 2 dias ("você está com {n} dias seguidos"), que é um bom argumento. **Dos
+470 convites na origem `quiz` desde 19/10, 465 foram para alguém com 0 ou 1 dia
+de quiz.** O bom argumento alcançava 1 de cada 100; os outros 99 liam o genérico.
+
+A aposta desta semana dá ao quiz um corpo próprio para quem acabou de responder a
+primeira. **O título não muda, de propósito:** é frase do dono, palavra por
+palavra, de 07/09/2026, e trocá-la é decisão dele.
+
+# CINCO VEREDITOS FECHADOS COM O BANCO DE VOLTA (25/12)
+
+- **`quiz-no-dia-1`: FUNCIONOU, nível 3.** De 0,7 para 23,2 por 100 de quem
+  responde o onboarding e faz um quiz diário no dia 0 ou 1, z = 10,6. A semana de
+  12/10, que pegou só a web, lê 5,1 por 100: **dose e resposta na ordem certa.**
+- **`convite-do-carro-aparece-onde-a-pessoa-cai`: FUNCIONOU, nível 2.** O alcance
+  foi de 14,5 para 87,5 por 100, e o aceite SUBIU de 27 para ~45.
+- **`conta-que-sabe-que-veio-do-carro`: NÃO FUNCIONOU, nível 2.** +1,9 ponto com
+  mínimo detectável de 3,8 e z = 1,01. Negativo de verdade, não falta de volume.
+- **`compra-avulsa-por-momento`: resultado medido, causa deixou de ser
+  desinteresse por padrão.** A primeira receita existe (R$ 1,90 em 24/12). A rota
+  criou sessão para os 18 toques, sem uma falha. E o zero de rastros em
+  `app_erros` **não** empurra para desinteresse, porque o modo de falha achado
+  pelo QA em 23/12 não deixa rastro por construção.
+- **`o-rastro-do-checkout-se-le-no-retrato`: não entregou como aposta, funcionou
+  como trava.**
 
 # A CONVERSÃO DE VISITANTE EM CADASTRO CAIU, E ISSO É SINAL (18/12)
 
