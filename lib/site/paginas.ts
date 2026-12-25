@@ -121,4 +121,39 @@ export const PAGINA_IPVA: PaginaDoSite = {
 };
 
 /** Todas as páginas publicadas. Página nova entra no fim. */
-export const PAGINAS_DO_SITE: PaginaDoSite[] = [PAGINA_ETANOL, PAGINA_IPVA];
+export const PAGINA_COMPARACAO: PaginaDoSite = {
+  caminho: "/melhores-apps-manutencao-carro",
+  publicadoEm: "2026-12-25",
+  atualizadoEm: "2026-12-25",
+  relerEm: { quando: "2027-03-25", porque: "preço, limite e função dos outros apps mudam: reler as cinco fichas na loja e no site de cada um" },
+  rotulo: "Comparação",
+  h1: "Melhores apps para cuidar da manutenção do carro",
+  tituloSeo: "Melhores apps de manutenção do carro: comparação | Mentorque",
+  descricaoSeo:
+    "Drivvo, Fuelio, O Meu Carro, Gringo e Mentorque lado a lado: o que cada um faz, o que é grátis e para quem serve. Com fonte, data e os limites do nosso.",
+  palavras: ["melhores apps de manutenção do carro", "app para controlar manutenção do carro", "aplicativo de gastos do carro", "app para cuidar do carro"],
+  link: "Comparação de apps de carro",
+  chamada: "Melhores apps de manutenção do carro",
+  resposta:
+    "Depende do que você quer resolver. Para anotar abastecimento e gasto, Drivvo e Fuelio. Para consultar e pagar IPVA e multa, Gringo. Para entender um sintoma ou um orçamento de oficina, Mentorque, que é o nosso.",
+  faq: [
+    {
+      p: "Qual é o melhor app grátis para controlar a manutenção do carro?",
+      r: "Para registrar serviços, gastos e receber lembrete de revisão sem pagar, o Drivvo aceita até 2 veículos com registros ilimitados, com anúncios. O Mentorque também é grátis para 2 carros, com até 20 serviços no histórico. Se você tem 3 carros, O Meu Carro aceita os três, mas o lembrete de serviço é do plano pago.",
+    },
+    {
+      p: "Qual app avisa quando vence o IPVA?",
+      r: "O Gringo consulta o débito do veículo e permite pagar por lá, nos estados que ele atende. O Mentorque avisa 30, 7 e 1 dia antes da data, mas não consulta débito nem recebe pagamento. São usos diferentes: um lembra, o outro resolve a conta.",
+    },
+    {
+      p: "Existe app que diz o que o carro tem?",
+      r: "Nenhum aplicativo confirma um defeito à distância. O Mentorque faz perguntas sobre o sintoma e mostra causas prováveis e a urgência, para você chegar preparado à oficina. Quem confirma é o mecânico, com o carro na frente.",
+    },
+    {
+      p: "Por que a comparação inclui o app de vocês?",
+      r: "Porque ele resolve parte do problema, e esconder que é nosso seria pior. Por isso a página diz o que ele não faz, aponta onde outro app serve melhor e traz a fonte e a data de cada informação dos concorrentes.",
+    },
+  ],
+};
+
+export const PAGINAS_DO_SITE: PaginaDoSite[] = [PAGINA_ETANOL, PAGINA_IPVA, PAGINA_COMPARACAO];
