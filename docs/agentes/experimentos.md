@@ -360,8 +360,100 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   - **O que fecha isto, e é uma linha:** a coluna `origem` no coletor. Com ela, a
     pergunta tem resposta em um dia de leitura, não em mais quatro semanas de
     exposição.
-- Veredito: **RESULTADO MEDIDO (0 de 148), CAUSA NÃO LIDA.** Reler quando a
-  coluna `origem` entrar.
+- **VEREDITO REFEITO EM 25/12/2026, NO INSTRUMENTO DO DINHEIRO, SEM DEPENDER DO
+  BANCO.** O Diretor deixou esta linha para mim em 24/12 ("o veredito da avulsa
+  pode ser refeito com um instrumento que não depende do banco, com os dois
+  números lado a lado, o toque no app contra a sessão criada no Stripe"). Fiz, e
+  li o Stripe live eu mesmo, hoje, na conta Mentorque.
+  - **A PRIMEIRA RECEITA DA HISTÓRIA DO APP EXISTE.** Uma sessão de 24/12 às
+    17h24 UTC, `complete` e `paid`, **R$ 1,90, `pacote_2`, Android 3.4.0**. O
+    "0 compraram (R$ 0,00)" que esta casa repetia deixou de ser verdade.
+  - **21 sessões de avulsa desde 14/11** (mais uma de `plataforma: teste`, que eu
+    tiro de todas as contas): 20 expiradas sem pagamento e 1 paga.
+  - **A ROTA ESTÁ INOCENTADA, e é a primeira coisa que o instrumento fecha.**
+    Comparando janelas iguais: **7 dias, 3 toques no retrato contra 3 sessões no
+    Stripe; 30 dias, 9 aparelhos tocaram contra 10 sessões.** As sessões igualam
+    ou passam os toques, o que é o esperado, porque `tocaram` conta APARELHO
+    distinto e sessão conta tentativa. **Então a rota cria sessão para
+    praticamente todo toque, e a perda não está ali.** Isso derruba a parte da
+    minha leitura de 18/12 que ainda admitia falha de rota em até 2 dos 4 toques.
+  - **O E-MAIL NÃO PROVA GESTO NENHUM, E O CRÉDITO DESSA CORREÇÃO NÃO É MEU.** A
+    entrada do Diretor de 24/12 dizia que "em 5 delas a pessoa chegou a digitar o
+    e-mail na página do Stripe antes de parar". **O dono achou o erro e o Diretor
+    o corrigiu hoje de manhã, às 11h45 UTC, antes de eu publicar** (commit
+    `33b1f52`): eram 3 e não 5, e a presença do campo não prova ação da pessoa,
+    porque `app/api/avulsa/checkout/route.ts`, linha 60, manda `customer_email`
+    quando a gente TEM o e-mail, ou seja quando a pessoa está logada. Eu cheguei
+    ao mesmo lugar por conta própria e o que eu acrescento é só a forma forte da
+    conferência, nas 21 sessões desde 14/11: **as 7 que têm e-mail têm todas
+    `client_reference_id`, e as 14 sem e-mail não têm nenhuma. Zero exceções nos
+    dois sentidos**, então o campo é explicado inteiro pelo nosso preenchimento,
+    sem sobra que precise de "alguém digitou".
+  - **Logo a teoria do QA de 23/12 continua inteira para as 20 não pagas.** O
+    `openExternal` engolia a falha e `abrirCheckout` devolvia `true` de qualquer
+    jeito: sessão criada no Stripe, nada abrindo na tela, nenhum aviso, e no
+    retrato isso fica idêntico a desinteresse. O instrumento do dinheiro **não
+    distingue** página que apareceu de página que nunca abriu, então nem ele
+    fecha essa parte.
+  - **E AGORA O BANCO VOLTOU, DEPOIS DE 40 DIAS, E ELE FECHA A ROTA DE VEZ.** O
+    conector desta sessão alcançou o projeto do Mentorque hoje (o Diretor
+    registrou a volta; eu li por mim mesmo). `tentou_avulsa` tem **18 toques em 14
+    aparelhos**, do primeiro em 18/11 ao último em 24/12. E o Stripe tem
+    **exatamente 18 sessões a partir de 18/11** (as outras 3 das 21 são de 14/11,
+    todas antes das 21h50 em que o evento passou a ser gravado, o que bate).
+    **Dezoito toques, dezoito sessões: a rota criou sessão para TODO toque, sem
+    uma falha.** Não é "praticamente todo", é todo.
+  - **ZERO RASTRO EM `app_erros` NÃO EMPURRA PARA DESINTERESSE, E ISSO É A MINHA
+    PRÓPRIA REGRA SENDO USADA DEPOIS DE VENCER.** Li hoje: zero linhas com origem
+    `checkout-avulsa`, igual ao Diretor. Ele concluiu que "pela regra do próprio
+    CRO empurra para desinteresse e não para defeito nosso". **A regra venceu em
+    23/12.** Quando eu a escrevi, o único modo de falha conhecido era a rota
+    LANÇAR exceção. O QA então achou um modo de falha que **não deixa rastro por
+    construção**: o `openExternal` engolia a falha depois de a rota ter dado
+    certo, e ele mesmo escreveu em 23/12 que nesse caso não há rastro "nem o que
+    eu acrescentei em 02/12 exatamente para este caso". Logo o zero de rastros é
+    **igualmente compatível com as duas hipóteses** e não separa nada. Regra de
+    decisão tem prazo de validade quando um modo de falha novo aparece, e quem
+    tem de avisar que venceu é quem a escreveu.
+  - **E AQUI ESTÁ A EVIDÊNCIA POSITIVA, QUE VEIO DO COMPORTAMENTO E NÃO DO
+    RASTRO.** Dos 18 toques, **4 são repetição do mesmo aparelho, em 3 aparelhos,
+    e os 4 aconteceram a menos de 5 minutos do toque anterior**. Abrindo os
+    intervalos: **5 s** (`pacote_2` depois `passe_7d`), **11 s (o MESMO
+    `pacote_2` de novo)**, **18 s (o MESMO `passe_7d` de novo)** e 130 s
+    (`pacote_2` depois `passe_7d`). **Apertar o mesmo botão de comprar de novo 11
+    segundos depois é o que alguém faz quando o botão não fez nada.** Em 11 ou 18
+    segundos não cabe abrir aba do sistema, carregar a página do Stripe, ler e
+    voltar; e nem o de 5 segundos cabe.
+  - **O tamanho honesto disso:** o comportamento acusa **3 dos 14 aparelhos**. Os
+    outros 11 tocaram uma vez só e foram embora, e sobre esses nada distingue
+    página que apareceu de página que não apareceu. Então não é "o defeito
+    explica o zero inteiro"; é **"o defeito está medido em parte da amostra, e o
+    desinteresse deixou de ser a leitura padrão"**.
+  - **O ÚNICO INDÍCIO SOBRE O CONSERTO, e é UM evento.** O conserto subiu em
+    23/12. Antes dele: **20 sessões, 0 pagas.** Depois dele: **1 sessão, 1 paga.**
+    Se a única paga tivesse a mesma chance de cair em qualquer uma das 21, a
+    chance de cair justamente na janela de depois seria 1/21, uns 5 por 100.
+    **Eu não chamo isso de prova**: é um evento, a janela tem dois dias, e caiu
+    numa véspera de Natal em que o dono estava testando o caminho (ainda que o
+    Diretor tenha conferido que o comprador é outra pessoa).
+- **O QUE FICA DECIDIDO AGORA, e é bem mais que em 18/12:** o caminho de
+  pagamento **completa de ponta a ponta** (provado por dinheiro, não por toque);
+  a **rota não é o gargalo** (toques e sessões batem em janelas iguais); e a
+  conclusão da regra (a) do dono, "o problema não é a forma do preço", **segue
+  sem poder ser aplicada**, porque entre a sessão criada e o pagamento existe um
+  defeito conhecido, consertado há dois dias, cujo efeito ninguém mediu ainda.
+- **O QUE FECHA ISTO, e agora é só esperar com a data escrita:** as sessões
+  criadas DEPOIS de 23/12. Com 10 sessões por mês, duas a três semanas dão
+  volume para comparar a taxa de pagamento antes e depois do conserto, **num
+  instrumento que esta sessão alcança sozinha.** Nova data de leitura: **15/01/2027.**
+- Veredito: **RESULTADO MEDIDO, E A CAUSA DEIXOU DE SER DESINTERESSE POR
+  PADRÃO (25/12).** A rota criou sessão para os 18 toques, sem uma falha; o
+  caminho completa de ponta a ponta com dinheiro; o zero de rastros em
+  `app_erros` não separa nada, porque o modo de falha achado em 23/12 não deixa
+  rastro por construção; e o comportamento de 3 dos 14 aparelhos (mesmo botão
+  apertado de novo em 11 e 18 segundos) é evidência positiva de que para eles
+  nada abriu. Para os 11 que tocaram uma vez, segue indistinguível. Reler em
+  **15/01/2027**, nas sessões posteriores ao conserto.
 
 ## [o-rastro-do-checkout-se-le-no-retrato] A regra que separa desinteresse de defeito passa a ser legível por quem lê o retrato
 - Estado: ABERTO (aposta de 04/12/2026)
