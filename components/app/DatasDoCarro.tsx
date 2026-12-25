@@ -89,6 +89,15 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
     setSemCalendario(!sug);
     if (sug) setEm(sug.em);
   };
+  // Trocar o estado ou o final apaga a sugestão anterior (25/12/2026): sem
+  // isto, a frase "Final 7 em PE: 20/02" virava "Final 7 em PA: 20/02" só de
+  // trocar o estado, com a data do outro, e dava para salvar assim.
+  const esquecerSugestao = () => {
+    if (sugestao && em === sugestao.em) setEm(aberta ? v.datas?.[aberta]?.em ?? "" : "");
+    setSugestao(null);
+    setSemCalendario(false);
+    setSalvo(false);
+  };
   const salvar = () => {
     if (!aberta || !/^\d{4}-\d{2}-\d{2}$/.test(em)) return;
     const n = parseInt(valor.replace(/\D/g, ""), 10);
@@ -148,14 +157,14 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
                 <div className="mt-2 flex gap-2">
                   <label className="block flex-1">
                     <span className="mb-1 block text-xs text-cream/55">{t.uf}</span>
-                    <select value={uf} onChange={(e) => setUf(e.target.value)} className={inputCls} aria-label={t.uf}>
+                    <select value={uf} onChange={(e) => { setUf(e.target.value); esquecerSugestao(); }} className={inputCls} aria-label={t.uf}>
                       <option value="">{t.ufSelecione}</option>
                       {BR_STATES.map((x) => (<option key={x} value={x}>{x}</option>))}
                     </select>
                   </label>
                   <label className="block w-28">
                     <span className="mb-1 block text-xs text-cream/55">{t.finalDaPlaca}</span>
-                    <input value={final} inputMode="numeric" maxLength={1} onChange={(e) => setFinal(e.target.value.replace(/\D/g, "").slice(-1))} placeholder={t.finalPh} className={inputCls} aria-label={t.finalDaPlaca} />
+                    <input value={final} inputMode="numeric" maxLength={1} onChange={(e) => { setFinal(e.target.value.replace(/\D/g, "").slice(-1)); esquecerSugestao(); }} placeholder={t.finalPh} className={inputCls} aria-label={t.finalDaPlaca} />
                   </label>
                 </div>
                 <Button variant="secondary" className="mt-2 w-full" disabled={!uf || !final} onClick={sugerir}>{t.sugerir}</Button>

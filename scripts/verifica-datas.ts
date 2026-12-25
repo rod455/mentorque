@@ -130,6 +130,7 @@ conferir("vencida há mais de 60 dias sai do Início", dataParaOInicio({ datas: 
     const fds = [...Object.values(c.porFinal), ...Object.values(c.porPenultimo ?? {}).flat()].filter((d) => [0, 6].includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
     conferir(`${c.uf} ipva ${c.ano}: nenhum vencimento em fim de semana`, fds.length === 0, fds.join());
   }
+  conferir("trocar o estado ou o final apaga a sugestão do anterior", (leia("components/app/DatasDoCarro.tsx").match(/set(Uf|Final)\([^;]+\); esquecerSugestao\(\); \}\}/g) ?? []).length === 2);
   conferir("a tela passa a placa para afinar a data", (leia("components/app/DatasDoCarro.tsx").match(/placa: v\.plate \}\)/g) ?? []).length === 2 && /data-falta-penultimo/.test(leia("components/app/DatasDoCarro.tsx")));
   conferir("estado sem calendário: null", sugestaoDeData({ uf: "AC", final: "3", tipo: "licenciamento", hoje: "2026-09-13" }) === null);
   conferir("final inválido: null", sugestaoDeData({ uf: "SP", final: "x", tipo: "ipva", hoje: "2026-09-13" }) === null && sugestaoDeData({ uf: "SP", final: "", tipo: "ipva", hoje: "2026-09-13" }) === null);
