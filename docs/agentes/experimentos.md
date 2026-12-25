@@ -914,7 +914,31 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     mas só para os aparelhos que carregam o carimbo do `onboarding-curto`, que
     encerrou em 23/10. Sem semana e sem `detalhe`, nenhum dos dois vereditos
     fecha.
-- Veredito: (aberto)
+- **VEREDITO EM 25/12/2026: NÃO FUNCIONOU, e o teste tinha força para ver.**
+  Data cheia era 15/11; 40 dias de atraso, mesma causa (o banco recusou esta
+  sessão de 15/11 a 24/12, e voltou hoje).
+  - **De quem gravou `cadastrou_carro` sem conta na semana, quantos gravaram
+    `cadastro` em até 2 minutos**, lido por mim hoje:
+
+        antes  (21/09 a 19/10)   384 de   989    38,8 por 100
+        depois (26/10 a 14/12)   758 de 1.859    40,8 por 100
+
+  - **+1,9 ponto, z = 1,01: dentro do ruído.** E o que torna isto um negativo de
+    verdade em vez de um "faltou volume": com esses denominadores o **mínimo
+    detectável era 3,8 pontos**. O teste tinha força para enxergar 4 pontos e
+    não enxergou. A mudança não moveu a razão nessa escala.
+  - **A ressalva que a própria aposta pediu, e ela continua valendo:** o
+    denominador por semana foi de ~198 para ~232 e a série inteira vai de 98 a
+    313 por semana, então as duas populações não são a mesma gente chegando pelo
+    mesmo caminho. Isso não salva a mudança (o efeito esperado era maior que o
+    ruído), mas impede qualquer leitura fina do +1,9.
+  - **O que a aposta ENTREGOU, e não é nada:** a tela de criar conta deixou de
+    nascer em modo "Entrar" para quem veio salvar a garagem, que era um defeito
+    de coerência real, achado no fonte. Corrigir incoerência é certo mesmo
+    quando não move número; o que não se pode é contar isso como ganho medido.
+- Veredito: **NÃO FUNCIONOU (nível 2).** +1,9 ponto com mínimo detectável de
+  3,8 e z = 1,01. A mudança fica (é a coerência certa), e não se credita ganho a
+  ela.
 
 ## [primeiro-servico-com-ganho-nomeado] O "nenhum serviço registrado" vira o próximo passo
 - Estado: FECHADO (inconclusivo: a métrica era estoque sobre estoque, e a composição da chegada domina)
@@ -1156,7 +1180,41 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     mas só para os aparelhos que carregam o carimbo do `onboarding-curto`, que
     encerrou em 23/10. Sem semana e sem `detalhe`, nenhum dos dois vereditos
     fecha.
-- Veredito: (aberto)
+- **VEREDITO EM 25/12/2026: FUNCIONOU, E É O MELHOR RESULTADO DESTE CADERNO.**
+  Data cheia era 15/11; são 40 dias de atraso, e a causa foi uma só: o banco
+  recusou esta sessão por 40 dias, de 15/11 a 24/12. **Ele voltou hoje e eu li
+  por mim mesmo.**
+  - **A métrica estava escrita com a tabela errada, e isso quase a matou.** O
+    registro dizia "`quiz_participacao` cruzada por `anon_id`", e essa view é
+    AGREGADA (dia, tipo, respostas, aparelhos, acertos), sem `anon_id` nenhum.
+    Quem tem o aparelho é a `quiz_respostas`. Conferi a definição da view antes
+    de supor: o onboarding é `pergunta_id = 'oleo-intervalo'` e todo o resto é
+    diário. A métrica era legível; o nome da tabela é que estava errado.
+  - **De quem respondeu o quiz do onboarding, quantos responderam um quiz DIÁRIO
+    no mesmo dia ou no seguinte**, por semana de entrada:
+
+        até 05/10 (antes)        3 de 417      0,7 por 100
+        12/10 (só a web)        15 de 293      5,1 por 100
+        19/10 a 14/12 (no app) 482 de 2.074   23,2 por 100
+
+  - **+22,5 pontos, z = 10,6, multiplicou por 32.** E o que sustenta a causa
+    melhor que o z: **a semana do meio.** A mudança subiu na web em 08/10 e no
+    app com a 3.2 em 18/10; a semana de 12/10, que pegou só a web, lê 5,1 por
+    100, exatamente entre o antes e o depois. **Dose e resposta na ordem certa é
+    argumento de causa, e não só de associação.**
+  - **A métrica de guarda, com a ressalva do que eu medi.** Estava escrito que
+    `abriu_quiz` com `origem = ja-respondeu` "tem de ir a zero". Não foi a zero:
+    são 6 em outubro, 5 em novembro e 5 em dezembro, contra ~600 aberturas por
+    mês, ou seja **uns 0,9 por 100**. E o meu número é TETO e não a condição
+    exata: eu contei todas as aberturas com essa origem, não só as do dia do
+    onboarding. Então a condição está cumprida a menos de 5 casos por mês, e eu
+    não sei o que são esses cinco.
+  - **Nível da régua: 3.** Há antes e depois com degrau intermediário na ordem
+    prevista, denominador grande nas três fases e efeito que não cabe em ruído
+    nenhum.
+- Veredito: **FUNCIONOU (nível 3).** De 0,7 para 23,2 por 100, z = 10,6, com a
+  semana só-web em 5,1 confirmando a ordem da dose. A vencedora é o padrão e não
+  há variante a remover (foi mudança direta).
 
 ## [portao-unico-do-premium] Um portão só, que diz o que a pessoa ganha
 - Estado: FECHADO (inconclusivo: 1 a 2 checkouts por semana, degrau pequeno demais)
