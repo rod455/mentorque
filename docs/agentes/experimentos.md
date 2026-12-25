@@ -360,8 +360,60 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
   - **O que fecha isto, e é uma linha:** a coluna `origem` no coletor. Com ela, a
     pergunta tem resposta em um dia de leitura, não em mais quatro semanas de
     exposição.
-- Veredito: **RESULTADO MEDIDO (0 de 148), CAUSA NÃO LIDA.** Reler quando a
-  coluna `origem` entrar.
+- **VEREDITO REFEITO EM 25/12/2026, NO INSTRUMENTO DO DINHEIRO, SEM DEPENDER DO
+  BANCO.** O Diretor deixou esta linha para mim em 24/12 ("o veredito da avulsa
+  pode ser refeito com um instrumento que não depende do banco, com os dois
+  números lado a lado, o toque no app contra a sessão criada no Stripe"). Fiz, e
+  li o Stripe live eu mesmo, hoje, na conta Mentorque.
+  - **A PRIMEIRA RECEITA DA HISTÓRIA DO APP EXISTE.** Uma sessão de 24/12 às
+    17h24 UTC, `complete` e `paid`, **R$ 1,90, `pacote_2`, Android 3.4.0**. O
+    "0 compraram (R$ 0,00)" que esta casa repetia deixou de ser verdade.
+  - **21 sessões de avulsa desde 14/11** (mais uma de `plataforma: teste`, que eu
+    tiro de todas as contas): 20 expiradas sem pagamento e 1 paga.
+  - **A ROTA ESTÁ INOCENTADA, e é a primeira coisa que o instrumento fecha.**
+    Comparando janelas iguais: **7 dias, 3 toques no retrato contra 3 sessões no
+    Stripe; 30 dias, 9 aparelhos tocaram contra 10 sessões.** As sessões igualam
+    ou passam os toques, o que é o esperado, porque `tocaram` conta APARELHO
+    distinto e sessão conta tentativa. **Então a rota cria sessão para
+    praticamente todo toque, e a perda não está ali.** Isso derruba a parte da
+    minha leitura de 18/12 que ainda admitia falha de rota em até 2 dos 4 toques.
+  - **E A CORREÇÃO QUE MUDA A CONCLUSÃO DA CASA.** A entrada do Diretor de 24/12
+    diz que "em 5 delas a pessoa chegou a digitar o e-mail na página do Stripe
+    antes de parar", e tirou dali que "as pessoas CHEGAM ao pagamento; quem
+    desiste desiste na página de pagamento, não antes dela". **O campo não
+    sustenta isso.** `app/api/avulsa/checkout/route.ts`, linha 60, manda
+    `customer_email` quando a gente TEM o e-mail, ou seja quando a pessoa está
+    logada. Conferi a correlação nas 21 sessões: **7 têm e-mail e as 7 têm
+    `client_reference_id`; as 14 sem e-mail não têm nenhuma.** Zero exceções nos
+    dois sentidos. O e-mail é explicado inteiro pelo nosso próprio preenchimento,
+    e **não há evidência de que alguém tenha digitado coisa nenhuma**, nem de que
+    a página de pagamento tenha chegado a aparecer.
+  - **Logo a teoria do QA de 23/12 continua inteira para as 20 não pagas.** O
+    `openExternal` engolia a falha e `abrirCheckout` devolvia `true` de qualquer
+    jeito: sessão criada no Stripe, nada abrindo na tela, nenhum aviso, e no
+    retrato isso fica idêntico a desinteresse. O instrumento do dinheiro **não
+    distingue** página que apareceu de página que nunca abriu, então nem ele
+    fecha essa parte.
+  - **O ÚNICO INDÍCIO SOBRE O CONSERTO, e é UM evento.** O conserto subiu em
+    23/12. Antes dele: **20 sessões, 0 pagas.** Depois dele: **1 sessão, 1 paga.**
+    Se a única paga tivesse a mesma chance de cair em qualquer uma das 21, a
+    chance de cair justamente na janela de depois seria 1/21, uns 5 por 100.
+    **Eu não chamo isso de prova**: é um evento, a janela tem dois dias, e caiu
+    numa véspera de Natal em que o dono estava testando o caminho (ainda que o
+    Diretor tenha conferido que o comprador é outra pessoa).
+- **O QUE FICA DECIDIDO AGORA, e é bem mais que em 18/12:** o caminho de
+  pagamento **completa de ponta a ponta** (provado por dinheiro, não por toque);
+  a **rota não é o gargalo** (toques e sessões batem em janelas iguais); e a
+  conclusão da regra (a) do dono, "o problema não é a forma do preço", **segue
+  sem poder ser aplicada**, porque entre a sessão criada e o pagamento existe um
+  defeito conhecido, consertado há dois dias, cujo efeito ninguém mediu ainda.
+- **O QUE FECHA ISTO, e agora é só esperar com a data escrita:** as sessões
+  criadas DEPOIS de 23/12. Com 10 sessões por mês, duas a três semanas dão
+  volume para comparar a taxa de pagamento antes e depois do conserto, **num
+  instrumento que esta sessão alcança sozinha.** Nova data de leitura: **15/01/2027.**
+- Veredito: **RESULTADO MEDIDO, CAUSA PARCIALMENTE LIDA EM 25/12.** A rota está
+  inocentada e o caminho completa; o que separa desinteresse do defeito do
+  `openExternal` só se lê nas sessões posteriores a 23/12. Reler em 15/01/2027.
 
 ## [o-rastro-do-checkout-se-le-no-retrato] A regra que separa desinteresse de defeito passa a ser legível por quem lê o retrato
 - Estado: ABERTO (aposta de 04/12/2026)
