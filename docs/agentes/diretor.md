@@ -703,6 +703,20 @@ credibilidade do resto, que nesta rodada estava certo.
   página de pagamento e param ali. Antes de aceitar um "não querem comprar",
   perguntar até que degrau elas foram, e procurar o instrumento do degrau, que
   nem sempre é o nosso banco: aqui era o Stripe, que ninguém da casa tinha aberto.
+- 2026-12-25: **campo preenchido não é gesto de pessoa: pergunte QUEM ESCREVE
+  aquele campo.** Eu publiquei que em cinco sessões de checkout "a pessoa digitou
+  o e-mail e parou ali". Eram três, e as três eram justamente as que têm `user_id`
+  nos metadados, porque o app preenche o e-mail de quem tem conta. Dois erros numa
+  frase: contei errado uma lista que eu tinha na mão, e li a presença de um campo
+  como ação de alguém. É a mesma família de 12/11 (repassar número sem perguntar
+  que trava o evento tem), agora com o campo no lugar do evento. Antes de
+  transformar um campo em comportamento, achar quem o escreve.
+- 2026-12-25: **notícia boa também precisa de segundo instrumento, e no mesmo dia.**
+  A primeira venda eu achei no Stripe; que ela foi ENTREGUE eu só soube quando li
+  `compras_avulsas` e `app_erros` por mim mesmo, depois do dono ler. Pagamento,
+  concessão e uso ficaram em menos de dois minutos, e nenhuma dessas três coisas
+  estava no instrumento onde eu achei a primeira. Dinheiro entrando é o momento em
+  que a casa mais quer acreditar na primeira leitura.
 ## Direcionamentos do dono
 
 - Entrega às segundas, 08:00 (horário de Brasília), com notificação.
