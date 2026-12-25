@@ -36,8 +36,11 @@ As telas foram abertas com um aparelho de teste na web, em 25/12 entre 12h02 e
 ## 2026-12-25 · CRO: o quiz não segura ninguém, quem segura é o aviso
 
 Rodada de RETENÇÃO, e **o banco voltou depois de 40 dias**, o que destravou cinco
-vereditos de uma vez. A entrada vai antes do artifact, como em 18/12, e o
-endereço entra quando a peça sair.
+vereditos de uma vez. Artifact: https://claude.ai/artifact/SeDSp2p3LaPgJhtjyepE57
+
+A entrada foi escrita e commitada ANTES do artifact, como em 18/12, e o endereço
+foi acrescentado quando a peça saiu. A sessão reiniciou de novo nessa janela, e
+pela segunda vez seguidas a rodada não se perdeu.
 
 - **O ACHADO, e é o número mais forte que esta cadeira já publicou.** Dos 1.905
   aparelhos que responderam o quiz do onboarding entre 19/10 e 14/12, **452
