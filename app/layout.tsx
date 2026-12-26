@@ -1,33 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Lora } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n";
 import { GoogleTag } from "@/components/GoogleTag";
 import { AnaliseDoSite } from "@/components/site/AnaliseDoSite";
 import { CapturaDeCampanha } from "@/components/CapturaDeCampanha";
+import "./fontes.css";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-// Elegant book serif for titles/names — matches the Bloom look. UI chrome
-// (buttons, labels, body) stays on the sans above.
-const serif = Lora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
+// As fontes moram em public/fontes e são declaradas em app/fontes.css. Estas
+// quatro (a faixa latina de cada uma) são pedidas antes do CSS, como o
+// `next/font` já fazia, para o texto não trocar de letra na abertura.
+const FONTES_DA_ABERTURA = [
+  "/fontes/space-grotesk-latino.36966cca.woff2",
+  "/fontes/inter-latino.586e57b3.woff2",
+  "/fontes/lora-latino.5c0c2bcb.woff2",
+  "/fontes/lora-italico-latino.110cbef5.woff2",
+];
 
 // Base de TODA URL absoluta que o Next gera: canonical de cada página, og:url,
 // og:image e o endereço do sitemap.
@@ -98,7 +85,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${sans.variable} ${serif.variable}`}>
+    <html lang="pt-BR">
+      <head>
+        {FONTES_DA_ABERTURA.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+      </head>
       <body>
         <GoogleTag />
         <AnaliseDoSite />

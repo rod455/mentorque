@@ -107,7 +107,15 @@ const nextConfig = {
         // não serve cabeçalho (não há servidor), e o Next avisa alto se a gente
         // tentar.
         async headers() {
-          return [{ source: "/painel", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] }];
+          return [
+            { source: "/painel", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+            // As fontes de public/fontes têm o conteúdo no nome, então o
+            // navegador pode guardar por um ano, como guardava as do next/font.
+            {
+              source: "/fontes/:arquivo*.woff2",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+          ];
         },
         // Só no site: o export estático não suporta redirect (e o app da
         // loja não é lugar de link de venda).

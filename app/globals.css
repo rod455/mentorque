@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --font-display / --font-sans are provided by next/font (see app/layout.tsx). */
+/* --font-display / --font-sans are declared in app/fontes.css. */
 
 @layer base {
   html {

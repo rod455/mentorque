@@ -94,7 +94,7 @@ do form. O front-end não precisa mudar.
 
 ```
 app/
-  layout.tsx            next/font (Space Grotesk + Inter), metadata SEO/OG, skip-link
+  layout.tsx            metadata SEO/OG, skip-link
   page.tsx              compõe as 11 seções (sanduíche escuro/claro)
   globals.css           Tailwind + base da marca
   icon.svg              favicon (sextavado sólido)  — auto-injetado pelo Next
