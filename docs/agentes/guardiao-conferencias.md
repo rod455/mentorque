@@ -381,6 +381,7 @@ sem tirar ninguém dela.
 |---|---|---|
 | `conferir:enderecos` | no nascimento (autor), 20/12/2026 | 2 plantios, 2 mordidas: endereço de pessoa acrescentado a um doc, e o achado real desta rodada (o endereço de uma assinante num doc de lançamento) restaurado do arquivo original. Ela nasce FORA da bateria de propósito, porque endereço num doc não deve reprovar o push de quem programa. Falta prova de quem não a escreveu |
 | `conferir:paginas` | no nascimento (autor), 25/12/2026 | 7 plantios, 7 mordidas: data do IPVA trocada no FAQ, data trocada na tabela, sitemap com a linha comentada, botão da Play sem contar, evento morto com o nome ainda no arquivo, fato vencido e publicação sem o aviso ao Bing. Falta prova de quem não a escreveu |
+| `conferir:leitura` | no nascimento (autor), 26/12/2026 | 10 plantios, 10 mordidas: km salvo sem confirmação, CPF e placa que passavam, limite mensal ignorado, rota chamando a IA antes de reservar |
 | `conferir:venda` | 03/10/2026 | não no piso da validade, consertada |
 | `conferir:anomalias` | 10/10/2026 | sim, na regra e no consumidor: função do SQL renomeada de um lado, e o retrato sem o campo. Em 24/10 (Engenharia), 4 plantios e 4 mordidas nas linhas novas: a 5b lendo o dia de hoje (incompleto) em vez de ontem, gritando com campanha pausada, sem piso, e o anúncio reprovado com limiar de 3 |
 | `conferir:contexto` | 10/10/2026 | sim, na regra e no consumidor: teto do app mais frouxo que o da rota, e a rota sem o recorte da lista |
