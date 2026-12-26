@@ -15,7 +15,7 @@ export default function PrivacidadePage() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      updated="Última atualização: 7 de agosto de 2026"
+      updated="Última atualização: 26 de dezembro de 2026"
       altHref="/privacy"
       altLabel="English"
       homeLabel="Voltar para o início"
@@ -59,7 +59,8 @@ export default function PrivacidadePage() {
         <li><strong>Conta:</strong> nome (opcional) e e-mail, ao criar conta ou entrar com Google/Apple.</li>
         <li><strong>Login social:</strong> ao entrar com Google ou Apple, recebemos seu e-mail, nome, a foto do perfil (quando houver) e um identificador da conta do provedor.</li>
         <li><strong>Sua garagem:</strong> marca, modelo, ano, apelido, quilometragem e histórico de serviços dos veículos que você cadastra.</li>
-        <li><strong>Fotos:</strong> a foto de perfil e as imagens que você opcionalmente adiciona às suas conquistas/experiências.</li>
+        <li><strong>Fotos que ficam guardadas:</strong> a foto de perfil, a do carro, as que você adiciona às suas conquistas e a da nota que você anexa a um serviço.</li>
+        <li><strong>Fotos que você manda ler:</strong> orçamento, cupom de combustível, nota da oficina ou painel do carro. Uma inteligência artificial lê a foto e devolve os dados para você conferir. O Mentorque não guarda essas imagens. Registramos só que houve uma leitura, ligada à sua conta ou ao aparelho para contar o limite, e, no orçamento, os valores e os serviços reconhecidos, a cidade e o estado, sem o nome da oficina.</li>
         <li><strong>Preferências:</strong> idioma, unidades, notificações e o estado (UF) que você informar.</li>
         <li><strong>Orçamentos que você registra:</strong> quando você informa quanto pagou por um serviço, guardamos o valor, o sintoma relacionado e — se você preencher — a cidade, o estado e o nome da oficina. Isso alimenta a estimativa de preço por região mostrada a todos os usuários.</li>
         <li><strong>Mensagens de suporte:</strong> conteúdo enviado em &quot;Fale com a gente&quot; e o e-mail para resposta.</li>
@@ -117,7 +118,7 @@ export default function PrivacidadePage() {
         <li><strong>Vercel</strong> — hospedagem do app e do site.</li>
         <li><strong>Resend</strong> — envio de e-mails transacionais e das suas mensagens de suporte para a nossa caixa de entrada.</li>
         <li><strong>Google e Apple</strong> — quando você escolhe entrar com essas contas.</li>
-        <li><strong>Anthropic e OpenAI</strong> — recebem o texto que você envia ao Biela e os dados do carro necessários para a resposta (marca, modelo, ano, quilometragem e, no plano de revisões, o histórico de serviços). Não recebem seu nome, e-mail nem identificador de conta. Não envie informações confidenciais que você não queira processar por esses provedores.</li>
+        <li><strong>Anthropic e OpenAI</strong> — recebem o texto que você envia ao Biela e os dados do carro necessários para a resposta (marca, modelo, ano, quilometragem e, no plano de revisões, o histórico de serviços). Não recebem seu nome, e-mail nem identificador de conta. A Anthropic recebe também as fotos que você manda ler (orçamento, cupom, nota ou painel) e, no orçamento, os dados do carro. O que estiver escrito na foto vai junto: cubra CPF, placa e número de cartão antes de fotografar. Não envie informações confidenciais que você não queira processar por esses provedores.</li>
         <li><strong>Stripe</strong> — processa os pagamentos de assinatura feitos pelo site. Recebe seu e-mail e um identificador da sua conta Mentorque, e coleta diretamente os dados do seu cartão.</li>
         <li><strong>Apple e Google</strong> — quando a assinatura é comprada dentro do app da loja, o pagamento é processado pela plataforma correspondente, segundo a política de privacidade dela.</li>
         <li><strong>RevenueCat</strong> — valida as compras feitas dentro do app iOS e nos informa se a assinatura está ativa.</li>

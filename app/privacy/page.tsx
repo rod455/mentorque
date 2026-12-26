@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="Last updated: August 7, 2026"
+      updated="Last updated: December 26, 2026"
       altHref="/privacidade"
       altLabel="Português"
       homeLabel="Back to home"
@@ -53,7 +53,8 @@ export default function PrivacyPage() {
         <li><strong>Account:</strong> name (optional) and email when you sign up or sign in with Google/Apple.</li>
         <li><strong>Social sign-in:</strong> when using Google or Apple, we receive your email, name, profile picture (if any) and a provider account identifier.</li>
         <li><strong>Your garage:</strong> make, model, year, nickname, mileage and service history of the vehicles you add.</li>
-        <li><strong>Photos:</strong> your profile picture and the images you optionally add to your achievements/experiences.</li>
+        <li><strong>Photos we store:</strong> your profile picture, your car&apos;s picture, the ones you add to your achievements and the receipt you attach to a service.</li>
+        <li><strong>Photos you ask us to read:</strong> a quote, a fuel receipt, a shop invoice or your car&apos;s dashboard. An artificial intelligence reads the photo and returns the details for you to check. Mentorque does not keep these images. We only record that a reading took place, tied to your account or device to count the limit, and, for quotes, the amounts and services recognized, the city and state, without the shop name.</li>
         <li><strong>Preferences:</strong> language, units, notifications and the state/region you enter.</li>
         <li><strong>Prices you report:</strong> when you log what you paid for a service, we store the amount, the related symptom and — if you fill them in — the city, state and shop name. This feeds the regional price estimate shown to all users.</li>
         <li><strong>Support messages:</strong> content you send via &quot;Talk to us&quot; and your reply email.</li>
@@ -105,7 +106,7 @@ export default function PrivacyPage() {
         <li><strong>Vercel</strong> — app and website hosting.</li>
         <li><strong>Resend</strong> — transactional email delivery and forwarding your support messages to our inbox.</li>
         <li><strong>Google and Apple</strong> — when you choose to sign in with those accounts.</li>
-        <li><strong>Anthropic and OpenAI</strong> — receive the text you send to Biela and the car details needed for the answer (make, model, year, mileage and, for maintenance plans, your service history). They do not receive your name, email or account identifier. Do not send confidential information you don&apos;t want processed by these providers.</li>
+        <li><strong>Anthropic and OpenAI</strong> — receive the text you send to Biela and the car details needed for the answer (make, model, year, mileage and, for maintenance plans, your service history). They do not receive your name, email or account identifier. Anthropic also receives the photos you ask us to read (quote, receipt, invoice or dashboard) and, for quotes, the car details. Whatever is written in the photo goes along: cover ID, plate and card numbers before taking it. Do not send confidential information you don&apos;t want processed by these providers.</li>
         <li><strong>Stripe</strong> — processes subscription payments made on the website. It receives your email and a Mentorque account identifier, and collects your card details directly.</li>
         <li><strong>Apple and Google</strong> — when a subscription is purchased inside a store app, payment is processed by that platform under its own privacy policy.</li>
         <li><strong>RevenueCat</strong> — validates purchases made inside the iOS app and tells us whether the subscription is active.</li>
