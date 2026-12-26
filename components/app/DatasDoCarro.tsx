@@ -5,6 +5,7 @@ import { datasDoCarro, estadoDaData, TIPOS_DE_DATA } from "@/lib/app/datasDoCarr
 import { finalDaPlaca, sugestaoDeData, ufsComCalendario, type Sugestao, type TipoComCalendario } from "@/lib/app/calendarioDaPlaca";
 import { BR_STATES } from "@/lib/app/ufs";
 import { formatBRL } from "@/lib/app/content";
+import { funil } from "@/lib/app/funil";
 import { usePrototype } from "@/lib/app/store";
 import type { TipoDeData, Vehicle } from "@/lib/app/types";
 import { Button } from "@/components/ui/Button";
@@ -65,7 +66,10 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
     return sugestaoDeData({ uf: ufGuardada, final: finalGuardado, tipo, hoje: hojeIso(), placa: v.plate });
   };
 
-  const gravar = (tipo: TipoDeData, dado: { em: string; valor?: number; estimada?: boolean }) => {
+  const gravar = (tipo: TipoDeData, dado: { em: string; valor?: number; estimada?: boolean }, como: "sugerida" | "digitada") => {
+    // Só o tipo e o como: nem a data nem o valor saem daqui. "sugerida" é a
+    // que veio pronta do final da placa.
+    funil("salvou_data", { origem: tipo, detalhe: como });
     updateVehicle(v.id, { datas: { ...(v.datas ?? {}), [tipo]: dado } });
   };
 
@@ -102,7 +106,7 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
     if (!aberta || !/^\d{4}-\d{2}-\d{2}$/.test(em)) return;
     const n = parseInt(valor.replace(/\D/g, ""), 10);
     const estimada = !!sugestao && sugestao.em === em && sugestao.estimada;
-    gravar(aberta, { em, ...(Number.isFinite(n) && n > 0 ? { valor: n } : {}), ...(estimada ? { estimada: true } : {}) });
+    gravar(aberta, { em, ...(Number.isFinite(n) && n > 0 ? { valor: n } : {}), ...(estimada ? { estimada: true } : {}) }, sugestao?.em === em ? "sugerida" : "digitada");
     setSalvo(true);
   };
   const remover = () => {
@@ -138,7 +142,7 @@ export function DatasDoCarro({ v }: { v: Vehicle }) {
               {sug && (
                 <div className="-mt-1 mb-2 flex items-center gap-2" data-sugestao-da-placa={tipo}>
                   <span className="min-w-0 flex-1 text-xs text-cream/55">{t.linhaSugestao.replace("{data}", br(sug.em)).replace("{estimada}", sug.estimada ? t.estimadaCurta : "")}</span>
-                  <button onClick={() => gravar(tipo, { em: sug.em, ...(sug.estimada ? { estimada: true } : {}) })} className="shrink-0 rounded-full bg-amber/15 px-3 py-1 text-xs font-bold text-amber">{t.usar}</button>
+                  <button onClick={() => gravar(tipo, { em: sug.em, ...(sug.estimada ? { estimada: true } : {}) }, "sugerida")} className="shrink-0 rounded-full bg-amber/15 px-3 py-1 text-xs font-bold text-amber">{t.usar}</button>
                 </div>
               )}
             </div>

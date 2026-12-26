@@ -32,7 +32,7 @@
 //
 // Rode com: npm run conferir:legivel
 import { readFileSync } from "node:fs";
-import { FECHA_D1_7, FECHA_D8_30, linhaDeAnuncio, linhaDeAtivacao, linhaDeRetencao, linhaDeVitals, maisDias } from "../lib/retratoLegivel.ts";
+import { FECHA_D1_7, FECHA_D8_30, linhaDeAnuncio, linhaDeAtivacao, linhaDeInstalacoesDoPlay, linhaDeRetencao, linhaDeVitals, maisDias } from "../lib/retratoLegivel.ts";
 
 let falhas = 0;
 function conferir(nome: string, condicao: boolean, detalhe = "") {
@@ -511,6 +511,45 @@ console.log("Retrato: janela aberta vira motivo, e não número?");
     /vitalsLegivel: \(\(\) => \{\s*const pacote = \(porFonte\["play_console"\] \?\? \[\]\)\[0\];[\s\S]{0,300}return linhaDeVitals\(/.test(operacao),
     "chamar sem devolver, ou devolver antes de chegar aqui, tem o mesmo efeito de copiar a regra no leitor",
   );
+}
+
+// ── quem instala e quem sai, na mesma frase (26/12/2026) ─────────────────────
+{
+  const dias = (de: string, n: number, inst: unknown, des: unknown, ativos = 2500) =>
+    Array.from({ length: n }, (_, i) => ({ dia: maisDias(de, i), instalacoes: inst, desinstalacoes: des, ativos }));
+  const HOJE = new Date("2026-12-26T09:00:00Z");
+  const l = linhaDeInstalacoesDoPlay([{ dias: [...dias("2026-12-08", 7, 40, 20), ...dias("2026-12-15", 7, 50, 40)] }], HOJE);
+  conferir("soma os 7 dias que terminam no último dia lido", l.legivel && /7 dias ate 2026-12-21 \(5 dias atras/.test(l.texto) && /350 instalaram e 280 desinstalaram, 80 saidas para cada 100 entradas, saldo \+70/.test(l.texto), l.texto);
+  conferir("compara com os 7 anteriores", /Nos 7 anteriores: 280 e 140, 50 saidas/.test(l.texto), l.texto);
+  conferir("saldo negativo sai com sinal", /saldo -70/.test(linhaDeInstalacoesDoPlay([{ dias: dias("2026-12-15", 7, 30, 40) }], HOJE).texto));
+  const virada = linhaDeInstalacoesDoPlay([{ dias: dias("2027-01-01", 3, 10, 5) }, { dias: dias("2026-12-20", 12, 10, 5) }], new Date("2027-01-08T09:00:00Z"));
+  conferir("na virada do mês, a semana junta os dois arquivos", virada.legivel && /70 instalaram e 35 desinstalaram/.test(virada.texto), virada.texto);
+  const repetido = linhaDeInstalacoesDoPlay([{ dias: dias("2026-12-15", 7, 50, 40) }, { dias: dias("2026-12-15", 7, 1, 1) }], HOJE);
+  conferir("dia repetido vale uma vez, o do pacote mais novo", /350 instalaram/.test(repetido.texto), repetido.texto);
+  const nulo = linhaDeInstalacoesDoPlay([{ dias: dias("2026-12-15", 7, 50, null) }], HOJE);
+  conferir("coluna nula não vira zero desinstalações", !nulo.legivel && /Isto nao e zero/.test(nulo.texto), nulo.texto);
+  const furo = linhaDeInstalacoesDoPlay([{ dias: dias("2026-12-17", 5, 50, 40) }], HOJE);
+  conferir("semana com dia faltando diz quantos tem", !furo.legivel && /so 5 de 7 dias/.test(furo.texto), furo.texto);
+  conferir("sem pacote, diz que não leu", !linhaDeInstalacoesDoPlay([undefined, null, {}], HOJE).legivel);
+  const operacao = readFileSync(new URL("../lib/operacao.ts", import.meta.url), "utf8");
+  conferir("o /api/dados manda a frase pronta, da fonte certa", /^\s*instalacoesPlayLegivel: linhaDeInstalacoesDoPlay\(\(porFonte\["play_downloads"\] \?\? \[\]\)\.map\(/m.test(operacao));
+
+  // O TRECHO DO N8N RODA DE VERDADE, com o retrato de mentira na entrada: ele é
+  // colado à mão lá, e erro de colagem só apareceria no relatório do dia.
+  const codigo = readFileSync(new URL("../docs/dados/n8n-retrato-linhas-do-play.js", import.meta.url), "utf8");
+  const roda = (dados: unknown, retrato: string) => {
+    const f = new Function("$", "$input", "Buffer", codigo);
+    const item = { payload: { sha: "x", content: Buffer.from(retrato, "utf8").toString("base64") } };
+    const r = f(() => ({ first: () => ({ json: { body: dados } }) }), { first: () => ({ json: item }) }, Buffer);
+    return { sha: r[0].json.payload.sha as string, texto: Buffer.from(r[0].json.payload.content, "base64").toString("utf8") };
+  };
+  const RETRATO = "# Retrato\n## MARKETING\n- Cadastros 28d: 10\n- Gasto de midia 7d: 5\n- Play vitals: velho\n- Avaliacoes nas lojas: 1\n- play_downloads (2026-12-26): {\"de\":1}\n- play_console (2026-12-26): {}\nação";
+  const com = roda({ vitalsLegivel: { texto: "VITALS" }, instalacoesPlayLegivel: { texto: "PLAY" } }, RETRATO);
+  conferir("n8n: a linha entra antes do gasto e troca o JSON bruto", com.texto === "# Retrato\n## MARKETING\n- Cadastros 28d: 10\n- PLAY\n- Gasto de midia 7d: 5\n- VITALS\n- Avaliacoes nas lojas: 1\n- play_downloads (2026-12-26): PLAY (o pacote bruto esta no JSON do fim)\n- play_console (2026-12-26): VITALS (o pacote bruto esta no JSON do fim)\nação" && com.sha === "x", com.texto);
+  const semNada = roda({}, RETRATO);
+  conferir("n8n: sem os campos novos, devolve o retrato igual", semNada.texto === RETRATO, semNada.texto);
+  const soVitals = roda({ vitalsLegivel: { texto: "VITALS" } }, RETRATO);
+  conferir("n8n: só com o vitals, faz o que já fazia", /- VITALS\n/.test(soVitals.texto) && /play_downloads \(2026-12-26\): \{/.test(soVitals.texto), soVitals.texto);
 }
 
 if (falhas) {

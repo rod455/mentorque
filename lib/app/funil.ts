@@ -133,6 +133,16 @@ export type EventoFunil =
   | "abriu_quiz_saude"
   | "completou_quiz_saude"
   | "informou_km"
+  // A DATA SALVA E A VOLTA PELO AVISO (26/12/2026), da revisão dos dados.
+  // `salvou_data`: alguém guarda o IPVA? 90 de 1.417 carros tinham a data, e
+  // não dava para saber quando nem por qual caminho. `origem` é o tipo (ipva,
+  // licenciamento, seguro, cnh) e `detalhe` diz se veio pronta do final da
+  // placa ("sugerida") ou foi "digitada". Nunca a data nem o valor.
+  // `abriu_por_aviso`: algum lembrete traz gente de volta? `origem` é o nome do
+  // aviso (ipva-7, quiz, revisao; lib/app/avisoTocado.ts) e `detalhe`,
+  // "lembrete" (do aparelho) ou "push" (do servidor).
+  | "salvou_data"
+  | "abriu_por_aviso"
   // Único evento técnico da lista: o desfecho da subida do SDK de atribuição
   // (lib/app/atribuicao.ts). Ele não mede comportamento de ninguém, mede se a
   // nossa própria medição está viva no aparelho.

@@ -406,3 +406,60 @@ export function linhaDeVitals(v: VitalsDoPlay, hoje: Date = new Date()): LinhaDo
     motivo: "",
   };
 }
+
+/** O que o coletor grava em `play_downloads`: o mês corrente, dia a dia. */
+export type PacoteDeInstalacoes = {
+  ok?: boolean;
+  dias?: { dia?: unknown; instalacoes?: unknown; desinstalacoes?: unknown; ativos?: unknown }[];
+};
+
+/**
+ * INSTALAÇÃO E DESINSTALAÇÃO DO PLAY, NA MESMA FRASE (26/12/2026).
+ *
+ * Achado da revisão dos dados: o coletor grava a desinstalação desde outubro, e
+ * o retrato só a mostrava dentro do JSON bruto do fim. Em dezembro foram 825
+ * desinstalações para 1.032 instalações, oito para cada dez, e nenhum
+ * relatório diário disse. Instalação sozinha parece crescimento.
+ *
+ * RECEBE VÁRIOS PACOTES porque o arquivo do Play é MENSAL: no dia 3 de janeiro
+ * o pacote mais novo tem três dias, e a semana está no anterior. Dia repetido
+ * vale o do pacote mais novo, que vem primeiro.
+ *
+ * `null` não é zero: dia sem a coluna sai da conta E aparece na frase.
+ */
+export function linhaDeInstalacoesDoPlay(pacotes: (PacoteDeInstalacoes | null | undefined)[], hoje: Date = new Date()): LinhaDoRetrato {
+  const nome = "Instalacoes do Play (Android)";
+  const ehNumero = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  const porDia = new Map<string, { instalacoes: unknown; desinstalacoes: unknown; ativos: unknown }>();
+  for (const p of pacotes) {
+    for (const d of p?.dias ?? []) {
+      if (typeof d?.dia !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.dia) || porDia.has(d.dia)) continue;
+      porDia.set(d.dia, { instalacoes: d.instalacoes, desinstalacoes: d.desinstalacoes, ativos: d.ativos });
+    }
+  }
+  const ultimo = [...porDia.keys()].sort().at(-1);
+  if (!ultimo) return { texto: `${nome}: SEM LEITURA (nenhum dia no pacote do coletor). Isto nao e zero.`, legivel: false, motivo: "sem dias" };
+
+  const semana = (fim: string) => {
+    const dias = Array.from({ length: 7 }, (_, i) => porDia.get(maisDias(fim, -i))).filter((d) => d && ehNumero(d.instalacoes) && ehNumero(d.desinstalacoes)) as { instalacoes: number; desinstalacoes: number }[];
+    return { n: dias.length, inst: dias.reduce((s, d) => s + d.instalacoes, 0), des: dias.reduce((s, d) => s + d.desinstalacoes, 0) };
+  };
+  const agora = semana(ultimo);
+  if (agora.n === 0) return { texto: `${nome}: NAO DA PARA LER, os 7 dias ate ${ultimo} vieram sem as duas colunas. Isto nao e zero.`, legivel: false, motivo: "sem colunas" };
+  const antes = semana(maisDias(ultimo, -7));
+  const cada100 = (s: { inst: number; des: number }) => (s.inst > 0 ? `${Math.round((s.des / s.inst) * 100)} saidas para cada 100 entradas` : "sem entrada para dividir");
+  const base = porDia.get(ultimo)?.ativos;
+  const atraso = diasAtras(ultimo, hoje);
+  const saldo = agora.inst - agora.des;
+  return {
+    texto:
+      `${nome}, 7 dias ate ${ultimo}${atraso != null ? ` (${atraso} dias atras: a Play atrasa)` : ""}: ` +
+      `${agora.inst} instalaram e ${agora.des} desinstalaram, ${cada100(agora)}, saldo ${saldo >= 0 ? "+" : ""}${saldo}` +
+      `${agora.n < 7 ? ` [so ${agora.n} de 7 dias com dado]` : ""}. ` +
+      `${antes.n === 7 ? `Nos 7 anteriores: ${antes.inst} e ${antes.des}, ${cada100(antes)}. ` : ""}` +
+      `${ehNumero(base) ? `Aparelhos com o app: ${base}. ` : ""}` +
+      `Quem sai nem sempre entrou nesta semana: e fluxo contra fluxo, NAO retencao.`,
+    legivel: agora.n === 7,
+    motivo: agora.n === 7 ? "" : `so ${agora.n} de 7 dias`,
+  };
+}

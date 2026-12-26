@@ -303,7 +303,9 @@ const CEDO = "2026-08-04"; // 28 dias antes, a janela que o /api/dados usa
 
   const tipoApp = ler("../lib/app/funil.ts");
   const rota = ler("../app/api/funil/route.ts");
-  const sql = ler("../supabase/funil_eventos.sql");
+  // Sem os comentários (26/12/2026): eles citam nomes entre aspas, e um evento
+  // que só existisse num comentário contava como aceito pelo banco.
+  const sql = ler("../supabase/funil_eventos.sql").replace(/--.*$/gm, " ");
 
   // O tipo do app: as alternativas da união EventoFunil.
   //
@@ -354,6 +356,14 @@ const CEDO = "2026-08-04"; // 28 dias antes, a janela que o /api/dados usa
     regraForaDoBanco.length ? `${regraForaDoBanco.join(", ")} teriam o insert recusado pelo banco` : "",
   );
   conferir("a leitura do tipo do app pega a união inteira", noApp.size >= 35, `li ${noApp.size} eventos`);
+
+  // O ARQUIVO QUE O DONO VAI RODAR DIZ A MESMA COISA (26/12/2026). Ele troca a
+  // lista inteira do check: um nome a menos ali e um evento que já funciona
+  // passa a ser recusado calado.
+  const pendente = ler("../supabase/pendentes/2026-12-26-datas-e-avisos.sql").replace(/--.*$/gm, " ");
+  const noPendente = nomes(pendente, /'([a-z_]+)'/g);
+  const diferenca = [...noBanco].filter((e) => !noPendente.has(e)).concat([...noPendente].filter((e) => !noBanco.has(e)));
+  conferir("o SQL pendente tem a mesma lista de eventos do funil_eventos.sql", diferenca.length === 0, diferenca.join(", "));
 
   const faltandoNaRegra = [...noApp].filter((e) => !naRegra.has(e));
   conferir(

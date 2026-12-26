@@ -21,7 +21,7 @@ import {
 } from "./funilCorreto";
 import { getSupabaseAdmin, getSupabaseAdminComPrazo } from "@/lib/supabaseAdmin";
 import { ORCAMENTO_DA_ROTA_MS, PRAZO_POR_CONSULTA_MS, cabeMaisUma, foiOPrazo } from "@/lib/prazo";
-import { linhaDeAnuncio, linhaDeAtivacao, linhaDeRetencao, linhaDeVitals } from "./retratoLegivel";
+import { linhaDeAnuncio, linhaDeAtivacao, linhaDeInstalacoesDoPlay, linhaDeRetencao, linhaDeVitals, type PacoteDeInstalacoes } from "./retratoLegivel";
 import { comTentativas, transitorio } from "@/lib/transitorio";
 import { fraseDaVendaAvulsa, type LinhaVendaAvulsa } from "@/lib/avulsa/leitura";
 
@@ -712,6 +712,10 @@ export async function coletarDadosOperacao() {
       const d = (pacote?.dados ?? {}) as Parameters<typeof linhaDeVitals>[0];
       return linhaDeVitals(d, new Date());
     })(),
+    // QUEM ENTRA E QUEM SAI, NA MESMA FRASE (26/12/2026). O número já era
+    // coletado e só existia no JSON bruto. Quem imprime é o n8n; o trecho
+    // pronto está em docs/dados/n8n-retrato-linhas-do-play.js, NÃO aplicado.
+    instalacoesPlayLegivel: linhaDeInstalacoesDoPlay((porFonte["play_downloads"] ?? []).map((p) => p?.dados as PacoteDeInstalacoes)),
     // A ESCADA DA AQUISIÇÃO, COM UM DONO POR DEGRAU (03/10/2026).
     //
     // Nasceu de uma noite em que a casa misturou as quatro fontes e publicou

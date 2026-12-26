@@ -76,6 +76,8 @@ const EVENTOS_DO_APP = new Set([
   // O quiz de saúde e o km (22/10/2026): quem abre a folha do quiz e não
   // termina, e o km dado na tela de saúde. Ver lib/app/funil.ts.
   "abriu_quiz_saude", "completou_quiz_saude", "informou_km",
+  // A data do carro salva e a volta por um aviso (26/12/2026). Ver lib/app/funil.ts.
+  "salvou_data", "abriu_por_aviso",
 ]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

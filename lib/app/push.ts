@@ -25,7 +25,8 @@ import { getBrowserSupabase } from "@/lib/supabaseBrowser";
 import { apiUrl } from "@/lib/app/apiBase";
 import { anonId, ehIdentidade } from "./anon";
 import { relatarPush } from "./erros";
-import { anotaRota } from "./rotaPendente";
+import { funil } from "./funil";
+import { anotaRota, nomeDeRota } from "./rotaPendente";
 import { isNativeApp, nativePlatform } from "./wrapper";
 
 type Permissao = "prompt" | "prompt-with-rationale" | "granted" | "denied";
@@ -225,6 +226,8 @@ export async function ouvirToqueEmPush(): Promise<void> {
   try {
     await c.plugin.addListener("pushNotificationActionPerformed", (dado) => {
       anotaRota(dado?.notification?.data?.rota);
+      // Só o destino, e só se for um dos nossos: a carga do push vem de fora.
+      funil("abriu_por_aviso", { origem: nomeDeRota(dado?.notification?.data?.rota) ?? "sem-destino", detalhe: "push" });
     });
   } catch {
     jaOuvindo = false;

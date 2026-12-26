@@ -26,6 +26,8 @@
 // Rode com: npm run conferir:aviso
 import { manhasDoQuiz, quandoSaiOProximo } from "../lib/app/manhasDoQuiz.ts";
 import { anotaRota, aoAnotarRota, esqueceRota, nomeDeRota, rotaPendente } from "../lib/app/rotaPendente.ts";
+import { nomeDoAviso } from "../lib/app/avisoTocado.ts";
+import { avisosDasDatas } from "../lib/app/datasDoCarro.ts";
 import { espelhaOAparelho } from "../lib/app/espelhoDoAviso.ts";
 import { quandoAvisarCarroParado } from "../lib/app/carroParado.ts";
 import { proximoAvisoDeVencida } from "../lib/app/revisaoVencida.ts";
@@ -619,6 +621,28 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
   );
   conferir("desligar cancela os três", /for \(const id of AVISOS_DO_QUIZ\) await cancelar\(id\)/.test(lembrete) && /for \(const id of AVISOS_DO_QUIZ\) await cancelar\(id\)/.test(perfil));
   conferir("ligar avisos responde na tela com o próximo horário", /avisosLigadosHoje/.test(perfil) && /avisosLigadosAmanha/.test(perfil) && /ligadoAgora \?\? p\.notificationsSub/.test(perfil));
+}
+
+// ── qual aviso trouxe a pessoa (26/12/2026) ─────────────────────────────────
+//
+// O nome sai do id. A tabela de nomes e a de ids moram em arquivos diferentes
+// (notificacoes.ts não abre no node), então quem garante que as duas dizem a
+// mesma coisa é daqui: id novo sem nome reprova.
+{
+  const notif = leia("lib/app/notificacoes.ts");
+  const bloco = notif.slice(notif.indexOf("export const AVISO = {"), notif.indexOf("} as const;", notif.indexOf("export const AVISO = {")));
+  const ids = [...bloco.matchAll(/^\s*([a-zA-Z0-9]+): (\d+),/gm)].map((m) => [m[1], Number(m[2])] as const);
+  const esperado: Record<string, string> = { fimDoTeste: "fim-do-teste", quizDoDia: "quiz", quizDoDia2: "quiz", quizDoDia3: "quiz", carroParado: "carro-parado", revisaoVencida: "revisao-vencida", trilha: "trilha", datasDoCarro: "ipva-30" };
+  conferir("achei os ids em AVISO", ids.length === Object.keys(esperado).length, ids.map((x) => x[0]).join(", "));
+  for (const [chave, id] of ids) conferir(`AVISO.${chave} (${id}) tem nome no funil`, nomeDoAviso(id) === esperado[chave], nomeDoAviso(id));
+  const datas = { ipva: { em: "2027-06-10" }, licenciamento: { em: "2027-07-10" }, seguro: { em: "2027-08-10" }, cnh: { em: "2027-09-10" } };
+  const avisos = avisosDasDatas({ datas }, 8, new Date("2027-01-01T12:00:00"));
+  conferir("os doze avisos de data saem com o tipo e a antecedência certos", avisos.length === 12 && avisos.every((a) => nomeDoAviso(a.id) === `${a.tipo}-${a.diasAntes}`), avisos.map((a) => `${a.id}:${nomeDoAviso(a.id)}`).join(" "));
+  const rev = leia("lib/app/lembreteRevisao.ts");
+  conferir("a faixa dos lembretes de revisão é a mesma", /FAIXA_INICIO = 1000;/.test(rev) && /FAIXA_TAMANHO = 8000;/.test(rev) && nomeDoAviso(1000) === "revisao" && nomeDoAviso(8999) === "revisao");
+  conferir("id que não existe não infla ninguém", [0, -1, 20, 999, 9000, "x", null, undefined].every((x) => nomeDoAviso(x) === "desconhecido"));
+  conferir("o toque no lembrete é contado, com o nome", /anotaRota\(dado\?\.notification\?\.extra\?\.rota\);\s*funil\("abriu_por_aviso", \{ origem: nomeDoAviso\(dado\?\.notification\?\.id\), detalhe: "lembrete" \}\);/.test(notif));
+  conferir("o toque no push também, e só com destino nosso", /^\s*funil\("abriu_por_aviso", \{ origem: nomeDeRota\(dado\?\.notification\?\.data\?\.rota\) \?\? "sem-destino", detalhe: "push" \}\);/m.test(leia("lib/app/push.ts")));
 }
 
 if (falhas) {

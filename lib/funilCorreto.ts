@@ -92,6 +92,9 @@ export type EventoFunil =
   | "abriu_quiz_saude"
   | "completou_quiz_saude"
   | "informou_km"
+  // A data salva e a volta por um aviso (26/12/2026). Ver lib/app/funil.ts.
+  | "salvou_data"
+  | "abriu_por_aviso"
   | "atribuicao";
 
 export type Natureza = "sessao" | "ato" | "tecnico";
@@ -171,6 +174,8 @@ export const UNIDADE: Record<EventoFunil, Unidade> = {
   abriu_quiz_saude: "aparelho",
   completou_quiz_saude: "aparelho",
   informou_km: "aparelho",
+  salvou_data: "aparelho",
+  abriu_por_aviso: "aparelho",
   atribuicao: "aparelho",
   // Nascem no webhook da cobrança, que não tem aparelho. A identidade é o
   // user_id, e por isso eles não se comparam com nada da lista de cima.
@@ -252,6 +257,9 @@ export const NATUREZA: Record<EventoFunil, Natureza> = {
   abriu_quiz_saude: "sessao",
   completou_quiz_saude: "ato",
   informou_km: "ato",
+  // Repetem: são quatro datas por carro, todo ano, e um toque por aviso.
+  salvou_data: "sessao",
+  abriu_por_aviso: "sessao",
   atribuicao: "tecnico",
 };
 
@@ -304,6 +312,11 @@ export const MEDIDO_DESDE: Record<EventoFunil, string> = {
   abriu_quiz_saude: "2026-10-22",
   completou_quiz_saude: "2026-10-22",
   informou_km: "2026-10-22",
+  // ACERTAR NO DIA DA PUBLICAÇÃO. A data de hoje é a do código escrito, não a
+  // do código no ar, e o banco ainda não aceita os dois
+  // (supabase/pendentes/2026-12-26-datas-e-avisos.sql).
+  salvou_data: "2026-12-26",
+  abriu_por_aviso: "2026-12-26",
   // Vão no ar com a 1.6. Até a versão chegar aos aparelhos, a cadeia da
   // primeira sessão fica sem medição, e o funil DIZ isso em vez de mostrar
   // zero. Quando a 1.6 estiver publicada, esta data continua valendo: ela
@@ -378,6 +391,8 @@ export const SO_NA_PLATAFORMA: Partial<Record<EventoFunil, Plataforma[]>> = {
   permissao_aviso_concedida: ["android", "ios"],
   permissao_aviso_negada: ["android", "ios"],
   recusou_convite_aviso: ["android", "ios"],
+  // Aviso no aparelho só existe no app das lojas.
+  abriu_por_aviso: ["android", "ios"],
   // A folha de compra da loja só existe no app; na web quem cobra é o Stripe,
   // com a página dele.
   desistiu_da_compra: ["android", "ios"],

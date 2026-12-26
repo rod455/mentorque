@@ -155,6 +155,15 @@ conferir("vencida há mais de 60 dias sai do Início", dataParaOInicio({ datas: 
   conferir("o Início marca a data estimada", /d\.estimada \? `\$\{t\.estimadaLinha\}/.test(leia("components/app/screens/Home.tsx")));
 }
 
+// ── a data salva é contada (26/12/2026) ─────────────────────────────────────
+{
+  const tela = leia("components/app/DatasDoCarro.tsx");
+  const gravar = tela.slice(tela.indexOf("const gravar ="), tela.indexOf("const abrir ="));
+  conferir("toda data salva emite salvou_data com o tipo e o como, e nada mais", /^\s*funil\("salvou_data", \{ origem: tipo, detalhe: como \}\);/m.test(gravar), "a data e o valor da pessoa não saem do aparelho por aqui");
+  conferir("nenhuma tela grava data por fora de `gravar`", (tela.match(/datas: \{/g) ?? []).length === 1);
+  conferir("os dois caminhos dizem se a data veio sugerida", (tela.match(/"sugerida"\)/g) ?? []).length === 1 && /"sugerida" : "digitada"\)/.test(tela));
+}
+
 if (falhas) {
   console.error(`\n${falhas} conferência(s) de datas reprovaram.`);
   process.exit(1);

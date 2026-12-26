@@ -1,5 +1,7 @@
 "use client";
 
+import { nomeDoAviso } from "./avisoTocado";
+import { funil } from "./funil";
 import { anotaRota, type RotaDeAviso } from "./rotaPendente";
 import { isNativeApp, nativePlatform } from "./wrapper";
 
@@ -32,7 +34,7 @@ type PluginNotificacoes = {
   createChannel?: (c: { id: string; name: string; description?: string; importance: 1 | 2 | 3 | 4 | 5 }) => Promise<void>;
   addListener: (
     ev: "localNotificationActionPerformed",
-    cb: (dado: { notification?: { extra?: Record<string, unknown> | null } }) => void
+    cb: (dado: { actionId?: string; notification?: { id?: number; extra?: Record<string, unknown> | null } }) => void
   ) => Promise<{ remove: () => Promise<void> }>;
 };
 
@@ -399,6 +401,7 @@ export async function ouvirToqueEmAviso(): Promise<void> {
     // existir, e um toque pode chegar a qualquer momento com o app aberto.
     await c.plugin.addListener("localNotificationActionPerformed", (dado) => {
       anotaRota(dado?.notification?.extra?.rota);
+      funil("abriu_por_aviso", { origem: nomeDoAviso(dado?.notification?.id), detalhe: "lembrete" });
     });
   } catch {
     jaOuvindo = false;
