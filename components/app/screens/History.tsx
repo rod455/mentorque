@@ -18,6 +18,8 @@ import { useNav } from "@/lib/app/nav";
 import { Button } from "@/components/ui/Button";
 import { AppHeader, Atalho, Autocomplete, Card, Chip, Icon, inputCls, Linha, PremiumBadge, SectionTitle, UpgradeBanner, useContent } from "../ui";
 import { ConviteDeAviso } from "../ConviteDeAviso";
+import { ConfirmarKm, LerFoto } from "../LerFoto";
+import { kmDoFormulario, notasDaLeitura, podeSalvarComKm, type KmDoFormulario, type LeituraDaFoto } from "@/lib/foto/leitura";
 import { QUIZ_ZERADO, diaLocal, sequenciaHoje } from "@/lib/app/quiz/sequencia";
 import { consumirComparacao, faixaDaRegiao, guardarComparacao, observarPreco, posicaoNaFaixa } from "@/lib/app/precos";
 
@@ -490,14 +492,22 @@ function ComparacaoDaRegiao({ tipo, valor, uf, cidade }: { tipo: string; valor: 
 }
 
 // 2.4.B — Adicionar / editar serviço
-export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceRecord>; editId?: string }) {
+export function AddServiceScreen({ preset, editId, leitura }: { preset?: Partial<ServiceRecord>; editId?: string; leitura?: LeituraDaFoto }) {
   const c = useContent();
   const a = c.addService;
   const { s, addService, updateService } = usePrototype();
   const { back, go, root } = useNav();
   const v = activeVehicle(s);
   const editing = editId ? s.services.find((r) => r.id === editId) ?? null : null;
-  const src = editing ?? preset;
+  // Uma foto lida na tela de abastecimento que era nota de oficina. O km não
+  // entra por aqui: ele tem o próprio caminho, com a confirmação.
+  const daLeitura: Partial<ServiceRecord> | undefined = leitura && {
+    date: leitura.data,
+    shop: leitura.oficina,
+    total: leitura.valor != null ? Math.round(leitura.valor) : undefined,
+    notes: notasDaLeitura(leitura) || undefined,
+  };
+  const src = editing ?? preset ?? daLeitura;
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -508,7 +518,14 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
     return { type: label.trim(), label: label.trim(), system: inferSystem(label) };
   };
 
+  /** Chave conhecida (oil, brakes...) para o serviço do formulário. */
+  const servicoDaChave = (key: string): PickedService => {
+    const st = c.serviceTypes.find((t) => t.key === key);
+    return { type: key, label: st?.label ?? key, system: SERVICE_SYSTEM[key] ?? null };
+  };
+
   const initialServices = (): PickedService[] => {
+    if (leitura && !editing) return leitura.servicos.map(servicoDaChave);
     if (!src?.type) return [];
     const st = c.serviceTypes.find((t) => t.key === src.type);
     return [{ type: src.type, label: st?.label ?? src.type, system: (editing?.system ?? (st ? SERVICE_SYSTEM[src.type] : inferSystem(src.type))) ?? null }];
@@ -516,7 +533,11 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
 
   const [services, setServices] = useState<PickedService[]>(initialServices);
   const [date, setDate] = useState(src?.date ?? today);
-  const [km, setKm] = useState(src?.km != null ? String(src.km) : v?.odometerKm != null ? String(v.odometerKm) : "");
+  const kmInicial = leitura && !editing ? kmDoFormulario(leitura.km, v?.odometerKm) : null;
+  const [km, setKm] = useState(kmInicial?.km != null ? String(kmInicial.km) : src?.km != null ? String(src.km) : v?.odometerKm != null ? String(v.odometerKm) : "");
+  // Depois de uma foto o km pede confirmação, sempre (lib/foto/leitura.ts).
+  const [kmDaFoto, setKmDaFoto] = useState<KmDoFormulario | null>(kmInicial);
+  const [kmConfirmado, setKmConfirmado] = useState(false);
   const [shop, setShop] = useState(src?.shop ?? "");
   const [total, setTotal] = useState(src?.total != null ? String(src.total) : "");
   const [parts, setParts] = useState<ServicePart[]>(src?.parts ?? []);
@@ -560,7 +581,24 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
   }
 
   const kmNum = parseInt(km, 10);
-  const valid = services.length > 0 && !!date && Number.isFinite(kmNum) && kmNum >= 0;
+  const kmOk = podeSalvarComKm({ porFoto: !!kmDaFoto, confirmado: kmConfirmado });
+  const valid = services.length > 0 && !!date && Number.isFinite(kmNum) && kmNum >= 0 && kmOk;
+
+  // Só o que a foto trouxe entra, e o que a pessoa já escreveu fica: serviço e
+  // observação somam. Km de uma foto anterior não se perde na seguinte.
+  const preencher = (l: LeituraDaFoto) => {
+    l.servicos.forEach((k) => addService2(servicoDaChave(k).label));
+    if (l.data) setDate(l.data);
+    if (l.oficina) setShop(l.oficina);
+    if (l.valor != null) setTotal(String(Math.round(l.valor)));
+    const linhas = notasDaLeitura(l);
+    if (linhas) setNotes((n) => (n.includes(linhas) ? n : [n.trim(), linhas].filter(Boolean).join("\n")));
+    if (l.km != null || !kmDaFoto) {
+      setKmDaFoto(kmDoFormulario(l.km, l.km != null ? v.odometerKm : Number.isFinite(kmNum) ? kmNum : v.odometerKm));
+      if (l.km != null) setKm(String(l.km));
+      setKmConfirmado(false);
+    }
+  };
 
   const onPhoto = async (file?: File) => {
     if (!file) return;
@@ -611,7 +649,7 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
     // histórico é o destino que faz sentido para todos os caminhos: é onde o
     // serviço recém-criado aparece.
     // Valor consumado: serviço registrado (novo, não edição), com ou sem valor.
-    if (!editing) funil("registrou_servico", { origem: total ? "com-valor" : "sem-valor" });
+    if (!editing) funil("registrou_servico", { origem: total ? "com-valor" : "sem-valor", ...(kmDaFoto ? { detalhe: "foto" } : {}) });
     root({ name: "history" });
 
     // Primeiro serviço registrado, e num dia diferente do cadastro.
@@ -636,6 +674,9 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
       <AppHeader title={editing ? a.editTitle : a.title} />
 
       <div className="space-y-4 pb-4">
+        {/* O registro por foto (26/12/2026). Só no serviço novo. */}
+        {!editing && <LerFoto para="servico" jaLida={leitura} onLido={preencher} onOutroTipo={(l) => go({ name: "abastecimento", origem: "servico", leitura: l })} />}
+
         <div>
           <p className="mb-1 text-xs uppercase tracking-wide text-cream/45">{a.services}</p>
           <p className="mb-2 text-xs text-cream/45">{a.servicesHint}</p>
@@ -665,9 +706,10 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
             <input type="date" value={date} max={today} onChange={(e) => setDate(e.target.value)} className={inputCls} />
           </Field>
           <Field label={a.km}>
-            <input value={km} inputMode="numeric" onChange={(e) => setKm(e.target.value.replace(/\D/g, ""))} placeholder={a.kmPh} className={inputCls} />
+            <input value={km} inputMode="numeric" onChange={(e) => { setKm(e.target.value.replace(/\D/g, "")); setKmConfirmado(false); }} placeholder={a.kmPh} className={inputCls} />
           </Field>
         </div>
+        {kmDaFoto && <ConfirmarKm km={km} atual={v.odometerKm} info={kmDaFoto} confirmado={kmConfirmado} onConfirmar={() => setKmConfirmado(true)} />}
 
         <div className="grid grid-cols-2 gap-3">
           <Field label={a.shop}>
@@ -758,6 +800,7 @@ export function AddServiceScreen({ preset, editId }: { preset?: Partial<ServiceR
           </button>
         )}
 
+        {!kmOk && <p className="text-xs text-amber/90">{c.leitura.kmAntes}</p>}
         <div className="flex gap-2">
           <Button variant="ghost" className="flex-1" onClick={back}>{c.common.cancel}</Button>
           <Button className="flex-1" disabled={!valid} onClick={save}>{c.common.save}</Button>

@@ -1164,6 +1164,37 @@ export function getContent(locale: Locale) {
       semCarro: T("Cadastre o carro para lançar o dia.", "Add the car to log the day."),
     },
 
+    // O registro por foto (26/12/2026): cupom, bomba, nota da oficina ou
+    // painel, num botão só. O km da foto SEMPRE pede a confirmação da pessoa.
+    // Ver lib/foto/leitura.ts e components/app/LerFoto.tsx.
+    leitura: {
+      titulo: T("Preencher com uma foto", "Fill it in with a photo"),
+      subAbastecimento: T("O cupom, a bomba ou o painel. Você confere antes de salvar.", "The receipt, the pump or the dash. You check before saving."),
+      subServico: T("A nota da oficina ou o painel. Você confere antes de salvar.", "The shop invoice or the dash. You check before saving."),
+      camera: T("Tirar foto", "Take a photo"),
+      galeria: T("Da galeria", "From gallery"),
+      outra: T("Faltou algo? Fotografe também o painel ou o cupom.", "Missing something? Snap the dash or the receipt too."),
+      lendo: T("Lendo a foto...", "Reading the photo..."),
+      privacidade: T("Uma IA lê a foto, e o Mentorque não guarda a imagem. Se aparecer CPF ou cartão, cubra antes.", "An AI reads the photo, and Mentorque does not keep the image. If an ID or card number shows, cover it first."),
+      li: T("Li na foto: {campos}. Confira abaixo.", "Read from the photo: {campos}. Check below."),
+      campos: { valor: T("valor", "amount"), litros: T("litros", "liters"), combustivel: T("combustível", "fuel"), data: T("data", "date"), km: T("km", "mileage"), oficina: T("oficina", "shop"), servicos: T("serviços", "services"), itens: T("itens", "items") },
+      nada: T("Não encontrei os dados nesta foto. Tente com mais luz e o papel inteiro, ou preencha à mão.", "I couldn't find the details in this photo. Try with more light and the whole sheet, or fill it in by hand."),
+      falhou: T("Não deu para ler agora. Tente de novo ou preencha à mão.", "Couldn't read it right now. Try again or fill it in by hand."),
+      limite: T("Você já leu {n} fotos neste mês, que é o máximo. Dá para preencher à mão.", "You've read {n} photos this month, which is the maximum. You can fill it in by hand."),
+      ehServico: T("Esta foto parece uma nota de oficina.", "This photo looks like a shop invoice."),
+      irServico: T("Registrar como serviço", "Log it as a service"),
+      ehAbastecimento: T("Esta foto parece de um abastecimento.", "This photo looks like a fill-up."),
+      irAbastecimento: T("Registrar como abastecimento", "Log it as a fill-up"),
+      kmDaFoto: T("Li {km} km na foto. Está certo?", "I read {km} km in the photo. Is that right?"),
+      kmUltimo: T("A foto não mostra o km. {km} é o último que você informou: confira no painel.", "The photo doesn't show the mileage. {km} is the last one you gave: check the dash."),
+      kmFalta: T("A foto não mostra o km. Digite o que está no painel.", "The photo doesn't show the mileage. Type what the dash shows."),
+      kmMenor: T("É menor que o último registrado ({atual} km).", "It's lower than the last one recorded ({atual} km)."),
+      kmSalto: T("É bem maior que o último registrado ({atual} km). Veja se não sobrou um número.", "It's much higher than the last one recorded ({atual} km). Check for an extra digit."),
+      kmConfirmar: T("Confirmar {km} km", "Confirm {km} km"),
+      kmConfirmado: T("Km confirmado", "Mileage confirmed"),
+      kmAntes: T("Confirme o km para salvar.", "Confirm the mileage to save."),
+    },
+
     // O caderno de gastos (13/09/2026): o abastecimento em três toques, com
     // custo por km na hora. Onde entra e por quê: docs/agentes/propostas/
     // rotina-do-carro.md. Grátis, por decisão do dono.

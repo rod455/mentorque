@@ -56,8 +56,8 @@ export function telaDaView(view: View) {
       case "healthQuiz": return <HealthQuizScreen />;
       case "system": return <SystemDetail system={view.system} />;
       case "history": return <HistoryScreen />;
-      case "addService": return <AddServiceScreen preset={view.preset} editId={view.editId} />;
-      case "abastecimento": return <AbastecimentoScreen origem={view.origem} id={view.id} />;
+      case "addService": return <AddServiceScreen preset={view.preset} editId={view.editId} leitura={view.leitura} />;
+      case "abastecimento": return <AbastecimentoScreen origem={view.origem} id={view.id} leitura={view.leitura} />;
       case "ganhos": return <GanhosScreen origem={view.origem} id={view.id} />;
       case "service": return <ServiceDetail id={view.id} />;
       case "revisions": return <RevisionsScreen />;

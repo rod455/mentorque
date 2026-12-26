@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { separaImagem } from "@/lib/foto/imagemRecebida";
 import { gravaLimiteAtingido } from "@/lib/limitesAtingidos";
 import { passeValendo } from "@/lib/avulsa/direito";
 import { avulsaPronta, lerSaldo } from "@/lib/avulsa/servidor";
@@ -29,8 +30,6 @@ export const maxDuration = 60;
 // "premium: true" não pode virar conta nossa. Sem sessão, o limite é por
 // aparelho (anon_id).
 
-const MAX_IMAGEM = 4_500_000; // bytes de base64, uns 3,3 MB de imagem
-const TIPOS_DE_IMAGEM = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type Body = {
@@ -44,16 +43,6 @@ type Body = {
   plataforma?: string;
   versao?: string;
 };
-
-function separaImagem(bruto: string | undefined, tipoDito: string | undefined): { tipo: string; dados: string } | null {
-  if (typeof bruto !== "string" || !bruto) return null;
-  const m = bruto.match(/^data:([a-z]+\/[a-z0-9.+-]+);base64,(.+)$/i);
-  const tipo = (m ? m[1] : tipoDito ?? "image/jpeg").toLowerCase();
-  const dados = m ? m[2] : bruto;
-  if (!TIPOS_DE_IMAGEM.has(tipo)) return null;
-  if (dados.length > MAX_IMAGEM || dados.length < 100) return null;
-  return { tipo, dados };
-}
 
 export async function POST(req: Request) {
   const admin = getSupabaseAdmin();

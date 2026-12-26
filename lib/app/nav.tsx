@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ServiceRecord, SystemKey } from "./types";
+import type { LeituraDaFoto } from "@/lib/foto/leitura";
 import { comNovaRaiz, passoDeVolta, type Pilha } from "./navPilha";
 
 // Lightweight in-app router: a stack of views with push/back plus a "root"
@@ -49,10 +50,12 @@ export type View =
   | { name: "healthQuiz" }
   | { name: "system"; system: SystemKey }
   | { name: "history" }
-  | { name: "addService"; preset?: Partial<ServiceRecord>; editId?: string }
+  // `leitura` (26/12/2026): a foto lida na OUTRA tela de registro, quando a
+  // pessoa fotografou uma nota de oficina no abastecimento, ou o contrário.
+  | { name: "addService"; preset?: Partial<ServiceRecord>; editId?: string; leitura?: LeituraDaFoto }
   // O abastecimento (13/09/2026, caderno de gastos). `origem` para o funil;
   // `id` abre um lançamento existente para ver e apagar.
-  | { name: "abastecimento"; origem?: string; id?: string }
+  | { name: "abastecimento"; origem?: string; id?: string; leitura?: LeituraDaFoto }
   // O dia de trabalho de quem roda por aplicativo (13/09/2026, modo
   // motorista). Mesmo desenho do abastecimento: `origem` e `id`.
   | { name: "ganhos"; origem?: string; id?: string }

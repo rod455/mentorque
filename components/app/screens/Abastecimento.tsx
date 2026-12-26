@@ -7,7 +7,9 @@ import { funil } from "@/lib/app/funil";
 import { useNav } from "@/lib/app/nav";
 import { abastecimentosFor, activeVehicle, usePrototype } from "@/lib/app/store";
 import type { Combustivel } from "@/lib/app/types";
+import { kmDoFormulario, podeSalvarComKm, type KmDoFormulario, type LeituraDaFoto } from "@/lib/foto/leitura";
 import { Button } from "@/components/ui/Button";
+import { ConfirmarKm, LerFoto } from "../LerFoto";
 import { AppHeader, Card, Chip, inputCls, useContent } from "../ui";
 
 // O abastecimento em três toques (caderno de gastos, 13/09/2026).
@@ -26,7 +28,16 @@ export const brlCentavos = (n: number) => "R$ " + n.toLocaleString("pt-BR", { mi
 
 const hoje = () => new Date().toISOString().slice(0, 10);
 
-export function AbastecimentoScreen({ origem, id }: { origem?: string; id?: string }) {
+// Sem km na foto, o campo fica VAZIO, e não com o último km: quem abastece
+// rodou desde então, e um toque em "confirmar" gravaria o tanque no km velho e
+// zeraria o custo por km. O último aparece só como exemplo, dentro do campo.
+const kmDoAbastecimento = (lido: number | undefined, atual: number | undefined): KmDoFormulario =>
+  lido == null ? { km: null, origem: null, aviso: null } : kmDoFormulario(lido, atual);
+
+/** Número da leitura do jeito que se digita aqui: "180,5". */
+const digitado = (n: number | undefined) => (n == null ? "" : String(n).replace(".", ","));
+
+export function AbastecimentoScreen({ origem, id, leitura }: { origem?: string; id?: string; leitura?: LeituraDaFoto }) {
   const c = useContent();
   const t = c.combustivel;
   const { s, addAbastecimento, removeAbastecimento } = usePrototype();
@@ -36,11 +47,16 @@ export function AbastecimentoScreen({ origem, id }: { origem?: string; id?: stri
   const existente = id ? (s.abastecimentos ?? []).find((a) => a.id === id) ?? null : null;
 
   const ultimoTipo = lista[0]?.combustivel ?? "gasolina";
-  const [valor, setValor] = useState("");
-  const [litros, setLitros] = useState("");
-  const [km, setKm] = useState("");
-  const [data, setData] = useState(hoje());
-  const [tipo, setTipo] = useState<Combustivel>(ultimoTipo);
+  // A foto lida na tela de serviço, quando ela era de um abastecimento.
+  const kmInicial = leitura ? kmDoAbastecimento(leitura.km, v?.odometerKm) : null;
+  const [valor, setValor] = useState(digitado(leitura?.valor));
+  const [litros, setLitros] = useState(digitado(leitura?.litros));
+  const [km, setKm] = useState(kmInicial?.km != null ? String(kmInicial.km) : "");
+  const [data, setData] = useState(leitura?.data ?? hoje());
+  const [tipo, setTipo] = useState<Combustivel>(leitura?.combustivel ?? ultimoTipo);
+  // Depois de uma foto o km pede confirmação, sempre (lib/foto/leitura.ts).
+  const [kmDaFoto, setKmDaFoto] = useState<KmDoFormulario | null>(kmInicial);
+  const [kmConfirmado, setKmConfirmado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [salvo, setSalvo] = useState<ReturnType<typeof devolucao> | null>(null);
   const [kmSalvo, setKmSalvo] = useState<number | null>(null);
@@ -48,8 +64,29 @@ export function AbastecimentoScreen({ origem, id }: { origem?: string; id?: stri
 
   const numero = (txt: string) => Number(txt.replace(/\./g, "").replace(",", "."));
 
+  // Só o que a foto trouxe entra; o que a pessoa já digitou fica. O km de uma
+  // foto anterior (o painel) não se perde quando a segunda (o cupom) não o tem.
+  const preencher = (l: LeituraDaFoto) => {
+    if (l.valor != null) setValor(digitado(l.valor));
+    if (l.litros != null) setLitros(digitado(l.litros));
+    if (l.combustivel) setTipo(l.combustivel);
+    if (l.data) setData(l.data);
+    if (l.km != null || !km) {
+      const k = kmDoAbastecimento(l.km, v?.odometerKm);
+      setKmDaFoto(k);
+      setKm(k.km != null ? String(k.km) : "");
+      setKmConfirmado(false);
+    } else if (!kmDaFoto) {
+      // O km foi digitado antes da foto: continua o dela, e pede o mesmo toque.
+      setKmDaFoto({ km: null, origem: null, aviso: null });
+      setKmConfirmado(false);
+    }
+    setErro(null);
+  };
+
   const salvar = () => {
     if (!v) return;
+    if (!podeSalvarComKm({ porFoto: !!kmDaFoto, confirmado: kmConfirmado })) { setErro(c.leitura.kmAntes); return; }
     const val = numero(valor);
     if (!Number.isFinite(val) || val <= 0) { setErro(t.valorInvalido); return; }
     const kmN = parseInt(km.replace(/\D/g, ""), 10);
@@ -64,7 +101,7 @@ export function AbastecimentoScreen({ origem, id }: { origem?: string; id?: stri
     setSalvo({ custoPorKm: custoPorKm(agora), consumo: consumoKmPorLitro(agora), mes: gastoDoMes(agora), lancamentos: agora.length });
     setKmSalvo(kmN);
     setErro(null);
-    funil("registrou_abastecimento", { origem: origem ?? "direto" });
+    funil("registrou_abastecimento", { origem: origem ?? "direto", ...(kmDaFoto ? { detalhe: "foto" } : {}) });
   };
 
   if (!v) {
@@ -140,15 +177,22 @@ export function AbastecimentoScreen({ origem, id }: { origem?: string; id?: stri
       <AppHeader title={t.titulo} subtitle={carName(v)} />
       <p className="text-sm text-cream/60">{t.intro}</p>
 
+      <div className="mt-4">
+        <LerFoto para="abastecimento" jaLida={leitura} onLido={preencher} onOutroTipo={(l) => go({ name: "addService", leitura: l })} />
+      </div>
+
       <div className="mt-4 space-y-3">
         <label className="block">
           <span className="mb-1 block text-xs text-cream/55">{t.valor}</span>
-          <input value={valor} inputMode="decimal" onChange={(e) => setValor(e.target.value)} placeholder={t.valorPh} className={inputCls} autoFocus />
+          <input value={valor} inputMode="decimal" onChange={(e) => setValor(e.target.value)} placeholder={t.valorPh} className={inputCls} />
         </label>
-        <label className="block">
-          <span className="mb-1 block text-xs text-cream/55">{t.km}</span>
-          <input value={km} inputMode="numeric" onChange={(e) => setKm(e.target.value.replace(/\D/g, ""))} placeholder={t.kmPh.replace("{km}", (v.odometerKm ?? 0).toLocaleString("pt-BR"))} className={inputCls} />
-        </label>
+        <div>
+          <label className="block">
+            <span className="mb-1 block text-xs text-cream/55">{t.km}</span>
+            <input value={km} inputMode="numeric" onChange={(e) => { setKm(e.target.value.replace(/\D/g, "")); setKmConfirmado(false); }} placeholder={t.kmPh.replace("{km}", (v.odometerKm ?? 0).toLocaleString("pt-BR"))} className={inputCls} />
+          </label>
+          {kmDaFoto && <ConfirmarKm km={km} atual={v.odometerKm} info={kmDaFoto} confirmado={kmConfirmado} onConfirmar={() => { setKmConfirmado(true); setErro(null); }} />}
+        </div>
         <label className="block">
           <span className="mb-1 block text-xs text-cream/55">{t.litros}</span>
           <input value={litros} inputMode="decimal" onChange={(e) => setLitros(e.target.value)} placeholder={t.litrosPh} className={inputCls} />

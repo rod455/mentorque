@@ -40,6 +40,7 @@ próprio Playwright resolve. Para apontar outro: `CHROMIUM=/caminho/do/chromium`
 | `oferta.mjs` | a oferta do Premium com 7 dias grátis aparece na tela do carro recém-cadastrado, leva ao Premium, some de vez com "agora não" (inclusive depois de recarregar) e não aparece para carro antigo (16/11/2026, plano de receita) |
 | `pesquisa.mjs` | a pesquisa curta aparece no Início para quem voltou há 3 dias ou mais, só envia com as quatro respostas, leva respostas e aparelho para /api/pesquisa, agradece e não volta; quem chegou hoje não vê (16/11/2026, plano de receita) |
 | `pos-conta.mjs` | quem toca em assinar sem conta volta ao paywall depois do login, e a volta grava `viu_paywall` com origem `pos-conta`; roda num servidor com Supabase de mentira (`supabaseFalso`) |
+| `leitura.mjs` | o registro por foto: cupom, painel e nota preenchem o formulário, o km só entra com o toque da pessoa, e a falha deixa preencher à mão (26/12/2026) |
 | `moto.mjs` | cadastrar uma moto: escolher o tipo, achar pelo nome do tanque, e o `type` que fica GRAVADO |
 
 ## Escrever uma nova
