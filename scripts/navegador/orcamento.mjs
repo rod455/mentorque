@@ -48,8 +48,9 @@ export async function rodar({ nav, ok }) {
   await pg.getByRole("button", { name: /Analisar orçamento por foto/i }).first().click();
   await pg.waitForTimeout(800);
   ok("a Biela leva à tela do orçamento", /Entenda o orçamento/.test(await app.corpo()));
-  ok("a tela pede a foto e diz o limite do gratuito", /Tirar foto ou escolher da galeria/.test(await app.corpo()) && /2 análises grátis/.test(await app.corpo()));
-  await pg.locator('input[type="file"]').setInputFiles(foto);
+  ok("a tela pede a foto e diz o limite do gratuito", (await pg.locator('[data-foto="camera"]').count()) === 1 && (await pg.locator('[data-foto="galeria"]').count()) === 1 && /2 análises grátis/.test(await app.corpo()));
+  ok("o exemplo mostra o que a pessoa ganha antes da foto", /Exemplo de como fica/.test(await app.corpo()) && /Pastilhas de freio/.test(await app.corpo()));
+  await pg.locator('[data-arquivo="galeria"]').setInputFiles(foto);
   await pg.waitForTimeout(1500);
   ok("a foto escolhida aparece e o botão de analisar liga", (await pg.locator("main img").count()) >= 1 && (await pg.getByRole("button", { name: /^Analisar orçamento$/i }).isEnabled()));
   ok("nenhum controle fora da tela", (await controlesForaDaTela(pg)).length === 0, (await controlesForaDaTela(pg)).join("; "));
@@ -89,7 +90,7 @@ export async function rodar({ nav, ok }) {
   await app2.pg.route("**/api/orcamento", (r) => r.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "limite", limite: 2, feitas: 2, restantes: 0 }) }));
   await app2.pg.getByRole("button", { name: /Analisar orçamento por foto/i }).first().click();
   await app2.pg.waitForTimeout(800);
-  await app2.pg.locator('input[type="file"]').setInputFiles(foto);
+  await app2.pg.locator('[data-arquivo="galeria"]').setInputFiles(foto);
   await app2.pg.waitForTimeout(1200);
   await app2.pg.getByRole("button", { name: /^Analisar orçamento$/i }).click();
   await app2.pg.waitForTimeout(1200);
@@ -101,4 +102,11 @@ export async function rodar({ nav, ok }) {
   const depois = await app2.corpo();
   ok("e a tela do Premium abre no lugar do orçamento", /Premium/i.test(depois) && !/Entenda o orçamento/.test(depois));
   await app2.fechar();
+
+  // 6. O destaque do Início, para quem ainda nem tem carro (26/12/2026).
+  const app3 = await abrirApp(nav, { sessao: garagem({ semCarro: true }) });
+  await app3.pg.locator("[data-destaque-orcamento]").first().click();
+  await app3.pg.waitForTimeout(800);
+  ok("o Início leva ao orçamento mesmo sem carro", /Entenda o orçamento/.test(await app3.corpo()));
+  await app3.fechar();
 }

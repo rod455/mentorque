@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { anonId } from "@/lib/app/anon";
 import { apiPost } from "@/lib/app/apiBase";
 import { APP_VERSION, formatBRL, vehicleLabel } from "@/lib/app/content";
@@ -14,6 +14,8 @@ import { isNativeApp, nativePlatform } from "@/lib/app/wrapper";
 import { notasParaHistorico, servicoPrincipal, type Analise } from "@/lib/orcamento/analise";
 import { getBrowserSupabase } from "@/lib/supabaseBrowser";
 import { Button } from "@/components/ui/Button";
+import { BotoesDeFoto } from "../LerFoto";
+import { faixaDaRegiao } from "@/lib/app/faixaDePreco";
 import { AppHeader, Card, UpgradeBanner, useContent } from "../ui";
 
 // A análise de orçamento por foto (aprovada pelo dono em 13/09/2026).
@@ -37,7 +39,6 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
   const { locale } = useI18n();
   const { go, back } = useNav();
   const v = activeVehicle(s);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const [foto, setFoto] = useState<string | null>(null);
   const [estado, setEstado] = useState<Estado>("escolher");
@@ -122,21 +123,22 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
         <>
           <p className="text-sm text-cream/60">{o.intro}</p>
 
-          <button
-            onClick={() => inputRef.current?.click()}
-            className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-graphite-800 px-4 py-4 text-left ring-1 ring-white/10 hover:ring-amber/30"
-          >
-            <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-graphite-700 text-2xl text-cream/60">
-              {foto ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={foto} alt="" className="h-full w-full object-cover" />
-              ) : (
-                "📷"
-              )}
-            </span>
-            <span className="text-sm text-cream/85">{foto ? o.trocar : o.escolher}</span>
-          </button>
-          <input ref={inputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => escolher(e.target.files?.[0])} />
+          {/* CÂMERA E GALERIA SEPARADAS (26/12/2026). Era um botão só, com
+              `capture`, escrito "Tirar foto ou escolher da galeria", e no app
+              Android ele abria SÓ a câmera. Orçamento que chega por mensagem
+              não entrava. Ver BotoesDeFoto em components/app/LerFoto.tsx. */}
+          {foto && (
+            <div className="mt-4 flex items-center gap-3 rounded-2xl bg-graphite-800 p-3 ring-1 ring-white/10" data-foto-pronta>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={foto} alt="" className="h-24 w-20 shrink-0 rounded-lg object-cover" />
+              <p className="text-sm text-cream/85">{o.fotoPronta}</p>
+            </div>
+          )}
+          {estado !== "limite" && (
+            <div className="mt-4">
+              <BotoesDeFoto camera={o.camera} galeria={o.galeria} onFile={escolher} disabled={estado === "analisando"} principal={!foto} />
+            </div>
+          )}
 
           {estado === "limite" ? (
             <Card className="mt-4 text-center">
@@ -144,9 +146,11 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
               <Button className="mt-3 w-full" onClick={() => go({ name: "subscribe", ctx: "orcamento" })}>{o.limiteCta}</Button>
             </Card>
           ) : (
-            <Button size="lg" className="mt-4 w-full" disabled={!foto || estado === "analisando"} onClick={analisar}>
-              {estado === "analisando" ? o.analisando : o.analisar}
-            </Button>
+            foto && (
+              <Button size="lg" className="mt-3 w-full" disabled={estado === "analisando"} onClick={analisar}>
+                {estado === "analisando" ? o.analisando : o.analisar}
+              </Button>
+            )
           )}
 
           {estado === "falhou" && (
@@ -155,6 +159,8 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
           {!s.premium && estado !== "limite" && (
             <p className="mt-3 text-xs text-cream/45">{o.gratisRestantes.replace("{n}", String(LIMITS.freeOrcamentosMes))}</p>
           )}
+
+          {!foto && estado !== "limite" && <Exemplo />}
         </>
       )}
 
@@ -245,6 +251,26 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
       {estado !== "resultado" && (
         <Button variant="ghost" className="mt-3 w-full" onClick={back}>{c.common.cancel}</Button>
       )}
+    </div>
+  );
+}
+
+/**
+ * O que a pessoa ganha, antes de dar a foto (26/12/2026). Em 30 dias, 24
+ * pessoas tocaram no atalho e 8 chegaram a analisar: a tela pedia a foto sem
+ * mostrar para quê. O valor vem da nossa faixa de referência, nunca inventado.
+ */
+function Exemplo() {
+  const c = useContent();
+  const o = c.orcamento;
+  const faixa = faixaDaRegiao("brakes");
+  return (
+    <div className="mt-5 rounded-2xl border border-dashed border-white/15 p-4" data-exemplo>
+      <p className="text-xs font-semibold uppercase tracking-wide text-cream/45">{o.exemploTitulo}</p>
+      <p className="mt-2 text-sm font-medium text-cream">{o.exemploItem}</p>
+      <p className="mt-1 text-xs text-cream/65">{o.exemploExplica}</p>
+      {faixa && <p className="mt-1 text-xs text-teal/90">{o.faixaSemRegiao.replace("{min}", formatBRL(faixa.min)).replace("{max}", formatBRL(faixa.max))}</p>}
+      <p className="mt-1 text-xs text-amber/90"><span className="font-semibold">{o.atencao}:</span> {o.exemploPergunta}</p>
     </div>
   );
 }

@@ -403,6 +403,20 @@ export function HomeScreen() {
         </div>
       )}
 
+      {/* O ORÇAMENTO EM DESTAQUE (26/12/2026, pedido do dono). É a dor que a
+          ficha da loja promete na primeira linha, e em 30 dias só 8 pessoas
+          analisaram um. O atalho redondo só existe para quem tem carro e some
+          no modo motorista; esta linha aparece para todo mundo. O toque sai
+          com nome próprio, para dar para comparar com o do atalho. */}
+      <Linha
+        className="mt-4 rounded-2xl border-b-0 bg-amber/10 px-4 ring-1 ring-amber/25"
+        data-destaque-orcamento
+        esquerda={<span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber/15 text-amber"><Icon name="consult" className="h-6 w-6" /></span>}
+        titulo={c.orcamento.destaque}
+        sub={c.orcamento.destaqueSub}
+        onClick={atalho("orcamento-destaque", () => go({ name: "orcamento", origem: "inicio-destaque" }))}
+      />
+
       {/* A pesquisa curta (16/11/2026, plano de receita): só para quem já
           voltou ao app, uma vez. Ver lib/pesquisa/perguntas.ts. */}
       <PesquisaCurta comecouEm={s.startedAt} />

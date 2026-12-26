@@ -146,6 +146,12 @@ conferir("existe a versão em inglês", /ONLY a JSON object/.test(promptDaAnalis
   conferir("a tela tem aba", /orcamento: "problems"/.test(leia("components/app/Shell.tsx")));
   conferir("o checklist do sintoma leva ao orçamento", /name: "orcamento", origem: "checklist"/.test(leia("components/app/screens/Symptoms.tsx")));
   conferir("o registro de serviço leva ao orçamento", /name: "orcamento", origem: "servico"/.test(leia("components/app/screens/History.tsx")));
+  // O destaque do Início e os dois botões de foto (26/12/2026).
+  const inicio = leia("components/app/screens/Home.tsx");
+  const linha = inicio.slice(inicio.indexOf("      <Linha\n        className=\"mt-4 rounded-2xl"), inicio.indexOf("<PesquisaCurta"));
+  conferir("o Início tem o destaque do orçamento, com nome próprio no funil", /data-destaque-orcamento/.test(linha) && /atalho\("orcamento-destaque", \(\) => go\(\{ name: "orcamento", origem: "inicio-destaque" \}\)\)/.test(linha), linha.slice(0, 120));
+  conferir("e ele não depende de ter carro", !/\{car && \(\s*<Linha\s+className="mt-4 rounded-2xl/.test(inicio));
+  conferir("no Android a galeria tem botão próprio (`capture` abre só a câmera)", /<BotoesDeFoto [^>]*onFile=\{escolher\}/.test(tela) && !/capture=/.test(tela));
   conferir("a Biela leva ao orçamento", /name: "orcamento", origem: "biela"/.test(leia("components/app/screens/Biela.tsx")));
   conferir("o paywall tem o contexto orcamento", /orcamento: \{\s*title:/.test(leia("lib/app/content.ts")));
 
