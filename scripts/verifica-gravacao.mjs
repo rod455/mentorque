@@ -41,7 +41,15 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const RAIZ = process.cwd();
-const PASTAS = ["app", "lib"];
+// `components` ENTROU EM 26/12/2026, pelo inventário de alcance (critério 13).
+// A varredura olhava `app` e `lib` e não olhava `components`, onde mora a tela
+// do paywall. Plantei um `upsert` em `subscriptions` dentro de
+// `components/app/screens/Subscribe.tsx`, sem desestruturar `error`, e esta
+// conferência ficou VERDE: gravação de assinatura engolindo erro no cliente, que
+// é o mesmo estrago desta conferência inteira (a pessoa pagou e fica sem o
+// Premium, calada). Medido antes de alargar: ZERO `insert`/`upsert` nessas
+// tabelas em `components/` hoje, então zero caso novo e zero falso positivo.
+const PASTAS = ["app", "lib", "components"];
 const TABELAS = ["funil_eventos", "subscriptions"];
 /**
  * Os escritores compartilhados: eles são a solução, não o problema.

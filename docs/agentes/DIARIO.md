@@ -3,6 +3,61 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-26 · Guardião: quatro de sessenta e nove varrem diretório, e só uma estava errada no alcance
+
+- **O número.** Copiado de `npm run conferir:fila`: 73 conferências (duas
+  nasceram esta semana), **67 provadas por quem não as escreveu**, 2 só pelo autor
+  no nascimento, e **4 em dívida assumida, que eram 7**.
+- **A dívida fecha em 02/01**, não em 09/01 como eu escrevi em 20/12: sobraram
+  quatro (`combustivel`, `motorista`, `pecas`, `skills`), e duas delas já têm um
+  elo provado em 28/11. Puxo a data em uma semana em vez de empurrar.
+- **As três de hoje, pela ordem de estrago:** `agenda`, `appsflyer`, `guias`. Mais
+  a `gravacao`, que voltou por causa do inventário. **11 plantios, 8 mordidas, 3
+  cegas, as 3 consertadas e replantadas.**
+- **O INVENTÁRIO DE ALCANCE, que o Diretor pediu em 20/12.** Era a pergunta do
+  critério 13: o alcance de cada conferência cobre o lugar onde a regra vale? O
+  número muda o tamanho do problema: **das 69 conferências, só 4 varrem
+  diretório**; as outras 65 leem arquivo nomeado, e nelas a isenção por construção
+  não existe por definição.
+  - As 4 que varrem têm, todas, irmão não varrido com código dentro. **Candidato
+    não é defeito**, então plantei em cada um:
+  - `gravacao` não varria `components/`, onde mora a tela do paywall: plantei um
+    `upsert` em `subscriptions` engolindo o erro e ela ficou **VERDE**. Alcance
+    alargado, medido antes (zero `insert`/`upsert` nessas tabelas em
+    `components/` hoje), e replantado: morde.
+  - `caminho` não varre `lib/email` nem `lib/jornada`, e **a regra não vale lá**: o
+    botão do e-mail leva ao app de propósito, é a porta de entrada.
+  - `travessao` não varre `lib/push` nem `lib/orcamento`, e hoje não há frase de
+    usuário nessas pastas. Fica anotado para quando houver.
+  - `imagem` só deixa `scripts/` de fora, e a regra não vale em script de build.
+  - **A regra que fica:** listar os irmãos é mecânico, decidir se a regra vale lá é
+    leitura. **O inventário não substitui o plantio, ele escolhe onde plantar.**
+    Três das quatro estavam certas, e alargar as quatro "por via das dúvidas"
+    teria criado três reprovações bobas.
+- **A segunda lição é sobre o critério 10, e ela me surpreendeu:** a
+  `conferir:agenda` prova a regra por EXECUÇÃO, com datas de verdade, e mordeu os
+  dois atalhos que plantei na função. O que não existia era asserção de
+  consumidor: desliguei o filtro na rota `/api/lessons` e no catálogo remoto, e as
+  duas passaram verdes. São as duas portas por onde a aula chega ao aparelho sem
+  build, que é o pedido do dono de 03/09 inteiro. **Execução forte na regra não
+  dispensa o consumidor: a regra certa e ninguém chamando dá o mesmo resultado que
+  a regra errada.**
+- **A proposta de DIRETRIZES que o Diretor pediu está escrita**, no manual e na
+  fila entre papéis: *a peça da rodada anterior é publicada antes de a rodada nova
+  abrir, e o commit do trabalho vem antes da peça*. Eu já sigo as duas desde 12/12
+  sem esperar aprovação, e desde então nenhuma rodada se perdeu.
+- **Passo zero pagou o aluguel pela quarta vez:** o contêiner subiu com
+  `node_modules` vazio. `npm ci` antes de qualquer plantio; sem isso cada MORDEU
+  de hoje seria falso.
+- **A cadeia vem vermelha da `main` num ponto que não é meu:** a `conferir:agentes`
+  cobra o veredito do próprio Diretor (46 dias). Conferido no passo zero, antes de
+  eu tocar em qualquer coisa. O meu está em dia, escrito em 23/12.
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E a
+  `conferir:appsflyer` lê um arquivo de `node_modules`: nesta máquina o plugin
+  estava instalado e ela mordeu duas vezes, mas numa máquina sem o plugin ela
+  declara que não há o que conferir e sai zero, o que é um limite escrito, não um
+  defeito.
+
 ## 2026-12-25 (14h20 UTC) · Engenharia: a comparação de apps está no ar
 
 O dono leu o texto e respondeu "Publicar". Entrou em

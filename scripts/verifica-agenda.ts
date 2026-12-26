@@ -25,6 +25,7 @@
 // resolve isso. Copiar as DUAS funções aqui seria a saída fácil e a errada
 // (regra duplicada é regra que diverge), então elas continuam sendo importadas
 // de onde moram, e só o catálogo vem do arquivo que o node consegue abrir.
+import { readFileSync } from "node:fs";
 import { isNewLesson, lessonPublicada } from "../lib/app/regrasDeConteudo.ts";
 import { aulas } from "../lib/app/conteudo/aulas.ts";
 
@@ -77,6 +78,31 @@ const HOJE = new Date("2026-09-10T12:00:00Z");
   const hojeReal = new Date();
   const vazando = lessons.filter((l) => !lessonPublicada(l, hojeReal) && isNewLesson(l, hojeReal));
   conferir("nenhuma aula agendada aparece como novidade hoje", vazando.length === 0, vazando.map((l) => l.id).join(", "));
+}
+
+// ── 4. QUEM USA A REGRA (critério 10, acrescentado em 26/12/2026) ──────────
+//
+// A regra era provada por EXECUÇÃO e ninguém afirmava que o consumidor a chama.
+// Plantei `if (false && !lessonPublicada(a)) continue;` na rota do catálogo e
+// `p.lessons.map(...)` sem o filtro no catálogo remoto: as duas passaram VERDES.
+//
+// E esses dois são justamente por onde a aula chega ao aparelho SEM build. Com
+// qualquer um dos dois solto, a aula agendada estreia antes do vídeo do canal,
+// que é o pedido do dono de 03/09 inteiro, quebrado em silêncio.
+{
+  const semComentarios = (f: string) => f.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/.*$/gm, " ");
+  const leia2 = (c: string) => semComentarios(readFileSync(new URL(`../${c}`, import.meta.url), "utf8"));
+
+  conferir(
+    "a rota do catálogo pula a aula ainda não publicada",
+    /if \(!lessonPublicada\(a\)\) continue;/.test(leia2("app/api/lessons/route.ts")),
+    "sem isso a aula agendada viaja no pacote que o app baixa sem build, e estreia antes do video",
+  );
+  conferir(
+    "e o catálogo remoto filtra pela regra antes de entregar à tela",
+    /return p\.lessons\.filter\(\(a\) => lessonPublicada\(a\)\)\.map\(/.test(leia2("lib/app/remoteLessons.ts")),
+    "o pacote guardado no aparelho sobrevive a rede: aula vazada ali fica vazada",
+  );
 }
 
 if (falhas) {

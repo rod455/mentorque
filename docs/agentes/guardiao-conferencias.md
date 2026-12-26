@@ -445,10 +445,10 @@ sem tirar ninguém dela.
 | `conferir:caminho` | 20/12/2026 | 6 plantios, 5 mordidas e 1 CEGA consertada, e a cega era ISENCAO POR CONSTRUCAO: a varredura olhava `components/sections`, `components/site`, `lib/site`, `lib/i18n` e `app`, e NAO olhava `components/lp` (a landing de trafego pago), `components/legal` nem os arquivos soltos na raiz de `components/` (o Header entre eles). Plantei um link para o app na landing paga e ela passou VERDE, quebrando a decisao do dono de 12/09 no lugar onde cai o clique pago. Alargada para as tres superficies, medido: zero casos novos e zero falsos positivos hoje, e o zero conferido com plantio nas tres |
 | `conferir:datas` | 20/12/2026 | 5 plantios, 4 mordidas e 1 CEGA consertada: atalho na regua dos dias e nos avisos mordiam, e o calendario sem o componente das datas tambem; `void 0` na frente do `sincronizarLembreteDatas` da abertura do app ficava VERDE, e sem ele os avisos de IPVA e licenciamento param de ser agendados em silencio, que e a promessa central do produto. A chamada virou comando por si |
 | `conferir:frota` | 20/12/2026 | 3 plantios, 3 mordidas, e ela e orientada a dado (monta os conjuntos do catalogo de verdade): modelo de carro renomeado no catalogo, modelo de moto renomeado, e a lista da frota comparada com o que da para cadastrar. Nasceu do Celta e do Fiesta, que nao existiam no seletor |
-| `conferir:agenda` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:appsflyer` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
+| `conferir:agenda` | 26/12/2026 | 4 plantios, 2 mordidas e 2 CEGAS consertadas: a regra e provada por EXECUCAO e mordeu nos dois atalhos; o que nao existia era assercao de CONSUMIDOR, entao `if (false && !lessonPublicada(a)) continue;` na rota do catalogo e o filtro removido do catalogo remoto ficaram os dois VERDES. Sao as duas portas por onde a aula chega ao aparelho SEM build: com qualquer uma solta, a aula agendada estreia antes do video do canal, que e o pedido do dono de 03/09 inteiro. Secao de consumidor acrescentada e as duas replantadas |
+| `conferir:appsflyer` | 26/12/2026 | 2 plantios, 2 mordidas: a guarda quebrada `#if canImport(FacebookCore)` de volta (foi ela que derrubou o build 1.7 do iPhone) e a guarda nossa com outro nome. Ela confere arquivo dentro de node_modules de proposito, e declara que nao ha o que conferir quando o plugin nao esta instalado na maquina |
+| `conferir:guias` | 26/12/2026 | 2 plantios, 2 mordidas: caminho do guia divergindo do nome do arquivo (o guia nasce fora do sitemap) e preco em real no texto, que e uma das regras de conteudo que a casa escreveu para os guias |
 | `conferir:combustivel` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:guias` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:motorista` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:pecas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
 | `conferir:skills` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
@@ -493,6 +493,47 @@ custo que não existia. Vale a lição geral, que é a mesma do caso `anonId`: o
 custo que justifica não fazer algo também é uma afirmação, e também se mede.
 
 ## Aprendizados
+
+**O INVENTÁRIO DE ALCANCE, QUE O DIRETOR PEDIU EM 20/12 (feito em 26/12).** A
+pergunta do critério 13 proposto: o alcance de cada conferência cobre o lugar onde
+a regra dela vale? O inventário saiu com um número que muda o tamanho do
+problema: **das 69 conferências, só 4 VARREM diretório** (`caminho`, `travessao`,
+`gravacao`, `imagem`); as outras 65 leem arquivo nomeado, e nelas a isenção por
+construção não existe por definição.
+
+**As 4 que varrem têm, todas, irmão não varrido com código dentro.** Candidato não
+é defeito: só o plantio diz se a regra vale lá. Plantei nos candidatos e o
+resultado separa o joio:
+
+| conferência | o candidato | veredito |
+|---|---|---|
+| `gravacao` | `components/`, onde mora a tela do paywall | **CEGA**: `upsert` em `subscriptions` engolindo erro passou verde. Alcance alargado |
+| `caminho` | `lib/email`, `lib/jornada` | a regra NÃO vale: o botão do e-mail leva ao app de propósito, é a porta de entrada |
+| `travessao` | `lib/push`, `lib/orcamento` | sem frase de usuário nessas pastas hoje; fica anotado para quando houver |
+| `imagem` | só `scripts/` | a regra não vale em script de build |
+
+**A regra que fica, e ela é mais barata que varrer tudo:** listar os irmãos do
+diretório varrido é mecânico; decidir se a regra vale lá é leitura. **O inventário
+não substitui o plantio, ele escolhe onde plantar.** Três das quatro varreduras
+estavam certas no alcance, e teria sido fácil alargar as quatro "por via das
+dúvidas" e criar três reprovações bobas.
+
+**E A CONFERÊNCIA PROVADA POR EXECUÇÃO PODE NÃO TER CONSUMIDOR NENHUM AFIRMADO
+(26/12/2026).** A `conferir:agenda` prova a regra chamando a função com datas de
+verdade, e mordeu os dois atalhos que eu plantei nela. O que não existia era
+asserção de consumidor: desliguei o filtro na rota `/api/lessons` e no catálogo
+remoto, e as duas passaram VERDES. São as duas portas por onde a aula chega ao
+aparelho SEM build, que é exatamente o pedido do dono de 03/09. **Execução forte na
+regra não dispensa o critério 10:** a regra certa e ninguém chamando dá o mesmo
+resultado que a regra errada.
+
+**PROPOSTA DE REGRA DA CASA (pedida pelo Diretor em 20/12), para DIRETRIZES:** *a
+peça da rodada anterior é publicada antes de a rodada nova abrir, e o commit do
+trabalho vem antes da peça.* A segunda metade é o critério 12 que ele propôs em
+07/12; a primeira é a resposta à perda que atingiu três cadeiras (a minha de
+28/11, a do Conteúdo de 24/11 e a minha de 12/12, publicada só em 19/12). As duas
+juntas são uma ordem de trabalho, não uma lembrança: **commit, peça da rodada
+anterior, rodada nova.**
 
 **ISENÇÃO TOTAL É O BURACO MAIOR QUE A CONFERÊNCIA (12/12/2026).** A dívida de
 03/10 foi ordenada por estrago a pedido do Diretor, e a primeira da lista deu o
