@@ -3,6 +3,27 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-26 · Mídia: a pausa do Google foi de propósito, e a linha de 20/11 fecha
+
+- **Desfecho, dito pelo dono**: a pausa da campanha de app, lida na API como
+  `ENABLED` para `PAUSED` em 23/12 às 10h30 pelo painel, **foi de propósito**.
+  Linha apagada da lista dele. Ela tinha entrado em 20/11 como proposta de um
+  passo de orçamento (vídeo de R$ 20 para R$ 5 por dia, Meta +R$ 15) e foi
+  reescrita em 24/12 como uma pergunta só, quando os fatos passaram por cima do
+  pedido original.
+- **O arco inteiro, para quem ler depois**: a proposta nasceu da primeira semana
+  cheia com etiqueta de campanha (13 a 19/11), em que o vídeo custou R$ 18,43 por
+  conta medida contra R$ 3,57 do Meta, com quatro réguas no mesmo sentido. O dono
+  foi além do passo proposto e desligou o canal. Pelas quatro réguas, a decisão
+  está de acordo com o que a medição dizia.
+- **O que segue aberto e não é dele**: a leitura do banco, recusada por permissão
+  em 20/12 e 24/12, que é o que impede este relatório de medir desfecho em vez de
+  só medir gasto; está na lista dele desde 24/12 porque é permissão de console. E
+  na fila do Analista, guardar o histórico de mudanças da conta todo dia, porque
+  o do Google só vive 30 dias.
+- Sem relatório novo nem artifact nesta entrada: o da semana é o de 24/12, que já
+  saiu por e-mail. Isto é só o desfecho de uma linha.
+
 ## 2026-12-26 · Guardião: quatro de sessenta e nove varrem diretório, e só uma estava errada no alcance
 
 - **O número.** Copiado de `npm run conferir:fila`: 73 conferências (duas
