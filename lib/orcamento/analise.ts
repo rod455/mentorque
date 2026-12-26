@@ -63,6 +63,12 @@ export type Analise = {
   alerta: string | null;
   /** O modelo não conseguiu ler um orçamento na imagem. */
   ilegivel: boolean;
+  /**
+   * Quando não é orçamento, o que a foto é (26/12/2026). Das 25 análises até
+   * aqui, 17 voltaram "ilegível", 6 das 7 de dezembro, e a tela só pedia mais
+   * luz. Quem fotografou a luz do painel precisa de outra porta, não de luz.
+   */
+  foto?: "painel" | "carro";
 };
 
 const TIPOS: TipoDeItem[] = ["peca", "servico", "mao_de_obra", "outro"];
@@ -129,6 +135,7 @@ export function normalizarAnalise(bruto: unknown): Analise | null {
     perguntas,
     alerta: alerta || null,
     ilegivel,
+    ...(ilegivel && (o.foto === "painel" || o.foto === "carro") ? { foto: o.foto } : {}),
   };
 }
 
@@ -199,7 +206,7 @@ export function promptDaAnalise(locale: string, carro: CarroDaAnalise): string {
       "- NUNCA diga que a oficina está enganando, cobrando caro ou empurrando serviço. Você não conhece os preços da região; quem compara é o app. O seu papel é explicar e dar perguntas.",
       "- \"atencao\" só quando cabe uma pergunta: item repetido, peça que costuma vir em par e veio uma, serviço que depende de outro que não está na lista, marca da peça não dita.",
       "- \"servico\" só quando o item É aquele serviço (troca de óleo e filtro = oil; pastilhas ou discos = brakes; bateria = battery; revisão = revision; amortecedor, bandeja, bucha = suspension; pneu = tires; correia dentada = timing; filtro de ar = airfilter; fluido de freio = brakefluid). Fora disso, omita.",
-      "- Se a imagem não for um orçamento legível, devolva {\"ilegivel\": true, \"itens\": [], \"perguntas\": [], \"resumo\": \"\", \"alerta\": null, \"oficina\": null, \"total\": null}.",
+      "- Se a imagem não for um orçamento legível, devolva {\"ilegivel\": true, \"itens\": [], \"perguntas\": [], \"resumo\": \"\", \"alerta\": null, \"oficina\": null, \"total\": null, \"foto\": \"painel|carro|papel|outro\"}. Em \"foto\", diga o que ela mostra: o painel ou uma luz acesa = painel; o carro, o motor ou uma peça = carro; papel ou tela que não dá para ler = papel.",
       "- Português do Brasil, sem travessão (o traço longo), sem jargão sem explicar.",
       carroTxt ? `Carro da pessoa: ${carroTxt}. Use quando mudar a explicação (por exemplo, o que é normal para esse km).` : "",
     ].filter(Boolean).join("\n");
@@ -207,7 +214,7 @@ export function promptDaAnalise(locale: string, carro: CarroDaAnalise): string {
   return [
     "You are Biela, the mechanic in the Mentorque app. The person sent a PHOTO of a repair shop quote. Read the image and return ONLY a JSON object, no text before or after, no code fence, in this shape:",
     '{"ilegivel": false, "oficina": "shop name or null", "total": 1234.5, "itens": [{"descricao": "as written", "tipo": "peca|servico|mao_de_obra|outro", "quantidade": 1, "valor": 100.0, "explicacao": "what it is for, one or two plain sentences", "atencao": "only if there is something to ask before approving", "servico": "one of these keys when the line is that service: ' + chaves + '"}], "resumo": "two or three sentences saying what the quote does to the car", "perguntas": ["three to six concrete questions to ask the shop"], "alerta": "only when a safety item is involved; else null"}',
-    "Rules: copy lines and amounts as they are; never say the shop is overcharging or cheating (the app compares prices, not you); \"atencao\" only when a question is warranted; \"servico\" only when the line IS that service; if the image is not a readable quote return {\"ilegivel\": true, \"itens\": [], \"perguntas\": [], \"resumo\": \"\", \"alerta\": null, \"oficina\": null, \"total\": null}.",
+    "Rules: copy lines and amounts as they are; never say the shop is overcharging or cheating (the app compares prices, not you); \"atencao\" only when a question is warranted; \"servico\" only when the line IS that service; if the image is not a readable quote return {\"ilegivel\": true, \"itens\": [], \"perguntas\": [], \"resumo\": \"\", \"alerta\": null, \"oficina\": null, \"total\": null, \"foto\": \"painel|carro|papel|outro\"}, where \"foto\" says what the image shows: dashboard or warning light = painel; the car, engine or a part = carro; unreadable paper or screen = papel.",
     carroTxt ? `The person's car: ${carroTxt}.` : "",
   ].filter(Boolean).join("\n");
 }

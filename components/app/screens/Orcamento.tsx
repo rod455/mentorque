@@ -168,7 +168,8 @@ export function OrcamentoScreen({ origem }: { origem?: string; symptomId?: strin
         <div className="space-y-4">
           {analise.ilegivel ? (
             <Card>
-              <p className="text-sm text-cream/85">{o.ilegivel}</p>
+              <p className="text-sm text-cream/85">{analise.foto === "painel" ? o.naoEhPainel : analise.foto === "carro" ? o.naoEhCarro : o.ilegivel}</p>
+              {analise.foto && <Button className="mt-3 w-full" onClick={() => go({ name: "biela" })}>{o.contarAoBiela}</Button>}
             </Card>
           ) : (
             <>

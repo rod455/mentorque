@@ -58,6 +58,7 @@ conferir("texto sem objeto nenhum devolve null", extrairJson("não consegui ler"
 conferir("JSON vazio sem itens nem resumo devolve null", normalizarAnalise({ itens: [], perguntas: [] }) === null);
 const ilegivel = normalizarAnalise({ ilegivel: true, itens: [], perguntas: [], resumo: "", alerta: null, oficina: null, total: null });
 conferir("foto que não é orçamento vira ilegível, não null", ilegivel?.ilegivel === true && ilegivel.itens.length === 0);
+conferir("a foto do painel ou do carro é reconhecida, e só quando não é orçamento", normalizarAnalise({ ilegivel: true, foto: "painel" })?.foto === "painel" && normalizarAnalise({ ilegivel: true, foto: "carro" })?.foto === "carro" && normalizarAnalise({ ilegivel: true, foto: "rg" })?.foto === undefined && normalizarAnalise({ ilegivel: false, foto: "painel", resumo: "x" })?.foto === undefined);
 const muitos = normalizarAnalise({ itens: Array.from({ length: 45 }, (_, i) => ({ descricao: `item ${i}`, tipo: "peca", explicacao: "" })), resumo: "x" });
 conferir("mais de 30 itens são cortados em 30", muitos?.itens.length === 30, String(muitos?.itens.length));
 
@@ -146,6 +147,8 @@ conferir("existe a versão em inglês", /ONLY a JSON object/.test(promptDaAnalis
   conferir("a tela tem aba", /orcamento: "problems"/.test(leia("components/app/Shell.tsx")));
   conferir("o checklist do sintoma leva ao orçamento", /name: "orcamento", origem: "checklist"/.test(leia("components/app/screens/Symptoms.tsx")));
   conferir("o registro de serviço leva ao orçamento", /name: "orcamento", origem: "servico"/.test(leia("components/app/screens/History.tsx")));
+  conferir("quem fotografou o painel ou o carro ganha a porta do Biela", /analise\.foto && <Button [^>]*onClick=\{\(\) => go\(\{ name: "biela" \}\)\}/.test(tela));
+  conferir("os dois pedidos ao modelo perguntam o que a foto é", ["pt", "en"].every((l) => promptDaAnalise(l, null).includes("painel|carro|papel|outro")));
   // O destaque do Início e os dois botões de foto (26/12/2026).
   const inicio = leia("components/app/screens/Home.tsx");
   const linha = inicio.slice(inicio.indexOf("      <Linha\n        className=\"mt-4 rounded-2xl"), inicio.indexOf("<PesquisaCurta"));

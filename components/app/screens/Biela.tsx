@@ -467,8 +467,14 @@ export function BielaChatScreen({ seed }: { seed?: string }) {
           onClick={() => go({ name: "orcamento", origem: "biela" })}
           className="mb-2 flex w-full items-center gap-3 rounded-2xl bg-amber/10 px-4 py-3 text-left ring-1 ring-amber/25 hover:ring-amber/50"
         >
-          <span className="text-xl">📷</span>
-          <span className="text-sm font-medium text-cream">{c.orcamento.entradaCurta}</span>
+          {/* Papel no lugar da câmera, e uma linha dizendo O QUE fotografar
+              (26/12/2026): 6 das 8 análises do mês saíram desta porta e 7 das 8
+              não eram orçamento. */}
+          <span className="text-xl">🧾</span>
+          <span className="min-w-0">
+            <span className="block text-sm font-medium text-cream">{c.orcamento.entradaCurta}</span>
+            <span className="block text-xs text-cream/60">{c.orcamento.entradaBielaSub}</span>
+          </span>
         </button>
       )}
 
