@@ -47,8 +47,8 @@ da fila ficam abertas até ele dizer sim, cada uma marcada com o que está pront
 
 ### O que NÃO foi conferido
 
-- `tsc`, `lint`, o build e as suítes de navegador: faltam os pacotes do projeto,
-  e instalar espera o sim do dono. O mesmo vale para subir o Next.
+- As suítes de navegador e a subida do Next: faltam os pacotes do projeto, e
+  instalar espera o sim do dono. O build do ramo passou na prévia da Vercel.
 - As funções novas não existem no banco. Rodei só o miolo das consultas, lendo.
 - Nas conferências que rodam sem pacotes, plantei doze defeitos e as doze
   reprovaram. A `conferir:agentes` já reprovava na main.
