@@ -57,7 +57,10 @@ com o teto atingido nem com o banco fora.
 
 ### O que NÃO foi conferido
 
-- As suítes de navegador: não rodaram nesta sessão. De tela mudou pouco: os três
+- As suítes de navegador: não rodaram, porque não há Chromium neste ambiente, e a
+  prévia da Vercel pede login. No lugar, montei a main e o ramo e comparei o texto
+  de 26 páginas do site: igual. O catálogo só ganhou a ligação entre sintoma e
+  aula, idêntica à do app. De tela mudou pouco: os três
   eventos na folha de nota e a ligação entre sintoma e aula. **QA, na próxima
   rodada:** `conferir:navegador telas sintoma orcamento avulsa`.
 - As funções novas não existem no banco. Rodei só o miolo das consultas, lendo.
