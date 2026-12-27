@@ -70,9 +70,13 @@ A linha do CRO de 25/12 sai da fila. Não perguntar de novo.
 
 ## 2026-12-27 · Segurança: rodada 11, o histórico inteiro está limpo de chave de fornecedor, e o que estava na rua era nosso
 
-**O QUE DEPENDE DO DONO:** avisar ou não a pessoa cujo endereço esteve
-publicado. Está em `acoes-do-dono.md`. O outro pedido, o ajuste de permissão no
-Storage, ele autorizou e está aplicado. O detalhe está no artifact, porque este arquivo é público
+**O QUE DEPENDIA DO DONO, e fechou no mesmo dia:** o ajuste de permissão no
+Storage, que ele autorizou e está aplicado, e o aviso à pessoa cujo endereço
+esteve publicado. **Não era cliente:** o dono disse que é alguém da própria casa,
+e nada será enviado. Onde este diário e o manual dizem "assinante" ou "dado de
+cliente" sobre esse endereço, em 20/12, 21/12 e hoje, leia "da casa". Eu concluí
+"cliente" porque o endereço não estava na lista dos nossos, e ausência numa lista
+não diz de quem ele é. O detalhe está no artifact, porque este arquivo é público
 e um dos defeitos continua aberto. Essa é a regra nova da rodada.
 
 Artifact "Segurança da semana · 27/12" (privado):
