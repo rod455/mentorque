@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { anonId } from "@/lib/app/anon";
 import { apiUrl } from "@/lib/app/apiBase";
 import { useI18n } from "@/lib/i18n";
 import { activeVehicle, servicesFor, usePrototype } from "@/lib/app/store";
 import { computeUpcoming, type UpcomingItem } from "@/lib/app/health";
-import { carName, formatMonths, minPurchaseDate, monthsSinceDate } from "@/lib/app/content";
+import { APP_VERSION, carName, formatMonths, minPurchaseDate, monthsSinceDate } from "@/lib/app/content";
 import { useNav } from "@/lib/app/nav";
+import { isNativeApp, nativePlatform } from "@/lib/app/wrapper";
 import { Button } from "@/components/ui/Button";
 import { AppHeader, Card, DateField, Icon, inputCls, PremiumBadge, SectionTitle, Sheet, UpgradeBanner, useContent, LinhaPremium } from "../ui";
 import { DatasDoCarro } from "../DatasDoCarro";
@@ -163,6 +165,10 @@ export function RevisionsScreen() {
         locale,
         car: { make: v.make, model: v.model, year: v.year, engine: v.engine, km: v.odometerKm, purchaseDate: v.purchaseDate },
         services: services.map((x) => ({ type: x.type, date: x.date, km: x.km, parts: x.parts })),
+        // Só para o teto de custo saber quantos aparelhos pedem o plano.
+        anonId: anonId(),
+        plataforma: isNativeApp() ? (nativePlatform() ?? "nativo") : "web",
+        versao: APP_VERSION,
       }),
       signal: ctrl.signal,
     })

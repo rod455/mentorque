@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { retrieveManualContext, type CarCtx } from "@/lib/rag";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { anotarCusto, reservarChamada } from "@/lib/ia/freio";
+import { carroLimpo, listaCurta, textoCurto } from "@/lib/ia/entrada";
 
 export const runtime = "nodejs";
+// Teto de duracao: funcao pendurada segura memoria provisionada (e cota).
+export const maxDuration = 60;
 
 type Svc = { type: string; date: string; km: number; parts?: { name: string }[] };
-type Body = { car?: (CarCtx & { engine?: string; purchaseDate?: string }) | null; services?: Svc[]; locale?: string };
+type Body = { car?: (CarCtx & { purchaseDate?: string }) | null; services?: Svc[]; locale?: string; anonId?: string; plataforma?: string; versao?: string };
 
 // The plan shape returned to the client.
 type PlanItem = { item: string; status: "overdue" | "soon" | "ok" | "unknown"; when: string; note?: string; source: "manual" | "general"; serviceType?: string };
@@ -15,6 +20,18 @@ function historyText(services: Svc[], pt: boolean): string {
     .slice(0, 30)
     .map((s) => `- ${s.type} @ ${s.km} km (${s.date})${s.parts?.length ? ` — ${s.parts.map((p) => p.name).join(", ")}` : ""}`)
     .join("\n");
+}
+
+/** O histórico do pedido, cortado: trinta serviços bastam para o plano. */
+function servicosLimpos(v: unknown): Svc[] {
+  if (!Array.isArray(v)) return [];
+  return v.slice(0, 30).flatMap((s) => {
+    const x = (s ?? {}) as Record<string, unknown>;
+    const type = textoCurto(x.type, 60);
+    if (!type) return [];
+    const parts = listaCurta(Array.isArray(x.parts) ? x.parts.map((p) => (p as { name?: unknown } | null)?.name) : [], 10, 60);
+    return [{ type, date: textoCurto(x.date, 10), km: Number(x.km) || 0, parts: parts.map((name) => ({ name })) }];
+  });
 }
 
 const SCHEMA_HINT = `Return ONLY valid JSON, no markdown, in this exact shape:
@@ -31,14 +48,20 @@ export async function POST(request: Request) {
   let body: Body;
   try { body = await request.json(); } catch { return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 }); }
 
-  const locale = body.locale === "en" ? "en" : "pt";
+  const locale = body?.locale === "en" ? "en" : "pt";
   const pt = locale === "pt";
-  const car = body.car ?? null;
-  const services = body.services ?? [];
+  const car = carroLimpo(body?.car);
+  const services = servicosLimpos(body?.services);
   const apiKey = process.env.ANTHROPIC_API_KEY;
 
   // No AI configured → tell the client to render its deterministic plan.
   if (!apiKey || !car) return NextResponse.json({ ok: true, mode: "basic" });
+
+  // O TETO DA CASA, antes da busca e do modelo, que são pagos. Sem vaga, a tela
+  // mostra o plano calculado no aparelho, como já faz quando a IA falha.
+  const admin = getSupabaseAdmin();
+  const vaga = await reservarChamada(admin, { rota: "revisoes", anonId: textoCurto(body.anonId, 64) || null, plataforma: body.plataforma, versao: body.versao });
+  if (!vaga.pode) return NextResponse.json({ ok: true, mode: "basic" });
 
   try {
     const manual = await retrieveManualContext(
@@ -77,6 +100,7 @@ export async function POST(request: Request) {
     });
     if (!res.ok) throw new Error(`anthropic_${res.status}`);
     const data = await res.json();
+    await anotarCusto(admin, vaga, data.usage);
     let txt: string = Array.isArray(data.content) ? data.content.filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("") : "";
     txt = txt.trim().replace(/^```json\s*/i, "").replace(/^```\s*/, "").replace(/```\s*$/, "").trim();
     const plan = JSON.parse(txt) as { summary?: string; items?: PlanItem[] };

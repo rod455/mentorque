@@ -7,6 +7,8 @@ import { semTravessao } from "@/lib/biela/semTravessao";
 import { cabemAinda, creditosRestantes, passeValendo, quemPagaAPergunta, SALDO_VAZIO, type Saldo } from "@/lib/avulsa/direito";
 import { adotarCompras, avulsaPronta, lerSaldo } from "@/lib/avulsa/servidor";
 import { lerPergunta } from "@/lib/biela/perguntaLida";
+import { anotarCusto, reservarChamada } from "@/lib/ia/freio";
+import { carroLimpo, MAX_PERGUNTA, textoCurto } from "@/lib/ia/entrada";
 
 export const runtime = "nodejs";
 // Teto de duracao: funcao pendurada segura memoria provisionada (e cota).
@@ -181,10 +183,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
-  const question = (body.question ?? "").trim();
-  const locale = body.locale === "en" ? "en" : "pt";
-  const car = body.car ?? null;
-  const historico = historicoLimpo(body.historico);
+  const question = textoCurto(body?.question, MAX_PERGUNTA);
+  const locale = body?.locale === "en" ? "en" : "pt";
+  const car: Car | null = carroLimpo(body?.car);
+  const historico = historicoLimpo(body?.historico);
   if (!question) return NextResponse.json({ ok: false, error: "empty_question" }, { status: 422 });
 
   // ── QUEM É, E QUANTAS JÁ FEZ (15/09/2026) ────────────────────────────────
@@ -290,6 +292,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, mode: "basic", answer: basicAnswer(locale, car) });
   }
 
+  // O TETO DA CASA, antes da busca no manual e do modelo: as duas são pagas.
+  // Sem vaga a pessoa recebe a resposta básica, a mesma de quando a IA falha, e
+  // não gasta pergunta nenhuma. Ver lib/ia/freio.ts.
+  const vaga = await reservarChamada(admin, { rota: "biela", userId, anonId, plataforma: body.plataforma, versao: body.versao });
+  if (!vaga.pode) {
+    return NextResponse.json({ ok: true, mode: "basic", answer: basicAnswer(locale, car), ...saldoDaResposta() });
+  }
+
   try {
     // Ground the answer in the model's manual when the RAG is configured.
     //
@@ -360,6 +370,7 @@ export async function POST(request: Request) {
       throw new Error(`anthropic_${res.status}: ${detalhe.slice(0, 500)}`);
     }
     const data = await res.json();
+    await anotarCusto(admin, vaga, data.usage);
     // Sem travessão, regra do dono para todo texto visível (08/11/2026). O
     // prompt pede, e isto garante: ver lib/biela/semTravessao.ts.
     const answer = semTravessao(Array.isArray(data.content)

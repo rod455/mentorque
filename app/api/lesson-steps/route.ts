@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
 import { retrieveManualContext, type CarCtx } from "@/lib/rag";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { anotarCusto, reservarChamada } from "@/lib/ia/freio";
+import { carroLimpo, listaCurta, textoCurto } from "@/lib/ia/entrada";
 
+// NENHUMA TELA DE HOJE CHAMA ESTA ROTA (lido em 27/12/2026): os três níveis da
+// aula viajam prontos em `stepsByLevel`. Ela fica de pé para app antigo que
+// ainda peça, com o teto mais baixo da casa (lib/ia/freio.ts).
 export const runtime = "nodejs";
+// Teto de duracao: funcao pendurada segura memoria provisionada (e cota).
+export const maxDuration = 60;
 
 type Body = {
   title?: string;
@@ -49,26 +57,32 @@ export async function POST(request: Request) {
   let body: Body;
   try { body = await request.json(); } catch { return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 }); }
 
-  const locale = body.locale === "en" ? "en" : "pt";
+  const locale = body?.locale === "en" ? "en" : "pt";
   const pt = locale === "pt";
-  const level = (body.level && LEVELS[body.level]) ? body.level : "avancado";
-  const baseSteps = body.steps ?? [];
+  const level = body?.level && Object.hasOwn(LEVELS, body.level) ? body.level : "avancado";
+  const baseSteps = listaCurta(body?.steps, 30, 600);
+  const title = textoCurto(body?.title, 160);
+  const car = carroLimpo(body?.car);
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey || baseSteps.length === 0) return NextResponse.json({ ok: true, mode: "basic", reason: !apiKey ? "no_key" : "no_steps" });
 
+  const admin = getSupabaseAdmin();
+  const vaga = await reservarChamada(admin, { rota: "passo_a_passo" });
+  if (!vaga.pode) return NextResponse.json({ ok: true, mode: "basic", reason: vaga.motivo });
+
   try {
     const manual = await retrieveManualContext(
-      `${body.title ?? ""} ${pt ? "passo a passo procedimento" : "step by step procedure"}`,
-      body.car ?? null, 4
+      `${title} ${pt ? "passo a passo procedimento" : "step by step procedure"}`,
+      car, 4
     );
     const system = pt
-      ? `Você é o Biela, mecânico do app Mentorque. Reescreva o passo a passo de "${body.title}" ajustando a PROFUNDIDADE ao nível pedido. ${LEVELS[level].pt} Mantenha a segurança. Se houver trechos do manual do carro, use-os para números corretos. Responda APENAS um array JSON de strings (os passos), sem texto extra.`
-      : `You are Biela, mechanic of the Mentorque app. Rewrite the step-by-step for "${body.title}" adjusting the DEPTH to the requested level. ${LEVELS[level].en} Keep safety in mind. If manual excerpts are given, use them for correct numbers. Reply with ONLY a JSON array of strings (the steps), no extra text.`;
+      ? `Você é o Biela, mecânico do app Mentorque. Reescreva o passo a passo de "${title}" ajustando a PROFUNDIDADE ao nível pedido. ${LEVELS[level].pt} Mantenha a segurança. Se houver trechos do manual do carro, use-os para números corretos. Responda APENAS um array JSON de strings (os passos), sem texto extra.`
+      : `You are Biela, mechanic of the Mentorque app. Rewrite the step-by-step for "${title}" adjusting the DEPTH to the requested level. ${LEVELS[level].en} Keep safety in mind. If manual excerpts are given, use them for correct numbers. Reply with ONLY a JSON array of strings (the steps), no extra text.`;
 
     const userMsg = [
       `${pt ? "Passos atuais" : "Current steps"}:`,
       ...baseSteps.map((s, i) => `${i + 1}. ${s}`),
-      body.car ? `\n${pt ? "Carro" : "Car"}: ${body.car.make ?? ""} ${body.car.model ?? ""} ${body.car.year ?? ""}` : "",
+      car ? `\n${pt ? "Carro" : "Car"}: ${car.make ?? ""} ${car.model ?? ""} ${car.year ?? ""}` : "",
       manual ? `\n${pt ? "Trechos do manual" : "Manual excerpts"}:\n${manual}` : "",
     ].join("\n");
 
@@ -82,12 +96,14 @@ export async function POST(request: Request) {
       throw new Error(`anthropic_${res.status}: ${body.slice(0, 400)}`);
     }
     const data = await res.json();
+    await anotarCusto(admin, vaga, data.usage);
     const txt: string = Array.isArray(data.content) ? data.content.filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("") : "";
     const steps = parseSteps(txt);
     if (!steps) throw new Error("bad_shape");
     return NextResponse.json({ ok: true, mode: "ai", steps });
   } catch (err) {
     console.warn("[lesson-steps] adapt failed, falling back:", err);
-    return NextResponse.json({ ok: true, mode: "basic", reason: "error", detail: String((err as Error)?.message ?? err) });
+    // O motivo inteiro fica no registro; para fora sai só que falhou.
+    return NextResponse.json({ ok: true, mode: "basic", reason: "error" });
   }
 }

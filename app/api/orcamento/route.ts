@@ -4,6 +4,8 @@ import { separaImagem } from "@/lib/foto/imagemRecebida";
 import { gravaLimiteAtingido } from "@/lib/limitesAtingidos";
 import { passeValendo } from "@/lib/avulsa/direito";
 import { avulsaPronta, lerSaldo } from "@/lib/avulsa/servidor";
+import { anotarCusto, reservarChamada } from "@/lib/ia/freio";
+import { carroLimpo, textoCurto } from "@/lib/ia/entrada";
 import {
   compararComFaixas,
   extrairJson,
@@ -92,9 +94,16 @@ export async function POST(req: Request) {
   }
 
   const locale = b.locale === "en" ? "en" : "pt";
-  const car: CarroDaAnalise = b.car && typeof b.car === "object"
-    ? { make: b.car.make ?? null, model: b.car.model ?? null, year: b.car.year ?? null, km: b.car.km ?? null, engine: b.car.engine ?? null }
+  const limpo = carroLimpo(b.car);
+  const car: CarroDaAnalise = limpo
+    ? { make: limpo.make ?? null, model: limpo.model ?? null, year: limpo.year ?? null, km: limpo.km ?? null, engine: limpo.engine ?? null }
     : null;
+  const uf = textoCurto(b.uf, 2) || null;
+  const cidade = textoCurto(b.cidade, 80) || null;
+
+  // O TETO DA CASA, antes da chamada paga. Ver lib/ia/freio.ts.
+  const vaga = await reservarChamada(admin, { rota: "orcamento", userId, anonId, plataforma: b.plataforma, versao: b.versao });
+  if (!vaga.pode) return NextResponse.json({ error: "falhou", detalhe: vaga.motivo }, { status: 503 });
 
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -118,12 +127,13 @@ export async function POST(req: Request) {
       throw new Error(`anthropic_${res.status}: ${detalhe.slice(0, 500)}`);
     }
     const data = await res.json();
+    await anotarCusto(admin, vaga, data.usage);
     const textoDoModelo = Array.isArray(data.content)
       ? data.content.filter((x: { type: string }) => x.type === "text").map((x: { text: string }) => x.text).join("\n")
       : "";
     const analiseBruta = normalizarAnalise(extrairJson(textoDoModelo));
     if (!analiseBruta) throw new Error("resposta_sem_json");
-    const analise = compararComFaixas(analiseBruta, b.uf ?? null, b.cidade ?? null);
+    const analise = compararComFaixas(analiseBruta, uf, cidade);
 
     // O registro conta para o limite mesmo quando a foto não era um
     // orçamento: a chamada foi paga do mesmo jeito. Sem a foto, sem oficina.
@@ -136,8 +146,8 @@ export async function POST(req: Request) {
       n_itens: analise.itens.length,
       total: analise.total,
       servicos: analise.itens.filter((it) => it.servico && it.valor != null).map((it) => ({ servico: it.servico, valor: it.valor })),
-      uf: typeof b.uf === "string" ? b.uf.trim().toUpperCase().slice(0, 2) || null : null,
-      cidade: typeof b.cidade === "string" ? b.cidade.trim().toLowerCase().slice(0, 80) || null : null,
+      uf: uf?.toUpperCase() ?? null,
+      cidade: cidade?.toLowerCase() ?? null,
       plataforma: typeof b.plataforma === "string" ? b.plataforma.slice(0, 16) : null,
       versao: typeof b.versao === "string" ? b.versao.slice(0, 16) : null,
     });
@@ -146,6 +156,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, analise, restantes, premium });
   } catch (err) {
     console.warn("[orcamento] falhou:", err);
-    return NextResponse.json({ error: "falhou", detalhe: err instanceof Error ? err.message.slice(0, 200) : "erro" }, { status: 502 });
+    // Só o código ("anthropic_529"): a frase inteira do fornecedor fica no registro.
+    return NextResponse.json({ error: "falhou", detalhe: err instanceof Error ? err.message.split(/[:\s]/)[0].slice(0, 40) : "erro" }, { status: 502 });
   }
 }
