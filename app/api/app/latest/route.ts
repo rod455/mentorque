@@ -70,7 +70,14 @@ const LATEST = {
   // Codemagic usa o maior entre contador e piso): todo aparelho na 3.3 (74) vê
   // o aviso e nenhum na 3.4 vê. A prova está em BUILD_PUBLICADO, na
   // conferir:versoes. Antes: 3.3 = 74.
-  android: 75, // 3.4 na Play, publicada em 14/11
+  // 27/12/2026: 3.6 SÓ NO ANDROID, em 100% na Play (aviso do dono em 27/12, e a
+  // página da loja diz "Atualizado em 26 de dez. de 2026"). O 76 é o menor
+  // versionCode possível da 3.6: toda árvore com o nome 3.6 tem piso 76, e o
+  // Codemagic usa o maior entre contador e piso. O número exato deve ser 78 (o
+  // 77 falhou no Codemagic, e o iPhone da mesma rodada saiu 78 no TestFlight),
+  // mas a tela da Play não foi lida, e o 76 já basta: quem está na 3.4 (75) vê
+  // o aviso e ninguém na 3.6 vê. Antes: 3.4 = 75.
+  android: 76, // 3.6 na Play, no ar em 26/12 (menor valor possível)
   // A LIÇÃO DESTE CAMPO, que vale mais que o número: em 12/09 ele foi para 74
   // pela lembrança de alguém, e o banner acendeu para todo mundo na 2.4
   // apontando para um build que a loja não tinha. O erro tem lados de custo
@@ -128,7 +135,7 @@ const LATEST = {
   //
   // O app ignora este campo (lê só `android`/`ios`), então ele não muda nada
   // para quem consome.
-  versao: "3.4",
+  versao: "3.6",
 };
 
 export function GET() {
