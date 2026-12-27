@@ -25,6 +25,16 @@ da fila ficam abertas até ele dizer sim, cada uma marcada com o que está pront
 6. **O registro de push recusado se repete na mesma abertura**, até três vezes.
 7. O destino `decisao` na lista do dono.
 
+8. **Next 15.5.31**, mais `nanoid`, `qs`, `semver` e `source-map-js`. Em produção
+   sobram 4 avisos dos 14, todos no `postcss` que vem dentro do Next.
+
+### Conferido
+
+`tsc`, lint e build passam. Das 71 conferências restantes, 70 passam, e a
+`conferir:agentes` já reprovava. Com o app montado, banco e IA de mentira: as
+quatro rotas chamam a IA com vaga e com o banco ainda sem a função, e NÃO chamam
+com o teto atingido nem com o banco fora.
+
 ### Pronto para o banco e para o n8n, sem aplicar
 
 - Quatro arquivos em `supabase/pendentes/` de 27/12. Ordem: banco, código, n8n.
@@ -47,8 +57,9 @@ da fila ficam abertas até ele dizer sim, cada uma marcada com o que está pront
 
 ### O que NÃO foi conferido
 
-- As suítes de navegador e a subida do Next: faltam os pacotes do projeto, e
-  instalar espera o sim do dono. O build do ramo passou na prévia da Vercel.
+- As suítes de navegador: não rodaram nesta sessão. De tela mudou pouco: os três
+  eventos na folha de nota e a ligação entre sintoma e aula. **QA, na próxima
+  rodada:** `conferir:navegador telas sintoma orcamento avulsa`.
 - As funções novas não existem no banco. Rodei só o miolo das consultas, lendo.
 - Nas conferências que rodam sem pacotes, plantei doze defeitos e as doze
   reprovaram. A `conferir:agentes` já reprovava na main.
