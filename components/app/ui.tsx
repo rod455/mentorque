@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
-import { cursosParaIdioma, paraIdioma, populares, serverSnapshot, snapshot, subscribe } from "@/lib/app/remoteLessons";
+import { aulasDosSintomas, cursosParaIdioma, paraIdioma, populares, serverSnapshot, snapshot, subscribe } from "@/lib/app/remoteLessons";
 import { getContent } from "@/lib/app/content";
 import { siteOrigin } from "@/lib/app/apiBase";
 import { usePrototype } from "@/lib/app/store";
@@ -54,7 +54,13 @@ export function useContent() {
   return useMemo(() => {
     if (!remoto) return base;
     const cursos = cursosParaIdioma(remoto, locale);
-    return { ...base, lessons: paraIdioma(remoto, locale), ...(cursos ? { courses: cursos } : {}) };
+    const ligacoes = aulasDosSintomas(remoto);
+    return {
+      ...base,
+      lessons: paraIdioma(remoto, locale),
+      ...(cursos ? { courses: cursos } : {}),
+      ...(ligacoes ? { symptoms: base.symptoms.map((x) => ({ ...x, aulas: ligacoes[x.id] })) } : {}),
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, remoto, locale]);
 }

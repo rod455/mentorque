@@ -1,6 +1,7 @@
 "use client";
 
 import { apiUrl } from "./apiBase";
+import { valido, type Bilingue, type Pacote } from "./catalogoRemoto";
 import { lessonPublicada, type Content } from "./content";
 
 // Catálogo de aulas vindo da rede.
@@ -13,33 +14,10 @@ import { lessonPublicada, type Content } from "./content";
 // Assim, publicar uma aula nova passa a ser um deploy do site em vez de um
 // build, uma revisão da Apple e uma atualização na mão do usuário.
 
-export type Bilingue = { pt: string; en: string };
 type Aula = Content["lessons"][number];
-
-// Derivado do tipo real da aula, e não escrito à mão: assim um campo novo em
-// `Lesson` aparece aqui como erro de compilação, em vez de sumir calado no
-// payload e chegar `undefined` no aparelho — que foi como toda aula quebrou ao
-// abrir na primeira versão disto.
-export type AulaRemota = Omit<Aula, "title" | "body" | "need" | "steps" | "safety" | "stepsByLevel"> & {
-  title: Bilingue;
-  body?: Bilingue[];
-  need: Bilingue[];
-  steps: Bilingue[];
-  safety: Bilingue[];
-  stepsByLevel?: { iniciante: Bilingue[]; avancado: Bilingue[]; mecanico: Bilingue[] };
-};
-
-// Trilhas guiadas também viajam no pacote: trilha nova ou reordenada entra por
-// deploy do site, sem build. Campo OPCIONAL de ponta a ponta — payload antigo
-// (só lessons) continua válido, e app antigo ignora o campo que não conhece.
 type Curso = Content["courses"][number];
-export type CursoRemoto = Omit<Curso, "title" | "goal"> & { title: Bilingue; goal: Bilingue };
 
-// `populares` (06/10/2026): os ids das aulas mais vistas por todo mundo nos
-// últimos 30 dias (distinct de aparelho em `viu_aula`), do mais visto para o
-// menos. Opcional de ponta a ponta, como as trilhas. O Início usa o primeiro
-// que ainda não esteja na lista como "o que mais gente acessa".
-type Pacote = { version: string; lessons: AulaRemota[]; courses?: CursoRemoto[]; populares?: string[] };
+export type { AulaRemota, Bilingue, CursoRemoto } from "./catalogoRemoto";
 
 // Interruptor do catálogo remoto.
 //
@@ -67,50 +45,20 @@ let lido = false;
 let buscando = false;
 const ouvintes = new Set<() => void>();
 
-// Um payload quebrado é pior que payload nenhum: ele substituiria o catálogo
-// bom por lixo, e ficaria guardado. Por isso a conferência é feita antes de
-// aceitar, e vale tanto para o que chega da rede quanto para o que está no
-// armazenamento (que pode ter sido gravado por uma versão anterior do app).
-function valido(p: unknown): p is Pacote {
-  if (!p || typeof p !== "object") return false;
-  const { version, lessons } = p as Pacote;
-  if (typeof version !== "string" || !Array.isArray(lessons) || lessons.length === 0) return false;
-  return lessons.every(
-    (a) =>
-      a && typeof a.id === "string" && a.id.length > 0 &&
-      a.title && typeof a.title.pt === "string" && typeof a.title.en === "string" &&
-      typeof a.track === "string" && typeof a.type === "string" &&
-      // Obrigatórios no tipo da aula. A tela lê `.length` deles direto, então
-      // um payload sem eles derruba o app — melhor recusar o pacote inteiro e
-      // seguir com o embutido.
-      Array.isArray(a.need) && Array.isArray(a.steps) && Array.isArray(a.safety) &&
-      (a.body === undefined || Array.isArray(a.body))
-  ) && cursosValidos((p as Pacote).courses) && popularesValidos((p as Pacote).populares);
-}
-
-function popularesValidos(ps: unknown): boolean {
-  if (ps === undefined) return true;
-  return Array.isArray(ps) && ps.every((x) => typeof x === "string");
-}
-
 /** Os ids mais vistos por todo mundo, ou vazio quando o pacote não os traz. */
 export function populares(p: Pacote | null): string[] {
   return p?.populares ?? [];
 }
 
-// Trilha torta não derruba o pacote das aulas? Derruba sim — de propósito: um
-// pacote meio-válido gravado no armazenamento viraria fonte permanente de
-// estado esquisito. Ou vem tudo certo, ou fica o catálogo anterior.
-function cursosValidos(cs: unknown): boolean {
-  if (cs === undefined) return true; // payload antigo, sem trilhas
-  if (!Array.isArray(cs)) return false;
-  return cs.every(
-    (t) =>
-      t && typeof t.id === "string" && t.id.length > 0 &&
-      t.title && typeof t.title.pt === "string" && typeof t.title.en === "string" &&
-      t.goal && typeof t.goal.pt === "string" && typeof t.goal.en === "string" &&
-      Array.isArray(t.order) && t.order.every((x: unknown) => typeof x === "string")
-  );
+/**
+ * As aulas de cada sintoma, pela tabela da rede. `null` quando o pacote não a
+ * traz: aí vale a do binário.
+ *
+ * A tabela da rede SUBSTITUI a embutida, não soma: ligação que a casa retirou
+ * tem de sumir do aparelho também.
+ */
+export function aulasDosSintomas(p: Pacote | null): Record<string, string[]> | null {
+  return p?.aulasDoSintoma ?? null;
 }
 
 function ler(): Pacote | null {

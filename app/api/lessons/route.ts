@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { getContent, lessonPublicada, type Content } from "@/lib/app/content";
-import type { AulaRemota, Bilingue, CursoRemoto } from "@/lib/app/remoteLessons";
+import type { AulaRemota, Bilingue, CursoRemoto } from "@/lib/app/catalogoRemoto";
+import { AULAS_DO_SINTOMA } from "@/lib/app/conteudo/sintomas";
 
 // Catálogo de aulas servido pela rede, para publicar conteúdo sem gerar build.
 //
@@ -143,13 +144,17 @@ export async function GET() {
   const lessons = montar();
   const courses = montarCursos();
   const populares = await montarPopulares();
+  // A ligação do sintoma à aula viaja junto desde 27/12/2026: aula nova passa a
+  // chegar com o card do sintoma sem esperar build. Só quem tem a 3.7 ou mais
+  // nova sabe ler; versão antiga ignora o campo e segue com a tabela do binário.
+  const aulasDoSintoma = AULAS_DO_SINTOMA;
   // A versão é o resumo do próprio conteúdo: muda quando (e só quando) alguma
   // aula, trilha ou a lista de populares muda. O app compara com o guardado e
   // evita reescrever à toa.
-  const version = createHash("sha1").update(JSON.stringify({ lessons, courses, populares })).digest("hex").slice(0, 12);
+  const version = createHash("sha1").update(JSON.stringify({ lessons, courses, populares, aulasDoSintoma })).digest("hex").slice(0, 12);
 
   return NextResponse.json(
-    { version, count: lessons.length, lessons, courses, populares },
+    { version, count: lessons.length, lessons, courses, populares, aulasDoSintoma },
     {
       headers: {
         // Cache curto na borda: publicar uma aula chega ao aparelho em minutos,
