@@ -3,6 +3,71 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-27 (14h20 UTC) · Engenharia: a 3.6 está na Play, e o registro por foto está no ar na web
+
+Registro do que saiu em 26 e 27/12 pelas conversas com o dono, pedido por ele
+hoje: "Existe um agente que lê tudo, da feedback para os outros operadores e
+evolui os agentes, precisamos continuar fazendo isso". Faltava aqui.
+
+### O que mudou, em ordem
+
+1. **As fontes moram no projeto** (26/12, commit 22a64f7). A publicação das
+   11h09 UTC caiu porque a montagem buscava a fonte no Google. Não busca mais.
+2. **O dono ligou o Pix no Stripe** (26/12). Ativo na conta, com o Google Pay.
+   Nenhuma compra com Pix foi feita ainda, então o caminho até o pacote gravado
+   no banco não está provado.
+3. **A 3.6 foi a 100% na Play** (promovida pelo dono, dito por ele em 27/12). No
+   iPhone ela está só no TestFlight (build 78).
+4. **O aviso de versão nova chama quem está na 3.4 ou antes** (27/12, commit
+   853e7fa). O número é 76, o menor possível da 3.6: o código exato da Play não
+   foi lido, e o esperado é 78. Lido no ar em `/api/app/latest`.
+5. **A política de privacidade diz que uma IA lê as fotos** (27/12, commit
+   a3bf46c). A análise de orçamento já mandava a foto desde 13/09, e o texto não
+   dizia. Lida no ar em português e inglês.
+6. **O registro por foto entrou, e o repositório abriu a 3.7** (27/12, commit
+   afc6f7e): serviço e abastecimento por foto, com o km confirmado pela pessoa; o
+   orçamento por foto em destaque no Início; a galeria, que o Android não abria.
+   Junto, as migrações `leituras_de_foto` e `funil_eventos_datas_e_avisos`, e o
+   nó "Retrato: linhas legiveis do Play" do n8n, atualizado e publicado.
+
+### O que foi conferido
+
+- 72 das 73 conferências da corrente, no código juntado. A que reprova é a
+  `conferir:agentes`, pelo veredito do Diretor, como já reprovava. O build passou.
+- A rota de leitura com banco e IA de mentira, dez casos: limite por pessoa,
+  limite da casa e tabela ausente respondem sem chamar a IA.
+- No site no ar, com um cupom INVENTADO: valor, litros, combustível e data certos,
+  e o app não salvou sem o km. 3.287 tokens de entrada e 85 de saída, menos de
+  US$ 0,01 se o modelo for o padrão do código.
+- A 3.6: a sessão da 3.4 aberta na 3.6 não perde dado, em aparelho simulado. No
+  funil, 9 aparelhos Android em 27/12 às 14h10 UTC.
+
+### O que NÃO foi conferido
+
+- **Nenhuma foto de papel, painel ou nota de verdade, e nenhuma câmera de
+  celular.** O dono publicou sabendo disso. As suítes `leitura` e `orcamento` do
+  navegador foram escritas e não rodaram. Até 14h10 UTC a única leitura é a nossa.
+- Compra com Pix, compra avulsa e os 7 dias grátis num Android de verdade.
+- O retrato com a linha de quem instala e quem sai: a primeira rodada é 28/12.
+
+**Aparelho nosso, não é usuário:** web, 27/12 entre 12h23 e 12h35 UTC, Onix 2018,
+e a primeira linha de `leituras_de_foto`.
+
+### Decisão do dono que fecha uma linha da fila
+
+A nota "5,0 nas avaliações das lojas" na apresentação do app: perguntei se saía, e
+ele respondeu "Deixar como está" (27/12). Lido em 26 e 27/12, a App Store está
+em 5,0 com 7 avaliações e a Play em 4,3 com 6, uma delas nota 1 sem comentário.
+A linha do CRO de 25/12 sai da fila. Não perguntar de novo.
+
+### Para os papéis
+
+- **Diretor:** o orçamento por foto devolveu "ilegível" em 17 de 25 análises desde
+  setembro, 6 de 7 em dezembro. A foto não é guardada, então a causa é suposição:
+  gente fotografando o painel ou o carro. A mudança de hoje mira nisso, e a taxa
+  de antes é a régua.
+- **Analista, QA e ASO:** uma linha para cada um em `entre-papeis.md`.
+
 ## 2026-12-27 · Segurança: rodada 11, o histórico inteiro está limpo de chave de fornecedor, e o que estava na rua era nosso
 
 **O QUE DEPENDE DO DONO, dois sim ou não:** aplicar um ajuste de permissão no
