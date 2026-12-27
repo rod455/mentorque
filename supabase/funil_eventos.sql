@@ -117,8 +117,7 @@ create table if not exists public.funil_eventos (
     -- plano de receita): o toque em "Cotar meu seguro" e o "sim, me avise".
     'viu_seguro', 'tocou_seguro', 'quer_seguro',
     -- A data do carro salva e a volta por um aviso (26/12/2026, da revisão dos
-    -- dados). AINDA NÃO APLICADO no banco: o arquivo para rodar é
-    -- supabase/pendentes/2026-12-26-datas-e-avisos.sql, ANTES de publicar.
+    -- dados; migração funil_eventos_datas_e_avisos, 27/12/2026).
     -- `origem` em salvou_data é o tipo da data; em abriu_por_aviso, o nome do
     -- aviso. `extra.detalhe`: sugerida/digitada e lembrete/push.
     'salvou_data', 'abriu_por_aviso'

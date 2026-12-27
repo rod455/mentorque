@@ -7,10 +7,12 @@ de binário maior. A 3.5 nunca foi gerada para o Android, e o Android pula
 direto para a 3.6. Tudo o que entra aqui **já roda na web** pelo deploy da
 Vercel; o binário só importa para o app das lojas.
 
-**Onde a 3.6 está:** aberta, nada gerado.
+**Onde a 3.6 está:** no ar na Play para 100%, dito pelo dono em 27/12/2026; a página da
+loja mostra atualização em 26/12. **iPhone:** no TestFlight (build 78), não enviada à App Store.
 
-**Árvore do build:** (escrever o commit NA HORA de apertar o botão do
-Codemagic, antes de qualquer frase sobre o que o binário tem.)
+**Árvore do build:** f9aaeea. Instrumento: o git e o funil. A `main` ficou
+parada nela das 16h09 UTC de 26/12 até o retrato de 27/12, e o primeiro
+aparelho na 3.6.0 é das 16h34 UTC. A tela do Codemagic não foi vista.
 
 ## O que vai NO BINÁRIO
 

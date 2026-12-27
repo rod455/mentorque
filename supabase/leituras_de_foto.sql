@@ -1,9 +1,9 @@
 -- Leituras de foto (cupom, bomba, nota da oficina, painel), sem a foto e sem
 -- o que estava nela.
 --
--- NÃO APLICADO (26/12/2026). Escrito junto com a rota /api/leitura e à espera
--- do sim do dono. Enquanto esta tabela não existir, a rota responde 503 e não
--- chama a IA: é o interruptor da peça. Aplicar ANTES de publicar a versão.
+-- APLICADO em 27/12/2026 (migração leituras_de_foto), com o sim do dono. Sem
+-- esta tabela a rota /api/leitura responde 503 e não chama a IA: ela é o
+-- interruptor da peça.
 --
 -- POR QUE EXISTE. Cada leitura é uma chamada paga. Esta tabela faz duas coisas:
 --   1. o FREIO: 30 por mês por pessoa (gratuito e Premium iguais) e 300 por dia

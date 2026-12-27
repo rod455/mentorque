@@ -170,6 +170,11 @@ const JA_PUBLICADAS = [
   // nenhum aparelho iOS reporta 3.4.0 no funil. 33 aparelhos Android reportam
   // 3.4.0 até 15/11 às 10h53 UTC.
   "3.4",
+  // 3.6 publicada SÓ NO ANDROID, 100% na Play, aviso do dono em 27/12/2026. A
+  // página da loja diz "Atualizado em 26 de dez. de 2026", e 6 aparelhos
+  // Android reportavam 3.6.0 no funil em 27/12 às 09h43 UTC. No iPhone ela está
+  // só no TestFlight. A 3.5 não entra: ver o comentário em BUILD_PUBLICADO.
+  "3.6",
 ];
 
 // O BUILD DE CADA VERSÃO PUBLICADA (30/09/2026).
@@ -218,6 +223,11 @@ const BUILD_PUBLICADO = {
   // NÃO entra em JA_PUBLICADAS: nenhuma loja tem uma versão chamada 3.5, e o
   // repositório já está na 3.6, que é maior que o binário 3.5 da Apple.
   "3.4": { android: 75, ios: 76 },
+  // A 3.6 saiu só no Android (ver JA_PUBLICADAS), e o iPhone segue no 76. O 76
+  // do Android é o MENOR valor possível, pela mesma prova da 3.4: toda árvore
+  // com o nome 3.6 tem piso 76. Se a Play mostrar outro número em Produção,
+  // "Códigos de versão" (o esperado é 78), ele entra no lugar.
+  "3.6": { android: 76, ios: 76 },
 };
 
 // A ÁRVORE DE CADA BUILD PUBLICADO (06/10/2026).
@@ -257,6 +267,10 @@ const ARVORE_DO_BUILD = {
   // primeiro aparelho na 3.4.0 é das 18h48 UTC (o git e o funil, não a tela do
   // Codemagic, que o dono tem).
   "3.4": "93bc0c7",
+  // Último commit na main antes da build de 26/12: o build 78 chegou ao
+  // TestFlight às 16h32 UTC (o git e o e-mail da Apple, não a tela do
+  // Codemagic, que o dono tem).
+  "3.6": "f9aaeea",
 };
 
 import { readFileSync, existsSync } from "node:fs";

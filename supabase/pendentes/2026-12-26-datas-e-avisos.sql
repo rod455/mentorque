@@ -1,4 +1,5 @@
--- PENDENTE, NÃO APLICADO (26/12/2026). Espera o sim do dono.
+-- APLICADO em 27/12/2026 (migração funil_eventos_datas_e_avisos), com o sim do
+-- dono. Fica aqui como registro do que rodou.
 --
 -- Ensina o banco a aceitar dois eventos novos do funil: `salvou_data` e
 -- `abriu_por_aviso`. Sem isto o insert é recusado e a medição some calada, que

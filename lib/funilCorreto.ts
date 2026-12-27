@@ -312,11 +312,10 @@ export const MEDIDO_DESDE: Record<EventoFunil, string> = {
   abriu_quiz_saude: "2026-10-22",
   completou_quiz_saude: "2026-10-22",
   informou_km: "2026-10-22",
-  // ACERTAR NO DIA DA PUBLICAÇÃO. A data de hoje é a do código escrito, não a
-  // do código no ar, e o banco ainda não aceita os dois
-  // (supabase/pendentes/2026-12-26-datas-e-avisos.sql).
-  salvou_data: "2026-12-26",
-  abriu_por_aviso: "2026-12-26",
+  // No ar na web em 27/12, no mesmo dia em que o banco passou a aceitar os
+  // dois. Nas lojas, só com a 3.7; `abriu_por_aviso` só existe em aparelho.
+  salvou_data: "2026-12-27",
+  abriu_por_aviso: "2026-12-27",
   // Vão no ar com a 1.6. Até a versão chegar aos aparelhos, a cadeia da
   // primeira sessão fica sem medição, e o funil DIZ isso em vez de mostrar
   // zero. Quando a 1.6 estiver publicada, esta data continua valendo: ela

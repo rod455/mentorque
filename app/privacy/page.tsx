@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="Last updated: December 26, 2026"
+      updated="Last updated: December 27, 2026"
       altHref="/privacidade"
       altLabel="Português"
       homeLabel="Back to home"
