@@ -1,11 +1,7 @@
-// PENDENTE, NAO APLICADO (26/12/2026). Espera o sim do dono.
+// APLICADO no n8n em 27/12/2026, com o sim do dono. Copia do que esta la.
 //
 // Codigo completo do no "Retrato: linhas legiveis do Play", do fluxo
-// "Mentorque | Analista: retrato diário" (n8n). Cole por cima do que esta la,
-// DEPOIS de publicar a versao que manda `instalacoesPlayLegivel`. Antes disso
-// nao quebra nada: sem o campo, o no faz o que ja fazia.
-//
-// O que muda: a linha de quem instalou e quem desinstalou entra no MARKETING.
+// "Mentorque | Analista: retrato diário". Se mudar aqui, mude la, e vice-versa.
 // Conferido por `npm run conferir:legivel`, que roda este arquivo.
 // AS LINHAS DO PLAY SAEM LEGIVEIS (04/11/2026, linha do QA de 28/10 na fila).
 //
