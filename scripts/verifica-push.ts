@@ -14,6 +14,7 @@
 //
 // Rode com: npm run conferir:push
 import { readFileSync } from "node:fs";
+import { ESPERAS_MS, esperaDoPush } from "../lib/app/repetePush.ts";
 import {
   CHAVES as CHAVES_AP,
   escolherPush,
@@ -298,6 +299,20 @@ console.log("Push: de quem é o token, e quem pode gravar.");
     "linha sem dono nenhum é proibida pelo banco",
     /check \(user_id is not null or anon_id is not null\)/.test(sql),
   );
+}
+
+// ── a recusa passageira se repete (27/12/2026) ──────────────────────────────
+{
+  const real = "java.util.concurrent.ExecutionException: java.io.IOException: SERVICE_NOT_AVAILABLE";
+  conferir("recusa passageira espera e repete", esperaDoPush(real, 0) === ESPERAS_MS[0] && esperaDoPush(real, 1) === ESPERAS_MS[1]);
+  conferir("e desiste depois da última espera", esperaDoPush(real, ESPERAS_MS.length) === null);
+  conferir("as esperas crescem", ESPERAS_MS.every((e, i) => i === 0 || e > ESPERAS_MS[i - 1]!));
+  conferir("recusa de configuração não se repete", esperaDoPush("Default FirebaseApp is not initialized", 0) === null && esperaDoPush(null, 0) === null);
+  const push = readFileSync(new URL("../lib/app/push.ts", import.meta.url), "utf8");
+  const corpo = push.slice(push.indexOf("export async function sincronizarPush"), push.indexOf("let jaOuvindo"));
+  const cancela = corpo.indexOf("clearTimeout(repeticaoMarcada)");
+  conferir("desligar os avisos cancela a repetição marcada", cancela > 0 && cancela < corpo.indexOf("if (!querAvisos)"));
+  conferir("a recusa usa a regra", /esperaDoPush\(dado\.error, repeticoes\)/.test(corpo));
 }
 
 if (falhas) {

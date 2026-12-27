@@ -26,6 +26,7 @@ import { apiUrl } from "@/lib/app/apiBase";
 import { anonId, ehIdentidade } from "./anon";
 import { relatarPush } from "./erros";
 import { funil } from "./funil";
+import { esperaDoPush } from "./repetePush";
 import { anotaRota, nomeDeRota } from "./rotaPendente";
 import { isNativeApp, nativePlatform } from "./wrapper";
 
@@ -157,6 +158,10 @@ async function entregar(token: string, remover: boolean): Promise<void> {
   }
 }
 
+/** Repetições já feitas nesta abertura, e a que está marcada para sair. */
+let repeticoes = 0;
+let repeticaoMarcada: ReturnType<typeof setTimeout> | null = null;
+
 /**
  * Mantém o registro de push em dia com o interruptor de avisos.
  *
@@ -167,6 +172,13 @@ async function entregar(token: string, remover: boolean): Promise<void> {
 export async function sincronizarPush(querAvisos: boolean): Promise<void> {
   const c = await carregar();
   if (!c) return;
+
+  // Chamada nova vale mais que a repetição marcada: sem isto, desligar os
+  // avisos durante a espera registraria o aparelho de volta.
+  if (repeticaoMarcada) {
+    clearTimeout(repeticaoMarcada);
+    repeticaoMarcada = null;
+  }
 
   if (!querAvisos) {
     const guardado = tokenGuardado();
@@ -192,8 +204,20 @@ export async function sincronizarPush(querAvisos: boolean): Promise<void> {
     // motivo existia era o console do Xcode. Lido no fonte do plugin
     // (PushNotificationsPlugin.swift, didFailToRegisterForRemoteNotificationsWithError).
     const falha = await c.plugin.addListener("registrationError", (dado) => {
-      relatarPush(`o sistema recusou o registro: ${dado.error ?? "sem motivo"}`);
+      // Os dois saem: a repetição põe os dela, e um ouvinte sobrando
+      // entregaria o mesmo token duas vezes.
       void falha.remove();
+      void ouvinte.remove();
+      // Relata só a primeira recusa da abertura, para a série de app_erros
+      // continuar contando aberturas e não tentativas.
+      if (repeticoes === 0) relatarPush(`o sistema recusou o registro: ${dado.error ?? "sem motivo"}`);
+      const espera = esperaDoPush(dado.error, repeticoes);
+      if (espera === null) return;
+      repeticoes++;
+      repeticaoMarcada = setTimeout(() => {
+        repeticaoMarcada = null;
+        void sincronizarPush(true);
+      }, espera);
     });
     await c.plugin.register();
   } catch (e) {
