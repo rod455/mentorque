@@ -1,4 +1,4 @@
-// NAO APLICADO. Codigo do no novo "Retrato: leituras da fila", do fluxo
+// APLICADO em 27/12/2026. Codigo do no "Retrato: leituras da fila", do fluxo
 // "Mentorque | Analista: retrato diário", entre "Retrato: fontes com erro e
 // venda avulsa" e "Commita no repositorio". Conferido por
 // `npm run conferir:legivel`, que roda este arquivo.

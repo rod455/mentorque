@@ -3,11 +3,66 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-27 (15h20 UTC) · Engenharia: a fila da Engenharia foi publicada, no banco, no site e no n8n
+
+O dono respondeu "Publicar já" às 15h02 UTC. A entrada de baixo conta o que foi
+escrito; esta conta o que está NO AR. Nada foi apagado no banco e nenhum fluxo
+do n8n foi desligado.
+
+### O que entrou
+
+1. **Banco:** quatro migrações de 27/12 (`supabase/pendentes/`). As colunas
+   antigas da retenção ficaram idênticas, e o funil ficou com as mesmas linhas.
+2. **Site:** commit 5e71d1c na main. A volta é a publicação anterior, 93683b1.
+3. **n8n, cinco fluxos publicados:**
+   - Coletor das 05:30: mudanças na conta de anúncios (7 dias), aptidão por
+     campanha, páginas do Search Console e contagem de comentários do Instagram.
+   - Retrato: seção nova "LEITURAS POR SEMANA, VERSAO, AULA E ORIGEM".
+   - E-mail da Mídia: às 18h grava quando foi o último envio (`midia_email`).
+     Passou de 8 dias, sobe para as fontes com erro. Nenhum e-mail mudou.
+   - Instagram: conta cada comentário sem guardar texto, nome nem id da pessoa.
+   - Peças do Telegram: a versão atual entrou no lugar da antiga. Agora "Aprovar"
+     guarda a peça, e ela não volta.
+
+### O que foi conferido no ar
+
+- **Telas abertas no site:** Início, sintoma com a aula ligada a ele, Estudos,
+  Biela, Entenda o orçamento e Adicionar serviço. Nenhum erro no app nem na
+  Vercel na última hora.
+- **Biela:** uma pergunta de teste foi respondida, contada em `chamadas_de_ia`
+  com os tokens, e caiu no tema novo `vazamento`.
+- **Coletor rodado às 15h12:** todas as fontes gravaram. As mudanças da conta
+  vieram com antes e depois, e as páginas do Search Console vieram pela primeira
+  vez sem "Forbidden".
+- **Retrato rodado às 15h13:** saiu com a seção nova, e o `/api/dados` respondeu
+  sem falha.
+- **Instagram:** testado com um comentário inventado e o envio do Direct
+  bloqueado. Nenhuma mensagem saiu. O teste deixou uma linha vazia na tabela
+  `instagram_comentarios`, que a contagem ignora.
+
+**Para quem lê número:** há um aparelho nosso na web em 27/12, a partir das 15h08
+UTC, com um Onix 2018 e uma pergunta ao Biela. A conta do Instagram começa em
+27/12, então os primeiros 30 dias são parciais.
+
+### O que NÃO foi conferido
+
+- A foto do orçamento e a do serviço: as telas abriram, e nenhuma foto foi enviada.
+- O e-mail da Mídia e o pedido de peça no Telegram não foram disparados, porque
+  mandariam mensagem. O primeiro registro do e-mail é o de hoje às 18h.
+- As suítes de navegador: ficaram com o QA, na fila.
+- **28/12:** olhar se a coleta das 05:30 e o retrato das 6h saíram sozinhos.
+
+### O que continua aberto
+
+A linha de 08/11 da Segurança (espera o dono), o lance do Google Ads, a trava `umaVez`, a regra de variável sem uso (recomendação escrita, espera
+decisão) e a causa do app que fecha sozinho. O registro de push repetido e a
+ligação entre sintoma e aula só chegam aos celulares na build 3.7.
+
 ## 2026-12-27 (tarde) · Engenharia: a fila da Engenharia virou um ramo pronto, e nada foi publicado
 
 Pedido do dono, 11h15: "Vamos fazer um batidão de tudo agora". Tudo abaixo está
-no ramo `pendencias-da-engenharia`. **Site, banco e n8n não mudaram.** As linhas
-da fila ficam abertas até ele dizer sim, cada uma marcada com o que está pronto.
+no ramo `pendencias-da-engenharia`. **Site, banco e n8n não mudaram até aqui; a
+publicação veio depois, na entrada de cima.**
 
 ### Escrito no ramo
 
