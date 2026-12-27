@@ -36,6 +36,7 @@ import {
   temaDaPergunta,
   textoDaPessoa,
 } from "../lib/biela/perguntaLida.ts";
+import { sintomas } from "../lib/app/conteudo/sintomas.ts";
 
 let falhas = 0;
 function conferir(nome: string, condicao: boolean, detalhe = "") {
@@ -111,6 +112,35 @@ console.log("Biela: a pergunta vira tema sem virar medida da nossa própria tela
   conferir("e o miolo com tema continua mandando", temaDaPergunta(carro) === "eletrica", temaDaPergunta(carro));
 }
 
+// ── 2b. O SEGUNDO MOLDE, E TODO SINTOMA DA TELA TEM TEMA (27/12/2026) ───────
+//
+// O botão "não achei na lista" monta outra frase, e a régua a lia como pergunta
+// livre de tema "outro". E sintoma que a própria tela oferece cair em "outro" é
+// falha nossa, não dúvida do motorista: por isso a lista sai do catálogo.
+{
+  const semNada = "Meu Hr está com um problema que não achei na lista. Pode me ajudar a diagnosticar?";
+  conferir("o segundo molde é reconhecido", origemDaPergunta(semNada) === "sintoma", origemDaPergunta(semNada));
+  conferir("e sozinho não inventa tema", temaDaPergunta(semNada) === "outro", temaDaPergunta(semNada));
+  const comTexto = "Meu Onix Turbo está com um problema que não achei na lista. Pode me ajudar a diagnosticar? Barulho que parece vir da roda";
+  conferir("o que a pessoa escreveu depois é que manda", temaDaPergunta(comTexto) === "barulho", temaDaPergunta(comTexto));
+  const sistema = "Meu Onix Turbo está com um problema no sistema de suspensão que não achei na lista. Pode me ajudar a diagnosticar?";
+  conferir("sem texto, vale o sistema que ela abriu", temaDaPergunta(sistema) === "suspensao", temaDaPergunta(sistema));
+
+  const tela = readFileSync(new URL("../components/app/screens/Symptoms.tsx", import.meta.url), "utf8");
+  conferir(
+    "a tela ainda monta esta frase",
+    /está com um problema que não achei na lista\. Pode me ajudar a diagnosticar\?/.test(tela) &&
+      /está com um problema no sistema de \$\{label\.toLowerCase\(\)\} que não achei na lista/.test(tela),
+    "se o texto da tela mudar, o molde para de casar e a pergunta volta para o outro",
+  );
+
+  const { symptoms, problemSystems } = sintomas((pt: string) => pt);
+  const semTema = symptoms.filter((x) => temaDaPergunta(`Meu carro está com: ${x.label}. O que pode ser e o que devo fazer?`) === "outro");
+  conferir("todo sintoma da tela cai num tema", symptoms.length > 15 && semTema.length === 0, semTema.map((x) => x.label).join(" | "));
+  const semSistema = problemSystems.filter((x) => temaDaPergunta(`Meu carro está com um problema no sistema de ${x.label.toLowerCase()} que não achei na lista. Pode me ajudar a diagnosticar?`) === "outro");
+  conferir("e todo sistema também", semSistema.length === 0, semSistema.map((x) => x.label).join(" | "));
+}
+
 // ── 3. OS CASOS REAIS DO BANCO ──────────────────────────────────────────────
 //
 // Todos estavam em `biela_votos` em 29/09/2026. Ficam aqui porque foram eles
@@ -133,6 +163,34 @@ console.log("Biela: a pergunta vira tema sem virar medida da nossa própria tela
     const lida = lerPergunta(texto);
     conferir(`"${texto.slice(0, 38)}" -> ${origem}`, lida.origem === origem, lida.origem);
     conferir(`"${texto.slice(0, 38)}" -> ${tema}`, lida.tema === tema, lida.tema);
+  }
+
+  // OS CASOS DE 27/12/2026, quando o "outro" era 44 de 114. As frases foram
+  // escritas aqui, sobre os assuntos que apareceram: nenhuma é cópia de
+  // pergunta de cliente, porque este arquivo é público.
+  const novos: [string, string][] = [
+    ["a lâmpada do painel do ar condicionado apagou", "ar_condicionado"],
+    ["dá umas batidas secas quando passo num buraco", "suspensao"],
+    ["apareceu a luz EPC no painel", "motor"],
+    ["a luz do óleo pisca no painel, posso rodar?", "motor"],
+    ["quando se inspeciona a corrente de comando", "motor"],
+    ["está desligando em movimento e em macha lenta", "motor"],
+    ["não segura na lenta quando está frio", "motor"],
+    ["o motor foi para a retifica, e agora?", "motor"],
+    ["tem um barulho esquisito que não sei de onde vem", "barulho"],
+    ["achei um vazamento embaixo do carro", "vazamento"],
+    ["vazamento de óleo", "motor"],
+    ["viro a chave e ele não aciona a bomba", "partida"],
+    ["o botão do desembaçador liga sozinho", "eletrica"],
+    ["vale rebaixar o carro?", "suspensao"],
+    ["Meu Gol está com: Dificuldade para ligar. O que pode ser e o que devo fazer?", "partida"],
+    ["Meu Corsa está com: morre na lenta e fica engasgando. O que pode ser e o que devo fazer?", "motor"],
+    ["a marcha não engata direito", "cambio"],
+    ["mexi na marcha lenta e resetar não resolveu", "motor"],
+    ["quanto pago de IPVA este ano", "documentos"],
+  ];
+  for (const [texto, tema] of novos) {
+    conferir(`"${texto.slice(0, 38)}" -> ${tema}`, temaDaPergunta(texto) === tema, temaDaPergunta(texto));
   }
 
   // O CASO DO PAINEL, e ele nasceu de um erro de digitação REAL: "meu marcado

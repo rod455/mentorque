@@ -53,6 +53,12 @@ export type TemaDaPergunta =
   | "motor"
   | "orcamento"
   | "manutencao"
+  // Quatro baldes novos (27/12/2026), tirados de dentro do "outro": barulho e
+  // vazamento sem peça dita, papelada (IPVA, seguro, multa) e compra ou venda.
+  | "barulho"
+  | "vazamento"
+  | "documentos"
+  | "compra_e_venda"
   | "outro";
 
 /** Abaixo disto, e sem nenhum tema, a frase é continuação de conversa. */
@@ -95,11 +101,22 @@ export function normaliza(texto: string | null | undefined): string {
 // engano que só aparece depois de virar decisão.
 const MOLDE = /^meu .*?esta com:\s*(.*?)(?:\.\s*o que pode ser.*)?$/;
 
+// O SEGUNDO MOLDE, que esta régua não conhecia até 27/12/2026: o botão "não
+// achei na lista", da mesma tela. Ele monta "Meu {Carro} está com um problema
+// [no sistema de {sistema}] que não achei na lista. Pode me ajudar a
+// diagnosticar?", e a pessoa escreve depois, ou manda assim mesmo. Lida inteira,
+// a frase da tela virava pergunta "livre" de tema "outro".
+const MOLDE_FORA_DA_LISTA = /^meu .*?esta com um problema(?: no sistema de (.*?))? que nao achei na lista\. pode me ajudar a diagnosticar\?\s*(.*)$/;
+
 /** O que a PESSOA escreveu, sem o molde que a tela pôs em volta. */
 export function textoDaPessoa(texto: string | null | undefined): string {
   const n = normaliza(texto);
   const m = n.match(MOLDE);
-  return m ? (m[1] ?? "").trim() : n;
+  if (m) return (m[1] ?? "").trim();
+  const f = n.match(MOLDE_FORA_DA_LISTA);
+  if (!f) return n;
+  // O que ela escreveu manda; o sistema que ela abriu só vale na falta disso.
+  return (f[2] ?? "").trim() || (f[1] ?? "").trim();
 }
 
 // AS PALAVRAS DE CADA TEMA, NA ORDEM EM QUE SÃO TESTADAS.
@@ -115,26 +132,42 @@ export function textoDaPessoa(texto: string | null | undefined): string {
 //
 // `luz` sozinha ficou DE FORA de elétrica de propósito: a luz que mais aparece
 // nesta casa é a da injeção, que é motor.
+//
+// AMPLIADA EM 27/12/2026. Em 30 dias, "outro" era 44 das 114 perguntas com
+// palavras da pessoa. O texto delas não fica guardado, então a lista cresceu
+// pelo que dá para ler: as perguntas votadas (`biela_votos`), os 19 sintomas da
+// tela e o molde "não achei na lista". Três armadilhas novas que a ordem resolve:
+//
+//   "não segura na marcha lenta"          -> motor, e não câmbio;
+//   "luz do óleo piscando no painel"      -> motor, e não elétrica;
+//   "o carro bebe muito"                  -> combustível.
+//
+// Um tema pode aparecer em mais de uma linha: é a posição que resolve o caso.
 const TEMAS: [TemaDaPergunta, string[]][] = [
-  ["freios", ["freio", "frear", "pastilha", "lona de freio", "disco de freio", "brake"]],
+  ["freios", ["freio", "frear", "pastilha", "lona de freio", "disco de freio", "brake", " abs"]],
   ["ar_condicionado", ["ar condicionado", "ar-condicionado", "climatiz", "nao gela", "conditioning"]],
   ["pneus", ["pneu", "calibr", "estepe", "banda de rodagem", "tire"]],
+  ["motor", ["luz do oleo", "luz de oleo", "luz da injecao", "luz de injecao", "luz epc", "marcha lenta", "macha lenta", "na lenta", "morrendo", "ele morre", "carro morre", "engasg", "desligando em", "desliga sozinho", "desligando sozinho", "apagando em"]],
   // `marcad` em vez de `marcador`: a primeira pergunta real sobre painel que
   // chegou aqui foi "meu marcado de combustivel e a temperatura nao esta
   // funcionando". Com a palavra inteira, a régua lia "temperatura" e mandava
   // para arrefecimento, que é o sistema errado e a conclusão errada. Quem
   // escreve para o Biela está com o carro na rua, não revisando o texto.
-  ["eletrica", ["marcad", "ponteiro", "painel", "vidro eletrico", "vidros", "vidro", "farol", "lanterna", "bateria", "alternador", "fusivel", "chicote", "descarreg", "nao sobe e nem desce"]],
-  ["arrefecimento", ["arrefec", "radiador", "temperatura", "superaquec", "esquentando", "fervendo", "ventoinha", "liquido de arrefecimento", "coolant"]],
-  ["partida", ["nao pega", "nao da partida", "nao liga", "da partida mas", "motor de arranque", "wont start", "won't start"]],
+  ["eletrica", ["marcad", "ponteiro", "painel", "vidro eletrico", "vidros", "vidro", "farol", "lanterna", "bateria", "alternador", "fusivel", "chicote", "descarreg", "nao sobe e nem desce", "eletric", "lampada", "luz de seta", "setas", "luzes", "desembac", "buzina", "retrovisor"]],
+  ["arrefecimento", ["arrefec", "radiador", "temperatura", "superaquec", "esquenta", "ferve", "ventoinha", "aditivo do radiador", "coolant"]],
+  ["partida", ["nao pega", "nao da partida", "nao liga", "da partida mas", "motor de arranque", "wont start", "won't start", "dificuldade para ligar", "demora para ligar", "demora pra ligar", "demora a ligar", "demora para pegar", "demora pra pegar", "demora a pegar", "custa a pegar", "custa pra pegar", "nao quer pegar", "nao quer ligar", "aciona a bomba"]],
   ["cambio", ["cambio", "marcha", "embreagem", "automatico", "engata", "cvt"]],
   ["direcao", ["volante", "direcao", "alinhamento", "balanceamento", "steering"]],
-  ["suspensao", ["amortecedor", "suspensao", "mola", "bucha", "bieleta", "batente", "flutua", "mergulha"]],
-  ["combustivel", ["gasolina", "etanol", "alcool", "combustivel", "consumo", "tanque", "abastec", "km/l", "aditivada", "fuel"]],
+  ["suspensao", ["amortecedor", "suspensao", "mola", "bucha", "bieleta", "batente", "flutua", "mergulha", "batida seca", "batidas secas", "balancando", "rebaix"]],
+  ["combustivel", ["gasolina", "etanol", "alcool", "combustivel", "consumo", "tanque", "abastec", "km/l", "aditivada", "fuel", "bebendo", "bebe muito", "gnv"]],
   ["limpeza", ["lavar", "lavagem", "lavo", "cera", "polimento", "limpar"]],
-  ["motor", ["motor", "oleo", "correia", "vela de ignicao", "velas", "fumaca", "falhando", "perde forca", "perda de forca", "injecao", "turbo", "carburador", "barulho no motor"]],
+  ["motor", ["motor", "oleo", "correia", "vela de ignicao", "velas", "fumaca", "falhando", "perde forca", "perda de forca", "injecao", "turbo", "carburador", "corrente de comando", "retifica", "bobina", "sem forca", "potencia"]],
   ["orcamento", ["orcamento", "esta caro", "preco", "quanto custa", "cobrar", "valor da"]],
   ["manutencao", ["revisao", "quando devo trocar", "troca de", "quilometragem", "manutencao", "garantia", "quando trocar"]],
+  ["documentos", ["ipva", "licenciamento", "crlv", "cnh", "multa", "seguro", "documento do carro"]],
+  ["compra_e_venda", ["vale a pena", "comprar", "vender", "fipe", "usado"]],
+  ["vazamento", ["vazamento", "vazando", "pingando"]],
+  ["barulho", ["barulho", "estalo", "estalando", "rangendo", "rangido", "chiado", "noise"]],
 ];
 
 /** O tema da pergunta, pelas palavras da PESSOA. */
@@ -152,7 +185,7 @@ export function origemDaPergunta(texto: string | null | undefined): OrigemDaPerg
   const n = normaliza(texto);
   if (!n) return "continuacao";
   if (ATALHOS_DA_TELA.includes(n)) return "sugerida";
-  if (MOLDE.test(n)) return "sintoma";
+  if (MOLDE.test(n) || MOLDE_FORA_DA_LISTA.test(n)) return "sintoma";
   // Frase curta e sem assunto reconhecível é turno de conversa, não pergunta
   // nova: "Ok", "Tipo o que?". Contada como pergunta, ela infla o denominador
   // e dilui todos os temas.
