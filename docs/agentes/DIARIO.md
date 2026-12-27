@@ -10,6 +10,9 @@ Storage, e avisar ou não a pessoa cujo endereço esteve publicado. Os dois est�
 em `acoes-do-dono.md`. O detalhe está no artifact, porque este arquivo é público
 e um dos defeitos continua aberto. Essa é a regra nova da rodada.
 
+Artifact "Segurança da semana · 27/12" (privado):
+https://claude.ai/artifact/EhJrhPmBXr6f2E2Qp4h7qW
+
 ```
 CONTADORES (27/12/2026): avisos Supabase seguranca 21/6/1/1
 | performance 3/7/10/1
