@@ -85,10 +85,9 @@ export const FECHA_D8_30 = 37;
  * havia medido. Por isso a ressalva vai na FRASE e não só no meu mapa: quem lê
  * o retrato tem de receber o limite junto com o número.
  *
- * O conserto de verdade é uma coluna de UNIÃO na view (quantas pessoas
- * voltaram em qualquer dia de 1 a 30), que é banco e é alçada do Analista:
- * linha na fila em 11/12. Quando ela entrar, esta ressalva sai e a faixa vira
- * número.
+ * O conserto de verdade é a coluna de UNIÃO na view, `voltaram_d1_30` (escrita
+ * em 27/12/2026). Com ela, a faixa vira número. Sem ela, a ressalva continua:
+ * o código pode chegar antes do banco, e ausência não vira zero.
  */
 export function linhaDeRetencao(c: {
   coorte: string;
@@ -97,6 +96,7 @@ export function linhaDeRetencao(c: {
   voltaram_d8_30: number;
   d1_7_fechada?: boolean | null;
   d8_30_fechada?: boolean | null;
+  voltaram_d1_30?: number | null;
 }): LinhaDoRetrato {
   const abertas: string[] = [];
   const d1 = c.d1_7_fechada === true
@@ -112,8 +112,12 @@ export function linhaDeRetencao(c: {
   // A faixa só sai quando as DUAS janelas estão lidas: com uma aberta, o piso
   // e o teto misturariam número com chão, que é o defeito que esta função
   // existe para evitar.
+  const lidas = c.d1_7_fechada === true && c.d8_30_fechada === true && c.cadastrados > 0;
   const faixa =
-    c.d1_7_fechada === true && c.d8_30_fechada === true && c.cadastrados > 0
+    lidas && typeof c.voltaram_d1_30 === "number"
+      ? `. Volta em 30 dias: ${c.voltaram_d1_30} de ${c.cadastrados} ` +
+        `(${Math.round((c.voltaram_d1_30 / c.cadastrados) * 100)} por 100), cada pessoa contada uma vez`
+      : lidas
       ? `. AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM (quem voltou nas duas conta nas duas): ` +
         `volta em 30 dias fica ENTRE ${Math.max(c.voltaram_d1_7, c.voltaram_d8_30)} e ` +
         `${c.voltaram_d1_7 + c.voltaram_d8_30} de ${c.cadastrados} ` +

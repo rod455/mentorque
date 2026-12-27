@@ -47,7 +47,8 @@ domínio mentorque.com.br, entrou em 15/10/2026: os servidores de nome são do
 Registro.br e nenhuma ferramenta da casa escreve neles) e `github`
 (acrescentado em 20/12/2026: quem é público, quem colabora e o que o histórico
 carrega se decide nas Settings do repositório, e o `gh api` desta casa é de
-leitura).
+leitura) e `decisao` (acrescentado em 27/12/2026: o que falta é só uma resposta
+do dono, sem painel nenhum para abrir).
 
 **Prazo, quando existir (03/10/2026).** Escreva `PRAZO AAAA-MM-DD` no começo do
 texto da ação. A `npm run acoes` imprime esses itens num bloco ANTES de tudo,

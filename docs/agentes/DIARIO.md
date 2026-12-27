@@ -3,6 +3,56 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-27 (tarde) · Engenharia: a fila da Engenharia virou um ramo pronto, e nada foi publicado
+
+Pedido do dono, 11h15: "Vamos fazer um batidão de tudo agora". Tudo abaixo está
+no ramo `pendencias-da-engenharia`. **Site, banco e n8n não mudaram.** As linhas
+da fila ficam abertas até ele dizer sim, cada uma marcada com o que está pronto.
+
+### Escrito no ramo
+
+1. **Contador e teto diário nas rotas de IA** (`lib/ia/freio.ts`), com o tamanho
+   do que entra limitado. O gratuito e o Premium não mudam.
+2. **Leituras novas no retrato** (`lib/leiturasDoRetrato.ts`): aulas por aula e
+   por porta, funil por semana, convite de conta, aparelhos por versão, erros por
+   origem. A volta em 30 dias vira um número só quando o banco tiver a coluna.
+3. **Três eventos na folha de pedir nota**: `pediu_nota`, `respondeu_nota` e
+   `tocou_avaliar_na_loja`.
+4. **Biela**: quatro temas novos (barulho, vazamento, documentos, compra e venda)
+   e mais palavras, para o balde `outro` encolher.
+5. **A ligação entre sintoma e aula viaja no catálogo**, e a
+   `conferir:catalogo-remoto` agora EXECUTA o validador.
+6. **O registro de push recusado se repete na mesma abertura**, até três vezes.
+7. O destino `decisao` na lista do dono.
+
+### Pronto para o banco e para o n8n, sem aplicar
+
+- Quatro arquivos em `supabase/pendentes/` de 27/12. Ordem: banco, código, n8n.
+- n8n: mudanças da conta de anúncios e aptidão por campanha todo dia, páginas do
+  Search Console, contagem de comentários do Instagram sem texto, e o registro do
+  e-mail da Mídia. O código foi executado com entrada inventada, não no n8n.
+
+### O que foi lido
+
+- **Push recusado** (`app_erros` e `push_tokens`, 27/12): 12 aparelhos em todo o
+  histórico, 6 voltaram a abrir, 4 têm token e 1 teve o token renovado depois.
+- **Banco negado a Mídia, CRO e QA**: a conexão da Supabase enxerga uma
+  organização por vez e apontava para outra. O dono reconectou em 24/12 e, desde
+  então, CRO, Diretor e Segurança leram. **Falta a Mídia e o QA confirmarem** na
+  próxima rodada. Se cair de novo, olhar primeiro qual organização está ligada.
+- **App que fecha sozinho**: causa NÃO provada. O Play não registra queda, e os
+  casos se repetem em poucos celulares, vários de 4 GB. A suspeita é o Android
+  encerrar a tela por falta de memória. O próximo passo é gravar o motivo que o
+  próprio Android informa, o que pede uma build e um aparelho na mão.
+
+### O que NÃO foi conferido
+
+- `tsc`, `lint`, o build e as suítes de navegador: faltam os pacotes do projeto,
+  e instalar espera o sim do dono. O mesmo vale para subir o Next.
+- As funções novas não existem no banco. Rodei só o miolo das consultas, lendo.
+- Nas conferências que rodam sem pacotes, plantei doze defeitos e as doze
+  reprovaram. A `conferir:agentes` já reprovava na main.
+
 ## 2026-12-27 (14h20 UTC) · Engenharia: a 3.6 está na Play, e o registro por foto está no ar na web
 
 Registro do que saiu em 26 e 27/12 pelas conversas com o dono, pedido por ele

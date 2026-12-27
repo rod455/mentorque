@@ -31,7 +31,7 @@ const soConferir = process.argv.includes("--conferir");
 type Acao = { desde: string; onde: string; dias: number; acao: string; porque: string; quem: string; prazo: string | null };
 
 /** Os painéis onde o dono resolve. Fora desta lista, a conferência reprova. */
-const DESTINOS = ["google-ads", "play-console", "app-store", "lojas", "meta", "n8n", "revenuecat", "stripe", "appsflyer", "vercel", "youtube", "supabase", "registro-br", "search-console", "github"] as const;
+const DESTINOS = ["google-ads", "play-console", "app-store", "lojas", "meta", "n8n", "revenuecat", "stripe", "appsflyer", "vercel", "youtube", "supabase", "registro-br", "search-console", "github", "decisao"] as const;
 
 /** O nome de cada painel como ele aparece para quem vai abrir. */
 const NOME_DO_DESTINO: Record<string, string> = {
@@ -49,6 +49,10 @@ const NOME_DO_DESTINO: Record<string, string> = {
   supabase: "Supabase (SQL Editor)",
   "search-console": "Search Console",
   github: "GitHub (Settings do repositório)",
+  // Sem painel (27/12/2026, pedido do Diretor de 16/11): o que falta é uma
+  // frase do dono. Etiquetar decisão com um console o fazia abrir um painel
+  // para descobrir que não era ali.
+  decisao: "Só uma resposta sua (nenhum painel para abrir)",
 };
 
 /**

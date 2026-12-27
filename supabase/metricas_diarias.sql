@@ -1,6 +1,6 @@
 -- Métricas diárias de fontes externas (uma linha por dia e por fonte).
 --
--- JÁ APLICADO no banco (via integração). Guardado aqui como registro da fonte.
+-- JÁ APLICADO no banco (via integração), menos as duas fontes de 27/12. Guardado aqui como registro da fonte.
 --
 -- Mesa de pouso única do Analista de Dados (n8n, workflow "Analista: métricas
 -- externas"): cada braço do workflow coleta uma fonte e grava aqui pela rota
@@ -21,7 +21,10 @@ create table if not exists public.metricas_diarias (
     -- Web Analytics da Vercel (04/10/2026): visitantes por caminho e, na
     -- home, por utm_source. Aplicado no banco em 04/10 trocando a restrição
     -- (drop + add da metricas_diarias_fonte_check).
-    'vercel_analytics'
+    'vercel_analytics',
+    -- Do próprio n8n (27/12/2026). A troca da restrição está em
+    -- supabase/pendentes/2026-12-27-fontes-do-n8n.sql.
+    'midia_email', 'instagram_comentarios'
   )),
   dados        jsonb not null default '{}'::jsonb,
   coletado_em  timestamptz not null default now(),

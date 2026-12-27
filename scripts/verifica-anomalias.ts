@@ -295,7 +295,7 @@ console.log("Anomalias: o vigia da operação continua ligado?");
     "a consulta busca as colunas que isso exige",
     // `tipo` entrou em 04/10/2026 (3.0): a desistência de login passou a ser
     // gravada com o tipo na origem, e o leitor precisa recebê-lo.
-    /from\("app_erros"\)\.select\("criado_em, tipo, mensagem, plataforma, versao, anon_id"\)/.test(operacao),
+    /from\("app_erros"\)\.select\("criado_em, tipo, mensagem, plataforma, versao, anon_id, origem"\)/.test(operacao),
     "o resumo não inventa coluna que a consulta não trouxe",
   );
 }

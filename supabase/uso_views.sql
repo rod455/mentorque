@@ -94,7 +94,18 @@ select
   (date_trunc('week', c.cadastrado_em at time zone 'America/Sao_Paulo')::date + 7)
     <= (now() at time zone 'America/Sao_Paulo')::date as semana_fechada,
   max(c.cadastrado_em) + interval '8 days' <= now() as d1_7_fechada,
-  max(c.cadastrado_em) + interval '31 days' <= now() as d8_30_fechada
+  max(c.cadastrado_em) + interval '31 days' <= now() as d8_30_fechada,
+  -- A UNIÃO (27/12/2026, pedido do CRO de 11/12). As duas colunas de cima se
+  -- sobrepõem e não se somam. Esta conta cada pessoa UMA vez. Começa no mesmo
+  -- "+ 1 dia" da primeira: contar a sessão do próprio cadastro daria perto de
+  -- 100 por 100. Fica no FIM porque `create or replace view` só acrescenta lá.
+  count(*) filter (where exists (
+    select 1 from public.funil_eventos a
+    where a.evento = 'abriu_app'
+      and public.identidade(a.anon_id, a.user_id) = c.pessoa
+      and a.criado_em >= c.cadastrado_em + interval '1 day'
+      and a.criado_em <  c.cadastrado_em + interval '31 days'
+  )) as voltaram_d1_30
 from cadastros c
 group by 1
 order by 1 desc;

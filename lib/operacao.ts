@@ -23,7 +23,11 @@ import { getSupabaseAdmin, getSupabaseAdminComPrazo } from "@/lib/supabaseAdmin"
 import { ORCAMENTO_DA_ROTA_MS, PRAZO_POR_CONSULTA_MS, cabeMaisUma, foiOPrazo } from "@/lib/prazo";
 import { linhaDeAnuncio, linhaDeAtivacao, linhaDeInstalacoesDoPlay, linhaDeRetencao, linhaDeVitals, type PacoteDeInstalacoes } from "./retratoLegivel";
 import { comTentativas, transitorio } from "@/lib/transitorio";
-import { fraseDaVendaAvulsa, type LinhaVendaAvulsa } from "@/lib/avulsa/leitura";
+import { ORIGEM_CHECKOUT_AVULSA, fraseDaVendaAvulsa, type LinhaVendaAvulsa } from "@/lib/avulsa/leitura";
+import {
+  etiqueta, lerAulas, lerConviteDeConta, lerFunilPorSemana, lerVersoes,
+  type LinhaDaSemana, type LinhaDaVersao, type LinhaDeAula, type LinhaDoConvite,
+} from "./leiturasDoRetrato";
 
 // O agregado da operação num lugar só: alimenta a rota /api/dados (que o
 // Analista de Dados coleta todo dia) e o painel /painel (que o Rodrigo abre
@@ -102,7 +106,7 @@ export async function coletarDadosOperacao() {
     // origem: antes dela, "sem Stripe" era o único jeito de ver cortesia.
     () => medir("subscriptions", () => admin.from("subscriptions").select("status, cancel_at_period_end, plan, stripe_subscription_id, origem, cupom, current_period_end")),
     () => medir("cadastros", () => admin.from("funil_eventos").select("criado_em, plataforma").eq("evento", "cadastro").gte("criado_em", d14)),
-    () => medir("app_erros", () => admin.from("app_erros").select("criado_em, tipo, mensagem, plataforma, versao, anon_id").gte("criado_em", d7).limit(2000)),
+    () => medir("app_erros", () => admin.from("app_erros").select("criado_em, tipo, mensagem, plataforma, versao, anon_id, origem").gte("criado_em", d7).limit(2000)),
     // SEM filtro de data: o frescor precisa enxergar fonte parada há muito
     // tempo, e a janela de 10 dias fazia a fonte morta SUMIR em vez de
     // gritar. O recorte de 10 dias continua existindo, mas em memória,
@@ -199,6 +203,13 @@ export async function coletarDadosOperacao() {
       .eq("origem", ORIGEM_VENDA_SEM_CONTA)
       .gte("criado_em", d30),
   );
+
+  // QUATRO LEITURAS PEDIDAS NA FILA (27/12/2026). Função que ainda não existe
+  // no banco cai em `falhas` e a linha sai SEM LEITURA, em vez de zero.
+  const { data: aulasLidas } = await medir("aulas_vistas", () => admin.rpc("aulas_vistas", { p_dias: 30 }));
+  const { data: funilSemanal } = await medir("funil_etapas_por_semana", () => admin.rpc("funil_etapas_por_semana", { p_semanas: 8 }));
+  const { data: conviteSemanal } = await medir("convite_de_conta_por_semana", () => admin.rpc("convite_de_conta_por_semana", { p_semanas: 8 }));
+  const { data: versoesLidas } = await medir("aparelhos_por_versao", () => admin.rpc("aparelhos_por_versao", { p_dias: 7 }));
 
   // POR QUE AS PESSOAS CANCELAM (02/10/2026), a pedido do dono: "um e-mail
   // para comunicar quem cancelar a assinatura, com uma pesquisa de satisfação e
@@ -374,6 +385,22 @@ export async function coletarDadosOperacao() {
       versoes: [...d.versoes].sort(),
     }));
 
+  // POR ORIGEM (CRO, 04/12). O `top` agrupa por mensagem e mostra cinco, então
+  // um rastro raro e importante, como o checkout que não abriu, sumia nele.
+  // Sem `erros` a contagem é nula, nunca zero.
+  const porOrigem = !erros
+    ? null
+    : Object.entries(
+        erros.reduce<Record<string, number>>((acc, e) => {
+          const o = e.origem ? etiqueta(e.origem) : "sem-origem";
+          acc[o] = (acc[o] ?? 0) + 1;
+          return acc;
+        }, {}),
+      )
+        .sort((a, b) => b[1] - a[1])
+        .map(([origem, total]) => ({ origem, total }));
+  const checkoutsQueFalharam = erros ? erros.filter((e) => e.origem === ORIGEM_CHECKOUT_AVULSA).length : null;
+
   // O frescor sai de TODAS as linhas; a série exibida, só dos últimos 10 dias.
   const hoje = new Date().toISOString().slice(0, 10);
   const frescor = frescorDasFontes(metricas ?? [], hoje);
@@ -467,6 +494,7 @@ export async function coletarDadosOperacao() {
     erros7d: {
       total: (erros ?? []).length,
       top: topErros,
+      porOrigem,
       // POR APARELHO, E COM O DE BAIXO (28/09/2026). Sem isto o leitor tem
       // "6 aparelhos" e nenhuma forma de saber se é 6 de 262 ou 6 de 6. A
       // regra que isto serve está em supabase/aparelhos-ativos.sql, e é a
@@ -622,7 +650,7 @@ export async function coletarDadosOperacao() {
       // Sem isto, os agentes só veriam venda indo ao banco na mão.
       vendaAvulsa: {
         janelas: (vendaAvulsaLinhas ?? []) as LinhaVendaAvulsa[],
-        ...fraseDaVendaAvulsa((vendaAvulsaLinhas ?? null) as LinhaVendaAvulsa[] | null),
+        ...fraseDaVendaAvulsa((vendaAvulsaLinhas ?? null) as LinhaVendaAvulsa[] | null, checkoutsQueFalharam),
       },
     },
     // Marketing: de onde vieram os cadastros dos últimos 28 dias (UTM da LP).
@@ -716,6 +744,10 @@ export async function coletarDadosOperacao() {
     // coletado e só existia no JSON bruto. Quem imprime é o n8n; o trecho
     // pronto está em docs/dados/n8n-retrato-linhas-do-play.js, NÃO aplicado.
     instalacoesPlayLegivel: linhaDeInstalacoesDoPlay((porFonte["play_downloads"] ?? []).map((p) => p?.dados as PacoteDeInstalacoes)),
+    aulasLegivel: lerAulas(aulasLidas as LinhaDeAula[] | null),
+    funilPorSemanaLegivel: lerFunilPorSemana(funilSemanal as LinhaDaSemana[] | null, new Date()),
+    conviteDeContaLegivel: lerConviteDeConta(conviteSemanal as LinhaDoConvite[] | null),
+    versoesLegivel: lerVersoes(versoesLidas as LinhaDaVersao[] | null),
     // A ESCADA DA AQUISIÇÃO, COM UM DONO POR DEGRAU (03/10/2026).
     //
     // Nasceu de uma noite em que a casa misturou as quatro fontes e publicou

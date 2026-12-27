@@ -34,6 +34,9 @@ const FONTES = new Set([
   // de outro fluxo do n8n: o editor por API não anexa a credencial da Vercel a
   // um nó novo dentro do coletor das 05:30, e aceita na criação de fluxo.
   "vercel_analytics",
+  // Do próprio n8n (27/12/2026): se o e-mail da Mídia saiu, e quantos
+  // comentários o Instagram mandou, de anúncio ou não. Só contagem e data.
+  "midia_email", "instagram_comentarios",
 ]);
 const MAX_DADOS = 20000; // bytes de JSON por pacote
 

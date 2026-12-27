@@ -219,7 +219,8 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
     janela, podiam_ver: 10, viram: 8, tocaram: 3, toques_por_produto: { pacote_2: 2, passe_7d: 1 },
     compras: 1, compras_por_produto: { pacote_2: 1 }, receita_centavos: 190, recusas: 4, ...o,
   }) as Parameters<typeof fraseDaVendaAvulsa>[0] extends (infer T)[] | null | undefined ? T : never;
-  const f = fraseDaVendaAvulsa([linha("7d"), linha("30d", { compras: 3, receita_centavos: 1170 })]);
+  const linhas = [linha("7d"), linha("30d", { compras: 3, receita_centavos: 1170 })];
+  const f = fraseDaVendaAvulsa(linhas);
   conferir("a frase diz os degraus da semana", /7 dias: 10 podiam ver os pacotes, 8 viram, 3 tocaram em comprar \(pacote_2 2, passe_7d 1\), 1 compraram \(pacote_2 1\) \(R\$ 1,90\), 4 voltaram/.test(f.texto), f.texto);
 
   // ── O DEGRAU NÃO SE PROMOVE (conserto do QA, 02/12/2026) ──────────────────
@@ -244,31 +245,19 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
     /app_erros/.test(f.texto) && /checkout-avulsa/.test(f.texto),
     f.texto,
   );
-  // E DIZ QUE O RASTRO NÃO SE LÊ DAQUI (achado do CRO, 04/12/2026). A regra
-  // "sem rastro é desinteresse" só vale para quem PODE ver o rastro, e quem lê
-  // o retrato não pode: `lib/operacao.ts` seleciona `app_erros` sem a coluna
-  // `origem`, e o `erros7d` agrupa por mensagem num top. Mandar concluir
-  // desinteresse de uma ausência que o leitor não tem como ter visto é a
-  // família de erro de 03/10 ("ausência não é causa"), e desta vez com a
-  // decisão do dono em 16/12 pendurada nela. Estes dois graus caem no dia em
-  // que alguém apagar a ressalva OU no dia em que a coluna entrar no coletor,
-  // e o segundo caso é de propósito: aí a ressalva tem de sair junto.
-  conferir(
-    "e avisa que esse rastro NÃO é legível no retrato",
-    /NAO E LEGIVEL NESTE RETRATO/.test(f.texto) && /consulte app_erros/.test(f.texto),
-    f.texto,
-  );
-  conferir(
-    "e não deixa o zero autorizar a conclusão de desinteresse",
-    /NAO autoriza concluir desinteresse/.test(f.texto) && !/zero compra SEM rastro la e desinteresse/.test(f.texto),
-    f.texto,
-  );
+  // O RASTRO CHEGA AO RETRATO DESDE 27/12/2026 (pedido do CRO de 04/12). A
+  // ressalva antiga saiu junto com os graus dela, como estava combinado aqui.
   {
+    const nenhum = fraseDaVendaAvulsa(linhas, 0).texto;
+    const dois = fraseDaVendaAvulsa(linhas, 2).texto;
+    conferir("sem leitura dos erros, o zero não autoriza concluir desinteresse",
+      /SEM LEITURA hoje, entao zero compra NAO autoriza concluir desinteresse/.test(f.texto), f.texto);
+    conferir("com leitura, a contagem sai na frase", /falhou ao abrir, 7 dias: 0 /.test(nenhum) && /falhou ao abrir, 7 dias: 2 /.test(dois), dois);
+    conferir("falha com zero compra é defeito nosso", /defeito nosso/.test(dois) && !/defeito nosso/.test(nenhum), nenhum);
     const coletor = leia("lib/operacao.ts");
     const selecao = /from\("app_erros"\)\.select\("([^"]+)"\)/.exec(coletor);
-    conferir("a ressalva corresponde ao coletor de hoje: app_erros sem origem",
-      !!selecao && !/\borigem\b/.test(selecao[1]),
-      selecao ? `o coletor agora traz: ${selecao[1]}. Se 'origem' entrou, a ressalva acima está velha e tem de sair, junto com estes graus.` : "não achei o select de app_erros em lib/operacao.ts");
+    conferir("o coletor traz a coluna origem", !!selecao && /\borigem\b/.test(selecao[1]), selecao?.[1] ?? "não achei o select");
+    conferir("e entrega a contagem à frase", /fraseDaVendaAvulsa\([^;]*checkoutsQueFalharam/.test(coletor), "sem o segundo argumento a frase diz SEM LEITURA para sempre");
   }
   // E quem escreve o rastro. Sem isto a frase manda o leitor a uma mesa vazia.
   const rotaCheckout = leia("app/api/avulsa/checkout/route.ts");

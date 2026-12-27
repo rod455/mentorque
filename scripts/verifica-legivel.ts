@@ -109,6 +109,19 @@ console.log("Retrato: janela aberta vira motivo, e não número?");
     /a view nao da a uniao/.test(l.texto), l.texto);
 }
 
+// COM A UNIÃO, A FAIXA VIRA NÚMERO (27/12/2026).
+{
+  const base = { coorte: "2026-08-03", cadastrados: 8, voltaram_d1_7: 1, voltaram_d8_30: 2, d1_7_fechada: true, d8_30_fechada: true };
+  const l = linhaDeRetencao({ ...base, voltaram_d1_30: 2 });
+  conferir("com a união, sai um número só", /Volta em 30 dias: 2 de 8 \(25 por 100\)/.test(l.texto) && !/ENTRE/.test(l.texto), l.texto);
+  const zero = linhaDeRetencao({ ...base, voltaram_d1_7: 0, voltaram_d8_30: 0, voltaram_d1_30: 0 });
+  conferir("zero medido é número, não ausência", /Volta em 30 dias: 0 de 8/.test(zero.texto), zero.texto);
+  const nula = linhaDeRetencao({ ...base, voltaram_d1_30: null });
+  conferir("sem a coluna no banco, a ressalva continua", /ENTRE 2 e 3 de 8/.test(nula.texto), nula.texto);
+  const aberta = linhaDeRetencao({ ...base, d8_30_fechada: false, voltaram_d1_30: 2 });
+  conferir("com janela aberta, a união também cala", !/Volta em 30 dias/.test(aberta.texto), aberta.texto);
+}
+
 // A FAIXA SÓ SAI COM AS DUAS JANELAS LIDAS (11/12/2026). Com uma aberta, piso e
 // teto misturariam número com chão, que é o defeito que este arquivo inteiro
 // existe para evitar. Este grau é o que impede o conserto de virar o problema.
