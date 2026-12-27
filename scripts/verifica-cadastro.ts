@@ -39,7 +39,7 @@ function conferir(nome: string, condicao: boolean, detalhe = "") {
   console.error(`FALHA  ${nome}${detalhe ? `\n       ${detalhe}` : ""}`);
 }
 const semComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-const UID = "14e31832-c6ca-444b-aa3d-c86efc5686ff";
+const UID = "11111111-1111-4111-8111-111111111111";
 
 console.log("Cadastro: o convite do mês grátis sai uma vez, para quem deve, e com o desconto que promete?");
 

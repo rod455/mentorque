@@ -47,7 +47,7 @@ function conferir(nome: string, condicao: boolean, detalhe = "") {
   console.error(`FALHA  ${nome}${detalhe ? `\n       ${detalhe}` : ""}`);
 }
 const semComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-const UID = "14e31832-c6ca-444b-aa3d-c86efc5686ff";
+const UID = "11111111-1111-4111-8111-111111111111";
 
 console.log("Saída: o e-mail do cancelamento sai uma vez, pergunta direito, e a resposta dá para ler?");
 

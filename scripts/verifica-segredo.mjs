@@ -81,6 +81,10 @@ const FORMAS = [
   ["chave de API do Google", /\bAIza[0-9A-Za-z_-]{35}\b/],
   ["segredo de cliente OAuth do Google", /\bGOCSPX-[A-Za-z0-9_-]{20,}/],
   ["token de bot do Telegram", /\b\d{8,10}:AA[A-Za-z0-9_-]{30,}/],
+  // 27/12/2026: os segredos que a PRÓPRIA casa inventa não têm forma de
+  // fornecedor nenhum, e um deles passou meses no diário público sem ninguém
+  // ver. Os dois nossos seguem "mq-<apelido>-<hexadecimal>".
+  ["token inventado pela casa (mq-...)", /\bmq-[a-z]{2,12}-[0-9a-f]{8,}\b/],
 ];
 
 /**

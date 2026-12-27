@@ -102,7 +102,7 @@ O app procura **pelo id da oferta**, e aceita tanto `exit10` quanto
 ela não é enfeite.** O `purchasePackage` compra a `defaultOption`: o teste
 grátis mais longo ou, sem teste, a opção de primeira fase mais barata, e
 oferta "determinada pelo desenvolvedor" entra na escolha. Sem a etiqueta, a
-única venda do Play (pedido GPA.3319-9481-4117-99885, 25/09) saiu pelo botão
+única venda do Play (pedido (número retirado em 27/12, o repositório é público), 25/09) saiu pelo botão
 principal do mensal com a `save30`, a R$ 20,99. Oferta nova de desconto
 nasce com a etiqueta, ou o botão principal passa a vendê-la.
 

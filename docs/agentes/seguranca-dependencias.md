@@ -168,6 +168,29 @@ Pulou numa rodada? Diga a data da próxima ali mesmo.
 | 04/11/2026 (a rodada disparou em 01/11 e fechou em 04/11, com as leituras refeitas no dia de fechar) | 06/12/2026 |
 | 20/12/2026, 14 dias atrasado porque as rodadas de 22/11 a 13/12 não escreveram nada, e três das quatro portas não responderam (n8n pede autenticação, Supabase nega permissão, GitHub devolve 403 pelo proxy). Respondeu a Vercel: 1 membro, o dono, OWNER. A resposta de verdade veio de fora da lista: o repositório é público, então quem lê o código é todo mundo | **03/01/2027** |
 
+## O escuro: o que fica sem medição enquanto cada porta está fechada
+
+Pedido 2 do retorno de 21/12. A rodada abre por esta tabela, e cada linha diz o
+que a casa DEIXA DE SABER, não só qual ferramenta falhou.
+
+| Porta | Estado em 27/12/2026 | O que ninguém sabe enquanto ela estiver fechada |
+|---|---|---|
+| Supabase | aberta (ficou fechada de 15/11 a 25/12) | se tabela nova nasceu sem trava, se o visitante lê alguma, e o estado do Storage |
+| n8n | aberta (fechada em 20/12) | se credencial ou fluxo novo apareceu, e se o webhook mudou |
+| GitHub: colaboradores, convites, chaves e webhooks | **fechada desde 20/12, 403 pelo proxy** | quem pode ESCREVER no repositório. Ler, todo mundo lê |
+| GitHub: visitas e clones | **fechada, 403, falta permissão ao aplicativo** | se alguém de fora baixou o repositório |
+| Firewall da Vercel | **fechada, a conexão não tem esse acesso** | se existe limite de chamadas na borda, na frente das rotas |
+| Codemagic, apps da Meta e do Google | **nunca abriu** | quem publica nas lojas e quem mexe nos anúncios |
+| Binário das lojas e WebView | **nunca abriu** | o que roda no aparelho de verdade |
+
+## O repositório é público de propósito, e o que depende disso
+
+Decisão do dono de 25/12/2026. Dois fluxos do n8n leem o repositório sem
+credencial ("Mídia: relatório por e-mail" e "Vigia de anomalias") e quebrariam
+com ele privado. Ele disse "não agora" ao ajuste, então ninguém mexe neles e
+ninguém reabre a decisão. O que decorre: **tudo que esta cadeira escreve em
+`docs/` é lido por quem quiser.**
+
 ## O relato começa pela decisão do dono
 
 Regra do dono, 04/10/2026, ponto 1 do veredito. O relatório tem o tamanho da
@@ -208,7 +231,7 @@ mesmo quando nada muda. Aí a próxima mudança tem data por construção, e
 CONTADORES: avisos Supabase seguranca R/W/I <rls_sem_politica>/<search_path>/<extensao>/<senha>
 | performance <fk_sem_indice>/<rls_initplan>/<indice_sem_uso>/<politicas_demais>
 | banco definer <n> (sem pg_temp <n>, anon executa <n>) | tabelas <n> (sem RLS <n>, anon le <n>)
-| views <n> (sem declarar <n>) | npm producao <pacotes>/<avisos> (criticas <n>) | so dev <pacotes>
+| views <n> (sem declarar <n>) | storage publico <baldes>, politica publica <n> | npm producao <pacotes>/<avisos> (criticas <n>) | so dev <pacotes>
 ```
 
 Número que mudou ganha uma linha de texto explicando; número igual fica só na
@@ -216,6 +239,28 @@ linha de contadores, sem virar parágrafo. É o contrário de "achado repetido":
 aqui o repetido é o que dá data ao que mudar depois.
 
 ## Aprendizados
+
+### Quatro regras da rodada 11 (27/12/2026)
+
+**1. Defeito ABERTO não se descreve no repositório.** Durante sete semanas eu
+escrevi aqui, em arquivo público, o passo a passo de uma porta que continuava
+aberta. O que vai para `docs/` é o pedido e onde ler o resto; o detalhe vai no
+artifact, que é privado. Depois de fechada, a história pode ser contada inteira.
+
+**2. Antes de dizer algo sobre o histórico, pergunte se o clone é raso.** Em
+20/12 eu publiquei que "o histórico foi recriado em 12/11". Falso: o clone deste
+ambiente é raso, e aquilo era a borda dele. O histórico de verdade tem 1.411
+commits desde 20/06. `git rev-parse --is-shallow-repository` responde em um
+segundo. Para varrer tudo, clone inteiro no rascunho.
+
+**3. Segredo que a casa inventa não tem forma de fornecedor.** O token de
+verificação do Instagram ficou de 10/09 a 27/12 no diário e quinze formas de
+chave passaram por cima. A 16ª forma pega o jeito como a casa batiza os seus, e
+só esse jeito: segredo inventado com outro nome continua invisível.
+
+**4. O contador de tabelas não vê o Storage.** "Nenhuma tabela legível por
+estranho" era verdade e era incompleta, porque arquivo tem permissão própria. A
+linha de contadores ganhou o Storage.
 
 ### Três regras da rodada 10 (20/12/2026)
 

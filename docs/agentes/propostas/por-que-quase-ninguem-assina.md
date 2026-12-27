@@ -47,7 +47,7 @@ miúda, "Após o período grátis, R$ 239,99 cobrado anual"
 pessoa toca esperando sete dias de graça e a folha do Google cobra na hora.
 
 **2. O botão principal compra a oferta errada.** O pedido da única venda,
-GPA.3319-9481-4117-99885, lido pela API de pedidos do Play em 17/10: plano
+(número retirado em 27/12, o repositório é público), lido pela API de pedidos do Play em 17/10: plano
 `monthly`, **oferta `save30`, fase introdutória, R$ 20,99**. A `save30` é a
 oferta de RETENÇÃO, feita para quem vai cancelar. A pessoa não era
 assinante; ela tocou no botão principal do plano mensal (`iniciou_checkout`

@@ -3,6 +3,101 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-27 · Segurança: rodada 11, o histórico inteiro está limpo de chave de fornecedor, e o que estava na rua era nosso
+
+**O QUE DEPENDE DO DONO, dois sim ou não:** aplicar um ajuste de permissão no
+Storage, e avisar ou não a pessoa cujo endereço esteve publicado. Os dois estão
+em `acoes-do-dono.md`. O detalhe está no artifact, porque este arquivo é público
+e um dos defeitos continua aberto. Essa é a regra nova da rodada.
+
+```
+CONTADORES (27/12/2026): avisos Supabase seguranca 21/6/1/1
+| performance 3/7/10/1
+| banco definer 4 (sem pg_temp 0, anon executa 0) | tabelas 26 (sem RLS 0, anon le 0)
+| views 17 (sem declarar 0) | storage publico 2 baldes, politica publica 1 | npm producao 6/14 (criticas 0) | so dev 18
+```
+
+O banco voltou. De 15/11 para cá: tabelas de 24 para 26 e tabelas com RLS e sem
+política de 19 para 21, e as duas novas têm nome e data, `pesquisa_respostas`
+(16/11) e `leituras_de_foto` (hoje, criada enquanto a rodada rodava: às 12h18 UTC
+eram 25). As duas nasceram fechadas: só o servidor lê. "RLS sem política" aqui
+quer dizer trancada, não aberta.
+
+### Segredo: li o histórico inteiro pela primeira vez
+
+- **Semana:** 86 commits, 19.854 linhas, zero. Árvore: 981 arquivos, zero.
+- **Histórico completo, que nunca tinha sido lido:** 1.411 commits em todos os
+  ramos, desde 20/06, 450 mil linhas. **Nenhuma chave de fornecedor de verdade**
+  (Stripe, Supabase, Meta, Anthropic, Google, GitHub e as outras). O que apareceu
+  foram os moldes e a chave do Firebase, já conhecidos.
+- **Mas um segredo inventado por nós estava no diário**, desde 10/09: o token de
+  verificação do webhook do Instagram, neste arquivo, na seção que conta a
+  criação do fluxo. Sozinho ele só responde ao aperto de mão da Meta: não lê, não
+  manda e não abre nada. Mascarei, avisei o dono na hora como manda a regra, e a
+  troca vai junto com o conserto do webhook. Eu não giro. A varredura ganhou a
+  16ª forma, provada com o achado real de volta no arquivo.
+
+### O que pressupunha repositório fechado (pedido 1 do retorno de 21/12)
+
+Dezessete formas procuradas em 987 arquivos: telefone, CPF, CNPJ, UUID, ids do
+Stripe, pedido do Google Play, IP, endereço do n8n, caminho de webhook, senha
+escrita, conta da Meta, conta do Google Ads, DSN do Sentry, projeto do Supabase,
+chave em endereço, placa e conversa do Telegram. Mais o e-mail, da rodada
+passada, e a chave publicável, que é pública por desenho.
+
+- **Era de gente, e saiu dos arquivos:** o número do pedido da única venda do
+  Play (quatro documentos), o id da conta de uma pessoa cliente (diário e duas
+  conferências) e dois ids de aparelho reais usados como exemplo em conferência.
+- **Fica, e é escolha:** contas de anúncio da Meta e do Google, endereço do n8n e
+  projeto do Supabase. Identificam a casa e não abrem nada sozinhos.
+- **Era molde:** CPF, CNPJ, placas e ids de sessão de teste.
+- **O DSN do Sentry** que chamei de ruído em 20/12 é exemplo de documentação.
+- **O que a lista não pega:** nome próprio, imagem e segredo sem forma. As 20
+  imagens de `docs/` eu não abri.
+
+### As duas correções, e elas são minhas
+
+- **"O histórico foi recriado em 12/11" é falso.** Era a borda de um clone raso.
+  A pergunta do retorno fica mais séria com a data certa: o endereço da pessoa
+  assinante entrou em 03/09 e saiu da árvore em 20/12, são 108 dias, e segue no
+  histórico. Desde quando o repositório é público eu continuo sem saber.
+- **Ontem eu disse ao dono que as 17 views respeitam a permissão de quem
+  consulta. São 16.** A `estado_da_base` roda como dona, de propósito desde
+  14/09, e ninguém de fora tem acesso a ela.
+
+### Dependências
+
+Lido às 11h04 UTC: **idêntico a 20/12** em produção, 6 pacotes e 14 avisos, 3
+altos, 3 médios, nenhum crítico. O `next@15.5.31` segue sendo patch e fechando 7.
+Parado há 7 dias na fila da Engenharia. O caminho até nós não mudou: os três
+avisos do `next` pedem servidor próprio, otimizador de imagem ligado ou cookie
+em resposta de rota na borda. Um detalhe que eu tinha dito rápido demais: nenhuma
+ROTA roda na borda, mas o `middleware.ts` roda, e é ele quem grava o cookie do
+painel. A subida tira a dúvida. Só desenvolvimento: 18 pacotes, contados. Não
+rodei `npm audit fix`.
+
+### O que estava parado, com os dias
+
+- App Secret da Meta (dono) e conferência da assinatura (Engenharia): **49 dias**.
+- Fluxo de peças do Telegram com versão publicada antiga (Engenharia): **49
+  dias**, não relido hoje.
+- As três portas do n8n sem uso: **fechado**. O dono decidiu em 24/12 que nada se
+  desliga. Não volto a listar.
+- Repositório público: **fechado**, decisão de 25/12, registrada no manual com o
+  que depende dela.
+- Inventário mensal: feito em 20/12, o próximo é 03/01.
+
+### A régua
+
+Os nove critérios contra a rodada: **o que ficou em parte foi o 8.** O limite está
+dito, mas "nenhum limite na borda" eu não consegui ler (firewall da Vercel), nem
+quem escreve no repositório. A tabela "O escuro", nova no manual, guarda o que
+cada porta fechada deixa sem resposta. O critério 5 está inteiro: mascarei
+documento e exemplo de teste, e não toquei em permissão, chave nem banco.
+
+Não se alcança daqui: o binário das lojas, o WebView do aparelho, e se algum
+buscador ou pessoa guardou cópia do que esteve publicado.
+
 ## 2026-12-26 · Mídia: a pausa do Google foi de propósito, e a linha de 20/11 fecha
 
 - **Desfecho, dito pelo dono**: a pausa da campanha de app, lida na API como
@@ -847,6 +942,9 @@ visitante leem, e não limpa o histórico público, que continua com tudo.
 Reescrever histórico e avisar a pessoa são decisões do dono, e estão na lista
 dele com as duas saídas, sendo que uma delas (virar privado) resolve o
 histórico junto, sem reescrever nada.
+
+**CORREÇÃO DE 27/12: o que segue sobre 12/11 está errado.** Aquilo era a borda de
+um clone raso, não o começo do histórico, que vai até 20/06. Ver a rodada 11.
 
 **Dois limites que eu não alcanço, e digo em vez de arredondar:** não sei desde
 quando o repositório é público. O commit `0fa1396`, de 12/11, entrou com 1.307
@@ -3124,7 +3222,7 @@ dono. Instrumentos: o histórico do `retrato.md` no git (13 pacotes, 31/10 a
   publiquei:
   - **A pergunta do RevenueCat está respondida, e ela expõe um defeito nosso de
     ACESSO.** O funil tem a história inteira, e são DUAS assinaturas da Play, não
-    uma: a A (user 14e31832) assinou 03/10, cancelou 26/10, expirou 01/11 05h00;
+    uma: a A (user (id de conta retirado)) assinou 03/10, cancelou 26/10, expirou 01/11 05h00;
     a B (user 2f29e7c0) assinou 01/11 00h24, **cancelou 00h55, trinta e um
     minutos depois**, e expirou 08/11 06h08. Mesmo produto
     (`annual100:monthly`), as duas canceladas com o período aberto, e o
@@ -6501,7 +6599,7 @@ confissão, não dava.
   mesma hora: `trial_duration` nulo e 0 testes ativos. A tela diz "Começar 7
   dias grátis" em 1.001 dos 1.040 aparelhos.
 - **A ÚNICA VENDA SAIU COM A OFERTA DE RETENÇÃO.** Pedido
-  GPA.3319-9481-4117-99885, pela API de pedidos do Play: mensal, `save30`,
+  (número retirado em 27/12, o repositório é público), pela API de pedidos do Play: mensal, `save30`,
   R$ 20,99, comprado pelo botão principal (`iniciou_checkout loja-monthly`
   um minuto antes). O `purchasePackage` do RevenueCat escolhe a opção de
   primeira fase mais barata e conta a oferta do desenvolvedor como elegível.
@@ -11115,7 +11213,7 @@ eu tinha, que é a armadilha do CLAUDE.md de 03/10.
 ## 2026-10-02 · A venda de Play de 25/09 virou Premium, e o Android vende desde a 2.7
 - A pedido do dono, analise dos dois achados do QA (30/09 e 01/10). O print do
   painel do RevenueCat derrubou a hipotese da vespera: o `app_user_id` da compra
-  perdida e `14e31832-c6ca-444b-aa3d-c86efc5686ff`, um UUID de verdade. **A
+  perdida e `(id de conta retirado)`, um UUID de verdade. **A
   compra saiu COM identidade**, entao o conserto do onboarding (feito em 01/10,
   e que era defeito real) NAO era a causa deste caso.
 - **MEDIDO**: a conta existe; a pessoa fez 24 eventos em 25/09, das 00h50 as
@@ -13546,7 +13644,7 @@ de verdade sobre os números de hoje: ela diz o que já foi respondido e onde le
 - **O desenho, todo oficial**: resposta privada da Meta (uma por
   comentário, em até 7 dias). Fluxo `Instagram: comentario vira mensagem no
   Direct` no n8n (id `dY9UPGPghiPYrO0S`), publicado: GET faz a verificação
-  da Meta (token `mq-ig-7f3a9c2e51`), POST recebe os comentários, um nó de
+  da Meta (token `(valor retirado em 27/12)`), POST recebe os comentários, um nó de
   código extrai e normaliza (sem acento, sem caixa), a tabela
   `instagram_regras` diz palavra, texto e post (`*` = todos), duas travas na
   tabela `instagram_enviados` (nunca duas respostas ao mesmo comentário,

@@ -77,7 +77,7 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
 // ── as portas do servidor ──────────────────────────────────────────────────
 {
   conferir("id de aparelho com vírgula ou parêntese não entra no filtro", anonSeguro("a,user_id.eq.x") === null && anonSeguro("abc)") === null);
-  conferir("id de aparelho normal entra", anonSeguro("4eee7ae7-2a90-4c7a-aee0-ef5f5280ba1f") === "4eee7ae7-2a90-4c7a-aee0-ef5f5280ba1f");
+  conferir("id de aparelho normal entra", anonSeguro("22222222-2222-4222-8222-222222222222") === "22222222-2222-4222-8222-222222222222");
   conferir("sem conta e sem aparelho, não há dono", filtroDeDono(null, null) === null);
   conferir("conta e aparelho entram juntos no filtro", filtroDeDono("00000000-0000-0000-0000-000000000000", "abc") === "user_id.eq.00000000-0000-0000-0000-000000000000,anon_id.eq.abc");
   const paga = { id: "cs_test_123456789", mode: "payment", payment_status: "paid", metadata: { tipo: "avulsa", produto: "pacote_2", anon_id: "abc" } };

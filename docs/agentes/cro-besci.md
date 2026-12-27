@@ -574,7 +574,7 @@ Lido hoje pela API do Play com a conta de serviço que o coletor já usa: a
 assinatura tem os planos mensal e anual e as ofertas `exit10`, `exit25` e
 `save30`, **e nenhuma oferta de teste grátis.** A nossa tela diz "Começar 7
 dias grátis" e "Após o período grátis"; a folha do Google cobra na hora. E a
-única venda da loja, pedido GPA.3319-9481-4117-99885 lido pela mesma API, saiu
+única venda da loja, pedido (número retirado em 27/12, o repositório é público) lido pela mesma API, saiu
 com a oferta `save30`, a de RETENÇÃO, a R$ 20,99: o `purchasePackage` do
 RevenueCat escolhe sozinho a opção mais barata, e a desenvolvedora conta como
 elegível. O comentário em `lib/app/purchases.ts` dizia o contrário e ninguém
