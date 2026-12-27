@@ -327,11 +327,10 @@ export const MEDIDO_DESDE: Record<EventoFunil, string> = {
   // dois. Nas lojas, só com a 3.7; `abriu_por_aviso` só existe em aparelho.
   salvou_data: "2026-12-27",
   abriu_por_aviso: "2026-12-27",
-  // ACERTAR NO DIA EM QUE FOR AO AR: a data vale a partir da migração
-  // funil_eventos_pedido_de_nota. Nas lojas, só com a 3.7.
-  pediu_nota: "2026-12-28",
-  respondeu_nota: "2026-12-28",
-  tocou_avaliar_na_loja: "2026-12-28",
+  // Migração funil_eventos_pedido_de_nota, 27/12. Nas lojas, só com a 3.7.
+  pediu_nota: "2026-12-27",
+  respondeu_nota: "2026-12-27",
+  tocou_avaliar_na_loja: "2026-12-27",
   // Vão no ar com a 1.6. Até a versão chegar aos aparelhos, a cadeia da
   // primeira sessão fica sem medição, e o funil DIZ isso em vez de mostrar
   // zero. Quando a 1.6 estiver publicada, esta data continua valendo: ela

@@ -1,4 +1,5 @@
--- NÃO APLICADO. Espera o sim do dono.
+-- APLICADO em 27/12/2026 (migração chamadas_de_ia), com o sim do
+-- dono. Fica aqui como registro do que rodou.
 --
 -- O contador e o teto diário de quatro rotas de IA: Biela, orçamento,
 -- plano de revisões e passo a passo. Os tetos moram em lib/ia/freio.ts.

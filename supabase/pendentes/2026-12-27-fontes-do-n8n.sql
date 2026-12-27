@@ -1,4 +1,5 @@
--- NÃO APLICADO. Espera o sim do dono.
+-- APLICADO em 27/12/2026 (migração metricas_diarias_fontes_do_n8n), com o sim do
+-- dono. Fica aqui como registro do que rodou.
 --
 -- Duas fontes novas na mesa de métricas: se o e-mail da Mídia saiu, e a
 -- contagem de comentários do Instagram. Rodar ANTES de o n8n gravar nelas: sem

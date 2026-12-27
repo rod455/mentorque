@@ -1,6 +1,6 @@
 -- Métricas diárias de fontes externas (uma linha por dia e por fonte).
 --
--- JÁ APLICADO no banco (via integração), menos as duas fontes de 27/12. Guardado aqui como registro da fonte.
+-- JÁ APLICADO no banco (via integração). Guardado aqui como registro da fonte.
 --
 -- Mesa de pouso única do Analista de Dados (n8n, workflow "Analista: métricas
 -- externas"): cada braço do workflow coleta uma fonte e grava aqui pela rota

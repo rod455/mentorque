@@ -1,4 +1,5 @@
--- NÃO APLICADO. Espera o sim do dono.
+-- APLICADO em 27/12/2026 (migração funil_eventos_pedido_de_nota), com o sim do
+-- dono. Fica aqui como registro do que rodou.
 --
 -- Ensina o banco a aceitar os três eventos da folha de pedir nota: apareceu,
 -- respondeu, tocou em avaliar na loja. Rodar ANTES de publicar a versão que os

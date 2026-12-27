@@ -1,4 +1,5 @@
--- NÃO APLICADO. Espera o sim do dono.
+-- APLICADO em 27/12/2026 (migração leituras_do_retrato), com o sim do
+-- dono. Fica aqui como registro do que rodou.
 --
 -- Quatro leituras que os papéis pediam há semanas e que hoje só existem para
 -- quem abre o banco. São funções de LEITURA: não criam tabela, não gravam nada
