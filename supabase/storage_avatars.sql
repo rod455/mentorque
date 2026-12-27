@@ -18,10 +18,16 @@ insert into storage.buckets (id, name, public)
 values ('Avatars', 'Avatars', true)
 on conflict (id) do update set public = true;
 
+-- NÃO LISTÁVEL DE VERDADE (27/12/2026, migração avatars_nao_listavel). A regra
+-- anterior dava SELECT ao público, e SELECT aqui é o que deixa LISTAR: o
+-- cabeçalho deste arquivo prometia o contrário. Abrir pelo link não depende
+-- desta policy, e sim do interruptor `public` do bucket. O dono da pasta
+-- precisa dela para trocar a foto, porque o app sobe com `upsert`.
 drop policy if exists avatars_public_read on storage.objects;
-create policy avatars_public_read on storage.objects
-  for select to public
-  using (bucket_id = 'Avatars');
+drop policy if exists avatars_read_own on storage.objects;
+create policy avatars_read_own on storage.objects
+  for select to authenticated
+  using (bucket_id = 'Avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
 drop policy if exists avatars_insert_own on storage.objects;
 create policy avatars_insert_own on storage.objects

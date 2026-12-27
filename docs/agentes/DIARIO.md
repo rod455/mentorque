@@ -70,9 +70,9 @@ A linha do CRO de 25/12 sai da fila. Não perguntar de novo.
 
 ## 2026-12-27 · Segurança: rodada 11, o histórico inteiro está limpo de chave de fornecedor, e o que estava na rua era nosso
 
-**O QUE DEPENDE DO DONO, dois sim ou não:** aplicar um ajuste de permissão no
-Storage, e avisar ou não a pessoa cujo endereço esteve publicado. Os dois estão
-em `acoes-do-dono.md`. O detalhe está no artifact, porque este arquivo é público
+**O QUE DEPENDE DO DONO:** avisar ou não a pessoa cujo endereço esteve
+publicado. Está em `acoes-do-dono.md`. O outro pedido, o ajuste de permissão no
+Storage, ele autorizou e está aplicado. O detalhe está no artifact, porque este arquivo é público
 e um dos defeitos continua aberto. Essa é a regra nova da rodada.
 
 Artifact "Segurança da semana · 27/12" (privado):
@@ -90,6 +90,17 @@ política de 19 para 21, e as duas novas têm nome e data, `pesquisa_respostas`
 (16/11) e `leituras_de_foto` (hoje, criada enquanto a rodada rodava: às 12h18 UTC
 eram 25). As duas nasceram fechadas: só o servidor lê. "RLS sem política" aqui
 quer dizer trancada, não aberta.
+
+### FECHADO: a listagem das fotos de perfil, com o sim do dono
+
+Agora que fechou, a história pode ser contada. Um visitante sem conta conseguia
+PEDIR A LISTA das fotos do balde `Avatars`: 6 arquivos, de 6 pessoas de fora da
+casa. O dono autorizou e apliquei a migração `avatars_nao_listavel`. Antes,
+ensaiei numa transação desfeita, com quatro passos: o visitante passou a listar
+zero, e a pessoa dona da pasta listou, trocou e subiu foto. Reli depois de
+aplicar: visitante lista zero, as 6 fotos continuam lá e o balde segue abrindo
+por link. **Falta a prova no aparelho:** trocar a foto de perfil uma vez no app.
+Nos contadores acima, a política pública do Storage passou de 1 para 0.
 
 ### Segredo: li o histórico inteiro pela primeira vez
 
