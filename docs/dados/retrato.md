@@ -1,19 +1,20 @@
 # Retrato diario da operacao Mentorque
 
-Gerado pelo Analista de Dados (n8n) em 2026-12-27T09:00:12.616Z.
+Gerado pelo Analista de Dados (n8n) em 2026-12-27T15:13:52.701Z.
 NAO editar a mao. Metodo de leitura: docs/agentes/skills/analise-da-operacao.md.
 COMO LER: linha marcada PARCIAL ou AINDA NAO DA PARA LER nao e resultado,
 e so cresce ate a janela fechar. Auditoria das medidas em
 docs/dados/auditoria-das-medidas.md.
 
 ## MARKETING (gente chegando)
-- Semana corrente (PARCIAL, ainda enche) (2026-12-21): aberturas 359, visitantes 249, cadastros 46
+- Semana corrente (PARCIAL, ainda enche) (2026-12-21): aberturas 369, visitantes 253, cadastros 46
 - Semana anterior (FECHADA) (2026-12-14): aberturas 641, visitantes 429, cadastros 93
-- Cadastros 28d via Facebook Ads / Lançamento Mentorque: 243 (68% dos 356)
-- Cadastros 28d via organico / (sem campanha): 68 (19% dos 356)
-- Cadastros 28d via (direto) / (sem campanha): 19 (5% dos 356)
-- Cadastros 28d via restricted / (sem campanha): 16 (4% dos 356)
-- Cadastros 28d via googleadwords_int / APP | Android | Instalações | BR: 10 (3% dos 356)
+- Cadastros 28d via Facebook Ads / Lançamento Mentorque: 239 (68% dos 352)
+- Cadastros 28d via organico / (sem campanha): 68 (19% dos 352)
+- Cadastros 28d via (direto) / (sem campanha): 19 (5% dos 352)
+- Cadastros 28d via restricted / (sem campanha): 16 (5% dos 352)
+- Cadastros 28d via googleadwords_int / APP | Android | Instalações | BR: 10 (3% dos 352)
+- Instalacoes do Play (Android), 7 dias ate 2026-12-22 (5 dias atras: a Play atrasa): 347 instalaram e 261 desinstalaram, 75 saidas para cada 100 entradas, saldo +86. Nos 7 anteriores: 330 e 288, 87 saidas para cada 100 entradas. Aparelhos com o app: 2704. Quem sai nem sempre entrou nesta semana: e fluxo contra fluxo, NAO retencao.
 - Gasto de midia 7d: Meta 158.54 + Google 17.12 = 175.66
 - CAC bruto (gasto dos ultimos 7 dias / cadastros da ultima semana FECHADA, 2026-12-14): 1.89
 - A semana corrente tem 46 cadastros e ainda esta aberta: nao serve de denominador
@@ -22,9 +23,9 @@ docs/dados/auditoria-das-medidas.md.
   - RESSALVA: estas views NAO separam pago de organico, e ha campanha de app rodando no YouTube desde 20/09. Nao leia gancho nem titulo a partir daqui.
 
 ## ENGAJAMENTO (gente usando e voltando)
-- Semana corrente (PARCIAL, ainda enche) (2026-12-21): 237 usuarios ativos, 342 aberturas (1.4 por usuario)
+- Semana corrente (PARCIAL, ainda enche) (2026-12-21): 241 usuarios ativos, 352 aberturas (1.5 por usuario)
 - Semana anterior (FECHADA) (2026-12-14): 426 usuarios ativos, 628 aberturas (1.5 por usuario)
-- Retencao, coorte 2026-12-21: 43 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2027-01-04; hoje sao 8, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-27; hoje sao 0, PISO)
+- Retencao, coorte 2026-12-21: 43 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2027-01-04; hoje sao 9, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-27; hoje sao 0, PISO)
 - Retencao, coorte 2026-12-14: 93 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2026-12-28; hoje sao 21, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-20; hoje sao 1, PISO)
 - Retencao, coorte 2026-12-07: 89 cadastrados, 16 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-13; hoje sao 2, PISO)
 - Retencao, coorte 2026-11-30: 115 cadastrados, 24 voltaram em 1 a 7 dias, 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-06; hoje sao 19, PISO)
@@ -32,17 +33,17 @@ docs/dados/auditoria-das-medidas.md.
 - Ativacao, coorte 2026-12-14: AINDA NAO DA PARA LER (a janela fecha em 2026-12-28; hoje sao 43 de 93, PISO)
 - Ativacao, coorte 2026-12-07: 40 de 89 fizeram algo de valor alem do carro em 7 dias (regua de 17/10, comparavel desde a coorte de 28/09)
 - Ativacao, coorte 2026-11-30: 44 de 115 fizeram algo de valor alem do carro em 7 dias (regua de 17/10, comparavel desde a coorte de 28/09)
-- Erros no app: 26 relatos no app em 7 dias; 21 de defeito em 14 aparelho(s); 5 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 14 de 330 aparelhos ativos com defeito (4.2%) [ativos: android 313, web 14, ios 3]
-  - Sem alarme, e o motivo: 14 de 330 aparelhos com defeito (4.2%), abaixo do teto de 10%
-  - 8x em 5 aparelho(s): app fechou sozinho em: tela: home
-  - 4x em 4 aparelho(s): login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:
-  - 3x em 3 aparelho(s): push: interruptor ligado, mas a permissão do sistema está "prompt"
-- Perguntas ao Biela: 163 em 30 dias, 114 com palavras da pessoa e 44 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 44, eletrica 13, motor 12, suspensao 11, combustivel 9
+- Erros no app: 22 relatos no app em 7 dias; 18 de defeito em 12 aparelho(s); 4 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 12 de 314 aparelhos ativos com defeito (3.8%) [ativos: android 297, web 14, ios 3]
+  - Sem alarme, e o motivo: 12 de 314 aparelhos com defeito (3.8%), abaixo do teto de 10%
+  - 7x em 4 aparelho(s): app fechou sozinho em: tela: home
+  - 3x em 3 aparelho(s): login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:
+  - 2x em 2 aparelho(s): app fechou sozinho em: tela: addCar
+- Perguntas ao Biela: 164 em 30 dias, 115 com palavras da pessoa e 44 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 44, eletrica 13, motor 12, suspensao 11, combustivel 9
   - Temas, PALAVRAS DA PESSOA: outro 44, eletrica 13, motor 12, suspensao 11, combustivel 9, cambio 8
   - Temas de ATALHO da tela (isto mede a nossa tela, nao a demanda): motor 23, freios 9, manutencao 5, outro 5
-  - Etiquetadas: 1 de quem e Premium, 162 do gratuito (a etiqueta comecou em 2026-09-29)
+  - Etiquetadas: 1 de quem e Premium, 163 do gratuito (a etiqueta comecou em 2026-09-29)
   - Votos no polegar: 40 (36 positivos, 4 negativos)
-  - Historico pelos votos (so quem votou, amostra torta de proposito): outro 12, eletrica 3, motor 3, suspensao 2, ar_condicionado 1, arrefecimento 1
+  - Historico pelos votos (so quem votou, amostra torta de proposito): motor 10, suspensao 5, barulho 2, eletrica 2, partida 2, ar_condicionado 1
 - Vitals do Play: o dado mais novo e de 2026-12-23, 4 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-12-26, o coletor pediu ate la e 3 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 2 dia(s). Crash em 0% dos 60 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.
 - Avaliacoes nas lojas: 13 (media 5)
   - [google_play 5/5]  (Celio lira souza)
@@ -51,7 +52,7 @@ docs/dados/auditoria-das-medidas.md.
 
 ## VENDAS (gente pagando e continuando)
 - Assinaturas ativas (banco): 1 (anuais 0, mensais 1), cancelamento agendado: 0
-- Venda avulsa, 7 dias: 28 podiam ver os pacotes, 28 viram, 4 tocaram em comprar (pacote_2 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 6 voltaram e levaram recusa de limite. 30 dias: 156 podiam ver os pacotes, 145 viram, 10 tocaram em comprar (pacote_2 7, passe_7d 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 24 voltaram e levaram recusa de limite. "Viram" e "tocaram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium. E "tocaram" e o TOQUE no botao, nao a pagina do Stripe aberta: checkout que falha ao abrir deixa rastro em app_erros (origem checkout-avulsa). ATENCAO: esse rastro NAO E LEGIVEL NESTE RETRATO, porque o coletor nao traz a coluna origem de app_erros e o erros7d agrupa por mensagem. Entao zero compra aqui NAO autoriza concluir desinteresse: antes de concluir qualquer coisa sobre a oferta, consulte app_erros com origem checkout-avulsa no banco.
+- Venda avulsa, 7 dias: 24 podiam ver os pacotes, 24 viram, 2 tocaram em comprar (pacote_2 1, pacote_10 1), 1 compraram (pacote_2 1) (R$ 1,90), 4 voltaram e levaram recusa de limite. 30 dias: 156 podiam ver os pacotes, 146 viram, 10 tocaram em comprar (pacote_2 7, passe_7d 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 24 voltaram e levaram recusa de limite. "Viram" e "tocaram" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium. E "tocaram" e o TOQUE no botao, nao a pagina do Stripe aberta. Checkout que falhou ao abrir, 7 dias: 0 (app_erros, origem checkout-avulsa). Mede so a falha que a rota viu: pagina do Stripe aberta e abandonada nao deixa rastro.
 - Fundo do funil, Semana corrente (PARCIAL, ainda enche): viram paywall 42, iniciaram checkout 4, assinaram 0, cancelaram 0
 - Fundo do funil, Semana anterior (FECHADA): viram paywall 51, iniciaram checkout 5, assinaram 1, cancelaram 0
   - Loja conferida: RevenueCat 1 e banco 1: batem
@@ -67,19 +68,54 @@ docs/dados/auditoria-das-medidas.md.
 - AdMob 7d: NAO E ZERO MEDIDO (a fonte nao publicou linha nenhuma no periodo: sem linhas do app do Mentorque no periodo)
 - Lojas: iOS 3.4 READY_FOR_SALE; iOS 3.3 READY_FOR_SALE; iOS 3.2 READY_FOR_SALE; iOS 3.1 READY_FOR_SALE; iOS 3.0 READY_FOR_SALE
 
+## LEITURAS POR SEMANA, VERSAO, AULA E ORIGEM
+- Semana de 21/12 (semana ainda aberta, nao comparar): 241 abriram, 139 comecaram a apresentacao, 121 terminaram, 120 abriram o cadastro do carro, 92 salvaram o carro, 43 criaram conta
+- Semana de 14/12: 426 abriram, 338 comecaram a apresentacao, 294 terminaram, 287 abriram o cadastro do carro, 211 salvaram o carro, 93 criaram conta
+- Semana de 07/12: 419 abriram, 331 comecaram a apresentacao, 272 terminaram, 264 abriram o cadastro do carro, 214 salvaram o carro, 89 criaram conta
+- Semana de 30/11: 465 abriram, 397 comecaram a apresentacao, 332 terminaram, 322 abriram o cadastro do carro, 258 salvaram o carro, 115 criaram conta
+- Semana de 23/11: 482 abriram, 393 comecaram a apresentacao, 345 terminaram, 334 abriram o cadastro do carro, 272 salvaram o carro, 132 criaram conta
+- Semana de 16/11: 444 abriram, 424 comecaram a apresentacao, 334 terminaram, 319 abriram o cadastro do carro, 242 salvaram o carro, 126 criaram conta
+- Semana de 09/11: 368 abriram, 284 comecaram a apresentacao, 231 terminaram, 230 abriram o cadastro do carro, 188 salvaram o carro, 86 criaram conta
+- Semana de 02/11: 389 abriram, 303 comecaram a apresentacao, 269 terminaram, 267 abriram o cadastro do carro, 225 salvaram o carro, 103 criaram conta
+- Pessoas distintas por semana. Quem abre inclui quem ja tinha conta, entao conta dividida por abertura nao e taxa de conversao
+- Convite de conta, semana de 21/12, sem-detalhe: 91 viram, 54 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 21/12, repique: 8 viram, 1 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 21/12, botao-2: 0 viram, 0 aceitaram, 8 recusaram (aparelhos)
+- Convite de conta, semana de 21/12, botao: 0 viram, 0 aceitaram, 34 recusaram (aparelhos)
+- Convite de conta, semana de 14/12, sem-detalhe: 208 viram, 111 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 14/12, repique: 9 viram, 4 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 14/12, botao-2: 0 viram, 0 aceitaram, 4 recusaram (aparelhos)
+- Convite de conta, semana de 14/12, botao: 0 viram, 0 aceitaram, 88 recusaram (aparelhos)
+- Convite de conta, semana de 07/12, sem-detalhe: 212 viram, 128 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 07/12, repique: 8 viram, 0 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 07/12, botao-2: 0 viram, 0 aceitaram, 8 recusaram (aparelhos)
+- Convite de conta, semana de 07/12, botao: 0 viram, 0 aceitaram, 74 recusaram (aparelhos)
+- Convite de conta, semana de 30/11, sem-detalhe: 257 viram, 146 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 30/11, repique: 10 viram, 1 aceitaram, 0 recusaram (aparelhos)
+- Convite de conta, semana de 30/11, botao-2: 0 viram, 0 aceitaram, 9 recusaram (aparelhos)
+- Convite de conta, semana de 30/11, botao: 0 viram, 0 aceitaram, 105 recusaram (aparelhos)
+- Versoes em 7 dias, android, 297 aparelhos: 3.4.0 286 (96 por 100), 3.6.0 9 (3 por 100), 3.2.0 1 (0 por 100), 3.3.0 1 (0 por 100)
+- Versoes em 7 dias, ios, 3 aparelhos: 3.5.0 2 (67 por 100), 1.5.0 1 (33 por 100)
+- Versoes em 7 dias, web, 14 aparelhos: 3.6.0 13 (93 por 100), 3.7.0 1 (7 por 100)
+- Aulas, 30 dias: 657 aberturas em 300 aparelhos. Aparelho repete entre aulas, entao as partes nao somam o total
+- Por aula, aberturas/aparelhos (as 10 maiores): vid-manual-habitos 156/151; basics 38/38; trait-highkm 43/37; fund-systems 27/26; diy-battery 24/22; diag-noises 21/21; sit-just-bought 20/20; sit-no-history 19/19; diag-puxa-ao-frear 19/18; diy-airfilter 18/18
+- Por porta, aberturas/aparelhos: inicio 159/125; quiz 94/90; trilha 192/75; relacionada 85/55; sintoma 44/37; tema 42/24; para-seu-carro 24/23; aviso 16/14; busca 1/1
+- Erros em 7 dias por origem: fora-do-padrao 18, push 3, rag 1
+
 ## Fontes externas (pacote bruto mais recente por fonte)
 - admob (2026-12-27): {"apps":["ca-app-pub-9316035916536420~8094986125"],"nota":"sem linhas do app do Mentorque no periodo","moeda":"USD","porDia":[],"ganhos7d":0,"impressoes7d":0}
 - app_store_connect (2026-12-27): {"versoes":[{"estado":"READY_FOR_SALE","versao":"3.4","criadaEm":"2026-11-15T08:04:37-08:00"},{"estado":"READY_FOR_SALE","versao":"3.3","criadaEm":"2026-10-26T10:37:45-07:00"},{"estado":"READY_FOR_SALE","versao":"3.2","criadaEm":"2026-10-17T05:56:08-07:00"},{"estado":"READY_FOR_SALE","versao":"3.1","criadaEm":"2026-10-07T03:11:42-07:00"},{"estado":"READY_FOR_SALE","versao":"3.0","criadaEm":"2026-1...
 - app_store_downloads (2026-12-27): {"dia":"2026-12-25","nota":"sem transacoes na App Store no dia (a Apple nao gera relatorio quando nao ha nenhuma; exclui TestFlight)","atualizacoes":0,"downloadsApp":0}
 - appsflyer (2026-12-27): {"ios":{"pagas":0,"linhas":[{"custo":null,"fonte":"Organic","leais":1,"sessoes":0,"campanha":null,"instalacoes":2}],"semCusto":true,"organicas":2,"fontesPagas":[],"instalacoes":2},"pagas":144,"avisos":["A AppsFlyer conta por baixo: em 22/09/2026 foram medidos 25% dos aparelhos Android da 2.7.0 que nunca subiram o SDK. Use proporcao entre fontes, nao total absoluto.","Custo vazio em todas as linhas...
 - google_ads (2026-12-27): {"conta":"Mentorque","porDia":[{"dia":"2026-12-20","custo":4.99434,"cliques":15,"conversoes":10,"impressoes":524,"interacoes":133},{"dia":"2026-12-21","custo":4.629434,"cliques":18,"conversoes":10,"impressoes":565,"interacoes":144},{"dia":"2026-12-22","custo":5.489668,"cliques":14,"conversoes":6,"impressoes":325,"interacoes":85},{"dia":"2026-12-23","custo":2.004658,"cliques":12,"conversoes":7,"imp...
+- instagram_comentarios (2026-12-27): {"dias7":{"semRegra":0,"deAnuncio":0,"comentarios":0},"dias30":{"semRegra":0,"deAnuncio":0,"comentarios":0},"contandoDesde":"27/12/2026"}
 - meta_ads (2026-12-27): {"conta":"Mentorque Ads","moeda":"BRL","contas":[{"id":"act_1071232758617319","nome":"Mentorque Ads","moeda":"BRL"}],"porDia":[{"dia":"2026-12-20","gasto":54.22,"cliques":160,"impressoes":8001,"instalacoes":96},{"dia":"2026-12-21","gasto":37.39,"cliques":101,"impressoes":5646,"instalacoes":46},{"dia":"2026-12-22","gasto":48.66,"cliques":136,"impressoes":6803,"instalacoes":84},{"dia":"2026-12-23","...
 - play_console (2026-12-27): Vitals do Play: o dado mais novo e de 2026-12-23, 4 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-12-26, o coletor pediu ate la e 3 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 2 dia(s). Crash em 0% dos 60 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento. (o pacote bruto esta no JSON do fim)
-- play_downloads (2026-12-27): {"de":"2026-12-01","ok":true,"ate":"2026-12-22","dias":[{"dia":"2026-12-01","ativos":2516,"instalacoes":68,"desinstalacoes":37},{"dia":"2026-12-02","ativos":2518,"instalacoes":53,"desinstalacoes":38},{"dia":"2026-12-03","ativos":2508,"instalacoes":55,"desinstalacoes":41},{"dia":"2026-12-04","ativos":2570,"instalacoes":43,"desinstalacoes":25},{"dia":"2026-12-05","ativos":2550,"instalacoes":39,"desi...
+- play_downloads (2026-12-27): Instalacoes do Play (Android), 7 dias ate 2026-12-22 (5 dias atras: a Play atrasa): 347 instalaram e 261 desinstalaram, 75 saidas para cada 100 entradas, saldo +86. Nos 7 anteriores: 330 e 288, 87 saidas para cada 100 entradas. Aparelhos com o app: 2704. Quem sai nem sempre entrou nesta semana: e fluxo contra fluxo, NAO retencao. (o pacote bruto esta no JSON do fim)
 - revenuecat (2026-12-27): {"mrr":0,"nota":"active_users e new_customers contam APARELHOS que abriram o app (inclui TestFlight e aparelhos de teste do dono); pessoas reais = contas do banco e regua de uso do funil","revenue":0,"active_users":1370,"active_trials":1,"new_customers":1297,"active_subscriptions":0}
 - search_console (2026-12-27): {"porDia":[{"dia":"2026-11-29","cliques":0,"impressoes":0},{"dia":"2026-11-30","cliques":0,"impressoes":0},{"dia":"2026-12-01","cliques":0,"impressoes":4},{"dia":"2026-12-02","cliques":0,"impressoes":5},{"dia":"2026-12-03","cliques":0,"impressoes":3},{"dia":"2026-12-04","cliques":0,"impressoes":2},{"dia":"2026-12-05","cliques":0,"impressoes":4},{"dia":"2026-12-06","cliques":0,"impressoes":4},{"dia...
 - stripe (2026-12-27): {"moeda":null,"mrrCentavos":0,"assinaturasAtivas":0,"receita30dCentavos":190}
-- vercel (2026-12-27): {"ultimo":{"alvo":null,"estado":"READY","quando":"2026-12-26T18:50:21.609Z"},"comErro7d":1,"deploys7d":20,"prontos7d":15}
+- vercel (2026-12-27): {"ultimo":{"alvo":"production","estado":"READY","quando":"2026-12-27T15:05:16.779Z"},"comErro7d":0,"deploys7d":20,"prontos7d":11}
 - vercel_analytics (2026-12-27): {"janela":"7 dias ate a hora da coleta","porCaminho":[{"paginas":75,"visitantes":44,"requestPath":"/embed"},{"paginas":22,"visitantes":21,"requestPath":"/"},{"paginas":21,"visitantes":13,"requestPath":"/privacidade"},{"paginas":10,"visitantes":10,"requestPath":"/auth-bridge"},{"paginas":19,"visitantes":9,"requestPath":"/excluir-conta"},{"paginas":8,"visitantes":6,"requestPath":"/app"},{"paginas":4...
 - youtube (2026-12-27): {"recentes":[{"views":8,"titulo":"A ECU do carro mede ou calcula?","publicadoEm":"2026-10-13T21:36:22Z"},{"views":1,"titulo":"Siglas de Carros Hibridos","publicadoEm":"2026-10-13T21:35:08Z"},{"views":0,"titulo":"Contrapressao em motores Turbo","publicadoEm":"2026-10-13T21:33:41Z"},{"views":1,"titulo":"VW Virtus TSI vs GM Astra 2.0 - Curva de potencia","publicadoEm":"2026-10-13T21:32:48Z"},{"views"...
 
@@ -88,43 +124,47 @@ docs/dados/auditoria-das-medidas.md.
 ```json
 {
   "dados": {
-    "geradoEm": "2026-12-27T09:00:10.031Z",
+    "geradoEm": "2026-12-27T15:13:51.271Z",
     "tempos": {
-      "subscriptions": 376,
-      "cadastros": 426,
-      "app_erros": 86,
-      "metricas_diarias": 338,
-      "uso_semanal": 281,
-      "funil_semana": 1073,
-      "uso_diario": 614,
-      "assinaturas_coortes": 48,
-      "cadastros_por_campanha": 71,
-      "assinaturas_conferencia": 61,
-      "ativacao_coortes": 381,
-      "email_resumo_30d": 284,
-      "retencao_coortes": 1191,
-      "paralelo": 2237,
-      "experimentos": 161,
-      "anomalias": 984,
-      "cliques_para_loja": 53,
-      "venda_avulsa_resumo": 81,
-      "aparelhos_ativos": 59,
-      "biela_perguntas": 45,
-      "biela_votos": 57,
-      "vendas_sem_conta": 51,
-      "saida_motivos": 45,
-      "estado_da_base": 1758,
-      "funil_etapas": 122,
-      "contas_criadas_desde": 57,
-      "funil_etapas_primeira": 143,
-      "total": 5874
+      "subscriptions": 268,
+      "cadastros": 337,
+      "app_erros": 84,
+      "metricas_diarias": 264,
+      "uso_semanal": 425,
+      "uso_diario": 675,
+      "funil_semana": 1059,
+      "assinaturas_coortes": 56,
+      "cadastros_por_campanha": 117,
+      "assinaturas_conferencia": 38,
+      "ativacao_coortes": 328,
+      "email_resumo_30d": 323,
+      "retencao_coortes": 2070,
+      "paralelo": 3097,
+      "experimentos": 163,
+      "anomalias": 955,
+      "cliques_para_loja": 52,
+      "venda_avulsa_resumo": 69,
+      "aparelhos_ativos": 53,
+      "biela_perguntas": 46,
+      "biela_votos": 53,
+      "vendas_sem_conta": 27,
+      "aulas_vistas": 51,
+      "funil_etapas_por_semana": 126,
+      "convite_de_conta_por_semana": 56,
+      "aparelhos_por_versao": 85,
+      "saida_motivos": 54,
+      "estado_da_base": 1667,
+      "funil_etapas": 112,
+      "contas_criadas_desde": 54,
+      "funil_etapas_primeira": 89,
+      "total": 6829
     },
     "falhas": {},
     "funilSemanas": [
       {
         "semana": "2026-12-21",
-        "aberturas": 359,
-        "visitantes": 249,
+        "aberturas": 369,
+        "visitantes": 253,
         "cadastros": 46,
         "viram_paywall": 42,
         "iniciaram_checkout": 4,
@@ -135,7 +175,7 @@ docs/dados/auditoria-das-medidas.md.
         "viram_paywall_pessoas": 37,
         "iniciaram_checkout_pessoas": 4,
         "assinaturas_pessoas": 0,
-        "ativaram_pessoas": 100,
+        "ativaram_pessoas": 102,
         "aberturas_sem_identidade": 0
       },
       {
@@ -339,7 +379,7 @@ docs/dados/auditoria-das-medidas.md.
       "desencontros": 0
     },
     "cadastrosPorDia": {
-      "2026-12-13": 15,
+      "2026-12-13": 11,
       "2026-12-14": 11,
       "2026-12-15": 4,
       "2026-12-16": 18,
@@ -356,30 +396,21 @@ docs/dados/auditoria-das-medidas.md.
       "2026-12-27": 1
     },
     "erros7d": {
-      "total": 26,
+      "total": 22,
       "top": [
         {
           "mensagem": "app fechou sozinho em: tela: home",
-          "total": 8,
+          "total": 7,
           "ultimo": "2026-12-24",
-          "aparelhos": 5,
-          "versoes": [
-            "3.4.0"
-          ]
-        },
-        {
-          "mensagem": "login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:",
-          "total": 4,
-          "ultimo": "2026-12-23",
           "aparelhos": 4,
           "versoes": [
             "3.4.0"
           ]
         },
         {
-          "mensagem": "push: interruptor ligado, mas a permissão do sistema está \"prompt\"",
+          "mensagem": "login nativo google: Google Sign-In cancelled by user ([16] Cancelled by user.) package=mentorque.app signingSha1=E5:1C:",
           "total": 3,
-          "ultimo": "2026-12-26",
+          "ultimo": "2026-12-23",
           "aparelhos": 3,
           "versoes": [
             "3.4.0"
@@ -387,9 +418,18 @@ docs/dados/auditoria-das-medidas.md.
         },
         {
           "mensagem": "app fechou sozinho em: tela: addCar",
-          "total": 3,
+          "total": 2,
           "ultimo": "2026-12-20",
-          "aparelhos": 3,
+          "aparelhos": 2,
+          "versoes": [
+            "3.4.0"
+          ]
+        },
+        {
+          "mensagem": "push: interruptor ligado, mas a permissão do sistema está \"prompt\"",
+          "total": 2,
+          "ultimo": "2026-12-26",
+          "aparelhos": 2,
           "versoes": [
             "3.4.0"
           ]
@@ -404,48 +444,62 @@ docs/dados/auditoria-das-medidas.md.
           ]
         }
       ],
-      "aparelhosComErro": 19,
+      "porOrigem": [
+        {
+          "origem": "fora-do-padrao",
+          "total": 18
+        },
+        {
+          "origem": "push",
+          "total": 3
+        },
+        {
+          "origem": "rag",
+          "total": 1
+        }
+      ],
+      "aparelhosComErro": 16,
       "aparelhosAtivos": {
-        "android": 313,
+        "android": 297,
         "web": 14,
         "ios": 3
       },
       "porClasse": {
         "defeito": {
-          "relatos": 21,
-          "aparelhos": 14
+          "relatos": 18,
+          "aparelhos": 12
         },
         "desistencia": {
-          "relatos": 5,
-          "aparelhos": 5
+          "relatos": 4,
+          "aparelhos": 4
         },
         "ambiente": {
           "relatos": 0,
           "aparelhos": 0
         }
       },
-      "aparelhosComDefeito": 14,
+      "aparelhosComDefeito": 12,
       "linha": {
-        "texto": "Erros no app: 26 relatos no app em 7 dias; 21 de defeito em 14 aparelho(s); 5 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 14 de 330 aparelhos ativos com defeito (4.2%) [ativos: android 313, web 14, ios 3]",
+        "texto": "Erros no app: 22 relatos no app em 7 dias; 18 de defeito em 12 aparelho(s); 4 de desistencia (a pessoa fechou o login, NAO e falha); 0 de ambiente (sem rede). 12 de 314 aparelhos ativos com defeito (3.8%) [ativos: android 297, web 14, ios 3]",
         "legivel": true,
         "motivo": ""
       },
       "alarme": {
         "deveAvisar": false,
         "texto": "",
-        "silencio": "14 de 330 aparelhos com defeito (4.2%), abaixo do teto de 10%"
+        "silencio": "12 de 314 aparelhos com defeito (3.8%), abaixo do teto de 10%"
       }
     },
     "email30d": {
-      "enviados": 1199,
+      "enviados": 1239,
       "semId": 5,
       "semEventos": 3,
       "porChave": [
         {
           "chave": "d2",
-          "enviados": 430,
-          "comId": 427,
-          "entregues": 425,
+          "enviados": 433,
+          "comId": 430,
+          "entregues": 428,
           "abertos": 19,
           "clicados": 2,
           "problemas": 1,
@@ -454,36 +508,36 @@ docs/dados/auditoria-das-medidas.md.
         },
         {
           "chave": "d0",
-          "enviados": 402,
-          "comId": 402,
-          "entregues": 389,
+          "enviados": 405,
+          "comId": 405,
+          "entregues": 391,
           "abertos": 20,
           "clicados": 3,
           "problemas": 14,
-          "taxaAbertura": 5,
+          "taxaAbertura": 4.9,
           "taxaClique": 0.7
         },
         {
           "chave": "d5",
-          "enviados": 255,
-          "comId": 253,
-          "entregues": 250,
-          "abertos": 7,
+          "enviados": 275,
+          "comId": 273,
+          "entregues": 270,
+          "abertos": 9,
           "clicados": 1,
           "problemas": 3,
-          "taxaAbertura": 2.8,
+          "taxaAbertura": 3.3,
           "taxaClique": 0.4
         },
         {
           "chave": "d9",
-          "enviados": 71,
-          "comId": 71,
-          "entregues": 70,
-          "abertos": 2,
+          "enviados": 85,
+          "comId": 85,
+          "entregues": 84,
+          "abertos": 4,
           "clicados": 1,
           "problemas": 0,
-          "taxaAbertura": 2.8,
-          "taxaClique": 1.4
+          "taxaAbertura": 4.7,
+          "taxaClique": 1.2
         },
         {
           "chave": "parado-2",
@@ -634,8 +688,8 @@ docs/dados/auditoria-das-medidas.md.
       "porDia": [
         {
           "dia": "2026-12-27",
-          "usuarios": 3,
-          "aberturas": 3,
+          "usuarios": 12,
+          "aberturas": 13,
           "aberturas_sem_identidade": 0
         },
         {
@@ -720,9 +774,9 @@ docs/dados/auditoria-das-medidas.md.
       "porSemana": [
         {
           "semana": "2026-12-21",
-          "usuarios_ativos": 237,
-          "aberturas": 342,
-          "aberturas_por_usuario": 1.4,
+          "usuarios_ativos": 241,
+          "aberturas": 352,
+          "aberturas_por_usuario": 1.5,
           "aberturas_sem_identidade": 0
         },
         {
@@ -779,11 +833,12 @@ docs/dados/auditoria-das-medidas.md.
         {
           "coorte": "2026-12-21",
           "cadastrados": 43,
-          "voltaram_d1_7": 8,
+          "voltaram_d1_7": 9,
           "voltaram_d8_30": 0,
           "semana_fechada": false,
           "d1_7_fechada": false,
-          "d8_30_fechada": false
+          "d8_30_fechada": false,
+          "voltaram_d1_30": 9
         },
         {
           "coorte": "2026-12-14",
@@ -792,7 +847,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 1,
           "semana_fechada": true,
           "d1_7_fechada": false,
-          "d8_30_fechada": false
+          "d8_30_fechada": false,
+          "voltaram_d1_30": 22
         },
         {
           "coorte": "2026-12-07",
@@ -801,7 +857,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 2,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": false
+          "d8_30_fechada": false,
+          "voltaram_d1_30": 16
         },
         {
           "coorte": "2026-11-30",
@@ -810,7 +867,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 19,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": false
+          "d8_30_fechada": false,
+          "voltaram_d1_30": 33
         },
         {
           "coorte": "2026-11-23",
@@ -819,7 +877,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 18,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": false
+          "d8_30_fechada": false,
+          "voltaram_d1_30": 36
         },
         {
           "coorte": "2026-11-16",
@@ -828,7 +887,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 24,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": true
+          "d8_30_fechada": true,
+          "voltaram_d1_30": 45
         },
         {
           "coorte": "2026-11-09",
@@ -837,7 +897,8 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 16,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": true
+          "d8_30_fechada": true,
+          "voltaram_d1_30": 28
         },
         {
           "coorte": "2026-11-02",
@@ -846,12 +907,13 @@ docs/dados/auditoria-das-medidas.md.
           "voltaram_d8_30": 23,
           "semana_fechada": true,
           "d1_7_fechada": true,
-          "d8_30_fechada": true
+          "d8_30_fechada": true,
+          "voltaram_d1_30": 36
         }
       ],
       "linhasRetencao": [
         {
-          "texto": "Retencao, coorte 2026-12-21: 43 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2027-01-04; hoje sao 8, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-27; hoje sao 0, PISO)",
+          "texto": "Retencao, coorte 2026-12-21: 43 cadastrados, 1 a 7 dias AINDA NAO DA PARA LER (fecha em 2027-01-04; hoje sao 9, PISO), 8 a 30 dias AINDA NAO DA PARA LER (fecha em 2027-01-27; hoje sao 0, PISO)",
           "legivel": false,
           "motivo": "janela(s) em aberto: 1 a 7 dias e 8 a 30 dias"
         },
@@ -876,17 +938,17 @@ docs/dados/auditoria-das-medidas.md.
           "motivo": "janela(s) em aberto: 8 a 30 dias"
         },
         {
-          "texto": "Retencao, coorte 2026-11-16: 126 cadastrados, 31 voltaram em 1 a 7 dias, 24 em 8 a 30 dias. AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM (quem voltou nas duas conta nas duas): volta em 30 dias fica ENTRE 31 e 55 de 126 (25 a 44 por 100), e a view nao da a uniao",
+          "texto": "Retencao, coorte 2026-11-16: 126 cadastrados, 31 voltaram em 1 a 7 dias, 24 em 8 a 30 dias. Volta em 30 dias: 45 de 126 (36 por 100), cada pessoa contada uma vez",
           "legivel": true,
           "motivo": ""
         },
         {
-          "texto": "Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 16 em 8 a 30 dias. AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM (quem voltou nas duas conta nas duas): volta em 30 dias fica ENTRE 17 e 33 de 86 (20 a 38 por 100), e a view nao da a uniao",
+          "texto": "Retencao, coorte 2026-11-09: 86 cadastrados, 17 voltaram em 1 a 7 dias, 16 em 8 a 30 dias. Volta em 30 dias: 28 de 86 (33 por 100), cada pessoa contada uma vez",
           "legivel": true,
           "motivo": ""
         },
         {
-          "texto": "Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 23 em 8 a 30 dias. AS DUAS JANELAS SE SOBREPOEM e NAO SE SOMAM (quem voltou nas duas conta nas duas): volta em 30 dias fica ENTRE 23 e 45 de 103 (22 a 44 por 100), e a view nao da a uniao",
+          "texto": "Retencao, coorte 2026-11-02: 103 cadastrados, 22 voltaram em 1 a 7 dias, 23 em 8 a 30 dias. Volta em 30 dias: 36 de 103 (35 por 100), cada pessoa contada uma vez",
           "legivel": true,
           "motivo": ""
         }
@@ -1039,6 +1101,10 @@ docs/dados/auditoria-das-medidas.md.
           {
             "tema": "pneus",
             "total": 1
+          },
+          {
+            "tema": "vazamento",
+            "total": 1
           }
         ],
         "deAtalho": [
@@ -1064,21 +1130,21 @@ docs/dados/auditoria-das-medidas.md.
           }
         ],
         "porOrigem": {
+          "sintoma": 28,
           "livre": 87,
-          "sintoma": 27,
           "sugerida": 44,
           "continuacao": 5
         },
-        "total": 163
+        "total": 164
       },
       "linha": {
-        "texto": "Perguntas ao Biela: 163 em 30 dias, 114 com palavras da pessoa e 44 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 44, eletrica 13, motor 12, suspensao 11, combustivel 9",
+        "texto": "Perguntas ao Biela: 164 em 30 dias, 115 com palavras da pessoa e 44 de atalho da tela (atalho NAO e demanda, e a ordem dos nossos botoes). Temas do que a pessoa escreveu: outro 44, eletrica 13, motor 12, suspensao 11, combustivel 9",
         "legivel": true,
         "motivo": ""
       },
       "premium": {
         "com": 1,
-        "sem": 162
+        "sem": 163
       },
       "votos": {
         "total": 40,
@@ -1088,19 +1154,23 @@ docs/dados/auditoria-das-medidas.md.
         "quadro": {
           "daPessoa": [
             {
-              "tema": "outro",
-              "total": 12
-            },
-            {
-              "tema": "eletrica",
-              "total": 3
-            },
-            {
               "tema": "motor",
-              "total": 3
+              "total": 10
             },
             {
               "tema": "suspensao",
+              "total": 5
+            },
+            {
+              "tema": "barulho",
+              "total": 2
+            },
+            {
+              "tema": "eletrica",
+              "total": 2
+            },
+            {
+              "tema": "partida",
               "total": 2
             },
             {
@@ -1149,8 +1219,8 @@ docs/dados/auditoria-das-medidas.md.
           "porOrigem": {
             "livre": 19,
             "sugerida": 11,
-            "sintoma": 8,
-            "continuacao": 2
+            "sintoma": 9,
+            "continuacao": 1
           },
           "total": 40
         }
@@ -1216,24 +1286,24 @@ docs/dados/auditoria-das-medidas.md.
         "janelas": [
           {
             "janela": "7d",
-            "podiam_ver": 28,
-            "viram": 28,
-            "tocaram": 4,
+            "podiam_ver": 24,
+            "viram": 24,
+            "tocaram": 2,
             "toques_por_produto": {
-              "pacote_2": 2,
-              "pacote_10": 2
+              "pacote_2": 1,
+              "pacote_10": 1
             },
             "compras": 1,
             "compras_por_produto": {
               "pacote_2": 1
             },
             "receita_centavos": 190,
-            "recusas": 6
+            "recusas": 4
           },
           {
             "janela": "30d",
             "podiam_ver": 156,
-            "viram": 145,
+            "viram": 146,
             "tocaram": 10,
             "toques_por_produto": {
               "pacote_2": 7,
@@ -1248,7 +1318,7 @@ docs/dados/auditoria-das-medidas.md.
             "recusas": 24
           }
         ],
-        "texto": "Venda avulsa, 7 dias: 28 podiam ver os pacotes, 28 viram, 4 tocaram em comprar (pacote_2 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 6 voltaram e levaram recusa de limite. 30 dias: 156 podiam ver os pacotes, 145 viram, 10 tocaram em comprar (pacote_2 7, passe_7d 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 24 voltaram e levaram recusa de limite. \"Viram\" e \"tocaram\" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium. E \"tocaram\" e o TOQUE no botao, nao a pagina do Stripe aberta: checkout que falha ao abrir deixa rastro em app_erros (origem checkout-avulsa). ATENCAO: esse rastro NAO E LEGIVEL NESTE RETRATO, porque o coletor nao traz a coluna origem de app_erros e o erros7d agrupa por mensagem. Entao zero compra aqui NAO autoriza concluir desinteresse: antes de concluir qualquer coisa sobre a oferta, consulte app_erros com origem checkout-avulsa no banco.",
+        "texto": "Venda avulsa, 7 dias: 24 podiam ver os pacotes, 24 viram, 2 tocaram em comprar (pacote_2 1, pacote_10 1), 1 compraram (pacote_2 1) (R$ 1,90), 4 voltaram e levaram recusa de limite. 30 dias: 156 podiam ver os pacotes, 146 viram, 10 tocaram em comprar (pacote_2 7, passe_7d 2, pacote_10 2), 1 compraram (pacote_2 1) (R$ 1,90), 24 voltaram e levaram recusa de limite. \"Viram\" e \"tocaram\" so medem desde 14/11 21h50 UTC. Recusa em versao abaixo da 3.4 nao viu oferta, so o Premium. E \"tocaram\" e o TOQUE no botao, nao a pagina do Stripe aberta. Checkout que falhou ao abrir, 7 dias: 0 (app_erros, origem checkout-avulsa). Mede so a falha que a rota viu: pagina do Stripe aberta e abandonada nao deixa rastro.",
         "semLeitura": false
       }
     },
@@ -1257,7 +1327,7 @@ docs/dados/auditoria-das-medidas.md.
         {
           "origem": "Facebook Ads",
           "campanha": "Lançamento Mentorque",
-          "cadastros_28d": 243
+          "cadastros_28d": 239
         },
         {
           "origem": "organico",
@@ -1289,14 +1359,14 @@ docs/dados/auditoria-das-medidas.md.
             "aparelhos28d": 15
           },
           {
-            "nome": "(sem origem)",
-            "aparelhos7d": 2,
-            "aparelhos28d": 8
-          },
-          {
             "nome": "chatgpt.com",
             "aparelhos7d": 3,
             "aparelhos28d": 6
+          },
+          {
+            "nome": "(sem origem)",
+            "aparelhos7d": 1,
+            "aparelhos28d": 4
           }
         ],
         "porPagina": [
@@ -1307,8 +1377,8 @@ docs/dados/auditoria-das-medidas.md.
           },
           {
             "nome": "home",
-            "aparelhos7d": 3,
-            "aparelhos28d": 12
+            "aparelhos7d": 2,
+            "aparelhos28d": 8
           },
           {
             "nome": "barulho-no-carro",
@@ -2015,7 +2085,7 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "abriu_app",
         "para": "viu_paywall",
-        "antes": 1387,
+        "antes": 1390,
         "depois": 199,
         "validoDesde": "2026-08-22",
         "ressalvas": [
@@ -2023,7 +2093,7 @@ docs/dados/auditoria-das-medidas.md.
         ],
         "taxa": 14.3,
         "motivo": null,
-        "perdidos": 1188
+        "perdidos": 1191
       },
       {
         "de": "cadastro",
@@ -2052,8 +2122,8 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "comecou_onboarding",
         "para": "terminou_onboarding",
-        "antes": 1278,
-        "depois": 1076,
+        "antes": 1279,
+        "depois": 1077,
         "validoDesde": "2026-09-01",
         "ressalvas": [],
         "taxa": 84.2,
@@ -2063,8 +2133,8 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "terminou_onboarding",
         "para": "abriu_cadastro_de_carro",
-        "antes": 1076,
-        "depois": 1048,
+        "antes": 1077,
+        "depois": 1049,
         "validoDesde": "2026-09-01",
         "ressalvas": [],
         "taxa": 97.4,
@@ -2074,8 +2144,8 @@ docs/dados/auditoria-das-medidas.md.
       {
         "de": "abriu_cadastro_de_carro",
         "para": "cadastrou_carro",
-        "antes": 1048,
-        "depois": 812,
+        "antes": 1049,
+        "depois": 813,
         "validoDesde": "2026-09-01",
         "ressalvas": [
           "isto é ATO, e conta só quem cadastrou DENTRO da janela. Para quantos TÊM carro hoje, some as contas em estado_da_base: o ato não enxerga quem cadastrou antes do instrumento (23/08/2026) nem quem usa como convidado, sem conta"
@@ -2095,8 +2165,8 @@ docs/dados/auditoria-das-medidas.md.
       "contas_com_estado": 1377,
       "contas_com_carro": 1344,
       "contas_com_servico": 142,
-      "contas_ativas_7d": 60,
-      "contas_ativas_30d": 383
+      "contas_ativas_7d": 54,
+      "contas_ativas_30d": 373
     },
     "anomalias": [
       {
@@ -2109,18 +2179,18 @@ docs/dados/auditoria-das-medidas.md.
         "anomalia": "acao que costuma ser a ultima",
         "plataforma": "android",
         "quantas": 35,
-        "detalhe": "de 95 vezes de viu_paywall (36.8%), base da plataforma 11.8%; indicio, nao prova"
+        "detalhe": "de 94 vezes de viu_paywall (37.2%), base da plataforma 11.9%; indicio, nao prova"
       },
       {
         "anomalia": "acao que costuma ser a ultima",
         "plataforma": "android",
-        "quantas": 31,
-        "detalhe": "de 71 vezes de viu_avulsa (43.7%), base da plataforma 11.8%; indicio, nao prova"
+        "quantas": 30,
+        "detalhe": "de 70 vezes de viu_avulsa (42.9%), base da plataforma 11.9%; indicio, nao prova"
       },
       {
         "anomalia": "app fechou sozinho",
         "plataforma": "android",
-        "quantas": 30,
+        "quantas": 29,
         "detalhe": "versoes: 3.4.0; PISO, nao taxa: so conta quem reabriu o app"
       }
     ],
@@ -3813,13 +3883,13 @@ docs/dados/auditoria-das-medidas.md.
           "dia": "2026-12-27",
           "dados": {
             "ultimo": {
-              "alvo": null,
+              "alvo": "production",
               "estado": "READY",
-              "quando": "2026-12-26T18:50:21.609Z"
+              "quando": "2026-12-27T15:05:16.779Z"
             },
-            "comErro7d": 1,
+            "comErro7d": 0,
             "deploys7d": 20,
-            "prontos7d": 15
+            "prontos7d": 11
           }
         },
         {
@@ -4196,8 +4266,38 @@ docs/dados/auditoria-das-medidas.md.
               }
             ],
             "cliques28d": 2,
-            "topPaginas": [],
-            "erroPaginas": "Forbidden - perhaps check your credentials?",
+            "topPaginas": [
+              {
+                "pagina": "/",
+                "cliques": 1,
+                "posicao": 7.2,
+                "impressoes": 87
+              },
+              {
+                "pagina": "/sobre",
+                "cliques": 1,
+                "posicao": 7.2,
+                "impressoes": 53
+              },
+              {
+                "pagina": "/carro-gastando-muita-gasolina",
+                "cliques": 0,
+                "posicao": 8.3,
+                "impressoes": 4
+              },
+              {
+                "pagina": "/carro-nao-pega",
+                "cliques": 0,
+                "posicao": 8.1,
+                "impressoes": 37
+              },
+              {
+                "pagina": "/terms",
+                "cliques": 0,
+                "posicao": 5.6,
+                "impressoes": 7
+              }
+            ],
             "topConsultas": [
               {
                 "cliques": 0,
@@ -9969,6 +10069,24 @@ docs/dados/auditoria-das-medidas.md.
           }
         }
       ],
+      "instagram_comentarios": [
+        {
+          "dia": "2026-12-27",
+          "dados": {
+            "dias7": {
+              "semRegra": 0,
+              "deAnuncio": 0,
+              "comentarios": 0
+            },
+            "dias30": {
+              "semRegra": 0,
+              "deAnuncio": 0,
+              "comentarios": 0
+            },
+            "contandoDesde": "27/12/2026"
+          }
+        }
+      ],
       "google_ads": [
         {
           "dia": "2026-12-27",
@@ -10122,6 +10240,25 @@ docs/dados/auditoria-das-medidas.md.
             ],
             "fatiaDeBusca": 3.9,
             "anunciosAtivos": 0,
+            "mudancasJanela": "7 dias, no maximo 50",
+            "mudancasNaConta": [
+              {
+                "por": "GOOGLE_ADS_WEB_CLIENT",
+                "tipo": "CAMPAIGN",
+                "antes": {
+                  "status": "ENABLED"
+                },
+                "campos": [
+                  "status"
+                ],
+                "depois": {
+                  "status": "PAUSED"
+                },
+                "quando": "2026-12-23 10:30",
+                "campanha": "APP | Android | Instalações | BR",
+                "operacao": "UPDATE"
+              }
+            ],
             "acoesDeConversao": [
               {
                 "acao": "Instalações de Mentorque: manutenção do carro (Android) 2026-09-19T10:01:56.697",
@@ -10226,7 +10363,27 @@ docs/dados/auditoria-das-medidas.md.
                 "status": "PAUSED"
               }
             ],
-            "anunciosReprovados": 0
+            "anunciosReprovados": 0,
+            "aptidaoPorCampanha": [
+              {
+                "status": "PAUSED",
+                "aptidao": "PAUSED",
+                "motivos": [
+                  "CAMPAIGN_PAUSED"
+                ],
+                "campanha": "Mentorque Lançamento",
+                "orcamentoPorDia": 20
+              },
+              {
+                "status": "PAUSED",
+                "aptidao": "PAUSED",
+                "motivos": [
+                  "CAMPAIGN_PAUSED"
+                ],
+                "campanha": "APP | Android | Instalações | BR",
+                "orcamentoPorDia": 5
+              }
+            ]
           }
         },
         {
@@ -13129,7 +13286,7 @@ docs/dados/auditoria-das-medidas.md.
                   "custo": null,
                   "fonte": "Facebook Ads",
                   "leais": 60,
-                  "sessoes": 520,
+                  "sessoes": 522,
                   "campanha": "Lançamento Mentorque",
                   "instalacoes": 138
                 },
@@ -14507,6 +14664,12 @@ docs/dados/auditoria-das-medidas.md.
         "parada": false
       },
       {
+        "fonte": "instagram_comentarios",
+        "ultimoDia": "2026-12-27",
+        "diasParado": 0,
+        "parada": false
+      },
+      {
         "fonte": "meta_ads",
         "ultimoDia": "2026-12-27",
         "diasParado": 0,
@@ -14585,6 +14748,62 @@ docs/dados/auditoria-das-medidas.md.
       "texto": "Vitals do Play: o dado mais novo e de 2026-12-23, 4 dias atras, e A PLAY DIZ TER MAIS DO QUE ENTREGA: ela informou dado ate 2026-12-26, o coletor pediu ate la e 3 dia(s) do fim da janela NAO vieram. Isso nao e a Play atrasando, sao dias faltando, e a serie tem 2 dia(s). Crash em 0% dos 60 usuarios distintos. Mede o processo NATIVO, nao a migalha de fechamento.",
       "legivel": true,
       "motivo": ""
+    },
+    "instalacoesPlayLegivel": {
+      "texto": "Instalacoes do Play (Android), 7 dias ate 2026-12-22 (5 dias atras: a Play atrasa): 347 instalaram e 261 desinstalaram, 75 saidas para cada 100 entradas, saldo +86. Nos 7 anteriores: 330 e 288, 87 saidas para cada 100 entradas. Aparelhos com o app: 2704. Quem sai nem sempre entrou nesta semana: e fluxo contra fluxo, NAO retencao.",
+      "legivel": true,
+      "motivo": ""
+    },
+    "aulasLegivel": {
+      "linhas": [
+        "Aulas, 30 dias: 657 aberturas em 300 aparelhos. Aparelho repete entre aulas, entao as partes nao somam o total",
+        "Por aula, aberturas/aparelhos (as 10 maiores): vid-manual-habitos 156/151; basics 38/38; trait-highkm 43/37; fund-systems 27/26; diy-battery 24/22; diag-noises 21/21; sit-just-bought 20/20; sit-no-history 19/19; diag-puxa-ao-frear 19/18; diy-airfilter 18/18",
+        "Por porta, aberturas/aparelhos: inicio 159/125; quiz 94/90; trilha 192/75; relacionada 85/55; sintoma 44/37; tema 42/24; para-seu-carro 24/23; aviso 16/14; busca 1/1"
+      ],
+      "semLeitura": false
+    },
+    "funilPorSemanaLegivel": {
+      "linhas": [
+        "Semana de 21/12 (semana ainda aberta, nao comparar): 241 abriram, 139 comecaram a apresentacao, 121 terminaram, 120 abriram o cadastro do carro, 92 salvaram o carro, 43 criaram conta",
+        "Semana de 14/12: 426 abriram, 338 comecaram a apresentacao, 294 terminaram, 287 abriram o cadastro do carro, 211 salvaram o carro, 93 criaram conta",
+        "Semana de 07/12: 419 abriram, 331 comecaram a apresentacao, 272 terminaram, 264 abriram o cadastro do carro, 214 salvaram o carro, 89 criaram conta",
+        "Semana de 30/11: 465 abriram, 397 comecaram a apresentacao, 332 terminaram, 322 abriram o cadastro do carro, 258 salvaram o carro, 115 criaram conta",
+        "Semana de 23/11: 482 abriram, 393 comecaram a apresentacao, 345 terminaram, 334 abriram o cadastro do carro, 272 salvaram o carro, 132 criaram conta",
+        "Semana de 16/11: 444 abriram, 424 comecaram a apresentacao, 334 terminaram, 319 abriram o cadastro do carro, 242 salvaram o carro, 126 criaram conta",
+        "Semana de 09/11: 368 abriram, 284 comecaram a apresentacao, 231 terminaram, 230 abriram o cadastro do carro, 188 salvaram o carro, 86 criaram conta",
+        "Semana de 02/11: 389 abriram, 303 comecaram a apresentacao, 269 terminaram, 267 abriram o cadastro do carro, 225 salvaram o carro, 103 criaram conta",
+        "Pessoas distintas por semana. Quem abre inclui quem ja tinha conta, entao conta dividida por abertura nao e taxa de conversao"
+      ],
+      "semLeitura": false
+    },
+    "conviteDeContaLegivel": {
+      "linhas": [
+        "Convite de conta, semana de 21/12, sem-detalhe: 91 viram, 54 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 21/12, repique: 8 viram, 1 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 21/12, botao-2: 0 viram, 0 aceitaram, 8 recusaram (aparelhos)",
+        "Convite de conta, semana de 21/12, botao: 0 viram, 0 aceitaram, 34 recusaram (aparelhos)",
+        "Convite de conta, semana de 14/12, sem-detalhe: 208 viram, 111 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 14/12, repique: 9 viram, 4 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 14/12, botao-2: 0 viram, 0 aceitaram, 4 recusaram (aparelhos)",
+        "Convite de conta, semana de 14/12, botao: 0 viram, 0 aceitaram, 88 recusaram (aparelhos)",
+        "Convite de conta, semana de 07/12, sem-detalhe: 212 viram, 128 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 07/12, repique: 8 viram, 0 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 07/12, botao-2: 0 viram, 0 aceitaram, 8 recusaram (aparelhos)",
+        "Convite de conta, semana de 07/12, botao: 0 viram, 0 aceitaram, 74 recusaram (aparelhos)",
+        "Convite de conta, semana de 30/11, sem-detalhe: 257 viram, 146 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 30/11, repique: 10 viram, 1 aceitaram, 0 recusaram (aparelhos)",
+        "Convite de conta, semana de 30/11, botao-2: 0 viram, 0 aceitaram, 9 recusaram (aparelhos)",
+        "Convite de conta, semana de 30/11, botao: 0 viram, 0 aceitaram, 105 recusaram (aparelhos)"
+      ],
+      "semLeitura": false
+    },
+    "versoesLegivel": {
+      "linhas": [
+        "Versoes em 7 dias, android, 297 aparelhos: 3.4.0 286 (96 por 100), 3.6.0 9 (3 por 100), 3.2.0 1 (0 por 100), 3.3.0 1 (0 por 100)",
+        "Versoes em 7 dias, ios, 3 aparelhos: 3.5.0 2 (67 por 100), 1.5.0 1 (33 por 100)",
+        "Versoes em 7 dias, web, 14 aparelhos: 3.6.0 13 (93 por 100), 3.7.0 1 (7 por 100)"
+      ],
+      "semLeitura": false
     },
     "aquisicao": {
       "degraus": [
