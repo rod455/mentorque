@@ -360,7 +360,7 @@ const CEDO = "2026-08-04"; // 28 dias antes, a janela que o /api/dados usa
   // O ARQUIVO QUE O DONO VAI RODAR DIZ A MESMA COISA (26/12/2026). Ele troca a
   // lista inteira do check: um nome a menos ali e um evento que já funciona
   // passa a ser recusado calado.
-  const pendente = ler("../supabase/pendentes/2026-12-26-datas-e-avisos.sql").replace(/--.*$/gm, " ");
+  const pendente = ler("../supabase/pendentes/2026-12-27-pedido-de-nota.sql").replace(/--.*$/gm, " ");
   const noPendente = nomes(pendente, /'([a-z_]+)'/g);
   const diferenca = [...noBanco].filter((e) => !noPendente.has(e)).concat([...noPendente].filter((e) => !noBanco.has(e)));
   conferir("o SQL pendente tem a mesma lista de eventos do funil_eventos.sql", diferenca.length === 0, diferenca.join(", "));

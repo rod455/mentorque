@@ -78,6 +78,8 @@ const EVENTOS_DO_APP = new Set([
   "abriu_quiz_saude", "completou_quiz_saude", "informou_km",
   // A data do carro salva e a volta por um aviso (26/12/2026). Ver lib/app/funil.ts.
   "salvou_data", "abriu_por_aviso",
+  // A folha de pedir nota (27/12/2026): apareceu, respondeu, foi à loja.
+  "pediu_nota", "respondeu_nota", "tocou_avaliar_na_loja",
 ]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

@@ -120,7 +120,12 @@ create table if not exists public.funil_eventos (
     -- dados; migração funil_eventos_datas_e_avisos, 27/12/2026).
     -- `origem` em salvou_data é o tipo da data; em abriu_por_aviso, o nome do
     -- aviso. `extra.detalhe`: sugerida/digitada e lembrete/push.
-    'salvou_data', 'abriu_por_aviso'
+    'salvou_data', 'abriu_por_aviso',
+    -- A folha de pedir nota (27/12/2026, pedido do ASO; migração
+    -- funil_eventos_pedido_de_nota, em supabase/pendentes até o sim do dono).
+    -- `origem`: o momento que armou a folha, ou a loja no toque.
+    -- `extra.detalhe`: nota-1 a nota-5.
+    'pediu_nota', 'respondeu_nota', 'tocou_avaliar_na_loja'
   )),
 
   anon_id    text,

@@ -143,6 +143,16 @@ export type EventoFunil =
   // "lembrete" (do aparelho) ou "push" (do servidor).
   | "salvou_data"
   | "abriu_por_aviso"
+  // A FOLHA DE PEDIR NOTA (27/12/2026, pedido do ASO de 15/12). A máquina que
+  // existe para produzir avaliação de loja era a única sem rastro: 1.922
+  // instalações entre 01/11 e 10/12, nenhuma avaliação nova em 30 dias, e não
+  // dava para dizer se o pedido não aparece ou se ninguém toca em avaliar.
+  // `origem` em pediu e respondeu é o momento que armou a folha
+  // (primeiro-servico, tres-aulas-trilha, biela-util); em tocou, a loja.
+  // `detalhe` em respondeu e tocou é a nota, "nota-1" a "nota-5". Nunca o texto.
+  | "pediu_nota"
+  | "respondeu_nota"
+  | "tocou_avaliar_na_loja"
   // Único evento técnico da lista: o desfecho da subida do SDK de atribuição
   // (lib/app/atribuicao.ts). Ele não mede comportamento de ninguém, mede se a
   // nossa própria medição está viva no aparelho.

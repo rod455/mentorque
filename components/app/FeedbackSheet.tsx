@@ -8,6 +8,7 @@ import { EVENTO, type MotivoFeedback } from "@/lib/app/feedbackPrompt";
 import { effectiveStorePlatform, isNativeApp, nativePlatform, openExternal, storeListingUrl } from "@/lib/app/wrapper";
 import { APP_STORE_REVIEW_URL, PLAY_STORE_REVIEW_URL } from "@/lib/stores";
 import { APP_VERSION } from "@/lib/app/content";
+import { funil } from "@/lib/app/funil";
 import { Button } from "@/components/ui/Button";
 import { Sheet, inputCls, useContent } from "./ui";
 
@@ -35,7 +36,8 @@ export function FeedbackSheet() {
 
   useEffect(() => {
     const h = (e: Event) => {
-      setMotivo((e as CustomEvent<MotivoFeedback>).detail ?? null);
+      const armou = (e as CustomEvent<MotivoFeedback>).detail ?? null;
+      setMotivo(armou);
       setNota(null);
       setTexto("");
       setEmail(s.email ?? "");
@@ -44,6 +46,7 @@ export function FeedbackSheet() {
       // O pedido conta a partir daqui, mesmo que a pessoa feche sem responder:
       // o que precisa ficar registrado é que o app já interrompeu uma vez.
       patchFeedback({ perguntadoEm: hojeISO() });
+      funil("pediu_nota", { origem: armou ?? undefined });
     };
     window.addEventListener(EVENTO, h);
     return () => window.removeEventListener(EVENTO, h);
@@ -52,10 +55,17 @@ export function FeedbackSheet() {
   const escolher = (n: number) => {
     setNota(n);
     patchFeedback({ respondidoEm: hojeISO(), nota: n });
+    funil("respondeu_nota", { origem: motivo ?? undefined, detalhe: `nota-${n}` });
   };
+
+  // O toque é gravado ANTES de abrir a loja: abrir tira o app da frente, e o
+  // envio perderia a corrida.
+  const tocouNaLoja = (loja: "app-store" | "play") =>
+    funil("tocou_avaliar_na_loja", { origem: loja, detalhe: nota != null ? `nota-${nota}` : undefined });
 
   const paraALoja = () => {
     patchFeedback({ foiParaLoja: true });
+    tocouNaLoja(effectiveStorePlatform() === "ios" ? "app-store" : "play");
     openExternal(storeListingUrl());
     setAberta(false);
   };
@@ -64,6 +74,7 @@ export function FeedbackSheet() {
   // ela escolhe qual avaliar pelo navegador.
   const paraLojaEscolhida = (url: string) => {
     patchFeedback({ foiParaLoja: true });
+    tocouNaLoja(url === APP_STORE_REVIEW_URL ? "app-store" : "play");
     openExternal(url);
     setAberta(false);
   };

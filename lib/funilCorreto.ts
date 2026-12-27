@@ -95,6 +95,10 @@ export type EventoFunil =
   // A data salva e a volta por um aviso (26/12/2026). Ver lib/app/funil.ts.
   | "salvou_data"
   | "abriu_por_aviso"
+  // A folha de pedir nota (27/12/2026). Ver lib/app/funil.ts.
+  | "pediu_nota"
+  | "respondeu_nota"
+  | "tocou_avaliar_na_loja"
   | "atribuicao";
 
 export type Natureza = "sessao" | "ato" | "tecnico";
@@ -176,6 +180,9 @@ export const UNIDADE: Record<EventoFunil, Unidade> = {
   informou_km: "aparelho",
   salvou_data: "aparelho",
   abriu_por_aviso: "aparelho",
+  pediu_nota: "aparelho",
+  respondeu_nota: "aparelho",
+  tocou_avaliar_na_loja: "aparelho",
   atribuicao: "aparelho",
   // Nascem no webhook da cobrança, que não tem aparelho. A identidade é o
   // user_id, e por isso eles não se comparam com nada da lista de cima.
@@ -260,6 +267,10 @@ export const NATUREZA: Record<EventoFunil, Natureza> = {
   // Repetem: são quatro datas por carro, todo ano, e um toque por aviso.
   salvou_data: "sessao",
   abriu_por_aviso: "sessao",
+  // A folha volta depois de 30 a 180 dias; responder e ir à loja são atos.
+  pediu_nota: "sessao",
+  respondeu_nota: "ato",
+  tocou_avaliar_na_loja: "ato",
   atribuicao: "tecnico",
 };
 
@@ -316,6 +327,11 @@ export const MEDIDO_DESDE: Record<EventoFunil, string> = {
   // dois. Nas lojas, só com a 3.7; `abriu_por_aviso` só existe em aparelho.
   salvou_data: "2026-12-27",
   abriu_por_aviso: "2026-12-27",
+  // ACERTAR NO DIA EM QUE FOR AO AR: a data vale a partir da migração
+  // funil_eventos_pedido_de_nota. Nas lojas, só com a 3.7.
+  pediu_nota: "2026-12-28",
+  respondeu_nota: "2026-12-28",
+  tocou_avaliar_na_loja: "2026-12-28",
   // Vão no ar com a 1.6. Até a versão chegar aos aparelhos, a cadeia da
   // primeira sessão fica sem medição, e o funil DIZ isso em vez de mostrar
   // zero. Quando a 1.6 estiver publicada, esta data continua valendo: ela
