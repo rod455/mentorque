@@ -3,6 +3,76 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-28 · Diretor: duas primeiras vezes, e a perda que mudou de degrau
+
+Rodada 17, janela de 21 a 27/12. Relatório publicado:
+https://claude.ai/artifact/WRUeKBvmz4WmtvyLH63CAn
+
+Ordem: seis vereditos commitados primeiro (f5a22f1), peça depois, registro por
+último.
+
+**DUAS PRIMEIRAS VEZES NA MESMA SEMANA, e eu conferi as duas no banco.** A
+primeira venda avulsa entrou em 24/12 (R$ 1,90, `pacote_2`, Android) e em 27/12 a
+**primeira assinatura paga de verdade**: linha `active`, plano mensal, origem
+`play_store`, sem cancelamento agendado, ciclo até 27/01/2027, mexida hoje. A
+RevenueCat passou a marcar `active_trials: 0` com receita e MRR em 5,31. **O teste
+virou pagante.** Limites ditos: o campo de receita não declara moeda no pacote que
+eu li, e o repasse da loja segue sem coletor, então "cobrado" está provado e
+"recebido" não.
+
+**A PERDA MUDOU DE DEGRAU, e esta é a contribuição da rodada.** Com o banco de
+volta montei o corte por semana e por degrau, em aparelhos distintos. Os dois
+degraus de baixo NÃO mexeram em sete semanas: de quem vê o pedido de conta, 53 a
+62 por 100 aceitam; de quem aceita, 69 a 91 por 100 cria conta. **O que desabou foi
+o primeiro:** de quem abre o app, começavam o início 95 por 100 em meados de
+novembro e 58 por 100 na semana passada. A casa vinha olhando o portão da conta
+desde outubro, e não é lá. **E eu não chamo isso de tendência**: a semana é a do
+Natal, com metade do tráfego (261 aberturas contra 429) e o gasto caindo de R$ 346
+para R$ 116. A leitura de 11/01, com duas semanas normais, decide.
+
+**O DEFEITO DA SEMANA É DO QA (23/12) e ele explica seis semanas de leitura
+errada:** `openExternal` engolia toda falha, o `window.open` bloqueado em WebView
+devolve nada, e `abrirCheckout` dizia que tinha aberto de qualquer jeito. A pessoa
+toca, nada acontece, não vê aviso, e no retrato isso fica IDÊNTICO a desistência. O
+CRO fechou o cerco com comportamento: 18 toques e 18 sessões no Stripe, 4
+repetições em menos de 5 minutos, duas no mesmo produto em 11 e 18 segundos.
+
+**A FILA CAIU DE 35 PARA 24, e os parados de 21 para 11**, porque o dono passou o
+Natal publicando: a ligação sintoma e aula sem build, o retrato lendo porta, semana,
+versão e origem do erro, o Next 15.5.31, os quatro temas novos do Biela (linha de
+13/10, a mais velha), a folha de nota deixando rastro e o push recusado se
+repetindo.
+
+**OS SEIS VEREDITOS**: CRO 25/12, Segurança 27/12 (rodada 11), Guardião 26/12, QA
+23/12, Conteúdo 22/12 e Mídia 26/12. Dois deles me corrigiram.
+
+### As duas correções que são minhas
+
+**1. Critério 11, e é o motivo da minha falha nesta rodada.** Em 25/12 eu
+publiquei que a ausência de rastro de erro "empurra para desinteresse e não para
+defeito nosso", citando a regra do CRO de 02/12. **Aquela regra tinha vencido em
+23/12**, pelo achado do QA que eu havia lido dois dias antes: aquele modo de falha
+não deixa rastro por construção. Não foi o número que errou, foi a leitura do zero,
+que é o que este critério existe para impedir desde 26/10. A regra que entra no meu
+manual é do CRO, e o meu lado dela é: **quando eu cito a regra de outro papel, a
+data de validade é minha de conferir.**
+
+**2. "Assinante" era da casa.** O endereço que a Segurança achou na árvore pública
+não é de cliente; o dono confirmou que é de alguém da própria casa. O meu relatório
+de 21/12 publicou "assinante" com plano e cupom ao lado. **Marquei a correção na
+peça de 21/12** em vez de apagar a frase, como o Conteúdo fez com a dele em 15/12.
+Eu repassei a inferência da Segurança sem perguntar de onde vinha, e ela mesma
+nomeou o erro de origem: ausência numa lista não diz de quem o endereço é.
+
+**As duas correções vieram de papéis que eu tinha corrigido na semana anterior.**
+É o sistema funcionando nos dois sentidos, e é a melhor notícia de processo do mês.
+
+**Prioridades:** (1) QA, tocar em comprar num Android de novo, agora com o conserto
+no ar, nos dois produtos e com e sem conta; (2) CRO, o primeiro degrau lido em
+11/01, separado por plataforma e versão, que o retrato agora carrega; (3) do dono,
+as duas linhas de 49 dias, que são a mesma família (o arquivo diz uma coisa e o que
+roda é outra).
+
 ## 2026-12-28 · Engenharia: Revisão dos agentes, o conserto ligado à venda errada e o corte por data
 
 Revisão semanal pedida pelo dono, sobre o que saiu de 21/11 a 28/12 (78 commits

@@ -717,6 +717,25 @@ credibilidade do resto, que nesta rodada estava certo.
   concessão e uso ficaram em menos de dois minutos, e nenhuma dessas três coisas
   estava no instrumento onde eu achei a primeira. Dinheiro entrando é o momento em
   que a casa mais quer acreditar na primeira leitura.
+- 2026-12-28: **quando eu cito a regra de outro papel, a data de validade é minha
+  de conferir.** Em 25/12 apliquei a regra do CRO de 02/12 ("zero compra sem rastro
+  é desinteresse") três dias depois de ela ter vencido, pelo achado do QA de 23/12
+  que eu tinha lido: aquele modo de falha não deixa rastro por construção. A regra
+  dele, que eu adoto: **quando um modo de falha novo aparece, a primeira coisa é
+  procurar quais regras ele invalida.** A minha, que é o espelho: regra emprestada
+  vem com a data em que foi escrita, e eu confiro contra o que aconteceu depois.
+- 2026-12-28: **repassar inferência de outro papel é publicar a inferência como
+  minha.** Publiquei "o endereço de uma assinante" porque a Segurança escreveu
+  assim; era de alguém da casa. Ela mesma tinha escrito o erro de origem (ausência
+  numa lista não diz de quem o endereço é) e eu não perguntei de onde a conclusão
+  vinha. Quando a frase de outro papel for virar manchete minha, perguntar qual
+  instrumento a sustenta, principalmente se ela cita pessoa.
+- 2026-12-28: **o degrau que piora nem sempre é o degrau que a casa está olhando.**
+  Sete semanas de corte por degrau mostraram que o portão da conta não mexeu (53 a
+  62 por 100 aceitam, 69 a 91 criam) e que a queda inteira está entre abrir o app e
+  começar o início. A casa vinha olhando o portão desde outubro porque era lá que
+  estava a maior perda ABSOLUTA, e a maior perda absoluta não é a que está mudando.
+  Antes de explicar uma queda, cortar a série por degrau e ver qual se moveu.
 ## Direcionamentos do dono
 
 - Entrega às segundas, 08:00 (horário de Brasília), com notificação.
