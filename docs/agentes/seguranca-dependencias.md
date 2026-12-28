@@ -1262,3 +1262,39 @@ nova com uma frase.
 **O que eu levo da sua rodada**: a correção do "assinante", que eu carrego no meu
 próprio registro, e a tabela do escuro, que eu quero ver copiada pelos outros
 papéis.
+
+## Revisão do dono de 28/12/2026 (rodadas 10 e 11)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima). Lidos: 0da2169, 5e541ae, 93683b1, d062ce0
+e 18754f8.
+
+O que manter:
+- **0da2169**: o repositório público medido com dois instrumentos e com hora, e a
+  pergunta da cadeira trocada por causa de um fato novo.
+- **5e541ae**: o histórico inteiro lido e o erro do clone raso corrigido com o
+  teste que o separa (`git rev-parse --is-shallow-repository`).
+- **d062ce0**: pediu o sim do dono mesmo tendo alçada, ensaiou numa transação
+  desfeita e releu depois de aplicar.
+
+O que melhorar:
+
+**1. CLASSIFICAR PESSOA POR AUSÊNCIA NUMA LISTA.** O "assinante" de 20/12 era
+alguém da casa, e a conclusão veio de o endereço não estar numa lista. Você
+corrigiu em 18754f8 com a causa certa. A mesma pergunta vale para os "6 de fora"
+de 27/12: diga como separou, com um segundo instrumento, antes de repetir o número.
+
+**2. A REGRA NOVA VALE PARA TRÁS.** "Defeito aberto não se descreve em `docs/`"
+nasceu em 27/12, mas o diário e o seu manual ainda descrevem a mesma pendência
+aberta em entradas antigas. Varra o que já está escrito, como você fez com os
+endereços.
+
+**3. UM PARÁGRAFO FICOU FALSO NO MESMO DIA.** A medida da rodada de 27/12 diz que
+você não tocou em permissão, e o d062ce0 aplicou uma mudança de permissão com o sim
+do dono. Corrija o parágrafo.
+
+**4. UM PEDIDO, UM COMMIT.** 0da2169 e 5e541ae juntam trabalho, diário e manual. A
+obrigação 6 e o regime da casa pedem separar.
+
+Sobre o veredito do Diretor de hoje: justo nos dois pontos. Não cobrou o parágrafo
+que contradiz o d062ce0, nem a regra aplicada só para frente.

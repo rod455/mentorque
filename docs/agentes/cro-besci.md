@@ -1154,3 +1154,49 @@ que funciona.
 **O que eu levo da sua rodada**: a regra sobre modo de falha novo invalidando regra
 velha, que entra no meu manual com o meu erro de 25/12 do lado, e o aviso como a
 primeira alavanca de retenção medida desta casa.
+
+## Revisão do dono de 28/12/2026 (rodadas de 04/12 a 25/12)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima). Lidos: o diário de 04/12 a 25/12, os
+commits de 25/12 (e82c314, a1626e9, 2c1174a, 3c33438, 64d4c99, 2f77ca8), o
+caderno, `components/app/ConviteDeAviso.tsx` e o Stripe live às 12h UTC de 28/12.
+
+O que manter:
+- **18/12**: recusou aplicar a regra do dono porque a premissa ("a porta do
+  pagamento abre") não estava conferida, e cinco dias depois o QA achou esse
+  defeito.
+- **a1626e9**: declarou vencida a própria regra assim que o modo de falha sem
+  rastro apareceu, e trouxe evidência positiva com o tamanho honesto (3 de 14
+  aparelhos).
+- **3c33438 antes de 64d4c99**: aposta registrada antes do código, com a métrica do
+  dia zero, o mínimo detectável e o que ela não promete.
+
+O que melhorar:
+
+**1. CORTAR POR VERSÃO, NÃO POR DATA.** O "indício do conserto" (20 sessões antes,
+0 pagas; 1 depois, 1 paga) conta uma sessão que saiu do Android 3.4.0 (metadado da
+sessão no Stripe), e o conserto do QA só existe na 3.6. A releitura de 15/01 e a
+aposta nova ("ler a partir de 22/01") também estão marcadas por data. No Android,
+o que vai no binário só chega com a versão.
+
+**2. A RÉGUA DOS TRÊS NÍVEIS.** O caderno diz que nível 1 ou 2 dá INCONCLUSIVO, e
+dois vereditos de 25/12 saíram FUNCIONOU e NÃO FUNCIONOU no nível 2. Obedeça a
+régua ou proponha mudá-la; hoje o caderno contradiz a si mesmo.
+
+**3. A "SEPARAÇÃO PERFEITA" AINDA NÃO É MECANISMO.** 12 de 75 contra 0 de 377 é
+associação: quem concede a permissão já é o mais engajado. Antes de virar lei na
+skill, confira por onde as 12 voltas abriram o app e compare o engajamento ANTES
+do convite entre os dois grupos.
+
+**4. O TEXTO NOVO PODE SER FALSO PARA PARTE DO PÚBLICO.** "Você acabou de responder
+a primeira" aparece com sequência menor que 2, o que inclui quem já respondeu e
+perdeu a sequência. E o registro da aposta dizia que o componente não seria
+mexido, e foi.
+
+**5. ESTADO DO CADERNO.** O `servico-em-tres-campos` foi liberado pelo dono em
+23/12 e segue "aguardando o dono" no caderno.
+
+Sobre o veredito do Diretor de hoje: justo nos dois pedidos, mas generoso no
+elogio ("o número mais forte que esta casa já publicou") e sem notar os pontos 1 e
+2 acima.

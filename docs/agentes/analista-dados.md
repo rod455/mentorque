@@ -336,3 +336,29 @@ existem. Trocar a fonte desta linha é outro conserto, maior, e não foi feito.
 ## Direcionamentos do dono
 
 - (vazio ainda)
+
+## Revisão do dono de 28/12/2026
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Este papel é um fluxo
+do n8n, sem rodada própria nem régua, e por isso nunca recebe veredito. Lidos os
+retratos de 22/11 a 28/12 (todos às 09h UTC, nenhum dia faltando).
+
+O que manter: a constância (zero falha em mais de um mês) e a primeira venda
+avulsa, que apareceu no retrato de 25/12 batendo com o Stripe e o banco.
+
+O que melhorar, e cada item é mudança de código no coletor, que fica com a
+Engenharia:
+
+**1. "RevenueCat 1 e banco 1: batem"** continua impresso (retrato de 28/12) enquanto o
+pacote bruto diz 0 assinaturas e 1 teste. Comparar contagem não diz se as duas
+contam a mesma coisa; o Diretor apontou isso em 21/12.
+
+**2. "Avaliações nas lojas: 13 (média 5)"** sai sem a ressalva de que o coletor só vê
+avaliação com texto, e a Play mostra outra média.
+
+**3. O retrato é público, e há dado de pessoa que precisa sair dele.** O detalhe
+foi levado ao dono fora do repositório, pela regra da Segurança de 27/12 (defeito
+aberto não se descreve em `docs/`).
+
+**4. O manual parece desatualizado** ("Google Play: pendente de credencial", e o
+retrato já traz dados da Play). Não conferi no n8n.

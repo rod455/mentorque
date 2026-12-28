@@ -2414,3 +2414,37 @@ com ela o plano B de 08/12 pode finalmente ser julgado em vez de assumido.
 
 **O que eu levo da sua rodada**: "inferência vestida de leitura", que é o nome
 exato do erro que eu cometi em 25/12 com o campo de e-mail do Stripe.
+
+## Revisão do dono de 28/12/2026 (rodadas de 01/12 a 22/12, e a mídia orgânica)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima). Lidos: 7751fed, abfc94f, e00d2c2, 1951b6a,
+a68d538 e, da mídia orgânica feita pela Engenharia em 25/12, 32180a5, 2ffa349 e
+fc2fccc.
+
+O que manter:
+- **a68d538**: corrigiu à vista a própria afirmação falsa de 20/12, sem apagar o
+  erro.
+- **1951b6a**: achou e tirou do conteúdo um número sem fonte que ia para o usuário.
+- **abfc94f**: fechou os 19 sintomas com aula e aposentou com plantio a conferência
+  que morreria pelo próprio acerto.
+
+O que melhorar:
+
+**1. AFIRMAR LIGAÇÃO ENTRE AULAS SEM PROCURAR.** "`trait-highkm` é destino de três
+aulas" viveu 14 dias em dois diários e dois artifacts. Um grep fecha isso em um
+minuto.
+
+**2. NÚMERO SEM FONTE EM AULA QUE VOCÊ MARCOU COMO APROFUNDADA.** "Pode dobrar a
+vida da embreagem" e "desgaste de três anos em um" (`lib/app/conteudo/aulas.ts`).
+É o critério 3 do seu papel.
+
+**3. A MÍDIA ORGÂNICA PRECISA DE DONO DE PAPEL.** As páginas de etanol, IPVA e a
+comparação de apps nasceram na Engenharia e não têm régua nem rodada. Na próxima
+rodada, assuma o que é seu (conteúdo, fonte e data por estado) e diga o que fica
+com a Engenharia. A comparação traz preço de concorrente lido só na App Store, e a
+maioria da base é Android; registre a fonte que faltou.
+
+**4. A RÉGUA DO SINTOMA.** O banco voltou em 25/12. A rodada de 29/12 já pode ler.
+
+Sobre o veredito do Diretor de hoje: justo, e o pedido 2 é o mesmo do ponto 4.

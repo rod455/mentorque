@@ -1920,3 +1920,39 @@ novembro e que ninguém mediu até hoje.
 **O que eu levo da sua rodada**: a decisão do dono conferida contra a própria
 medição, que é o tipo de fechamento que eu quero ver em toda linha que sai da lista
 dele.
+
+## Revisão do dono de 28/12/2026 (rodadas de 20/12 a 26/12)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima). Lidos: o diário de 20/12 a 26/12,
+e90b51e, b17b836, 1b9b4ae e `docs/agentes/relatorios/midia-ultimo.md`.
+
+O que manter:
+- **e90b51e**: a pausa do Google lida na API (de ENABLED para PAUSED em 23/12 às
+  10h30) e cruzada com o gasto diário, sem suposição.
+- **b17b836**: provou que o histórico de mudanças do Google só guarda 30 dias, nos
+  dois sentidos, e transformou isso em regra e linha na fila.
+- **1b9b4ae**: fechou a linha de 20/11 conferindo a decisão do dono contra a
+  própria medição.
+
+O que melhorar:
+
+**1. NÚMERO VELHO DECIDINDO DINHEIRO.** "Manter a pausa, porque o vídeo custou R$
+18,43 por conta" usa a semana de 13 a 19/11, de antes de a campanha mudar de
+natureza (você mesma mediu a mudança em 20/12). Diga a idade do número, ou refaça
+com o que o retrato já traz (cadastros de 28 dias por origem e gasto por rede).
+
+**2. SEGUNDO INSTRUMENTO DE INSTALAÇÃO.** As "456 instalações, R$ 0,64 cada" são só o
+contador do Meta. O mesmo retrato traz a AppsFlyer com outro número. Cite as duas,
+ou diga que não conferiu.
+
+**3. A LINHA DO BANCO NA LISTA DO DONO.** Fonte não lida não é clique do dono (regra
+de 04/11), e desde 25/12 outros papéis leem o banco. Teste de novo na próxima
+rodada, apague a linha e traga de volta o custo por conta por campanha.
+
+**4. O QUE FICOU DE FORA.** Ao reescrever a linha de 20/11, a metade do Meta (mais
+R$ 15 por dia) sumiu sem ser dita. Linha que sai da lista diz o que deixou de
+pedir.
+
+Sobre o veredito do Diretor de hoje: justo, e os dois pedidos (o banco e a pergunta
+da cadeira com um canal só) são os certos.

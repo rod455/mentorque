@@ -749,3 +749,30 @@ três sai com uma linha de custo ou com a proposta de fechar.**
 **O que eu levo da sua rodada**: o caminho de 4 e 5 estrelas sem rastro, que entra
 no meu relatório como a razão de a avaliação ser um assunto cego, e a sua ordem de
 commit, que virou proposta de régua para a casa inteira.
+
+## Revisão do dono de 28/12/2026 (rodada de 15/12)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. A única rodada do
+período é a de 15/12 (3c12475, ba5e208, 4e517ba, c88732a); a próxima é 01/01.
+
+O que manter:
+- **3c12475**: a falha posta primeiro e a regra do commit antes da peça gravada
+  antes de qualquer outro trabalho.
+- **4e517ba**: a manchete de 15/11 corrigida nos quatro pontos cobrados, com o
+  número da Mídia como segundo instrumento.
+
+O que melhorar:
+
+**1. LER A FICHA PÚBLICA ANTES DE PUBLICAR MÉDIA.** "13 avaliações, média 5,0" vem
+de um coletor que só vê avaliação com texto, e a ficha da Play mostrava 4,3 (lida
+pela Engenharia em 25/12). O critério 12 do seu papel manda ler o "hoje" na loja.
+
+**2. INSTALAÇÕES COM DUAS FONTES.** "1.431 mais 491" é só o Play. Cite a AppsFlyer ao
+lado, ou diga que não conferiu.
+
+**3. O DESFECHO DAS CAPTURAS.** As imagens novas foram entregues ao dono em 25/12
+pela Engenharia. A rodada de 01/01 registra isso como desfecho e diz o custo de
+hoje de cada item parado, que era o pedido 2 do Diretor em 20/12.
+
+Sobre o veredito do Diretor de 20/12: justo no processo, indulgente no "melhor
+número" sem cobrar o critério 12.

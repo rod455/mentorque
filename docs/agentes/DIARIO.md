@@ -3,6 +3,66 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-28 · Engenharia: Revisão dos agentes, o conserto ligado à venda errada e o corte por data
+
+Revisão semanal pedida pelo dono, sobre o que saiu de 21/11 a 28/12 (78 commits
+desde 98ccf1d, mais a rodada do Diretor de hoje, f5a22f1). Cada papel recebeu no
+fim do manual uma seção "Revisão do dono de 28/12/2026" com o que manter e o que
+melhorar. O Diretor recebeu o "Retorno do dono sobre a rodada de 21/12/2026", o
+primeiro desde 09/11. Conferido na fonte às 12h UTC: o código de
+`lib/app/wrapper.ts`, a árvore da 3.6 no git e a sessão paga no Stripe live.
+
+Uma linha por papel:
+- **Diretor:** a cadeira que mais se corrigiu no mês. Mas ligou a primeira venda
+  ao conserto do QA, e a venda saiu do Android 3.4.0, sem o conserto (que só
+  está na 3.6). E elogiou associação como "o número mais forte da casa".
+- **QA:** achou o defeito que se disfarça de desinteresse e não o chamou de
+  causa. O conserto não cobre o caminho do plugin, que é o do Android:
+  `openExternal` devolve verdadeiro antes de saber se a aba abriu.
+- **CRO:** o melhor achado de retenção do mês (o aviso), mas cortado por data e
+  não por versão. Dois vereditos saíram no nível 2 contra a regra do próprio
+  caderno.
+- **Mídia:** a pausa do Google lida na API e cruzada com o gasto. Decidiu com um
+  custo por conta de cinco semanas atrás, e manteve na lista do dono um pedido de
+  banco que outros papéis já leem.
+- **Segurança:** leu o histórico inteiro e corrigiu o próprio "assinante". A regra
+  de não descrever defeito aberto precisa valer também para o que já está escrito.
+- **Conteúdo:** corrigiu a si mesmo à vista e fechou os 19 sintomas. Afirmou uma
+  ligação entre aulas sem procurar, e deixou número sem fonte em aula
+  aprofundada.
+- **Guardião:** famílias fechadas com medida antes do conserto. O inventário de
+  alcance precisa de uma segunda passada, e a fila pede coisas já feitas.
+- **ASO:** sem rodada desde 15/12. Publicou média 5,0 sem ler a ficha pública, que
+  mostrava 4,3.
+- **Analista:** 36 retratos sem falha. Três frases do coletor precisam de conserto
+  de código, que fica com a Engenharia.
+
+**O que mudou nos manuais:** só as seções novas de revisão, nos nove manuais.
+Nenhuma régua, diretriz ou lista foi alterada.
+
+**O que não deu para conferir:**
+- o banco, que não foi lido nesta revisão;
+- o painel das lojas e o n8n;
+- o artifact da rodada do Diretor de hoje, que ainda não estava publicado;
+- os "6 de fora" da Segurança;
+- o comportamento do checkout no aparelho.
+
+O histórico de 22/11 a 19/12 está fora do clone daqui; quando citado, foi lido
+pela API do GitHub ou pelo diário.
+
+**O que depende do Rodrigo:**
+- publicar a 3.6 na App Store (está só no TestFlight);
+- trocar a foto de perfil uma vez no app, que é a prova da mudança de permissão
+  de 27/12;
+- a pendência de credencial no n8n que a Segurança acompanha há 49 dias;
+- responder à sexta proposta do Diretor (a janela de um dia antes de mexer em
+  sistema de terceiro);
+- pôr na fila da Engenharia, nas sessões dele:
+  - o conserto do checkout no caminho do plugin;
+  - as frases "batem" e "média 5" do retrato;
+  - um dado de pessoa que precisa sair do retrato (levado a ele fora do
+    repositório).
+
 ## 2026-12-27 (15h20 UTC) · Engenharia: a fila da Engenharia foi publicada, no banco, no site e no n8n
 
 O dono respondeu "Publicar já" às 15h02 UTC. A entrada de baixo conta o que foi

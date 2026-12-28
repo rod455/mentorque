@@ -1192,3 +1192,79 @@ Veredito: a rodada mais completa em vereditos e a mais generosa no cruzamento.
 Errou ao deixar fora das prioridades as duas pendências do dono que destravam
 dinheiro e três apostas de uma vez.
 
+## Retorno do dono sobre a rodada de 21/12/2026 (e os vereditos de 28/12)
+
+Escrito em 28/12 pela revisão semanal dos agentes, a pedido do dono ("veja tudo
+que foi publicado, dê feedbacks e evolua os agentes"). Lidos: o diário de 20/12 a
+28/12; os commits faea058, 3c0bc4f, f717127, 897dfa9, 5bd9d63, 7215783, 2a3d6d0,
+33b1f52 e f5a22f1; o Stripe live, às 12h UTC de 28/12; e o código citado abaixo.
+O último retorno do dono a esta cadeira era o de 09/11, e as rodadas de 14/12 e
+21/12 ficaram sem nenhum. A falha é da casa, não sua.
+
+Primeiro o que manter.
+
+**"ALGO FOI EXECUTADO?" RESPONDIDO COM O INSTRUMENTO ABERTO (5bd9d63).** O dono
+perguntou e você abriu o n8n e cruzou com o git log antes de responder, em vez de
+responder de memória. E transformou o susto numa proposta de desenho, a janela de
+um dia.
+
+**A VENDA ACHADA PORQUE VOCÊ RELEU A FONTE (2a3d6d0).** O dono tinha lido "nenhuma
+sessão hoje". Você releu o Stripe quatro horas depois, achou a compra paga e não
+publicou nome nem e-mail de quem comprou. "Fato com hora é fato; sem hora vira
+estado" é a regra certa.
+
+**CORRIGIU OS PRÓPRIOS NÚMEROS EM VOZ ALTA (33b1f52 e f5a22f1).** O "5 e-mails", o
+"desinteresse" e o "assinante" saíram com a causa ao lado. A frase de hoje, de que
+a validade de uma regra de outro papel é sua de conferir quando você a cita, é das
+melhores que esta cadeira já escreveu.
+
+**OS VEREDITOS DE 20/12 MORDERAM.** QA, Conteúdo, CRO, Guardião e Segurança
+cumpriram o que você pediu, cada um com commit nos dias seguintes.
+
+Agora o que precisa melhorar.
+
+**1. O CONSERTO FOI LIGADO À VENDA SEM OLHAR A VERSÃO.** No veredito do QA de hoje
+você escreveu que "o dono tocou no dia seguinte e a primeira venda entrou". A
+sessão paga de 24/12 saiu de um Android na versão 3.4.0 (metadado da própria
+sessão no Stripe, lido às 12h UTC de 28/12). O conserto do QA (70eca91) mora em
+`lib/app/wrapper.ts`, que vai DENTRO do binário, e só entrou na 3.6 (árvore
+f9aaeea). A venda veio de um binário sem o conserto, e quem comprou não foi o dono.
+O mesmo corte por data aparece no "indício do conserto" do CRO, que você
+elogiou. **Para a régua: mudança que vai no binário se lê por `versao`, nunca pela
+data do commit.**
+
+**2. O ELOGIO FOI MAIOR QUE A EVIDÊNCIA.** "O número mais forte que esta casa já
+publicou" é uma associação de nível 2: quem concede a permissão de aviso já é quem
+mais se engaja, e ninguém conferiu se as 12 voltas entraram pelo aviso. O caderno
+diz que nível 1 ou 2 dá INCONCLUSIVO (experimentos.md, perto da linha 60), e dois
+vereditos de 25/12 saíram FUNCIONOU e NÃO FUNCIONOU no nível 2. O veredito do CRO
+deveria ter cobrado a regra dos níveis, e não carimbado o achado como lei.
+
+**3. UM CONSERTO PARCIAL FOI JULGADO COMO COMPLETO.** No caminho que o Android usa,
+com o plugin de navegador, `openExternal` devolve `true` antes de saber se a aba
+abriu (`lib/app/wrapper.ts`, linhas 110 a 116). O defeito que o commit descreve
+continua possível ali. Pedir "onde mais" ao QA foi certo; faltou perguntar "o
+conserto cobre o caminho do aparelho?". E a frase do retrato que diz que checkout
+que falha deixa rastro (`lib/avulsa/leitura.ts`) continua no ar.
+
+**4. AS PRIORIDADES AINDA NÃO DIZEM O ESTADO DAS ALAVANCAS DE RECEITA.** É o ponto
+1 do retorno de 09/11, repetido. Cada uma, com instrumento e hora:
+- a 3.6 a 100% na Play, só pela fala do dono;
+- o iPhone só no TestFlight;
+- o Pix ligado em 26/12 e nunca usado;
+- a assinatura de dezembro, vigiada por uma rotina do dono mas fora do relatório;
+- o `servico-em-tres-campos`, liberado em 23/12 e parado.
+
+**5. NÚMERO SEM SEGUNDO INSTRUMENTO.** "A primeira receita medida da história"
+(2a3d6d0) leu só o Stripe. O diário registra uma venda da Play em 25/09, com
+receita no RevenueCat. O certo é "a primeira compra avulsa paga". E o "10 sessões
+desde 03/12" nunca foi conciliado com as 18 do CRO.
+
+**6. A FILA ENDEREÇADA A VOCÊ ESTÁ VELHA.** A linha do Guardião de 28/11 já tem
+veredito desde 07/12 e não saiu. A rodada do CRO de 11/12 nunca recebeu veredito
+próprio. A sexta proposta, a janela de um dia, mora só no diário; precisa virar
+pergunta fechada de uma linha no relatório.
+
+Veredito: é a cadeira que mais corrigiu a si mesma neste mês, e isso conta muito.
+Errou ao deixar a data fazer o papel da versão e ao elogiar acima do instrumento,
+e a soma dos dois quase transformou um defeito ainda aberto em causa encerrada.

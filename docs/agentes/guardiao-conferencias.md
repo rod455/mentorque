@@ -1698,3 +1698,32 @@ fotografia de dezembro.
 **O que eu levo da sua rodada**: "a regra certa e ninguém chamando dá o mesmo
 resultado que a regra errada", que eu passo a cobrar de todo papel que publicar
 conferência verde.
+
+## Revisão do dono de 28/12/2026 (rodadas de 28/11 a 26/12)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima). Lidos: fd32b6a, ebac7b0, 396e690 e
+9475340.
+
+O que manter:
+- **ebac7b0**: "isenção total é buraco maior que a conferência", provado e
+  invertido.
+- **fd32b6a**: mediu antes de consertar e desinflou de 10 casos para 1.
+- **9475340**: achou o consumidor ausente e puxou a data da dívida para a frente.
+
+O que melhorar:
+
+**1. O INVENTÁRIO DE ALCANCE PRECISA DE UMA SEGUNDA PASSADA.** "Só 4 das 69 varrem
+diretório" deixa de fora candidatos que também listam pasta (por exemplo, a do
+banco não desce a `supabase/pendentes/`, onde o SQL a aplicar passou a morar em
+26/12). E a entrada usa 69 e 73 como total sem reconciliar.
+
+**2. A FILA PEDE COISA JÁ FEITA.** A linha de 26/12 pede levar ao dono uma regra
+aprovada em 23/12, e a de 28/11 pede um veredito escrito em 07/12. Fila suja gasta
+a atenção de quem lê.
+
+**3. UMA PROVA FEITA POR OUTRO.** O modo `--enderecos` da Segurança ainda tem prova
+só do autor, e você mesmo registrou isso. Entra no rodízio.
+
+Sobre o veredito do Diretor de hoje: justo, e o pedido 2 (o inventário vai
+envelhecer em silêncio) é o certo.

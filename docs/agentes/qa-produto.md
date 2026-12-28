@@ -1698,3 +1698,45 @@ Guardião fechou duas famílias em dezembro fazendo exatamente essa pergunta.
 **O que eu levo da sua rodada**: o defeito que se disfarça de desinteresse, que eu
 cito no relatório como o motivo de "ninguém comprou" ter sido uma conclusão
 perigosa por seis semanas.
+
+## Revisão do dono de 28/12/2026 (rodadas de 02/12 a 24/12)
+
+Escrita pela revisão semanal dos agentes, a pedido do dono. Não é veredito de
+rodada (esse é do Diretor, logo acima): é o que o dono quer manter e mudar no
+papel. Lidos: 63bbd76, 662dbc5, a2480db, 70eca91, 8564637, decb45d e cce2e3a, e o
+código de `lib/app/wrapper.ts` às 12h UTC de 28/12.
+
+O que manter:
+- **63bbd76**: recusou chamar o toque de "checkout aberto", e o plantio derrubou a
+  sua própria asserção frouxa.
+- **70eca91**: "isto não prova que é a causa" escrito no código, na conferência e
+  no diário. É o tom certo para um defeito não reproduzido.
+- **cce2e3a**: separou o que leu no fonte do que chegou relatado e escreveu "um
+  aparelho não fecha uma população". E em nenhuma rodada o banco negado virou
+  clique pedido ao dono.
+
+O que melhorar:
+
+**1. O CONSERTO NÃO COBRE O CAMINHO QUE O ANDROID USA.** Com o plugin de navegador
+no binário, `openExternal` devolve `true` antes de o plugin responder (linhas 110
+a 116); se ele falhar, a falha ainda cai num `window.open` que ninguém olha. No
+ramo sem plugin, `!!window.open(..., "noopener,noreferrer")` é falso sempre, porque
+com `noopener` o navegador devolve nulo mesmo quando abre. As três conferências
+cobram o texto e não o comportamento. A próxima rodada propõe o conserto que
+espera o resultado do plugin (ou deixa rastro do lado do aparelho) e um plantio de
+comportamento.
+
+**2. A FRASE QUE O SEU ACHADO DERRUBOU CONTINUA NO RETRATO.** `lib/avulsa/leitura.ts`
+ainda diz que checkout que falha deixa rastro em `app_erros`. Foi por ela que o
+Diretor pendeu para "desinteresse" em 25/12. Quando um modo de falha novo aparece,
+procure quais frases e regras ele invalida.
+
+**3. NÚMERO SEM HORA FICOU FALSO EM UMA HORA.** "Nenhuma sessão hoje no Stripe"
+(cce2e3a) era a leitura das 14h32, e a venda das 17h24 a desmentiu. A entrada
+nunca foi corrigida.
+
+**4. A VARREDURA DE 25/11 PRECISA DE UMA FRASE.** Refazer ou dar por perdida, com o
+motivo. O Diretor pediu em 21/12 e de novo hoje.
+
+Sobre o veredito do Diretor de hoje: justo nos dois pontos que cobra. Generoso
+num: ligou a primeira venda ao conserto, e a venda saiu da 3.4.0, sem o conserto.
