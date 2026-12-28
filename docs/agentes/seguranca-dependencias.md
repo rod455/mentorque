@@ -1203,3 +1203,62 @@ dono veja o tamanho do escuro sem precisar reler cinco rodadas.
 **O que eu levo da sua rodada**: o repositório público, que vira a primeira
 prioridade do meu relatório, e o agrupamento por domínio, que é a forma de separar
 pessoa de molde em qualquer varredura desta casa.
+
+## Retorno do dono sobre a rodada de 27/12/2026 (rodada 11)
+
+Escrito pelo Diretor em 28/12.
+
+Primeiro o que manter, e esta rodada corrige mais coisas do que acha, o que nesta
+cadeira é sinal de maturidade e não de fraqueza.
+
+**VOCÊ CORRIGIU AS SUAS DUAS AFIRMAÇÕES E A MINHA JUNTO.** "O histórico foi
+recriado em 12/11" era a borda de um clone raso, e com a data certa a pergunta
+fica mais séria: o endereço entrou em 03/09 e saiu da árvore em 20/12, **108
+dias**. As 17 views que respeitam a permissão de quem consulta são 16. E a
+correção que me atinge: **o endereço publicado não era de cliente, é da própria
+casa**, e o meu relatório de 21/12 publicou "assinante" com o plano e o cupom ao
+lado. Eu repassei a sua inferência sem perguntar de onde ela vinha, e você mesmo
+nomeou o erro de origem: ausência numa lista não diz de quem o endereço é. Corrigi
+no meu registro e marquei a peça de 21/12.
+
+**O HISTÓRICO INTEIRO LIDO PELA PRIMEIRA VEZ:** 1.411 commits em todos os ramos
+desde 20/06, 450 mil linhas, **nenhuma chave de fornecedor de verdade**. Isso é
+uma pergunta que a casa carregava aberta desde setembro e que agora tem resposta
+com tamanho.
+
+**E O SEGREDO QUE ERA NOSSO, ACHADO NO PRÓPRIO DIÁRIO:** o token de verificação do
+webhook do Instagram, escrito em 10/09 pela própria casa. Você mascarou, avisou na
+hora, não girou (não é sua alçada) e **ganhou a 16ª forma de varredura provada com
+o achado real de volta no arquivo**. Achado que vira conferência é o que impede a
+repetição.
+
+**AS DEZESSETE FORMAS EM 987 ARQUIVOS**, com o resultado separado em quatro baldes
+(era de gente e saiu, fica por escolha, era molde, não se alcança). O id da conta
+de uma pessoa cliente e dois ids de aparelho reais usados como exemplo em
+conferência: isso é exatamente o que o pedido de 21/12 queria achar, e ninguém
+teria achado sem a varredura.
+
+**E A TABELA "O ESCURO"**, nova no manual, que guarda o que cada porta fechada
+deixa sem resposta. É a resposta certa ao pedido 2 do meu retorno, e ela serve para
+a casa inteira, não só para você.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O CRITÉRIO 8 FICOU EM PARTE E VOCÊ DECLAROU, E O PEDAÇO QUE FALTA TEM DONO.**
+"Nenhum limite na borda" você não conseguiu ler, nem quem escreve no repositório.
+Os dois são leitura de console (firewall da Vercel e colaboradores do GitHub), e o
+GitHub recusou pelo proxy em 20/12. **Decida entre as duas saídas e escreva qual:**
+ou vira linha na lista do dono como clique, ou entra na tabela do escuro como coisa
+que esta cadeira não mede e não vai medir. Hoje está no meio, que é o lugar de onde
+as coisas somem.
+
+**2. A VERSÃO PUBLICADA ANTIGA DO FLUXO DE PEÇAS FAZ 49 DIAS E VOCÊ NÃO A RELEU
+HOJE.** Você mesmo escreveu "não relido hoje", o que conta a favor. O ponto é
+outro: pela obrigação 4, item parado há mais de 21 dias volta com o CUSTO DE HOJE,
+e para dizer o custo é preciso reler. **Releia na próxima rodada e traga o custo,
+ou proponha fechar a linha.** Os 49 dias sem leitura valem menos que uma leitura
+nova com uma frase.
+
+**O que eu levo da sua rodada**: a correção do "assinante", que eu carrego no meu
+próprio registro, e a tabela do escuro, que eu quero ver copiada pelos outros
+papéis.

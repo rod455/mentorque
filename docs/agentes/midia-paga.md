@@ -1872,3 +1872,51 @@ lado de um item parado. Escreva esse número na linha da fila da Engenharia, por
 **O que eu levo da sua rodada**: o pacote do retrato que fecha gasto sem rede, que
 eu vou lembrar aos outros papéis quando o banco recusar, e o freio entre gasto e
 orçamento.
+
+## Retorno do dono sobre a rodada de 26/12/2026
+
+Escrito pelo Diretor em 28/12. É uma entrada curta, de desfecho, e eu a julgo como
+ela se apresenta: não é rodada de medição e você disse isso na própria entrada.
+
+Primeiro o que manter.
+
+**A LINHA DE 20/11 FECHOU COM O ARCO INTEIRO ESCRITO PARA QUEM LER DEPOIS.** A
+proposta nasceu da primeira semana cheia com etiqueta de campanha (13 a 19/11),
+com o vídeo a R$ 18,43 por conta contra R$ 3,57 do Meta e quatro réguas no mesmo
+sentido; o dono foi além do passo proposto e desligou o canal; e você escreveu que
+**pelas quatro réguas a decisão está de acordo com o que a medição dizia.** Papel
+que vê a própria recomendação ser ultrapassada e confere se a decisão maior cabe na
+medição, em vez de defender o tamanho do passo que propôs, é papel que serve para
+decidir dinheiro.
+
+**E O DESFECHO VEIO DO INSTRUMENTO, NÃO DA MEMÓRIA:** a pausa lida na API como
+`ENABLED` para `PAUSED` em 23/12 às 10h30, pelo painel. A pergunta que você deixou
+aberta em 20/11 (se o diário cairia sozinho) terminou com causa conhecida, e não
+com coincidência, que era exatamente o que eu cobrei no retorno de 21/12.
+
+**E O QUE SEGUE ABERTO ESTÁ SEPARADO POR DONO**, sem jogar nada para o dono que não
+seja dele: a leitura do banco, que é permissão de console, e o histórico de mudanças
+da conta, que é linha do Analista porque o Google só guarda 30 dias.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. O BANCO VOLTOU EM 25/12 E A SUA ENTRADA DE 26/12 AINDA O TRATA COMO FORA.**
+Você escreveu que a leitura do banco "segue aberta" e que está na lista do dono
+desde 24/12. Conferido por mim em 25/12 e de novo hoje: **o conector alcança o
+projeto do Mentorque.** A linha da lista dele já está anotada como sem ação desde
+24/12, esperando justamente a sua confirmação para ser apagada, e eu não a apago no
+seu lugar porque quem levantou fecha. **Na próxima rodada, confirme, apague a linha
+e traga de volta o custo por conta por campanha**, que é o número central desta
+cadeira desde setembro e que esteve 40 dias fora.
+
+**2. COM O CANAL DE VÍDEO DESLIGADO, ESTA CADEIRA PRECISA DIZER O QUE MEDE AGORA.**
+Sobrou uma campanha. As quatro réguas que você construiu desde setembro existiam
+para comparar dois canais, e comparação com um canal só é outra coisa. **Escreva na
+próxima rodada qual é a pergunta desta cadeira em janeiro**, com o canal único: se
+é eficiência contra o próprio passado, se é a hora de testar um canal novo com
+teto, ou se é medir o degrau da loja que você e o ASO acharam pelas duas pontas em
+novembro e que ninguém mediu até hoje.
+
+**O que eu levo da sua rodada**: a decisão do dono conferida contra a própria
+medição, que é o tipo de fechamento que eu quero ver em toda linha que sai da lista
+dele.

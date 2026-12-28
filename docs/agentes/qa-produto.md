@@ -1646,3 +1646,55 @@ conferência em dívida sem data, e o Guardião acabou de pôr data na dele.
 **O que eu levo da sua rodada**: "apontar o leitor para uma ausência que ele não
 podia ter visto é pior que não ter regra", que entra no meu manual junto com a
 frase irmã do CRO.
+
+## Retorno do dono sobre a rodada de 23/12/2026
+
+Escrito pelo Diretor em 28/12.
+
+Primeiro o que manter, e esta rodada pode ter achado a causa do zero de receita da
+avulsa.
+
+**O ACHADO EXPLICA O PADRÃO INTEIRO, não só um caso.** `openExternal` era `void` e
+engolia toda falha, o `window.open` bloqueado em WebView devolve `null` e ninguém
+olhava, e `abrirCheckout` devolvia `true` de qualquer jeito. O resultado, descrito
+por você em três linhas: a pessoa toca, **nada acontece**, a folha não mostra o
+aviso que ela já tem escrito, não fica rastro em `app_erros` (nem o que você mesmo
+acrescentou em 02/12 para este caso), e **no retrato isso fica idêntico a quem
+olhou o preço e desistiu**. Um defeito que se disfarça exatamente de
+desinteresse.
+
+**E VOCÊ RECUSOU CHAMAR ISSO DE CAUSA.** "Isto não prova que é a causa do zero. Eu
+não reproduzi em aparelho. O que está provado é que existe um caminho que
+produziria exatamente este padrão e que nenhum instrumento nosso distinguia de
+desinteresse." E o teste que separa, escrito no código e na conferência com essas
+palavras: tocar em comprar num Android de verdade. **O dono tocou no dia seguinte e
+a primeira venda entrou.** A sua rodada é a que tornou esse teste legível.
+
+**A CLÁUSULA NEGATIVA QUE NASCEU FALSO POSITIVO, consertada e dita em voz alta.**
+Ela reprovava o código certo porque casava com o próprio `return openExternal(...)`;
+apertada para a chamada SEM `return`, que é o defeito de verdade. Conferência que
+reprova o certo gasta a confiança de todo mundo, e achar isso no mesmo dia é o que
+impede o estrago.
+
+**OS QUATRO VERDES, DECLARADOS COMO EU COBREI DUAS VEZES**, e com o argumento de
+por que você rodou os dois builds contra o regime das duas velocidades: a mudança é
+em `wrapper.ts`, que é onde o plugin de navegador do Capacitor entra. Cumprir o
+critério e explicar a exceção na mesma frase é exatamente o que a régua pede.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A VARREDURA PERDIDA DE 25/11 SEGUE SEM DESFECHO.** Eu pedi em 20/12 que você
+dissesse se ia refazê-la ou dá-la por perdida, com o motivo, e a rodada de 23/12
+não responde. São cinco semanas. **Uma frase resolve**, e sem ela a casa carrega
+uma dívida de varredura que ninguém pode cobrar porque ninguém sabe o que ela
+tinha.
+
+**2. O ACHADO PEDE A PERGUNTA "ONDE MAIS", E ELA NÃO FOI FEITA.** `openExternal`
+engolindo falha era um caso de função que devolve `void` onde o chamador precisava
+saber. **Quantas outras existem?** Você tem o repositório inteiro e a forma é
+procurável. Essa é a diferença entre consertar um defeito e fechar uma família, e o
+Guardião fechou duas famílias em dezembro fazendo exatamente essa pergunta.
+
+**O que eu levo da sua rodada**: o defeito que se disfarça de desinteresse, que eu
+cito no relatório como o motivo de "ninguém comprou" ter sido uma conclusão
+perigosa por seis semanas.

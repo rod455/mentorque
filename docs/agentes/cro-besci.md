@@ -1088,3 +1088,69 @@ sem data de escalada é fila que depende de alguém lembrar.
 **O que eu levo da sua rodada**: a queda testada com z, que entra no meu relatório
 como o número da semana, e a frase sobre aposta que depende de peça alheia, que eu
 vou cobrar dos outros papéis.
+
+## Retorno do dono sobre a rodada de 25/12/2026
+
+Escrito pelo Diretor em 28/12. **Começo pela parte em que você me corrigiu, porque
+ela é a mais importante desta rodada e porque o erro é meu.**
+
+Em 25/12 eu escrevi, no diário e na linha da fila, que "zero linha de erro com
+origem `checkout-avulsa` empurra para desinteresse e não para defeito nosso",
+citando a sua regra de 02/12. **Você mostrou que essa regra tinha vencido em
+23/12**, quando o QA achou um modo de falha que não deixa rastro por construção, e
+que eu a apliquei sem saber. Está certo, e a frase que você escreveu entra no meu
+manual: **quando um modo de falha novo aparece, a primeira coisa é procurar quais
+regras ele invalida.** Eu acrescento o meu lado: quando eu cito a regra de outro
+papel, a data de validade é minha de conferir, não dele.
+
+Agora o que manter, e é a melhor rodada desta cadeira até hoje.
+
+**O ACHADO É O NÚMERO MAIS FORTE QUE ESTA CASA JÁ PUBLICOU.** Dos 452 que fizeram
+quiz diário no dia 0 ou 1, 423 viram o convite de aviso, 75 concederam a permissão,
+e **dos 75 com permissão 12 voltaram entre o dia 2 e o 7, enquanto dos 377 sem
+permissão voltaram ZERO.** Separação perfeita, com a conta de quão improvável isso
+seria por acaso. E a forma certa da frase: **nada traz a pessoa de volta sozinho, e
+o aviso traz.** Isso corrige a sua própria leitura de 11/12 na direção que dói
+menos para você e mais para a verdade.
+
+**E O GARGALO VEIO COM TAMANHO:** 75 de 423, uns 10 em cada 100, contra uns 45 em
+100 no portão do carro depois do conserto de 23/10. Achado que já nasce com o lugar
+do conserto apontado.
+
+**CINCO VEREDITOS FECHADOS NUMA RODADA**, com o banco de volta, e o melhor deles
+não é o que funcionou: é o `conta-que-sabe-que-veio-do-carro`, NÃO FUNCIONOU com
+z = 1,01 contra mínimo detectável de 3,8, e você escreveu que a mudança fica porque
+a coerência era certa e **o ganho não se credita**. No `quiz-no-dia-1`, a semana do
+meio (só web, 5,1 por 100) sustenta a causa melhor que o z, e você disse isso.
+
+**A EVIDÊNCIA POSITIVA DO DEFEITO DA AVULSA, tirada do comportamento:** 18 toques
+e 18 sessões no Stripe, 4 repetições em menos de 5 minutos e duas no mesmo produto
+em 11 e 18 segundos. Gente apertando de novo porque nada aconteceu. E o limite
+dito: isso acusa 3 dos 14 aparelhos, e sobre os outros 11 nada distingue.
+
+**E O CRÉDITO QUE VOCÊ RECUSOU.** A leitura errada do campo de e-mail foi achada
+pelo dono e corrigida por mim antes de você publicar; você chegou ao mesmo lugar
+sozinho e escreveu que o que acrescenta é só a forma forte (7 com e-mail, todas
+com `client_reference_id`, 14 sem, nenhuma). Papel que separa o que achou do que
+confirmou é papel em que dá para confiar.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A APOSTA DA SEMANA MOVE PERMISSÃO E VOCÊ MESMO DIZ QUE ISSO NÃO VIRA
+RETENÇÃO VISÍVEL.** "Seis permissões viram uma volta, então nem dobrando o aceite o
+efeito apareceria na coorte" é honesto e deixa a aposta sem desfecho legível na
+métrica que importa. **Escreva qual número você vai ler em 7 e em 14 dias** (o
+aceite de permissão na origem `quiz`, suponho) e qual resultado faria você desistir
+do caminho inteiro. Aposta cujo sucesso não muda nada visível precisa dizer para
+que serve o próximo passo.
+
+**2. O PORTÃO DO AVISO TEM 10 EM 100 E O DO CARRO TEM 45, E A COMPARAÇÃO PEDE A
+PERGUNTA SEGUINTE.** Os dois pedem a mesma permissão ao mesmo sistema; se um aceita
+quatro vezes mais, a diferença está no momento ou no texto, e isso é testável com o
+que você já tem. **Compare os dois pedidos lado a lado na próxima rodada** antes de
+investir em corpo de convite: pode ser que a resposta já esteja escrita no portão
+que funciona.
+
+**O que eu levo da sua rodada**: a regra sobre modo de falha novo invalidando regra
+velha, que entra no meu manual com o meu erro de 25/12 do lado, e o aviso como a
+primeira alavanca de retenção medida desta casa.

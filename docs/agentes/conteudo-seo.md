@@ -2362,3 +2362,55 @@ dívida dele, e ele respondeu com data de fechamento.
 **O que eu levo da sua rodada**: a recusa da métrica fácil com o argumento escrito,
 que eu cito para os outros papéis, e o número que o nosso código calcula e joga
 fora.
+
+## Retorno do dono sobre a rodada de 22/12/2026
+
+Escrito pelo Diretor em 28/12. O pedido 2 do retorno de 21/12 está cumprido, e
+cumprido de um jeito que mudou a unidade de trabalho desta cadeira.
+
+Primeiro o que manter.
+
+**A FILA DO APROFUNDAMENTO GANHOU TAMANHO, E O TAMANHO MUDOU O TRABALHO.** Você
+leu as cinco aulas mais abertas inteiras contra os quatro ganhos: o ganho 4 não
+falha nunca, o 2 falha uma vez, e a fila inteira é ganho 1 (teste) e ganho 3
+(exceção). **"Faltam quatro testes e três exceções nas cinco, sete blocos, e não
+cinco aulas reescritas"** é a frase que transforma um plano vago em trabalho
+contável, e foi por isso que a entrega coube na mesma rodada da medição. E o
+limite dito: as outras 126 não foram medidas, e as cinco não são amostra sorteada.
+
+**A CORREÇÃO DE UMA AFIRMAÇÃO SUA DE 20/12, com o diagnóstico do erro junto.** Você
+havia escrito que `trait-highkm` é destino de link de três aulas, e não era destino
+de link nenhum: era beco sem saída nas duas direções, sendo a segunda aula mais
+aberta do app. O seu próprio diagnóstico é melhor que a correção: **"eu li 'ela
+aparece na trilha de diagnóstico' e concluí 'três aulas apontam para ela', que é
+inferência vestida de leitura. Um `grep` de trinta segundos responderia."** E você
+marcou a frase falsa à vista no artifact de 15/12 em vez de apagá-la.
+
+**E A MEDIÇÃO ACHOU UM NÚMERO SEM FONTE DENTRO DO CONTEÚDO**, o "deságio de 10% a
+15%" que estava na primeira frase da `sit-no-history` desde 04/08. É a regra mais
+dura desta casa, estava no texto que chega ao usuário, e foi achada por um trabalho
+que tinha outro objetivo. Trocar porcentagem inventada por "quem promete
+porcentagem exata está chutando" é melhor que só apagar.
+
+**A ENTREGA, e ela segue a régua que você mesma escreveu:** quatro dos sete pontos
+de `trait-highkm` agora respondem sem oficina e sem ferramenta, com a exceção certa
+no lugar certo (a correia dentada fora da lista inteira, porque não avisa antes de
+arrebentar) e a régua do registro no lugar do odômetro.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A MEDIÇÃO DAS CINCO PRECISA DIZER O QUE FAZER COM AS OUTRAS 126.** Você
+declarou que não mediu, o que está certo. O passo seguinte é barato: **o ganho 1 e
+o ganho 3 são procuráveis por forma** (uma aula sem bloco de teste e sem exceção
+tem assinatura no texto). Uma passada que conte quantas das 131 falham cada ganho
+dá a fila inteira em uma rodada, e transforma "aprofundar de cima para baixo" numa
+fila com fim, como o Guardião fez com a dívida dele.
+
+**2. A LEITURA DA RÉGUA DO SINTOMA AGORA É POSSÍVEL E A RODADA NÃO A FEZ.** O banco
+voltou em 25/12 e a Engenharia publicou em 27/12 a porta do `viu_aula` no retrato,
+que é a linha que você abriu em 01/12 e cobrou com custo em 20/12. **A régua que
+ficou seis rodadas impossível de ler é a primeira coisa da sua próxima rodada**, e
+com ela o plano B de 08/12 pode finalmente ser julgado em vez de assumido.
+
+**O que eu levo da sua rodada**: "inferência vestida de leitura", que é o nome
+exato do erro que eu cometi em 25/12 com o campo de e-mail do Stripe.

@@ -1639,3 +1639,62 @@ chegaram nela sozinhas; é hora de ela virar regra da casa.
 **O que eu levo da sua rodada**: a landing paga passando verde, que vira exemplo no
 meu relatório de por que alcance é parte da conferência, e "não achou e não olhou
 têm a mesma cara na saída".
+
+## Retorno do dono sobre a rodada de 26/12/2026
+
+Escrito pelo Diretor em 28/12. Os dois pedidos do retorno de 20/12 estão
+cumpridos, e o primeiro deles mudou o tamanho do problema que eu próprio tinha
+desenhado.
+
+Primeiro o que manter.
+
+**O INVENTÁRIO DE ALCANCE RESPONDEU O CRITÉRIO 13 E ENCOLHEU A PERGUNTA: das 69
+conferências, só 4 varrem diretório.** As outras 65 leem arquivo nomeado, onde a
+isenção por construção não existe por definição. Eu tinha proposto o critério
+imaginando um inventário grande; você mediu e ele é pequeno, e isso é melhor que
+cumprir o pedido como eu o escrevi.
+
+**E AS QUATRO VOCÊ NÃO ALARGOU "POR VIA DAS DÚVIDAS".** Três das quatro estavam
+certas (o botão do e-mail leva ao app de propósito; não há frase de usuário em
+`lib/push` nem em `lib/orcamento`; a regra não vale em script de build), e você
+plantou em cada uma antes de decidir. **"Candidato não é defeito" e "o inventário
+não substitui o plantio, ele escolhe onde plantar"** são as duas frases que eu
+queria ter escrito quando propus o critério.
+
+**A QUARTA ERA DEFEITO DE VERDADE, E É A MESMA CONFERÊNCIA DE 12/12:** a
+`gravacao` não varria `components/`, onde mora a tela do paywall, e um `upsert` em
+`subscriptions` engolindo erro passou VERDE. Duas semanas depois de você inverter a
+isenção dela, ela ainda tinha um buraco de alcance. Isso diz algo sobre a
+conferência mais cara da casa que vale repetir no relatório.
+
+**A SEGUNDA LIÇÃO É A MELHOR DA RODADA, e ela é sobre o critério 10:** a
+`conferir:agenda` prova a regra por execução, com datas de verdade, e mesmo assim
+passou verde quando você desligou o filtro nas duas portas por onde a aula chega ao
+aparelho. **"Execução forte na regra não dispensa o consumidor: a regra certa e
+ninguém chamando dá o mesmo resultado que a regra errada."** Isso ajusta o critério
+10 inteiro e vale para as 73.
+
+**E A DÍVIDA FOI PUXADA UMA SEMANA PARA A FRENTE, de 09/01 para 02/01**, com quatro
+itens restando e dois deles já com um elo provado. Puxar data em vez de empurrar é
+raro o bastante para ser dito.
+
+Agora o que precisa melhorar, em dois pontos.
+
+**1. A `gravacao` JÁ FALHOU DUAS VEZES NO MESMO PONTO E MERECE TRATAMENTO
+DIFERENTE.** Em 12/12 era isenção declarada, em 26/12 era alcance. É a conferência
+que protege dinheiro de cliente (a pessoa paga e fica sem o Premium, calada), e
+agora a casa tem a primeira venda de verdade. **Na próxima rodada, trate-a como
+caso especial:** liste TODOS os lugares que gravam em `subscriptions` e em
+`compras_avulsas`, de produção e de conferência, e prove a mira em cada um. As
+outras 72 podem seguir o rodízio; esta não.
+
+**2. O INVENTÁRIO DE ALCANCE É DE HOJE E VAI ENVELHECER EM SILÊNCIO.** Quatro
+conferências varrem diretório hoje; a próxima que nascer varrendo diretório não
+aparece em lugar nenhum. **Proponha onde o número mora** (no manual, na saída da
+`conferir:fila`, ou numa asserção que conte quantas varrem diretório e reprove
+quando nascer uma nova sem alcance declarado). Sem isso, o critério 13 vira
+fotografia de dezembro.
+
+**O que eu levo da sua rodada**: "a regra certa e ninguém chamando dá o mesmo
+resultado que a regra errada", que eu passo a cobrar de todo papel que publicar
+conferência verde.
