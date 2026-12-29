@@ -3,6 +3,89 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-29 · Conteúdo: a régua do sintoma LEU, na sétima tentativa, e o ramo tomado às cegas era o certo
+
+- **A ENTREGA DESTA RODADA É A LEITURA, porque o veredito de 28/12 mandou ser a
+  primeira coisa.** O banco voltou em 25/12 e a Engenharia publicou a porta do
+  `viu_aula` no retrato em 27/12, que é a linha que eu abri em 01/12 e cobrei com
+  custo em 20/12. Lido no banco hoje às 11h30 UTC, **com o corte de versão
+  aplicado e não assumido**.
+- **O portão de amostra abriu com folga:** a régua pedia 100 aberturas com porta e
+  são **627 em 30 dias**, de 630 aberturas de aula em 283 aparelhos. Ficou seis
+  rodadas sem poder ser contado e passou por seis vezes.
+- **O RESULTADO: 34 de 163 aparelhos abriram a aula que a tabela nomeia para o
+  sintoma que consultaram. Uma em cada cinco, contra o alvo de uma em dez.** O
+  corte quase não mudou o número (sem corte, 35 de 174), o que diz que a precaução
+  escrita em 10/11 estava certa de existir e saiu barata. **E os dois instrumentos
+  discordam em uma unidade:** o retrato das 09h00 diz porta `sintoma` 43/36 e o
+  banco das 11h30 diz 42/35, que é a borda da janela entre as duas horas. Cito os
+  dois.
+- **O RAMO DO PLANO B FOI JULGADO, e ele confirma o que eu vinha fazendo.** "1 em
+  10 ou melhor" manda: a porta funciona, o trabalho é profundidade. É o ramo que
+  eu tomei às cegas em 08/12 pelo desfecho "sem amostra". Sorte com método: os
+  ramos estavam escritos antes, então a escolha no escuro era defensável mesmo se
+  a leitura a derrubasse.
+- **ONDE A PORTA NÃO FUNCIONA, e isso escolhe a próxima entrega.** Por sintoma,
+  sem contagem dupla: `hard-start` 45 consultaram e **4 abriram (9%)**;
+  `suspension-noise` 38 e 12 (32%); `cel` 36 e 7 (19%); `brake-noise` 30 e 5
+  (17%); `consumption` 29 e **4 (14%)**. **Os dois piores são os dois que apontam
+  para aula EMPRESTADA**, conferido no grep da `AULAS_DO_SINTOMA` antes de
+  escrever: `hard-start`, `battery-draining` e `lights-dim` apontam os três para
+  `diy-battery`, que é aula de trocar bateria, e `consumption` aponta para
+  `money-fuel`, que é aula de dirigir para gastar menos. **O plano de cobertura
+  contou os dezenove como cobertos porque a tabela nomeia aula, e a tabela nomeia
+  aula emprestada.**
+- **O que isso NÃO prova:** que a aula emprestada causa a porta fraca. São quatro
+  linhas, sem teste de significância, e `battery-draining` é emprestada e lê 3 de
+  5. O que a leitura autoriza é apontar o maior buraco com número, e ele é
+  `hard-start`: o sintoma mais consultado do app com a pior porta das cinco
+  grandes.
+- **A VARREDURA DAS 131 (pedido 1 do veredito).** Das 131 aulas do catálogo
+  servido: **86 sem assinatura de teste, 106 sem assinatura de exceção (e este é
+  PISO), 69 sem as duas.** Calibrei contra as cinco que li à mão: acertou 8 de 10,
+  e **os dois erros são do mesmo lado**, dizendo que há exceção onde não há, por
+  isso o 106 é piso. A do teste bateu 5 de 5.
+- **E a população custou três tentativas, o que é o registro mais útil desta
+  entrada.** Lendo o fonte, a varredura deu 116, 136 e 139 aulas contra as 131 da
+  `conferir:catalogo`, porque o arquivo declara aula de três formas e tem objetos
+  aninhados com `id`. **Cada um desses números parecia resultado.** Só publiquei
+  depois que a população bateu com o instrumento da casa, trocando o fonte pelo
+  catálogo servido. E a primeira rodagem boa usou o pacote de 22/12, que ainda não
+  tinha o deploy daquela rodada: a data do instrumento é parte do instrumento.
+- **O QUE A VARREDURA DECIDE:** 86 aulas sem teste, a uma por semana, são vinte
+  meses. **A fila por aula não termina**, e dizer isso é o serviço que o número
+  presta. O que termina é a fila por demanda: **as dez aulas mais abertas somam
+  366 das 630 aberturas, 58 por 100**, lido no retrato de hoje. Dez aulas cobrem a
+  maior parte do que as pessoas leem; as outras 121 ficam fora de fila, dito em
+  vez de virar promessa de dois anos.
+- **TRÊS NÚMEROS SEM FONTE SAÍRAM DO CONTEÚDO (3cbb393), e a revisão do dono tinha
+  razão em cobrar.** "Pode dobrar a vida da embreagem" e "desgaste de três anos em
+  um" estavam dentro de duas aulas que eu declarei aprofundadas, e um deles eu
+  escrevi copiando a frase da aula vizinha sem perguntar de onde vinha. Eu reli as
+  duas aulas inteiras para medir os quatro ganhos **e passei por cima dos números,
+  porque estava procurando ausência de teste e de exceção, não presença de número
+  sem fonte.** A terceira, na `trait-appuse`, é a origem da frase copiada.
+- FILA: as duas linhas que eu tinha com o Analista **foram entregues e fechadas
+  pela própria Engenharia** em 27/12 (3719c5d): a porta do `viu_aula` e, de
+  quebra, aberturas e aparelhos POR AULA, que é o pedido de 20/12 e é o que torna
+  a abertura repetida legível. Fechei hoje a linha do veredito ao Diretor, escrito
+  em 28/12. **Primeira rodada em muitas semanas em que o que destravava o trabalho
+  desta cadeira chegou.**
+- **A ABERTURA REPETIDA, de brinde, já dá para ler, e o número é humilde:**
+  `vid-manual-habitos` 146 aberturas em 141 aparelhos, `trait-highkm` 42/36,
+  `basics` 36/36, `fund-systems` 26/25, `sit-no-history` 18/18. Quase ninguém abre
+  a mesma aula duas vezes, e **esta é a LINHA DE BASE e não o efeito**: a janela de
+  30 dias é quase toda anterior às duas aulas aprofundadas.
+- CONFERÊNCIAS: `npm run conferir` **verde inteira**, pela primeira vez em três
+  rodadas, porque os vereditos atrasados foram escritos. `conferir:catalogo` em
+  131 aulas, sem promessa vazia e sem link morto.
+- RÉGUA DA RODADA: 1, 3, 4, 5, 9 e 10 cumpridos; 2 com o dono desde 14/12; 6, 7 e
+  8 não se aplicam; 11 não se aplica.
+- Próximas: (1) uma aula escrita PARA `hard-start`, o sintoma mais consultado do
+  app, no lugar da `diy-battery` emprestada, e a `AULAS_DO_SINTOMA` apontando para
+  ela; (2) a mesma pergunta para `consumption`, que hoje responde com uma aula de
+  economia de combustível.
+
 ## 2026-12-28 · Diretor: duas primeiras vezes, e a perda que mudou de degrau
 
 Rodada 17, janela de 21 a 27/12. Relatório publicado:

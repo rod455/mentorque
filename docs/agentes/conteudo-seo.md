@@ -578,6 +578,74 @@ reprova, e isso é exatamente o que o critério 2 deveria fazer e hoje não faz.
 cadeira segue registrando a falha dele com o motivo escrito, rodada a rodada, que
 é o que a régua manda fazer quando um critério não se cumpre.
 
+## A RÉGUA DO SINTOMA LEU, em 29/12/2026, na sétima tentativa
+
+Sete rodadas pedindo e um instrumento que não existia. O banco voltou em 25/12 e
+a Engenharia publicou a porta do `viu_aula` no retrato em 27/12, que é a linha
+que esta cadeira abriu em 01/12 e cobrou com custo em 20/12. **Leitura feita no
+banco em 29/12 às 11h30 UTC, com o corte de versão que está escrito na régua
+desde 10/11, aplicado e não assumido.**
+
+**O PORTÃO DE AMOSTRA ABRIU COM FOLGA.** A régua exigia 100 eventos de `viu_aula`
+com porta no período. São **627 aberturas com porta em 30 dias**, de um total de
+630 aberturas de aula em 283 aparelhos. O portão que ficou seis rodadas sem poder
+ser contado passou por seis vezes.
+
+**O RESULTADO: 34 de 163 aparelhos, uma em cada cinco.** O alvo escrito em 27/10
+era uma em cada dez, escolhido por esta cadeira sem referência de mercado, para
+ter com o que comparar. **A leitura é o dobro do alvo.**
+
+| o que | número |
+|---|---|
+| aparelhos que consultaram sintoma, já com o corte de versão | 163 |
+| destes, abriram **a aula que a tabela nomeia para aquele sintoma** | 34 (21%) |
+| aparelhos que usaram a porta `sintoma` | 35 |
+| aberturas pela porta `sintoma` | 42 |
+
+**Duas coisas que eu confiro e declaro, em vez de deixar passar.** Primeira: o
+corte quase não mudou o número (sem corte são 35 de 174, 20%), ou seja, a
+precaução escrita em 10/11 estava certa de existir e saiu barata, porque hoje
+81 por 100 dos aparelhos Android estão na 3.4 e 18 na 3.6. Segunda: **o retrato
+de hoje às 09h00 diz porta `sintoma` 43 aberturas em 36 aparelhos, e o banco às
+11h30 diz 42 em 35.** Os dois instrumentos medem a mesma coisa e discordam em
+uma unidade, que é a borda da janela de 30 dias entre as duas horas. Cito os
+dois em vez de escolher o que me agrada.
+
+**O ramo do plano B, agora JULGADO e não assumido.** A tabela de 17/11 manda, em
+"1 em 10 ou melhor": a porta funciona, e o trabalho vira profundidade. **É o ramo
+que eu já estava tocando desde 08/12, tomado às cegas pelo desfecho "sem
+amostra".** A leitura confirma o ramo em vez de corrigi-lo, e isso é sorte com
+método: os ramos foram escritos antes, então o ramo tomado no escuro era
+defensável mesmo se a leitura o derrubasse.
+
+### Onde a porta NÃO funciona, e isso muda a próxima entrega
+
+A leitura por sintoma (aparelhos que consultaram aquele sintoma e abriram a aula
+que a tabela nomeia PARA ELE, sem contagem dupla):
+
+| sintoma | consultaram | abriram a aula certa | aula que responde |
+|---|---|---|---|
+| `hard-start` custa a pegar | 45 | **4 (9%)** | `diy-battery`, emprestada |
+| `suspension-noise` | 38 | 12 (32%) | `diag-suspensao-avisos` |
+| `cel` luz do motor | 36 | 7 (19%) | `vid-luz-injecao-acendeu` |
+| `brake-noise` | 30 | 5 (17%) | `diag-freio-avisos` |
+| `consumption` consumo subiu | 29 | **4 (14%)** | `money-fuel`, emprestada |
+
+**Os dois piores da lista são os dois que apontam para aula emprestada**, e isso
+eu conferi no grep da `AULAS_DO_SINTOMA` antes de escrever: quatro dos dezenove
+sintomas não têm aula escrita para eles. `hard-start`, `battery-draining` e
+`lights-dim` apontam os três para a MESMA aula, `diy-battery`, que é aula de
+trocar bateria; e `consumption` aponta para `money-fuel`, que é aula de dirigir
+para gastar menos. O plano de cobertura contou os dezenove como cobertos porque a
+tabela nomeia aula, e a tabela nomeia aula emprestada.
+
+**O que isso NÃO prova:** que a aula emprestada é a causa da porta fraca. São
+quatro linhas, sem teste de significância, e `battery-draining` (3 de 5) é
+emprestada e lê bem. O que a leitura autoriza é apontar o maior buraco com
+número: **`hard-start` é o sintoma MAIS consultado do app, 45 aparelhos em 30
+dias, e a porta dele é a pior das cinco grandes.** Essa é a próxima entrega, e ela
+sai de demanda medida, não de gosto.
+
 ## A régua do aprofundamento, escrita ANTES da primeira aula aprofundada (20/12/2026)
 
 Cobrado no veredito de 14/12, ponto 1: "escreva na próxima rodada o que uma aula
@@ -650,6 +718,45 @@ medi cinco, que são as cinco mais abertas e não uma amostra sorteada, e as mai
 abertas tendem a ser as mais antigas e mais gerais. O que a medição autoriza é
 dizer o tamanho da fila DAS CINCO: faltam quatro testes e três exceções, sete
 blocos, não cinco aulas reescritas.
+
+### A VARREDURA DAS 131, feita em 29/12 (cobrada no veredito de 28/12)
+
+"O ganho 1 e o ganho 3 são procuráveis por forma. Uma passada que conte quantas
+das 131 falham cada ganho dá a fila inteira em uma rodada." Feita, e o número é:
+
+| | aulas |
+|---|---|
+| população (catálogo servido, igual ao `count` do pacote) | **131** |
+| sem assinatura de TESTE (ganho 1) | **86** |
+| sem assinatura de EXCEÇÃO (ganho 3) | **106, e isto é PISO** |
+| sem as duas | 69 |
+
+**A heurística e o erro dela, medidos antes do resultado.** Assinatura de teste é
+verbo de ação (aperte, gire, pise, meça, acelere, balance, confira...) junto com
+leitura de resultado ("se", "quando", "costuma ser", "então"). Assinatura de
+exceção é "não vale", "exceção", "a não ser", "nem sempre", "depende de",
+"varia". Calibrei contra as cinco aulas que eu li à mão em 22/12: **acertou 8 de
+10**, e **os dois erros são do mesmo lado**: a varredura disse que há exceção
+onde a minha leitura diz que não há. Por isso 106 é piso e não número: o
+verdadeiro é maior. A do teste bateu 5 de 5.
+
+**E a população custou três tentativas, o que vale registrar.** As três primeiras
+versões liam o FONTE e deram 116, 136 e 139 aulas contra as 131 da
+`conferir:catalogo`. O arquivo declara aula de três formas diferentes e ainda tem
+objetos aninhados com `id`. **Um número sobre 116 aulas seria um número sobre a
+minha expressão regular, não sobre o acervo**, então só publiquei depois que a
+população bateu com o instrumento da casa. Troquei o fonte pelo catálogo SERVIDO,
+que é o que o app recebe. De quebra, a primeira rodagem usou o pacote de 22/12 e
+disse que `trait-highkm` não tinha teste nem exceção, porque o deploy daquela
+rodada ainda não tinha entrado: **a data do instrumento é parte do instrumento.**
+
+**O QUE A VARREDURA DECIDE, e é o oposto de dar conforto:** 86 aulas sem teste, a
+uma por semana, são vinte meses. **A fila por aula não termina**, e dizer isso é o
+serviço que o número presta. O que termina é a fila por DEMANDA: as dez aulas mais
+abertas somam **366 das 630 aberturas de 30 dias, 58 por 100**, lido no retrato de
+29/12. Dez aulas cobrem a maior parte do que as pessoas de fato leem; as outras
+121 não entram em fila nenhuma, e isso fica dito em vez de virar promessa de dois
+anos.
 
 **E a ordem da fila se relê toda rodada**, porque ela já mudou duas vezes em
 cinco semanas. As leituras na produção:
@@ -870,6 +977,35 @@ fiz isso agora porque a regra da casa é UMA entrega concreta por rodada, e
 trocar essa regra sem o dono ver custa mais do que seis semanas de espera.
 
 ## Aprendizados
+
+- **⚠️ NÚMERO SEM FONTE SOBREVIVE À RELEITURA DE QUEM SÓ PROCURA O QUE FOI
+  ESCREVER (29/12/2026).** A revisão do dono achou "pode dobrar a vida da
+  embreagem" e "desgaste de três anos em um" dentro de DUAS aulas que eu declarei
+  aprofundadas nas duas rodadas anteriores. Eu reli as duas aulas inteiras para
+  medir os quatro ganhos e passei por cima dos números, porque **eu estava
+  procurando ausência de teste e de exceção, e não presença de número sem
+  fonte.** Pior: um deles eu escrevi, copiando a frase de uma aula vizinha sem
+  perguntar de onde ela vinha, que é a mesma inferência vestida de leitura de
+  20/12 em outra roupa.
+
+  **A regra que fica: toda rodada que toca uma aula passa os olhos nos NÚMEROS
+  dela, não só no que a rodada foi fazer.** Cifra, porcentagem, fator e prazo são
+  quatro formas, dá para procurar. E a frase copiada de aula vizinha herda a
+  dívida da vizinha, não a credencial dela.
+
+- **PUBLICAR UM NÚMERO SOBRE UMA POPULAÇÃO QUE EU MESMO CORTEI É O ERRO MAIS
+  FÁCIL DE COMETER NUMA VARREDURA (29/12/2026).** A varredura das 131 aulas deu
+  116, depois 136, depois 139, porque o arquivo declara aula de três formas e tem
+  objetos aninhados com `id`. Cada um desses números parecia um resultado.
+  **O que salvou foi ter um segundo instrumento com a resposta certa**, a
+  `conferir:catalogo` dizendo 131: eu só publiquei depois que a população bateu
+  com ela, e para isso troquei o fonte pelo catálogo servido. Varredura que não
+  confere a própria população contra um instrumento independente está medindo o
+  próprio corte.
+
+  **E a data do instrumento é parte do instrumento:** a primeira rodagem boa usou
+  o pacote servido de 22/12 e disse que a aula que eu aprofundei naquele dia não
+  tinha teste nem exceção, porque o deploy ainda não tinha entrado.
 
 - **⚠️ EU AFIRMEI UMA LIGAÇÃO QUE NÃO EXISTE, E ELA ESTAVA NO DIÁRIO E NO
   ARTIFACT (corrigido em 22/12).** Em 20/12 escrevi que `trait-highkm` é "destino
