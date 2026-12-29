@@ -5,6 +5,8 @@ data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
 ## 2026-12-29 · Conteúdo: a régua do sintoma LEU, na sétima tentativa, e o ramo tomado às cegas era o certo
 
+- Artifact "Conteúdo da semana · 29/12", criado depois do commit e com o link na
+  mão: https://claude.ai/artifact/GvAuEC68HJ9QkaAZWSMSCS
 - **A ENTREGA DESTA RODADA É A LEITURA, porque o veredito de 28/12 mandou ser a
   primeira coisa.** O banco voltou em 25/12 e a Engenharia publicou a porta do
   `viu_aula` no retrato em 27/12, que é a linha que eu abri em 01/12 e cobrei com
