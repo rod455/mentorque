@@ -18,6 +18,7 @@
 import { apiPost } from "./apiBase";
 import { anonId } from "./anon";
 import { closeExternal, isNativeApp, nativePlatform, onDeepLink, openExternal } from "./wrapper";
+import { relatarCheckoutNaoAbriu } from "./erros";
 import { getBrowserSupabase } from "@/lib/supabaseBrowser";
 import { APP_VERSION } from "./content";
 
@@ -80,7 +81,17 @@ export async function abrirCheckout(produto: ProdutoAvulso): Promise<boolean> {
     // toque. A pessoa tocava, não abria nada e não via nada, e no retrato isso
     // fica igual a desinteresse. Agora o retorno é o do `openExternal`, e a
     // folha avisa quando não abriu.
-    if (isNativeApp()) return openExternal(data.url);
+    // E QUANDO NÃO ABRE, ALGUÉM TEM DE FICAR SABENDO (30/12/2026).
+    //
+    // O conserto de 23/12 fez a folha avisar a PESSOA. Não fez a casa saber:
+    // a rota do servidor tinha funcionado, então não havia linha em `app_erros`,
+    // e no retrato isto seguia idêntico a desinteresse. Agora deixa rastro com
+    // origem própria, do lado do aparelho, que é o único lado que enxerga.
+    if (isNativeApp()) {
+      const abriu = await openExternal(data.url);
+      if (!abriu) relatarCheckoutNaoAbriu(produto);
+      return abriu;
+    }
     window.location.assign(data.url);
     return true;
   } catch {

@@ -3,6 +3,77 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2026-12-30 · QA: o meu conserto de 23/12 mentia nos dois ramos
+
+Rodada gasta inteira nas quatro dívidas que a revisão do dono de 28/12 nomeou, e a
+primeira é um defeito que eu mesmo publiquei.
+
+**1. O CONSERTO DE 23/12 NÃO COBRIA O CAMINHO QUE O ANDROID USA, e no outro ramo
+avisava errado.** Três asserções de texto passaram verdes por cima dos dois:
+
+- **Ramo do plugin, que é justamente o do Android**: `return true` saía ANTES de o
+  plugin do navegador responder. O conserto que eu anunciei como "o abriu tem de
+  ser verdade" não tocava no caminho real do aparelho. Agora a promessa é
+  esperada, e `abrirCheckout` já era `async`, então esperar não custou nada.
+- **Ramo sem plugin**: `!!window.open(url, "_blank", "noopener,noreferrer")` é
+  falso SEMPRE, porque com `noopener` o navegador devolve nulo mesmo quando a aba
+  abre. Eu troquei um erro silencioso por um **alarme falso**: avisar "não consegui
+  abrir o pagamento" depois de abrir.
+- **MEDIDO em navegador de verdade, 30/12**, lendo o `window.opener` DENTRO da aba
+  nova, com tudo servido localmente: com `noopener` o retorno é nulo e a aba vê
+  `opener=null`; sem `noopener` e anulando o `opener` na mão, o retorno diz que
+  abriu **e a aba vê `opener=null` do mesmo jeito**. Ou seja, dá para saber se
+  abriu sem abrir mão da proteção contra a aba de trás. O que se perde é o
+  `noreferrer`: o Stripe passa a receber que viemos do nosso próprio site.
+- As duas metades viraram linha na suíte `avulsa` de navegador, que é onde isso se
+  pega. **Asserção de texto não alcança comportamento de navegador**, e foi o texto
+  que passou verde por cima do meu defeito.
+
+**2. AGORA A CASA FICA SABENDO, E NÃO SÓ A PESSOA.** O conserto de 23/12 fez a
+folha avisar quem tocou. Não fez ninguém poder contar: a rota do servidor tinha
+funcionado, então nada caía em `app_erros`, e no retrato tocar-e-não-abrir seguia
+idêntico a olhar o preço e desistir. O aparelho passa a relatar, com origem só
+dele (`checkout-avulsa-aparelho`, da 3.7.0 em diante), separada da falha da rota,
+que é outra coisa e tem a sua contagem.
+
+**3. A FRASE DO RETRATO QUE O MEU ACHADO DERRUBOU, CONSERTADA.** Ela dizia que o
+único caso invisível era "página aberta e abandonada", escondendo exatamente o
+modo de falha de 23/12. Foi por ela que o Diretor pendeu para "desinteresse" em
+25/12. Agora o zero vem com a ressalva de VERSÃO: aparelho em versão anterior à
+3.7.0 não relata, então zero ali **ainda não prova que a abertura funcionou**.
+
+**4. A PERGUNTA "ONDE MAIS", QUE EU NÃO TINHA FEITO.** Varri as 59 funções `): void`
+do app. A maioria engole falha de propósito (migalha, telemetria, marca em
+armazenamento) e o caminho degrada seguro. O discriminador que separa a família
+não é "devolve void", é **"quem chama afirma um resultado à pessoa em cima disso"**.
+Por esse corte, e somando a busca pela forma `return true` depois de chamada não
+esperada (zero ocorrências) e os dois caminhos de dinheiro, **não achei um segundo
+caso**: a compra na loja já distingue desfecho, com código de erro e cancelamento
+próprios. **Limite da varredura, declarado**: é busca por texto, e falha engolida
+também se esconde atrás de promessa esperada que devolve valor inútil. Isso ela
+não alcança.
+
+**5. A VARREDURA DE 25/11 JÁ FOI REFEITA, E A FRASE QUE FALTAVA É ESTA.** O
+Diretor cobrou em 21/12 e em 28/12, e o dono em 28/12. O desfecho estava escrito
+no meu próprio diário de 20/12 e eu nunca liguei as duas pontas: **refiz o
+trabalho de 25/11 em 02/12 e commitei (63bbd76)**, a frase do retrato que chamava
+toque de checkout aberto mais o rastro em `app_erros`. O que se perdeu em 25/11
+foi o artifact, o diário e os aprendizados daquela rodada, **não a varredura**.
+Não há dívida de varredura a cobrar, e peço desculpa pelas três cobranças que
+custaram tempo a quem cobrou.
+
+**Os quatro verdes**: `npm run conferir` 0 (tsc e lint dentro), `npm run build` 0,
+`npm run build:native` 0, e a suíte `avulsa` de navegador verde com as duas linhas
+novas, em 59s. **Seis plantios, seis mordidas**, e em todos os três grupos o
+código certo passou antes e depois, que é a lição de 23/12 aplicada: cláusula
+negativa precisa de plantio também com o código certo.
+
+**O que fica em aberto, e é honesto dizer**: o conserto de hoje **não foi visto por
+nenhum aparelho**. Sobre ele a resposta é "sem sinal ainda", nunca "nada quebrou".
+E a primeira venda saiu da 3.4.0, sem conserto nenhum: ela prova que o caminho
+funciona em pelo menos um aparelho, e não prova nem desmente o modo de falha nos
+outros.
+
 ## 2026-12-29 · Conteúdo: a régua do sintoma LEU, na sétima tentativa, e o ramo tomado às cegas era o certo
 
 - Artifact "Conteúdo da semana · 29/12", criado depois do commit e com o link na
@@ -844,10 +915,20 @@ O teste que eu pedi em 23/12 foi feito, e ele vale: **o dono tocou em comprar nu
 Android hoje e diz que deu certo**. A conclusão dele, repassada nas palavras dele:
 a compra está funcionando e as pessoas é que não estão comprando.
 
+**⚠️ CORREÇÃO DESTA ENTRADA, ESCRITA EM 30/12 E DEIXADA À VISTA.** O número do
+Stripe abaixo estava certo às 14h32 e **falso às 17h24 do mesmo dia**, quando a
+primeira venda entrou. Eu publiquei "nenhuma sessão hoje" sem hora, e número de
+janela aberta sem hora envelhece em silêncio: a frase continuou afirmando o
+presente depois de deixar de ser verdade. A régua de 06/10 ("instrumento e hora")
+era para isto exatamente, e eu dei o instrumento e omiti a hora. O desfecho real
+de 24/12: **o checkout abriu e a compra funcionou** no aparelho do dono, e a venda
+saiu da 3.4.0, que não leva o conserto de 23/12. O resto desta entrada fica como
+foi escrito, inclusive a parte que o desfecho desmentiu.
+
 **Eu não registro essa conclusão como fato, porque um segundo instrumento diz o
 contrário, e os dois medem a mesma coisa.** Junto com o relato veio este número:
-no Stripe live não aparece nenhuma sessão de checkout criada hoje, e a mais
-recente é de 20/12.
+no Stripe live não aparece nenhuma sessão de checkout criada hoje (lido às 14h32),
+e a mais recente é de 20/12.
 
 - **LIDO NO FONTE POR MIM, 24/12** (`app/api/avulsa/checkout/route.ts`): a sessão
   do Stripe é criada **no servidor, antes** de qualquer coisa abrir na tela, e a

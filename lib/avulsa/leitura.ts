@@ -36,6 +36,8 @@ function porProduto(m: Record<string, number> | null | undefined): string {
 
 /** A mesma palavra que app/api/avulsa/checkout/route.ts grava. */
 export const ORIGEM_CHECKOUT_AVULSA = "checkout-avulsa";
+/** A mesma palavra que lib/app/erros.ts grava, do lado do aparelho. */
+export const ORIGEM_CHECKOUT_APARELHO = "checkout-avulsa-aparelho";
 
 export function fraseDaVendaAvulsa(
   linhas: LinhaVendaAvulsa[] | null | undefined,
@@ -65,12 +67,26 @@ export function fraseDaVendaAvulsa(
   // "nao vejo rastro" se parecia com "nao ha rastro". Com a coluna no coletor,
   // a contagem vem pronta. Nula quer dizer que os erros nao foram lidos hoje,
   // e ai o zero de compra continua sem autorizar conclusao nenhuma.
+  // E ESTE ZERO NAO QUERIA DIZER O QUE PARECIA (conserto do QA, 30/12/2026).
+  //
+  // Ate aqui o zero vinha com a ressalva "so pagina aberta e abandonada nao
+  // deixa rastro", que nomeia UM caso invisivel e esconde o outro: o achado de
+  // 23/12 e uma falha DEPOIS da resposta da rota, no aparelho, que por
+  // construcao nao cai em `checkout-avulsa`. Quem lia "0 falhas" com essa
+  // ressalva concluia que a abertura funcionou. Foi por essa frase que o Diretor
+  // pendeu para "desinteresse" em 25/12, e o dono cobrou em 28/12: quando um
+  // modo de falha novo aparece, a primeira coisa e procurar que frases ele
+  // invalida.
+  //
+  // Agora o aparelho relata (origem `checkout-avulsa-aparelho`, 3.7.0). A
+  // ressalva que FICA e de versao, nao de caso: aparelho em versao mais antiga
+  // nao relata, entao zero ali ainda nao prova que a abertura funcionou.
   const rastro =
     typeof checkoutsQueFalharam === "number"
       ? `Checkout que falhou ao abrir, 7 dias: ${checkoutsQueFalharam} (app_erros, origem ${ORIGEM_CHECKOUT_AVULSA}). ` +
         (checkoutsQueFalharam > 0
           ? `Zero compra com falha aqui e defeito nosso, nao desinteresse.`
-          : `Mede so a falha que a rota viu: pagina do Stripe aberta e abandonada nao deixa rastro.`)
+          : `Mede so a falha que a ROTA viu. A falha de abrir no APARELHO (origem ${ORIGEM_CHECKOUT_APARELHO}) so e relatada da 3.7.0 em diante, e pagina do Stripe aberta e abandonada nao deixa rastro nenhum: zero aqui ainda NAO prova que a abertura funcionou.`)
       : `Checkout que falhou ao abrir (app_erros, origem ${ORIGEM_CHECKOUT_AVULSA}): SEM LEITURA hoje, entao zero compra NAO autoriza concluir desinteresse.`;
   const um = (l: LinhaVendaAvulsa) =>
     `${l.podiam_ver} podiam ver os pacotes, ${l.viram} viram, ${l.tocaram} tocaram em comprar${porProduto(l.toques_por_produto)}, ` +

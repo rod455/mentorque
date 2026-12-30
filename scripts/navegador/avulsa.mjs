@@ -136,10 +136,73 @@ async function servidorSemAvulsa(nav, ok) {
   await app.fechar();
 }
 
+/**
+ * O COMPORTAMENTO EM QUE O CONSERTO DE 23/12 SE APOIOU, E ERRADO (30/12/2026).
+ *
+ * O conserto passou a devolver `!!window.open(url, "_blank",
+ * "noopener,noreferrer")` como "abriu?". Três asserções de texto passaram verdes
+ * e o defeito foi embora no binário: com `noopener` o navegador devolve NULO
+ * mesmo quando a aba abre, então aquilo era falso SEMPRE, e trocou o erro
+ * silencioso por um alarme falso. Asserção de texto não pega isso; só o
+ * navegador pega.
+ *
+ * Esta conferência fixa as duas metades do que o `wrapper.ts` acredita hoje. Se
+ * um navegador mudar essa semântica, ela grita aqui em vez de gritar na folha de
+ * pagamento de alguém.
+ */
+async function comoONavegadorRespondeAoAbrirAba(nav, ok) {
+  const app = await abrirApp(nav, { sessao: garagem({ startedAt: dia(0) }), rota: "/app" });
+  // Nada sai da máquina: a aba nova é servida aqui e diz o que ela enxerga.
+  await app.ctx.route("**/alvo-da-aba", (rota) =>
+    rota.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: '<html><body>aba</body><script>document.title = "opener=" + (window.opener === null ? "null" : "PRESENTE");</script></html>',
+    }),
+  );
+
+  const abrir = async (comNoopener) => {
+    const [nova] = await Promise.all([
+      app.ctx.waitForEvent("page"),
+      app.pg.evaluate((cn) => {
+        const alvo = new URL("/alvo-da-aba", location.origin).href;
+        const w = cn ? window.open(alvo, "_blank", "noopener,noreferrer") : window.open(alvo, "_blank");
+        if (!cn && w) {
+          try { w.opener = null; } catch { /* navegador que não deixa */ }
+        }
+        window.__retornoDaAba = w === null ? "null" : "objeto";
+      }, comNoopener),
+    ]);
+    await nova.waitForLoadState("domcontentloaded");
+    const dentro = await nova.title();
+    const retorno = await app.pg.evaluate(() => window.__retornoDaAba);
+    await nova.close();
+    return { retorno, dentro };
+  };
+
+  const com = await abrir(true);
+  ok(
+    "com noopener a aba ABRE e o retorno é nulo (por isso nao se usa o retorno dele)",
+    com.retorno === "null" && com.dentro === "opener=null",
+    JSON.stringify(com),
+  );
+
+  const sem = await abrir(false);
+  ok(
+    "sem noopener, anulando o opener na mao: o retorno diz que abriu E a aba segue protegida",
+    sem.retorno === "objeto" && sem.dentro === "opener=null",
+    JSON.stringify(sem),
+  );
+
+  ok("nenhum erro de pagina ao abrir abas", app.erros.length === 0, app.erros[0] ?? "");
+  await app.fechar();
+}
+
 const ESPERA_DA_VOLTA = 9000;
 
 export async function rodar({ nav, ok }) {
   await comprarEVoltar(nav, ok);
   await cancelar(nav, ok);
   await servidorSemAvulsa(nav, ok);
+  await comoONavegadorRespondeAoAbrirAba(nav, ok);
 }

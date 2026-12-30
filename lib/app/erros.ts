@@ -104,6 +104,26 @@ export function relatarPush(motivo: string): void {
 }
 
 /**
+ * O checkout da compra avulsa NÃO ABRIU no aparelho (30/12/2026).
+ *
+ * POR QUE ESTE RELATO EXISTE. Em 23/12 eu achei que `openExternal` engolia toda
+ * falha, e consertei o retorno. O que o conserto NÃO resolveu é a medição: a
+ * rota do servidor tinha funcionado, então nada caía em `app_erros` com origem
+ * `checkout-avulsa`, e no retrato a pessoa que tocou e não conseguiu abrir ficava
+ * IDÊNTICA a quem olhou o preço e desistiu. As duas pedem decisões opostas.
+ *
+ * O servidor não pode ver isto: a falha acontece depois da resposta dele, no
+ * aparelho. Por isso o rastro nasce aqui, com origem PRÓPRIA
+ * (`checkout-avulsa-aparelho`), para não se misturar com a falha da rota, que é
+ * outra coisa e já tem a sua contagem.
+ *
+ * Sem dado da pessoa: só o produto e o motivo, como os outros relatos.
+ */
+export function relatarCheckoutNaoAbriu(produto: string, motivo = "openExternal devolveu falso"): void {
+  reportar("erro", `checkout avulso nao abriu no aparelho: ${motivo}`, `produto ${produto}`, "checkout-avulsa-aparelho");
+}
+
+/**
  * A sessão anterior morreu em uso? Então relata, com o passo em que estava.
  *
  * Este é o único relato que nasce de uma AUSÊNCIA: ninguém viu o erro, porque

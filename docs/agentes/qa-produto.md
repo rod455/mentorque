@@ -640,6 +640,43 @@ recomendar.
   relatado (o Stripe), e nomeio o teste que separa. Isso não é discordar do dono,
   é a régua que ele mesmo escreveu em 03/10 aplicada ao caso mais difícil, que é
   quando a conclusão vem de cima. A régua não tem exceção para quem fala.
+- **ASSERÇÃO DE TEXTO NÃO ALCANÇA COMPORTAMENTO DE NAVEGADOR** (30/12/2026, e é a
+  lição mais cara que eu escrevi até hoje, porque o defeito era meu). Em 23/12 eu
+  publiquei `!!window.open(url, "_blank", "noopener,noreferrer")` como "abriu?" e
+  escrevi TRÊS asserções em cima disso. As três passaram verdes, os plantios
+  morderam, e mesmo assim estava errado: com `noopener` o navegador devolve nulo
+  mesmo quando a aba abre, então aquilo era falso sempre. Eu troquei um erro
+  silencioso por um alarme falso e chamei de conserto. **Dez linhas de navegador
+  de verdade pegaram o que três asserções de texto não pegaram**, porque a
+  afirmação era sobre o navegador, não sobre o código. A regra: quando a asserção
+  depende de "o navegador faz X", ela vai para a suíte de navegador, e o que fica
+  no texto é no máximo "não usamos a forma que mente". Plantio que morde prova que
+  a asserção pega o que ela mira; não prova que ela mira a coisa certa.
+- **CONSERTAR O RAMO QUE EU ESTAVA LENDO NÃO É CONSERTAR O RAMO QUE O APARELHO
+  USA** (30/12/2026). O `openExternal` tem dois caminhos, e o do Android é o do
+  plugin. Eu consertei o outro e anunciei o conserto inteiro. Antes de dizer que
+  um defeito foi consertado, **escrever qual ramo a plataforma afetada toma** e
+  conferir que o conserto está nele. "Passa no tipo e no plantio" não responde
+  essa pergunta.
+- **AVISAR A PESSOA NÃO É A CASA PODER CONTAR** (30/12/2026). O conserto de 23/12
+  fez a folha mostrar o erro a quem tocou, e eu tratei isso como resolvido. A
+  medição continuou cega: a rota tinha funcionado, nada caía em `app_erros`, e no
+  retrato a falha seguia idêntica a desinteresse. São dois consertos diferentes,
+  e o segundo é o que muda decisão. Quando o modo de falha nasce DEPOIS da
+  resposta do servidor, o rastro tem de nascer no aparelho, com origem própria.
+- **NÚMERO DE JANELA ABERTA SEM HORA ENVELHECE EM SILÊNCIO** (30/12/2026). Eu
+  escrevi "nenhuma sessão hoje no Stripe" às 14h32, e às 17h24 a primeira venda
+  desmentiu. O instrumento estava certo; faltou a hora, e sem ela a frase seguiu
+  afirmando o presente depois de deixar de ser verdade. A régua de 06/10 pede
+  instrumento E hora: "hoje" não é hora. Em número de janela que ainda está
+  correndo, a hora da leitura é parte do número.
+- **A PERGUNTA "ONDE MAIS" PRECISA DE UM DISCRIMINADOR ESCRITO, SENÃO VIRA LISTA**
+  (30/12/2026, cobrança do dono em 28/12). "Quantas outras funções devolvem `void`
+  engolindo falha?" devolve 59 e não decide nada. O corte que decide é **"quem
+  chama afirma um resultado à pessoa em cima disso?"**, e por ele sobra um caso,
+  que era o consertado. Fechar família é escrever o corte primeiro e dizer o que
+  ele deixa de fora: o meu deixa de fora falha engolida atrás de promessa esperada
+  que devolve valor inútil, e isso está declarado.
 - **UM APARELHO NÃO FECHA UMA POPULAÇÃO** (24/12/2026, irmão do item acima). Um
   toque que funciona no aparelho do dono derruba a versão forte da teoria NAQUELE
   aparelho, e isso é resultado de verdade que estreita a busca. Não derruba os

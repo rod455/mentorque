@@ -158,7 +158,7 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
   }
   const cliente = leia("lib/app/compraAvulsa.ts");
   conferir("a folha não aparece no iPhone", /return nativePlatform\(\) !== "ios";/.test(cliente) && /if \(!disponivel\) return null;/.test(semComentarios(folha)));
-  conferir("no app, o checkout abre FORA da WebView (aba do sistema)", /if \(isNativeApp\(\)\) return openExternal\(data\.url\)/.test(cliente) && !/window\.location[^;]*data\.url[^;]*;[\s\S]{0,40}isNativeApp/.test(cliente));
+  conferir("no app, o checkout abre FORA da WebView (aba do sistema)", /if \(isNativeApp\(\)\) \{[\s\S]{0,240}openExternal\(data\.url\)/.test(cliente) && !/window\.location[^;]*data\.url[^;]*;[\s\S]{0,40}isNativeApp/.test(cliente));
 
   // ── O "ABRIU" TEM DE SER VERDADE (varredura do QA, 23/12/2026) ────────────
   //
@@ -172,16 +172,41 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
   //
   // NÃO está provado que é a causa daquele zero (não reproduzi em aparelho), e
   // é por isso que a conferência cobra o caminho honesto, não uma conclusão.
+  //
+  // E O CONSERTO DE 23/12 MENTIA NOS DOIS RAMOS (revisão do dono de 28/12,
+  // consertado em 30/12). Três asserções de texto passaram verdes sobre ele:
+  //
+  //   1. ramo do plugin, que é o que o Android usa: `return true` saía ANTES de
+  //      o plugin responder, então o conserto não cobria o caminho real;
+  //   2. ramo sem plugin: `!!window.open(url, "_blank", "noopener,noreferrer")`
+  //      é falso SEMPRE, porque com `noopener` o navegador devolve nulo mesmo
+  //      quando a aba abre. Isso trocou erro silencioso por alarme falso.
+  //
+  // Medido em navegador de verdade em 30/12 e fixado em
+  // scripts/navegador/avulsa.mjs, que lê o `window.opener` DENTRO da aba nova.
+  // A lição que estas linhas carregam: asserção de TEXTO não alcança
+  // comportamento de navegador, e aqui foi o texto que passou verde por cima do
+  // defeito.
   const wrapper = leia("lib/app/wrapper.ts");
   conferir(
     "openExternal diz se conseguiu abrir",
-    /export function openExternal\(url: string\): boolean/.test(wrapper),
+    /export async function openExternal\(url: string\): Promise<boolean>/.test(wrapper),
     "retorno `void` engole a falha e quem chama não tem como avisar a pessoa",
   );
   conferir(
-    "e o window.open bloqueado conta como NÃO abriu",
-    /return !!window\.open\(/.test(wrapper),
-    "em WebView o window.open devolve null quando é bloqueado, e ignorar isso é o defeito inteiro",
+    "e ESPERA o plugin do navegador antes de dizer que abriu",
+    /await browser\.open\(\{ url: saida\.url \}\);\s*\n\s*return true;/.test(wrapper),
+    "sem esperar, o Android recebe `true` antes de existir resposta: é o ramo que o aparelho usa",
+  );
+  conferir(
+    "e não usa o retorno do window.open com noopener como \"abriu?\"",
+    !/!!window\.open\(/.test(wrapper) && /const aba = window\.open\(/.test(wrapper),
+    "com noopener o retorno é nulo mesmo abrindo: usar isso avisa \"não abriu\" depois de abrir",
+  );
+  conferir(
+    "e a aba aberta sem noopener tem o opener anulado na mão",
+    /aba\.opener = null;/.test(wrapper),
+    "sem noopener e sem anular, a página de destino alcança a aba de trás",
   );
   // A CLÁUSULA NEGATIVA NASCEU FALSO POSITIVO E EU APERTEI (23/12). A primeira
   // versão proibia `openExternal(data.url);` seguido de `return true` em até 60
@@ -191,8 +216,32 @@ console.log("Compra avulsa: produtos, quem paga a pergunta e as portas do servid
   // exatamente o defeito.
   conferir(
     "o checkout do app devolve o que o openExternal disse",
-    /return openExternal\(data\.url\)/.test(cliente) && !/isNativeApp\(\)\) openExternal\(/.test(cliente),
+    /const abriu = await openExternal\(data\.url\);/.test(cliente) && /return abriu;/.test(cliente) && !/isNativeApp\(\)\) openExternal\(/.test(cliente),
     "devolver true de qualquer jeito faz a folha calar quando devia avisar",
+  );
+  // E O QUE NÃO ABRE DEIXA RASTRO (30/12/2026). O conserto de 23/12 fez a folha
+  // avisar A PESSOA; não fez a casa saber. Como a rota do servidor funcionou,
+  // nada caía em `app_erros`, e no retrato a falha seguia idêntica a
+  // desinteresse. Origem própria de propósito: a falha da rota é outra coisa e
+  // tem a sua própria contagem.
+  conferir(
+    "e o que não abriu deixa rastro do lado do aparelho",
+    /if \(!abriu\) relatarCheckoutNaoAbriu\(produto\);/.test(cliente) && /relatarCheckoutNaoAbriu/.test(leia("lib/app/erros.ts")),
+    "sem rastro do aparelho, tocar e não abrir fica igual a olhar o preço e desistir",
+  );
+  conferir(
+    "e o rastro do aparelho tem origem só dele",
+    /"checkout-avulsa-aparelho"/.test(leia("lib/app/erros.ts")) && /ORIGEM_CHECKOUT_APARELHO = "checkout-avulsa-aparelho"/.test(leia("lib/avulsa/leitura.ts")),
+    "misturado com a falha da rota, o número deixa de separar as duas causas",
+  );
+  // A FRASE DO RETRATO TEM DE DIZER O QUE O ZERO NÃO PROVA (30/12/2026). Ela
+  // dizia que só "aberta e abandonada" era invisível, escondendo a falha de
+  // abrir no aparelho. Foi por ela que o Diretor pendeu para desinteresse em
+  // 25/12.
+  conferir(
+    "o zero de falhas não se vende como abertura que funcionou",
+    /NAO prova que a abertura funcionou/.test(leia("lib/avulsa/leitura.ts")),
+    "zero sem ressalva de versão convida de novo à conclusão de desinteresse",
   );
   // Lido cru: o tira-comentários come o "//" de dentro de "mentorque://".
   const clienteCru = readFileSync(new URL("../lib/app/compraAvulsa.ts", import.meta.url), "utf8");

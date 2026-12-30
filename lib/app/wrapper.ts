@@ -96,25 +96,64 @@ export function isIPad(): boolean {
  * aviso nenhum, e no retrato isso fica idêntico a quem olhou o preço e
  * desistiu. Em 23/12 são 19 toques acumulados e ZERO compras.
  *
- * Isto NÃO prova que é essa a causa daquele zero: eu não reproduzi em aparelho.
- * Prova que existe um caminho que produziria exatamente esse padrão e que
- * nenhum instrumento nosso distinguiria de desinteresse. O teste que separa é
- * tocar em comprar num Android de verdade.
+ * O teste que separa era tocar em comprar num Android de verdade. O dono tocou
+ * em 24/12 e a primeira venda entrou, da 3.4.0, que NÃO leva este conserto: ou
+ * seja, a venda prova que o caminho funciona em pelo menos um aparelho, e não
+ * prova nem desmente o modo de falha em todos os outros.
  *
- * Quem só quer abrir um link pode continuar ignorando o retorno.
+ * O CONSERTO DE 23/12 MENTIA NOS DOIS RAMOS, e quem apontou foi a revisão do
+ * dono de 28/12 (30/12/2026):
+ *
+ *   1. No ramo do plugin, que é JUSTAMENTE o que o Android usa, o `return true`
+ *      saía antes de o plugin responder. Agora a promessa é esperada.
+ *   2. No ramo sem plugin, `noopener` faz o navegador devolver NULO mesmo quando
+ *      a aba abre, então `!!window.open(...)` era falso SEMPRE. Isso trocou um
+ *      erro silencioso por um alarme falso: avisava "não consegui abrir o
+ *      pagamento" depois de abrir.
+ *
+ * Quem só quer abrir um link pode continuar ignorando o retorno; agora ele
+ * ignora uma promessa, e o `void` na chamada diz isso.
  */
-export function openExternal(url: string): boolean {
+export async function openExternal(url: string): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const saida = comoSair(url, nativePlatform());
   const browser = capacitor()?.Plugins?.Browser;
   if (browser && saida.pelaAba) {
-    // O `open` do plugin é assíncrono e quem chama não espera: a promessa que
-    // rejeita cai no `window.open` como antes. O `true` aqui diz "a tentativa
-    // saiu", que é o máximo que dá para saber sem esperar.
-    void browser.open({ url: saida.url }).catch(() => window.open(saida.url, "_blank", "noopener,noreferrer"));
-    return true;
+    // ESPERA O PLUGIN (30/12/2026). Enquanto isto não era esperado, o Android
+    // recebia `true` antes de existir resposta, e a falha caía num `window.open`
+    // que ninguém olhava. `abrirCheckout` já é `async`, então esperar não custa
+    // nada a quem chama.
+    try {
+      await browser.open({ url: saida.url });
+      return true;
+    } catch {
+      return abrirAba(saida.url);
+    }
   }
-  return !!window.open(saida.url, "_blank", "noopener,noreferrer");
+  return abrirAba(saida.url);
+}
+
+/**
+ * Abre uma aba e diz se abriu, SEM abrir mão da proteção contra a aba de trás.
+ *
+ * `noopener` devolve nulo mesmo quando a aba abre, então o retorno dele não
+ * serve para saber nada. Abrir sem a palavra e anular o `opener` na mão dá as
+ * duas coisas. Medido em navegador de verdade em 30/12/2026, lendo o
+ * `window.opener` DENTRO da aba nova: com `noopener` o retorno é nulo e a aba vê
+ * `opener=null`; sem `noopener` e anulando na mão, o retorno é o objeto e a aba
+ * vê `opener=null` do mesmo jeito. A diferença que sobra é o `noreferrer`: o
+ * destino passa a receber o cabeçalho de origem, que no nosso caso é o Stripe
+ * recebendo que viemos do nosso próprio site.
+ */
+function abrirAba(url: string): boolean {
+  const aba = window.open(url, "_blank");
+  if (!aba) return false;
+  try {
+    aba.opener = null;
+  } catch {
+    /* navegador que não deixa anular: a aba abriu do mesmo jeito */
+  }
+  return true;
 }
 
 // Fecha a aba do sistema aberta por `openExternal` (fim do fluxo de OAuth).
