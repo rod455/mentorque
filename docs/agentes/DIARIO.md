@@ -68,6 +68,9 @@ novas, em 59s. **Seis plantios, seis mordidas**, e em todos os três grupos o
 código certo passou antes e depois, que é a lição de 23/12 aplicada: cláusula
 negativa precisa de plantio também com o código certo.
 
+- Artifact da rodada, criado depois do commit e com o link na mão:
+  https://claude.ai/artifact/UfCNqiXQzSi3s6K52eExUV
+
 **O que fica em aberto, e é honesto dizer**: o conserto de hoje **não foi visto por
 nenhum aparelho**. Sobre ele a resposta é "sem sinal ainda", nunca "nada quebrou".
 E a primeira venda saiu da 3.4.0, sem conserto nenhum: ela prova que o caminho
