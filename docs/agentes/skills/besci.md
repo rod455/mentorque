@@ -485,3 +485,14 @@ experimentos alimentam a seção final.
   saíram". **Antes de usar um numerador, conferir se ele pode ser maior que o
   denominador**; se puder, ou se conserta o numerador ou a coluna não entra em
   conta nenhuma.
+- **2027-01-01: semana parcial lê BAIXO numa razão cujo numerador atrasa, e eu usei
+  uma como indício de direção.** Em 18/12 eu publiquei que a conversão de cadastro
+  caía havia três semanas e citei a semana de 14/12, então com 5 dias dos 7, em
+  17,5 por 100. **A mesma semana, já cheia, leu 21,7**: a parcial errou 4,2 pontos
+  para baixo, e aquela semana na verdade SUBIU em relação à anterior. O cadastro
+  atrasa em relação à visita dentro da semana, então o numerador ainda não chegou
+  enquanto o denominador já está lá. **Semana parcial não entra em série de razão,
+  nem como "aponta para o mesmo lado".** A queda existia e ficou mais forte quando
+  eu refiz só com semanas cheias (z = 2,98); o que não existia era a escorregada
+  monótona que eu descrevi.
+

@@ -16,13 +16,114 @@ Formato de cada tela/fluxo:
 
 ## Estado
 
-v18 em 2026-12-25: rodada de RETENÇÃO, e **o banco voltou depois de 40 dias**, o
-que destravou cinco vereditos de uma vez. O achado é este: **o quiz diário não
-traz ninguém de volta sozinho. Quem volta é quem recebeu aviso.** Dos 452 que
-fizeram um quiz no dia 0 ou 1, os 12 que voltaram entre o dia 2 e o 7 têm TODOS
-permissão de aviso, e dos 377 sem permissão voltaram ZERO. Isso explica a
-retenção parada em 19 por 100 e diz onde fica a torneira. Próxima rodada alterna
-para CONVERSÃO.
+v19 em 2027-01-01: rodada de CONVERSÃO, e ela é em boa parte de **conserto do meu
+próprio trabalho**. A revisão do dono de 28/12 apontou cinco pontos e dois eram
+erros meus: eu cortei antes e depois do conserto do checkout **por data onde só a
+versão conta**, e publiquei uma frase de convite que era **falsa** para parte do
+público. Os dois estão consertados. O que a rodada ACRESCENTA: o confundidor da
+"separação perfeita" foi testado e a associação sobrevive a ele (mas "mecanismo"
+não), e os dois portões de aviso foram comparados lado a lado, como o Diretor
+pediu. **Nenhuma aposta nova**, e o motivo é instrução dele. Próxima rodada
+alterna para RETENÇÃO.
+
+# O INDÍCIO DO CONSERTO DO CHECKOUT NÃO EXISTIA (01/01)
+
+Em 25/12 eu publiquei que, do conserto do `openExternal`, havia "20 sessões antes
+com 0 pagas e 1 depois com 1 paga", e chamei de indício fraco. **Estava errado, e
+não por pouco.** O conserto só existe na 3.6, e a sessão paga de 24/12 carrega
+`versao: 3.4.0` no metadado do próprio Stripe: **ela é de antes do conserto.** Não
+há nenhuma sessão pós-conserto nessa leitura, então o indício que eu publiquei não
+existia.
+
+**A régua que eu quebrei é a do dono, de 17/10:** no Android, o que vai no binário
+só chega com a versão, então antes e depois se corta por `versao`, nunca por data.
+O agravante é que eu apliquei essa mesma régua corretamente ao relógio de leitura
+da mesma aposta em 04/12, e a esqueci no corte que decide a conclusão. **Régua
+usada num lugar do registro e esquecida no outro dá a impressão de ter sido usada
+em tudo.** A leitura nova é por versão: 3.6.0 ou mais nova, ao menos 10 sessões.
+
+# A SEPARAÇÃO PERFEITA SOBREVIVE AO CONFUNDIDOR, E NÃO VIRA MECANISMO (01/01)
+
+A revisão cobrou que "12 de 75 contra 0 de 377 é associação: quem concede a
+permissão já é o mais engajado". Testei.
+
+**O confundidor existe e tem tamanho:** quem concedeu tinha média de **15,1
+eventos** antes do convite, contra **9,3** de quem não concedeu. A mediana é 9 nos
+dois, então a diferença mora numa cauda de aparelhos muito ativos.
+
+**E ele não explica o zero.** Estratificando por engajamento prévio:
+
+| Eventos antes do convite | Com permissão | Voltaram | Sem permissão | Voltaram |
+| --- | --- | --- | --- | --- |
+| até 8 | 9 | 0 | 41 | 0 |
+| 9 a 11 | 47 | 5 | 319 | **0** |
+| 12 a 16 | 4 | 1 | 13 | 0 |
+| 17 ou mais | 15 | 6 | 4 | 0 |
+
+Na faixa mais populosa, com 366 aparelhos e o mesmo engajamento prévio, **5 de 47
+com permissão voltaram e 0 de 319 sem permissão voltaram.**
+
+**O que NÃO sobrevive é a palavra mecanismo.** Estratificar por contagem de eventos
+não controla intenção, e **não existe evento nenhum que diga "abriu o app pelo
+aviso"**: os únicos eventos de aviso são o convite, o aceite, a recusa e as duas
+respostas do sistema. O caminho do aviso até a volta é **inferido, nunca
+observado**.
+
+# OS DOIS PORTÕES DE AVISO, LADO A LADO (01/01)
+
+Pedido do Diretor em 28/12, para ser feito ANTES de investir mais em copy. Desde
+26/10, por origem:
+
+| Origem | Convites | Aceitou | Não no botão | % aceite | % não no botão |
+| --- | --- | --- | --- | --- | --- |
+| carro | 810 | 367 | 135 | 45% | 17% |
+| quiz | 418 | 51 | 113 | 12% | **27%** |
+| calendário | 402 | 28 | 88 | 7% | 22% |
+| onboarding | 74 | 4 | 12 | 5% | 16% |
+
+**O quiz é onde mais gente lê e diz não**, e isso muda a leitura: não é só
+atenção, a pessoa encara o cartão e recusa. **O corte que isola a oferta da
+atenção:** entre quem respondeu o cartão (sim ou não no botão), o carro converte
+**73 por 100** e o quiz **31**. Mesmo entre os que olharam, a oferta do carro ganha
+por 2,4 vezes.
+
+**Ressalva de instrumento que invalida uma coluna:** o `saiu` não serve de taxa. No
+calendário são **616 `saiu` para 402 convites**, porque o evento dispara no
+desmonte do componente e pode disparar mais de uma vez. Quem dividir um pelo outro
+publica "153 por 100 saíram".
+
+**O que isso diz da aposta em curso:** o caminho do texto segue fazendo sentido,
+porque oferta recusada ativamente é oferta, e **ele provavelmente não chega aos 45
+do carro**, porque parte da vantagem do carro é o momento, e momento não se move
+com copy.
+
+# A QUEDA DE CADASTRO: CONFIRMADA, E A MINHA NARRATIVA CORRIGIDA (01/01)
+
+| Semana | Visitantes | Cadastros | Cadastro por visitante |
+| --- | --- | --- | --- |
+| 23/11 | 487 | 134 | 27,5% |
+| 30/11 | 460 | 117 | 25,4% |
+| 07/12 | 415 | 86 | 20,7% |
+| 14/12 | 429 | 93 | 21,7% |
+| 21/12 | 261 | 46 | 17,6% |
+| 28/12 (parcial) | 94 | 3 | 3,2% |
+
+**A queda é real e mais forte do que eu disse:** só com semanas cheias, 23/11 e
+30/11 somam 251 de 947 (26,5 por 100) contra 139 de 690 (20,1) em 14/12 e 21/12.
+São 6,4 pontos, **z = 2,98**.
+
+**E a minha narrativa de 18/12 estava errada em dois pontos.** Eu escrevi "três
+semanas caindo" e usei a semana parcial de 14/12 (17,5 por 100) como se
+corroborasse. **A mesma semana, já cheia, leu 21,7**, ou seja **a parcial leu 4,2
+pontos A MENOS**, e a semana de 14/12 na verdade SUBIU em relação à de 07/12. Não
+é escorregada monótona. **Semana parcial lê baixo porque o cadastro atrasa em
+relação à visita dentro da semana**, e eu tratei uma parcial como indício de
+direção.
+
+**Pelo mesmo motivo, os 3,2 por 100 da semana de 28/12 não são leitura de nada:**
+é parcial, no meio do feriado de fim de ano, com a campanha do Google pausada
+desde 23/12. Quem ler aquela linha como colapso vai repetir o meu erro de 18/12 em
+escala maior.
 
 # O QUIZ ENGAJA E NÃO SEGURA, E O QUE SEGURA É O AVISO (25/12)
 

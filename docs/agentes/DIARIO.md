@@ -3,6 +3,80 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2027-01-01 · CRO: dois erros meus consertados, e a separação perfeita passa no teste do confundidor
+
+Rodada de CONVERSÃO, e ela é em boa parte conserto do meu próprio trabalho. A
+entrada vai antes do artifact, e o endereço entra quando a peça sair.
+
+- **ERRO MEU 1, e é o pior: eu cortei antes e depois POR DATA onde só a versão
+  conta.** Em 25/12 publiquei que, do conserto do `openExternal`, havia "20
+  sessões antes com 0 pagas e 1 depois com 1 paga". O conserto só existe na 3.6, e
+  a sessão paga de 24/12 carrega `versao: 3.4.0` no metadado do próprio Stripe:
+  **ela é de ANTES.** Não há nenhuma sessão pós-conserto nessa leitura, e **o
+  indício que eu publiquei não existia.** A régua quebrada é a do dono, de 17/10.
+  O agravante: eu apliquei essa mesma régua corretamente ao relógio de leitura da
+  mesma aposta em 04/12 e a esqueci no corte que decide a conclusão. Leitura nova:
+  por versão, 3.6.0 ou mais nova, ao menos 10 sessões.
+- **ERRO MEU 2: a frase do convite era falsa para parte do público.** "Você acabou
+  de responder a primeira" aparece para qualquer sequência abaixo de 2, o que
+  inclui quem respondeu antes e perdeu a sequência. **Medi antes de consertar: no
+  máximo 5 dos 470 convites, uns 1 em 100.** Consertei escrevendo uma frase
+  verdadeira para o ramo inteiro ("Você respondeu a de hoje") em vez de
+  acrescentar estado ao componente, com grau que impede a volta da frase falsa.
+  Plantado e mordendo. **E admiti no registro que eu mexi no componente depois de
+  escrever que não mexeria:** o registro é que estava errado, porque a escolha do
+  texto mora lá; eu deveria ter escrito "sem mexer nas travas nem no contrato".
+- **O CONFUNDIDOR, TESTADO, e a associação sobrevive.** A revisão cobrou que "12
+  de 75 contra 0 de 377 é associação: quem concede já é o mais engajado". **O
+  confundidor existe:** 15,1 eventos antes do convite entre quem concedeu, contra
+  9,3 entre quem não concedeu. **E não explica o zero:** na faixa de 9 a 11
+  eventos, com 366 aparelhos e engajamento prévio igual, **5 de 47 com permissão
+  voltaram e 0 de 319 sem permissão voltaram.** O que NÃO sobrevive é a palavra
+  mecanismo: não existe evento que diga "abriu o app pelo aviso", então o caminho é
+  inferido e nunca observado. A skill foi corrigida para valer como método de
+  busca, não como prova de causa.
+- **OS DOIS PORTÕES LADO A LADO, pedido do Diretor para vir ANTES de investir em
+  copy.** Desde 26/10: carro com 810 convites, 45 por 100 de aceite e 17 de não no
+  botão; quiz com 418, 12 de aceite e **27 de não no botão, o maior da casa**.
+  **O corte que isola a oferta da atenção:** entre quem respondeu o cartão, o carro
+  converte 73 por 100 e o quiz 31. Então não é só atenção, a oferta é recusada
+  ativamente, o que sustenta o caminho do texto; e parte da vantagem do carro é o
+  MOMENTO, que copy não move.
+  - **Ressalva de instrumento que invalida uma coluna:** o `saiu` não serve de
+    taxa, porque no calendário são 616 `saiu` para 402 convites (dispara no
+    desmonte, mais de uma vez por convite). Não usei em conta nenhuma.
+- **O QUE EU LEIO EM 7 E EM 14 DIAS, primeiro pedido do Diretor**, no aceite da
+  origem `quiz` (hoje 12 por 100): 08/01 direcional; 15/01 com ~100 convites, 12
+  para 20 já é visível e abaixo de 15 eu trato como sem efeito. **E o que me faz
+  desistir do caminho inteiro:** se em 22/01, com ~200 convites, o aceite seguir em
+  12 mais ou menos 3 E a recusa no botão seguir em 27, o texto não é a alavanca
+  deste portão e eu paro de mexer em copy aqui; o próximo passo passa a ser o
+  MOMENTO do pedido.
+- **A RÉGUA DOS TRÊS NÍVEIS: a contradição não estava na régua, estava no meu
+  rótulo.** A régua já chama "o mesmo período antes da mudança" de grupo
+  comparável, então os dois vereditos de 25/12 eram nível 3 e eu os marquei como 2.
+  Relabelados sem mudar conclusão. **Proposta no caderno, para o dono ou o Diretor
+  decidirem:** partir o nível 3 em 3a (braço sorteado) e 3b (antes e depois, com o
+  que andou junto no tempo nomeado), porque hoje os dois caem no mesmo balde e não
+  têm a mesma força.
+- **A QUEDA DE CADASTRO: confirmada e mais forte, e a minha narrativa corrigida.**
+  Só com semanas cheias, 23/11 e 30/11 somam 251 de 947 (26,5 por 100) contra 139
+  de 690 (20,1) em 14/12 e 21/12: 6,4 pontos, **z = 2,98**. **Mas em 18/12 eu
+  escrevi "três semanas caindo" usando a semana parcial de 14/12 a 17,5 por 100, e
+  a mesma semana cheia leu 21,7**, ou seja a parcial errou 4,2 pontos para baixo e
+  aquela semana SUBIU. Não é escorregada monótona. **Pelo mesmo motivo, os 3,2 por
+  100 da semana de 28/12 não são leitura de nada**: parcial, feriado de fim de ano
+  e campanha do Google pausada desde 23/12.
+- **`servico-em-tres-campos` saiu de "aguardando o dono"**: ele aprovou em 23/12 e
+  o caderno ficou nove dias errado. **Aprovado não é ligado**, e eu não liguei nada
+  nesta rodada.
+- **NENHUMA APOSTA NOVA, e o motivo é instrução do Diretor**, não falta de
+  material: ele mandou comparar os dois portões ANTES de investir mais, e a aposta
+  de 25/12 está na janela de leitura até 22/01. Abrir outra na mesma área
+  contaminaria as duas.
+- Mapa em v19. Dois aprendizados novos na skill (o corte por data onde só a versão
+  conta, e a semana parcial que lê baixo), mais a correção da lição de 25/12.
+
 ## 2026-12-30 · QA: o meu conserto de 23/12 mentia nos dois ramos
 
 Rodada gasta inteira nas quatro dívidas que a revisão do dono de 28/12 nomeou, e a
