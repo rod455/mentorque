@@ -299,7 +299,7 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
   const conteudoQuiz = leia("lib/app/content.ts");
   conferir(
     "existe um corpo de convite para quem acabou de responder a primeira",
-    /avisoCorpoPrimeira: T\(/.test(conteudoQuiz) && /acabou de responder a primeira/.test(conteudoQuiz),
+    /avisoCorpoPrimeira: T\(/.test(conteudoQuiz) && /Você respondeu a de hoje/.test(conteudoQuiz),
   );
   conferir(
     "o corpo novo vale só no momento quiz",
@@ -310,6 +310,16 @@ const leia = (caminho: string) => semComentarios(readFileSync(new URL(`../${cami
     "e a sequência continua ganhando do corpo novo quando existe sequência",
     /comSequencia \? q\.avisoCorpoSequencia[\s\S]{0,80}momento === "quiz"/.test(convite),
     "o argumento da sequência é mais forte que o da primeira resposta, então ele vem antes no ternário",
+  );
+  // A FRASE DO RAMO TEM DE SER VERDADEIRA PARA O RAMO INTEIRO (01/01/2027,
+  // revisão do dono de 28/12). Este ramo atende qualquer sequência abaixo de 2,
+  // o que inclui quem já respondeu antes e perdeu a sequência: "a primeira" era
+  // falso para essa pessoa. Medido antes de consertar: 5 dos 470 convites na
+  // origem `quiz`, no máximo 1 em cada 100. Este grau impede a volta da frase.
+  conferir(
+    "o corpo novo não afirma que é a PRIMEIRA resposta da pessoa",
+    !/acabou de responder a primeira/.test(conteudoQuiz) && !/your first one/.test(conteudoQuiz),
+    "o ramo vale para sequência < 2, que inclui quem respondeu antes e perdeu a sequência",
   );
   conferir(
     "o título do dono NÃO foi trocado",

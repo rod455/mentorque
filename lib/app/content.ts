@@ -1483,9 +1483,24 @@ export function getContent(locale: Locale) {
       // pior por ela com o motivo escrito. Trocar a frase dele é decisão dele,
       // não desta cadeira. O que muda é o corpo, que era genérico para 99% de
       // quem lê.
+      // CORRIGIDO EM 01/01/2027, pela revisão do dono de 28/12. A frase dizia
+      // "Você acabou de responder a primeira", e este ramo atende QUALQUER um
+      // com sequência abaixo de 2, o que inclui quem já respondeu antes e
+      // perdeu a sequência. Para essa pessoa a frase era falsa.
+      //
+      // O TAMANHO, medido antes de consertar: dos 470 convites na origem `quiz`
+      // desde 19/10, 5 foram para alguém com 2 ou mais dias de quiz no
+      // histórico, ou seja no máximo 1 em cada 100 lia a frase falsa. Pequeno,
+      // e frase falsa não tem tamanho aceitável quando o conserto é trocar duas
+      // palavras.
+      //
+      // O conserto NÃO foi acrescentar estado ao componente (ele só recebe
+      // `sequencia`, e saber "já respondeu antes" pediria outra informação):
+      // foi escrever uma frase VERDADEIRA para o ramo inteiro. Quem chega aqui
+      // acabou de responder a do dia, seja a primeira ou a quinta.
       avisoCorpoPrimeira: T(
-        "Você acabou de responder a primeira. A de amanhã sai de manhã, e o aviso é o que impede ela de passar batido. Nada além disso.",
-        "You just answered your first one. Tomorrow's comes out in the morning, and the reminder is what keeps it from slipping by. Nothing else."
+        "Você respondeu a de hoje. A de amanhã sai de manhã, e o aviso é o que impede ela de passar batido. Nada além disso.",
+        "You answered today's. Tomorrow's comes out in the morning, and the reminder is what keeps it from slipping by. Nothing else."
       ),
       // Depois de 2+ dias de sequência o convite muda de argumento: aí a
       // pessoa tem algo a perder, e falar disso é honesto em vez de genérico.

@@ -427,6 +427,17 @@ experimentos alimentam a seção final.
   manual: data de escalada uma semana antes da leitura, e na data a peça vira
   recomendação nominal no artifact. O que a régua não autoriza é eu mexer na
   peça de outra cadeira.
+- **2027-01-01, CORREÇÃO DO DE 25/12 ABAIXO:** a revisão do dono de 28/12 cobrou
+  que "12 de 75 contra 0 de 377 é associação, não mecanismo: quem concede a
+  permissão já é o mais engajado". Testei em 01/01 e **o confundidor existe**
+  (quem concedeu tinha 15,1 eventos antes do convite contra 9,3 de quem não
+  concedeu) **e a associação sobrevive a ele**: na faixa de 9 a 11 eventos, onde
+  o engajamento prévio é o mesmo, 5 de 47 com permissão voltaram e 0 de 319 sem
+  permissão voltaram. O que **não** sobrevive é a palavra mecanismo: estratificar
+  por contagem de eventos não controla intenção, e **não existe evento nenhum que
+  diga "abriu o app pelo aviso"**, então o caminho do aviso até a volta é
+  inferido e nunca observado. A lição de baixo vale como método de BUSCA, não
+  como prova de causa.
 - **2026-12-25: separação perfeita é o achado mais barato que existe, e ela mora
   num `left join` que ninguém fez.** Dos 452 que engajaram com o quiz no dia 0 ou
   1, os 12 que voltaram entre o dia 2 e o 7 têm TODOS permissão de aviso, e dos
@@ -457,3 +468,20 @@ experimentos alimentam a seção final.
   copy não cobre desfazer uma escolha registrada do dono; cobre o que ele não
   escolheu.**
 
+- **2027-01-01: cortar antes e depois por DATA onde o produto só muda com a
+  versão é errar a régua no lugar onde ela decide a conclusão.** Eu publiquei em
+  25/12 que, do conserto do checkout, havia "20 sessões antes com 0 pagas e 1
+  depois com 1 paga", cortando por data. O conserto só existe na 3.6, e a sessão
+  paga carrega `versao: 3.4.0` no metadado do próprio Stripe: ela é de ANTES. **O
+  indício que eu publiquei não existia.** Pior: eu havia aplicado a régua de
+  versão do dono corretamente ao relógio de leitura da mesma aposta, três semanas
+  antes, e a esqueci no corte do conserto. **Régua aplicada num lugar do registro
+  e esquecida no outro é a forma mais fácil de publicar número errado**, porque a
+  presença dela no texto dá a impressão de que ela foi usada em tudo.
+- **2027-01-01: quando uma coluna pode passar de 100 por 100, ela não é taxa.** Na
+  comparação dos portões de aviso, o calendário tem 616 `saiu` para 402 convites,
+  porque o evento dispara no desmonte do componente e pode disparar mais de uma
+  vez por convite. Quem dividir um pelo outro publica "153 por 100 das pessoas
+  saíram". **Antes de usar um numerador, conferir se ele pode ser maior que o
+  denominador**; se puder, ou se conserta o numerador ou a coluna não entra em
+  conta nenhuma.

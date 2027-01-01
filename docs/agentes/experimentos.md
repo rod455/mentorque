@@ -59,6 +59,35 @@ As regras que saem disso:
 
 - **Veredito FUNCIONOU ou NAO FUNCIONOU exige nível 3.** Com nível 1 ou 2 o
   veredito honesto é INCONCLUSIVO, e o texto diz qual nível faltou.
+- **PROPOSTA DE REDAÇÃO, do CRO em 01/01/2027, para o dono ou o Diretor
+  aceitarem ou recusarem.** A revisão do dono de 28/12 apontou (ponto 2) que o
+  caderno se contradiz: a régua diz que nível 1 ou 2 dá INCONCLUSIVO, e dois
+  vereditos meus de 25/12 saíram FUNCIONOU e NÃO FUNCIONOU marcados como nível 2.
+  **Reli a régua antes de propor mexer nela, e a contradição não está na régua:
+  está no meu rótulo.** O nível 3 já é definido aqui como "a diferença contra o
+  grupo comparável: a variante A do sorteio, **ou o mesmo período antes da
+  mudança**". Os dois vereditos compararam contra o período anterior, logo eram
+  nível 3 e eu os chamei de 2.
+  - **Por que eu os chamei de 2, e por que isso também tinha razão de ser:** as
+    duas apostas nasceram escritas como "nível 2, e nunca 3, porque é mudança
+    direta, sem variante, então não existe braço comparável". Antes e depois no
+    mesmo produto é mais fraco que braço sorteado: ele carrega o tempo junto
+    (composição da chegada, sazonalidade, outras mudanças da casa na mesma
+    janela). A régua atual mete os dois no mesmo balde.
+  - **A proposta, então, é partir o nível 3 em dois, e não afrouxar nada:**
+    - **3a, braço sorteado.** A variante A do mesmo sorteio. O tempo é o mesmo
+      para os dois lados por construção.
+    - **3b, antes e depois no mesmo produto.** Sustenta FUNCIONOU **desde que o
+      veredito nomeie o que mudou junto no tempo** (no `conta-que-sabe...`, o
+      denominador por semana que saiu de ~198 para ~232; no `quiz-no-dia-1`, a
+      dose intermediária da semana só-web, que é o que torna aquele 3b quase tão
+      forte quanto um 3a).
+    - E **o rótulo vai escrito em todo veredito**, para ninguém ler um 3b como se
+      fosse um 3a.
+  - **Enquanto a proposta não for aceita**, os dois vereditos de 25/12 ficam
+    relabelados abaixo como **nível 3 (antes e depois)**, que é o que a régua de
+    hoje já permite, e não como nível 2. Não mudei nenhuma conclusão, só o rótulo
+    que estava errado.
 - **Atividade zero não é veredito, é diagnóstico de exposição.** Foi o caso
   dos quatro experimentos da rotina do carro em 15/09: adoção zero porque
   estavam presos atrás da 2.6, que não saiu. Isso não é "não funcionou", é
@@ -81,7 +110,18 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
 ## Experimentos
 
 ## [servico-em-tres-campos] O formulário de serviço pede o que o calendário precisa, e o resto vira opcional
-- Estado: **PROPOSTO** (teste A/B; só liga com a sua aprovação)
+- Estado: **APROVADO PELO DONO EM 23/12/2026**, e o caderno ficou nove dias
+  dizendo "aguardando o dono" depois disso. Corrigido em 01/01/2027, pela revisão
+  do dono de 28/12 (ponto 5). **Erro meu de estado**: a aprovação está no diário
+  do Diretor de 23/12 e eu reli o caderno em 25/12 sem cruzar com ela.
+  **Não implementado ainda**, e isso é o que importa agora: aprovado não é ligado.
+- **O QUE FALTA, dito com o que eu sei hoje:** é teste A/B de verdade (duas
+  variantes no `EXPERIMENTOS`), e o `EXPERIMENTOS` está vazio desde 23/10. O
+  braço novo pede três campos no registro de serviço; a régua de parada e a
+  métrica de guarda estão escritas abaixo desde 06/11. Eu não ligo nada nesta
+  rodada porque a revisão do dono de 28/12 me mandou comparar os dois portões do
+  aviso antes de investir, e porque ligar A/B na mesma semana em que eu mexo em
+  copy de convite contamina as duas leituras.
 - Tipo: teste-ab
 - **O ALVO, e ele não está no `quebraFunil` do retrato.** Desde 19/10, **125
   aparelhos tocaram em "Registrar serviço"** na tela do carro (`clicou_atalho`
@@ -429,23 +469,28 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     página que apareceu de página que não apareceu. Então não é "o defeito
     explica o zero inteiro"; é **"o defeito está medido em parte da amostra, e o
     desinteresse deixou de ser a leitura padrão"**.
-  - **O ÚNICO INDÍCIO SOBRE O CONSERTO, e é UM evento.** O conserto subiu em
-    23/12. Antes dele: **20 sessões, 0 pagas.** Depois dele: **1 sessão, 1 paga.**
-    Se a única paga tivesse a mesma chance de cair em qualquer uma das 21, a
-    chance de cair justamente na janela de depois seria 1/21, uns 5 por 100.
-    **Eu não chamo isso de prova**: é um evento, a janela tem dois dias, e caiu
-    numa véspera de Natal em que o dono estava testando o caminho (ainda que o
-    Diretor tenha conferido que o comprador é outra pessoa).
-- **O QUE FICA DECIDIDO AGORA, e é bem mais que em 18/12:** o caminho de
-  pagamento **completa de ponta a ponta** (provado por dinheiro, não por toque);
-  a **rota não é o gargalo** (toques e sessões batem em janelas iguais); e a
-  conclusão da regra (a) do dono, "o problema não é a forma do preço", **segue
-  sem poder ser aplicada**, porque entre a sessão criada e o pagamento existe um
-  defeito conhecido, consertado há dois dias, cujo efeito ninguém mediu ainda.
-- **O QUE FECHA ISTO, e agora é só esperar com a data escrita:** as sessões
-  criadas DEPOIS de 23/12. Com 10 sessões por mês, duas a três semanas dão
-  volume para comparar a taxa de pagamento antes e depois do conserto, **num
-  instrumento que esta sessão alcança sozinha.** Nova data de leitura: **15/01/2027.**
+  - **O "INDÍCIO DO CONSERTO" QUE EU ESCREVI EM 25/12 ESTAVA ERRADO, E O ERRO É
+    DE RÉGUA, NÃO DE CONTA (corrigido em 01/01/2027).** Eu escrevi que antes do
+    conserto havia 20 sessões com 0 pagas e depois 1 sessão com 1 paga, cortando
+    por DATA (23/12). A revisão do dono de 28/12 achou o furo: **o conserto do
+    `openExternal` só existe na 3.6, e a sessão paga de 24/12 tem `versao: 3.4.0`
+    no metadado do próprio Stripe.** Ou seja, ela é de ANTES do conserto, não de
+    depois. **Não há nenhuma sessão pós-conserto nessa leitura, e o indício que eu
+    publiquei não existia.**
+  - **A régua que eu quebrei é a do próprio dono, de 17/10:** no Android, o que
+    vai no binário só chega com a versão, então corte de antes e depois se faz por
+    `versao`, **nunca por data**. Eu apliquei essa régua corretamente ao relógio
+    de leitura desta mesma aposta em 04/12 e depois a esqueci no corte do
+    conserto, que é justamente onde ela decide a conclusão.
+  - **O que fica no lugar do indício: nada.** A comparação antes e depois do
+    conserto ainda não tem uma única sessão do lado de depois.
+- **O QUE FECHA ISTO, agora com a régua certa:** as sessões cujo metadado
+  `versao` seja **3.6.0 ou mais nova**, que é onde o conserto do `openExternal`
+  existe. Não é data, é versão, e o Stripe carimba a versão em cada sessão, o que
+  torna o corte direto. **Ler quando houver ao menos 10 sessões de 3.6.0 ou mais
+  nova**, e conferir em `versao` que a 3.6 chegou aos aparelhos, sem supor pela
+  data da loja. A leitura que eu havia marcado para 15/01 por data fica sem
+  efeito.
 - Veredito: **RESULTADO MEDIDO, E A CAUSA DEIXOU DE SER DESINTERESSE POR
   PADRÃO (25/12).** A rota criou sessão para os 18 toques, sem uma falha; o
   caminho completa de ponta a ponta com dinheiro; o zero de rastros em
@@ -633,9 +678,15 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
 - A mudança, e só ela:
   - o `<Quiz />` passa `titulo` e `corpo` próprios, como o carro já faz, nomeando
     o que a pessoa acabou de fazer e a sequência que ela tem;
-  - **nada de mexer nas três travas, no componente, nas outras origens, na ordem
-    de nada, nem no texto do carro.** A única diferença é o quiz deixar de usar o
-    texto genérico.
+  - **nada de mexer nas três travas, nas outras origens, na ordem de nada, nem no
+    texto do carro.** A única diferença é o quiz deixar de usar o texto genérico.
+  - **CORREÇÃO EM 01/01/2027 (revisão do dono de 28/12, ponto 4):** este registro
+    dizia "nada de mexer no componente" e **eu mexi**: a escolha do corpo por
+    momento está em `ConviteDeAviso.tsx`, linha 122. Não dava para fazer a mudança
+    sem tocar ali, porque é onde o texto é escolhido. **O registro é que estava
+    errado, não a mudança**: eu deveria ter escrito "sem mexer nas travas nem no
+    contrato do componente", que é o que eu de fato respeitei. Fica como erro de
+    registro, declarado, e não como mudança fora do combinado.
 - Métrica: `aceitou_convite_aviso` sobre `convite_aviso` na origem `quiz`, por
   semana. Hoje são ~50 convites por semana e perto de 10 de cada 100 de aceite ·
   Guarda: a recusa por BOTÃO nessa origem não pode subir (o quiz já é onde mais
@@ -661,6 +712,71 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
 - Antes (25/12/2026, lido por mim no banco): origem `quiz` com 33 a 64 convites
   por semana e aceite entre 8 e 20 por 100 desde 19/10; 75 de 423 dos engajados
   no dia 0 ou 1 com permissão concedida; 0 de 377 sem permissão voltaram ao quiz.
+- **O CONFUNDIDOR, TESTADO EM 01/01/2027 A PEDIDO DA REVISÃO DO DONO (ponto 3), E
+  A ASSOCIAÇÃO SOBREVIVE.** A revisão disse, com razão, que "12 de 75 contra 0 de
+  377 é associação: quem concede a permissão já é o mais engajado", e mandou
+  comparar o engajamento ANTES do convite entre os dois grupos. Comparei, contando
+  eventos de funil anteriores ao convite:
+  - **o confundidor existe e tem tamanho:** quem concedeu tinha **média de 15,1
+    eventos** antes do convite, contra **9,3** de quem não concedeu. A mediana é 9
+    nos dois, então a diferença mora numa cauda de aparelhos muito ativos.
+  - **e ele não explica o zero.** Estratificando por engajamento prévio:
+
+        até 8 eventos     com permissão 0 de 9     sem permissão 0 de 41
+        9 a 11 eventos    com permissão 5 de 47    sem permissão 0 de 319
+        12 a 16 eventos   com permissão 1 de 4     sem permissão 0 de 13
+        17 ou mais        com permissão 6 de 15    sem permissão 0 de 4
+
+  - **Na faixa mais populosa (9 a 11 eventos, 366 aparelhos), o engajamento prévio
+    é o mesmo e o resultado não é:** 5 de 47 com permissão voltaram, 0 de 319 sem
+    permissão voltaram. A chance de as 5 voltas dessa faixa caírem todas nos 47,
+    por acaso, é da ordem de (47/366) elevado a 5, uns 3 em 100 mil.
+  - **O que a revisão está certa em cobrar, e eu aceito:** isto continua sendo
+    associação, não mecanismo. Estratificar por CONTAGEM de eventos não controla
+    intenção, e permissão não é sorteada. **E falta a peça que fecharia:** não
+    existe evento nenhum que diga "abriu o app pelo aviso". Procurei: os únicos
+    eventos de aviso são `convite_aviso`, `aceitou_convite_aviso`,
+    `recusou_convite_aviso`, `permissao_aviso_concedida` e `permissao_aviso_negada`.
+    **Sem isso, o caminho do aviso até a volta é inferido, nunca observado.**
+- **OS DOIS PORTÕES LADO A LADO, que foi o segundo pedido do Diretor em 28/12, e a
+  resposta não é a que eu esperava.** Desde 26/10, por origem:
+
+        origem       convites   aceitou   não no botão   % aceite   % não no botão
+        carro            810       367          135          45%          17%
+        quiz             418        51          113          12%          27%
+        calendário       402        28           88           7%          22%
+        onboarding        74         4           12           5%          16%
+
+  - **O quiz é onde mais gente LÊ E DIZ NÃO: 27 por 100, o maior da casa.** No
+    carro são 17. Então a diferença não é só atenção: no quiz a pessoa encara o
+    cartão e recusa.
+  - **O corte que isola a oferta da atenção:** entre quem RESPONDEU o cartão (sim
+    ou não no botão), o carro converte **73 por 100** (367 de 502) e o quiz
+    converte **31** (51 de 164). Mesmo entre os que olharam, a oferta do carro
+    ganha por 2,4 vezes.
+  - **RESSALVA DE INSTRUMENTO, e ela invalida uma coluna:** o `saiu` não serve de
+    taxa. No calendário são 616 `saiu` para 402 convites, porque o evento dispara
+    no desmonte do componente e pode disparar mais de uma vez por convite. Não
+    usei essa coluna em nenhuma conta, e quem usar vai achar que mais de 100 por
+    cento das pessoas saíram.
+  - **O que isso diz da aposta em curso:** o caminho do texto continua fazendo
+    sentido (a oferta é recusada ativamente, e oferta é texto), **e ele
+    provavelmente não chega aos 45 do carro**, porque parte da vantagem do carro é
+    o momento (um carro que a pessoa acabou de salvar), e momento eu não movo com
+    copy.
+- **O QUE EU LEIO EM 7 E EM 14 DIAS, que foi o primeiro pedido do Diretor em
+  28/12.** O número é o **aceite na origem `quiz`**, hoje em 12 por 100 (51 de 418
+  desde 26/10), com ~50 convites por semana:
+  - **08/01 (7 dias), leitura direcional, não veredito:** se o aceite da semana
+    estiver abaixo de 12, a direção é contra e eu digo isso;
+  - **15/01 (14 dias):** com ~100 convites acumulados, **12 para 20 por 100 já é
+    visível**; abaixo de 15 eu trato como sem efeito.
+  - **O QUE ME FAZ DESISTIR DO CAMINHO INTEIRO (o pedido literal dele):** se em
+    22/01, com ~200 convites, o aceite continuar em 12 mais ou menos 3 **e** a
+    recusa no botão continuar em 27, então **o texto não é a alavanca deste portão
+    e eu paro de mexer em copy aqui.** Nesse caso o próximo passo não é outra
+    frase: é mudar o MOMENTO do pedido no quiz, que é o que distingue o portão do
+    carro, e isso é aposta de outra natureza.
 - Veredito: (aberto)
 
 ## [a-conta-e-pedida-de-novo-a-quem-ja-tem-algo-a-perder] O convidado que disse "agora não" é perguntado uma segunda vez
@@ -888,8 +1004,12 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     deste caderno.
   - Nível da régua: **2**, como a aposta previu: mudança direta, sem braço
     comparável, comparada contra as cinco semanas anteriores.
-- Veredito: **FUNCIONOU (nível 2).** De 14,5 para 87,5 por 100 no alcance, com o
-  aceite subindo de 27 para ~45 por 100. A vencedora é o padrão.
+- Veredito: **FUNCIONOU (nível 3, antes e depois).** De 14,5 para 87,5 por 100 no
+  alcance, com o aceite subindo de 27 para ~45 por 100. A vencedora é o padrão.
+  **Rótulo corrigido em 01/01/2027** (era "nível 2"): a comparação é contra o
+  período anterior, que a régua dos três níveis já chama de grupo comparável. O
+  que anda junto no tempo e fica declarado: a 3.3 chegou às lojas em 26/10 e a
+  composição da chegada mudou na mesma janela.
 
 ## [conta-que-sabe-que-veio-do-carro] Quem toca em "Criar minha conta" não cai numa tela de "Entrar"
 - Estado: ABERTO
@@ -1028,9 +1148,11 @@ Esta régua é convenção escrita, não tem conferência automática atrás del
     nascer em modo "Entrar" para quem veio salvar a garagem, que era um defeito
     de coerência real, achado no fonte. Corrigir incoerência é certo mesmo
     quando não move número; o que não se pode é contar isso como ganho medido.
-- Veredito: **NÃO FUNCIONOU (nível 2).** +1,9 ponto com mínimo detectável de
-  3,8 e z = 1,01. A mudança fica (é a coerência certa), e não se credita ganho a
-  ela.
+- Veredito: **NÃO FUNCIONOU (nível 3, antes e depois).** +1,9 ponto com mínimo
+  detectável de 3,8 e z = 1,01. A mudança fica (é a coerência certa), e não se
+  credita ganho a ela. **Rótulo corrigido em 01/01/2027** (era "nível 2"), pelo
+  mesmo motivo; o que anda junto no tempo está dito no próprio veredito (o
+  denominador por semana saiu de ~198 para ~232).
 
 ## [primeiro-servico-com-ganho-nomeado] O "nenhum serviço registrado" vira o próximo passo
 - Estado: FECHADO (inconclusivo: a métrica era estoque sobre estoque, e a composição da chegada domina)
