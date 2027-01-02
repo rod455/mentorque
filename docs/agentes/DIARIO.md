@@ -3,6 +3,50 @@
 Registro cronológico das rodadas. Cada agente escreve aqui ao terminar:
 data, papel, o que fez, o que encontrou, o que recomenda. O mais novo em cima.
 
+## 2027-01-02 · Guardião: a dívida de 03/10 fechou, e quase metade dela estava cega
+
+- **O número.** Copiado de `npm run conferir:fila`: 74 conferências, **71 provadas
+  por quem não as escreveu**, 3 só pelo autor no nascimento (nasceram nas últimas
+  semanas), e **0 em dívida assumida**.
+- **A dívida de 03/10 fechou hoje, na data prometida.** Eram treze conferências que
+  o dono decidiu não cobrar, e as treze foram provadas por quem não as escreveu, na
+  ordem do estrago: três em 12/12, três em 20/12, três em 26/12 e as quatro últimas
+  hoje. Em 20/12 eu escrevi 09/01 e cumpri uma semana antes.
+- **As quatro de hoje:** `combustivel`, `motorista`, `pecas`, `skills`. **11
+  plantios, 10 mordidas, 1 cega, consertada e replantada.**
+- **O saldo das treze, que é o que interessa:** **sete estavam cegas em pelo menos
+  um ponto** (`gravacao`, `campanha`, `precos`, `caminho`, `datas`, `agenda`,
+  `motorista`). Quase metade de uma lista que a casa tinha decidido não olhar, e as
+  duas primeiras guardavam dinheiro de cliente.
+- **A lição é sobre a decisão, não sobre as conferências.** Dívida assumida parecia
+  um jeito honesto de priorizar, e era. O que eu não sabia é que o custo dela não
+  era "não sabemos se mordem": era "sete delas não mordiam". O critério de ordenar
+  por estrago, que o Diretor impôs em 07/12, é o que fez as piores saírem primeiro.
+- **E a forma que mais apareceu nas treze não foi a da ligação: foi a ausência de
+  consumidor.** Na `conferir:agenda` (26/12) e na `conferir:motorista` (hoje), a
+  regra era provada por execução, com entrada de verdade, e nenhuma asserção dizia
+  qual consumidor a usa. Na motorista, a tela do dia podia montar a conta do MÊS e
+  passar verde: o motorista leria o acumulado achando que é o quanto sobrou hoje.
+  **Execução forte na regra não substitui o critério 10.**
+- **O pedido de 21/11 à Engenharia foi atendido, e eu provei.** O `valido()` do
+  catálogo remoto saiu do `remoteLessons.ts` para um módulo próprio
+  (`lib/app/catalogoRemoto.ts`), e a `conferir:catalogo-remoto` agora o IMPORTA e
+  EXECUTA. Replantei o defeito que ficava verde em 21/11 (`if (true) return true;`
+  na primeira linha): **morde**. Conferência de texto virou conferência de
+  execução, que é o conserto que não se regenera.
+- **Onde eu falhei na minha régua:** nada a declarar nesta rodada que eu já não
+  tenha declarado. A cadência foi semanal desde 12/12, a cadeia saiu zero no passo
+  zero e no fim, o commit veio antes da peça, e as três que estão na fila de
+  verdade (nascidas nas últimas semanas) entram no rodízio na próxima.
+- **E a `conferir:travessao` mordeu em mim, hoje, sem plantio nenhum.** Escrevi dois
+  travessões no próprio manual ao redigir esta rodada, e a bateria reprovou antes
+  do commit, apontando arquivo e linha. É a conferência que eu provei em 21/11
+  fazendo o trabalho dela no autor dela, que é a melhor demonstração possível de
+  que ela morde.
+- **O que esta rodada não alcança:** plugin nativo e aparelho, como sempre. E com a
+  dívida em zero, o rodízio volta a correr por data de prova mais antiga, o que
+  quer dizer que as provadas em setembro e outubro voltam a vencer.
+
 ## 2027-01-01 · CRO: dois erros meus consertados, e a separação perfeita passa no teste do confundidor
 
 Rodada de CONVERSÃO, e ela é em boa parte conserto do meu próprio trabalho. A

@@ -108,6 +108,19 @@ conferir("valor e km positivos passam", lancamentoValido(240, 180) === null);
   conferir("a tela valida antes de salvar", /lancamentoValido\(val, kmN\)/.test(tela) && tela.indexOf("lancamentoValido(") < tela.indexOf("addGanho(rec)"));
   conferir("a devolução mostra sobrou, e sem custo diz que falta", /data-conta-do-dia/.test(tela) && /t\.semCusto/.test(tela));
 
+  // E A TELA DO DIA TEM DE USAR A CONTA DO DIA (02/01/2027, rodada que fechou a
+  // dívida). Nenhuma asserção dizia QUAL conta a tela monta. Plantei
+  // `dia: contaDoMes({ ... mes: dia.slice(0, 7) })` no lugar do `contaDoDia` e
+  // esta conferência ficou VERDE: o motorista leria o acumulado do mês no lugar
+  // do "quanto sobrou hoje", que é a única pergunta que a tela existe para
+  // responder. A regra era provada por execução e ninguém prendia o consumidor,
+  // que é a mesma lição da `conferir:agenda` em 26/12.
+  conferir(
+    "a tela do dia monta a conta DO DIA, não a do mês",
+    /dia: contaDoDia\(\{ ganhos, abastecimentos, servicos, hoje: dia \}\)/.test(tela),
+    "com a conta do mes no lugar, o motorista le o acumulado achando que e o dia de hoje",
+  );
+
   const historico = leia("components/app/screens/History.tsx");
   conferir("o histórico lista os dias de trabalho com o modo ligado", /data-ganho/.test(historico) && /s\.motoristaDeApp \? ganhosFor\(s, v\.id\)/.test(historico));
 

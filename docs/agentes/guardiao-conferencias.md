@@ -312,24 +312,23 @@ gasto > número que a pessoa lê > conteúdo > ferramenta de agente.** A estimat
 | 4 | `caminho` | o site deixa de levar ao app e a chegada inteira se perde, calada | **provada em 20/12** |
 | 5 | `datas` | data de revisão e de IPVA erradas, que é a promessa central do produto | **provada em 20/12** |
 | 6 | `frota` | carro de verdade que não cabe no cadastro, e a pessoa não termina o primeiro passo | **provada em 20/12** |
-| 7 | `agenda` | aula agendada vazando antes do dia | em dívida |
-| 8 | `appsflyer` | trecho de terceiro rearmado sem ninguém pedir | em dívida |
-| 9 | `guias` | guia de sintoma fora das regras que a casa escreveu | em dívida |
-| 10 | `pecas` | medida de peça divergindo da chapa | em dívida |
-| 11 | `combustivel` | gasto de combustível somado errado na tela | 1 elo provado em 28/11 |
-| 12 | `motorista` | ganho do motorista somado errado na tela | 1 elo provado em 28/11 |
-| 13 | `skills` | skill apontando para arquivo que não existe mais | em dívida |
+| 7 | `agenda` | aula agendada vazando antes do dia | **provada em 26/12** |
+| 8 | `appsflyer` | trecho de terceiro rearmado sem ninguém pedir | **provada em 26/12** |
+| 9 | `guias` | guia de sintoma fora das regras que a casa escreveu | **provada em 26/12** |
+| 10 | `pecas` | medida de peça divergindo da chapa | **provada em 02/01** |
+| 11 | `combustivel` | gasto de combustível somado errado na tela | **provada em 02/01** |
+| 12 | `motorista` | ganho do motorista somado errado na tela | **provada em 02/01** |
+| 13 | `skills` | skill apontando para arquivo que não existe mais | **provada em 02/01** |
 
-**A DATA DE FECHAMENTO DA DÍVIDA (pedida pelo Diretor em 14/12).** Sobram 7, e
-três por rodada fecha assim: **26/12 (3), 02/01 (3), 09/01 (1)**. Com uma rodada
-por semana acontecendo de verdade, **a dívida de 03/10 fecha em 09/01/2027**. A
-condição está escrita junto com a data de propósito: em novembro eu perdi duas
-rodadas seguidas, e com aquela cadência não fecha em janeiro nenhum. A data é uma
-promessa com dependência declarada, não uma previsão.
+**A DÍVIDA FECHOU EM 02/01/2027, NA DATA PROMETIDA.** Eram treze conferências que
+o dono decidiu não cobrar em 03/10/2026, e as treze foram provadas por quem não as
+escreveu, na ordem do estrago: três em 12/12, três em 20/12, três em 26/12 e as
+quatro últimas em 02/01. O caminho inteiro está no diário, rodada por rodada.
 
-As duas últimas com elo provado continuam em dívida de propósito: em 28/11 a
-varredura dos eventos do funil plantou UM defeito em cada e ele mordeu, e um elo
-não é a conferência. A regra é a mesma de 07/11: conserto de um elo não é prova.
+A data foi escrita em 20/12 como 09/01 e cumprida uma semana antes, porque em
+26/12 sobraram quatro em vez de sete. **Data com dependência declarada é promessa;
+data sem ela é chute, e a dependência era a cadência semanal, que desta vez
+aconteceu.
 
 **Os quatro estados.** O do meio nasceu em 03/10/2026, e o último é uma
 decisão do dono do mesmo dia.
@@ -449,10 +448,10 @@ sem tirar ninguém dela.
 | `conferir:agenda` | 26/12/2026 | 4 plantios, 2 mordidas e 2 CEGAS consertadas: a regra e provada por EXECUCAO e mordeu nos dois atalhos; o que nao existia era assercao de CONSUMIDOR, entao `if (false && !lessonPublicada(a)) continue;` na rota do catalogo e o filtro removido do catalogo remoto ficaram os dois VERDES. Sao as duas portas por onde a aula chega ao aparelho SEM build: com qualquer uma solta, a aula agendada estreia antes do video do canal, que e o pedido do dono de 03/09 inteiro. Secao de consumidor acrescentada e as duas replantadas |
 | `conferir:appsflyer` | 26/12/2026 | 2 plantios, 2 mordidas: a guarda quebrada `#if canImport(FacebookCore)` de volta (foi ela que derrubou o build 1.7 do iPhone) e a guarda nossa com outro nome. Ela confere arquivo dentro de node_modules de proposito, e declara que nao ha o que conferir quando o plugin nao esta instalado na maquina |
 | `conferir:guias` | 26/12/2026 | 2 plantios, 2 mordidas: caminho do guia divergindo do nome do arquivo (o guia nasce fora do sitemap) e preco em real no texto, que e uma das regras de conteudo que a casa escreveu para os guias |
-| `conferir:combustivel` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:motorista` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:pecas` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
-| `conferir:skills` | dívida assumida (03/10/2026) | não provada, e o dono decidiu não cobrar |
+| `conferir:combustivel` | 02/01/2027 | 3 plantios, 3 mordidas, e a regra e executada: atalho no custo por km, atalho no consumo km por litro, e a tela do abastecimento mostrando o gasto do mes no lugar do custo por km. Soma-se ao elo provado em 28/11 (o evento do funil como comando por si) |
+| `conferir:motorista` | 02/01/2027 | 4 plantios, 3 mordidas e 1 CEGA consertada: atalho na reserva por km e na conta do dia mordiam; a TELA montando a conta do MES no lugar da conta do DIA ficava VERDE, e o motorista leria o acumulado achando que e o quanto sobrou hoje, que e a unica pergunta que aquela tela existe para responder. Nenhuma assercao dizia qual conta a tela monta; agora diz |
+| `conferir:pecas` | 02/01/2027 | 2 plantios, 2 mordidas: a constante do respiro do feed renomeada e o valor dela caindo de 48 para 4. Ela le o LEIA-ME que veio com as chapas como fonte da verdade, entao numero torto aqui vira peca cortada no celular |
+| `conferir:skills` | 02/01/2027 | 2 plantios, 2 mordidas: skill renomeada no proprio arquivo e skill apontando para documento que nao existe mais. E a ultima da divida de 03/10 |
 
 As "nunca" estão em ORDEM DE ESPERA: primeiro as que já estavam nesta fila, e
 no fim as que entraram depois. Uma conferência recém-escrita esperou uma semana;
@@ -494,6 +493,31 @@ custo que não existia. Vale a lição geral, que é a mesma do caso `anonId`: o
 custo que justifica não fazer algo também é uma afirmação, e também se mede.
 
 ## Aprendizados
+
+**A DÍVIDA DE 03/10 FECHOU, E O QUE ELA ENSINOU NÃO FOI SOBRE AS TREZE (02/01/2027).**
+Treze conferências que o dono decidiu não cobrar, provadas em quatro rodadas na
+ordem do estrago. O saldo: **das treze, cinco estavam cegas em pelo menos um
+ponto** (`gravacao`, `campanha`, `precos`, `caminho`, `datas`, `agenda`,
+`motorista`: sete, contando as duas de 26/12 e a de hoje). Quase metade de uma
+lista que a casa tinha decidido não olhar.
+
+**A lição é sobre a decisão, não sobre as conferências:** dívida assumida parecia
+um jeito honesto de priorizar, e era, mas o custo dela não era "não sabemos se
+mordem". Era **"sete delas não mordiam, e duas guardavam dinheiro de cliente"**. O
+critério de ordenar por estrago, que o Diretor impôs em 07/12, foi o que achou as
+piores primeiro: as duas de dinheiro saíram nas duas primeiras rodadas.
+
+**E A FORMA QUE MAIS APARECEU NAS TREZE NÃO FOI A DA LIGAÇÃO: FOI A AUSÊNCIA DE
+CONSUMIDOR.** Na `conferir:agenda` (26/12) e na `conferir:motorista` (02/01), a
+regra era provada por EXECUÇÃO, com entrada de verdade, e **nenhuma asserção dizia
+qual consumidor a usa**. Na motorista, a tela do dia podia montar a conta do MÊS e
+passar verde: o motorista leria o acumulado achando que é o quanto sobrou hoje, que
+é a única pergunta que aquela tela existe para responder.
+
+**Execução forte na regra é a melhor coisa que uma conferência pode ter, e não
+substitui o critério 10.** A regra certa com ninguém chamando dá o mesmo resultado
+que a regra errada. Quem for escrever conferência nesta casa: prove a regra
+executando, e prove a LIGAÇÃO com o texto preso nas duas pontas. As duas, sempre.
 
 **O INVENTÁRIO DE ALCANCE, QUE O DIRETOR PEDIU EM 20/12 (feito em 26/12).** A
 pergunta do critério 13 proposto: o alcance de cada conferência cobre o lugar onde
